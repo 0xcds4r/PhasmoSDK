@@ -2,6 +2,7 @@
 
 #include <cstring>
 #include <mutex>
+#include <string>
 #include <unordered_map>
 
 namespace pha::il2cpp {
@@ -185,6 +186,53 @@ Method Class::GetMethod(std::string_view name, int argc) const {
             continue;
         }
         return Method(info);
+    }
+    return {};
+}
+
+Method Class::GetMethodExact(
+    const char* name, std::initializer_list<const char*> paramTypes) const {
+    const auto& api = api::Get();
+    if (m_klass == nullptr || name == nullptr || api.type_get_name == nullptr) {
+        return {};
+    }
+    const int argc = static_cast<int>(paramTypes.size());
+    for (uint16_t i = 0; i < m_klass->_2.method_count; ++i) {
+        const MethodInfo* info = m_klass->_1.methods[i];
+        if (info == nullptr || info->name == nullptr || std::strcmp(info->name, name) != 0) {
+            continue;
+        }
+        if (info->parameters_count != argc) {
+            continue;
+        }
+        bool matches = true;
+        int index = 0;
+        for (const char* expected : paramTypes) {
+            const Il2CppType* parameter = info->parameters[index++];
+            const char* actual = parameter != nullptr ? api.type_get_name(parameter) : nullptr;
+            if (actual == nullptr) {
+                matches = false;
+                break;
+            }
+            std::string_view wanted(expected);
+            const bool byref = wanted.ends_with('&');
+            if (byref) {
+                wanted.remove_suffix(1);
+            }
+            if (byref != (parameter->byref())) {
+                matches = false;
+                break;
+            }
+            // Generic instances carry their arguments in the name; match on the
+            // leading type name only.
+            if (!std::string_view(actual).starts_with(wanted)) {
+                matches = false;
+                break;
+            }
+        }
+        if (matches) {
+            return Method(info);
+        }
     }
     return {};
 }

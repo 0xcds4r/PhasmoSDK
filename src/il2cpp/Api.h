@@ -48,6 +48,7 @@ struct Bindings {
     void (*field_set_value)(void* obj, FieldInfo* field, void* value) = nullptr;
 
     Il2CppReflectionType* (*type_get_object)(const Il2CppType* type) = nullptr;
+    const char* (*type_get_name)(const Il2CppType* type) = nullptr;
 
     uint32_t (*gchandle_new)(Il2CppObject* obj, bool pinned) = nullptr;
     void (*gchandle_free)(uint32_t handle) = nullptr;

@@ -31,6 +31,7 @@ src/
     Transform.*         Transform
     Time.*              Time
     Camera.*            Camera
+    Physics.*           Physics raycasts / overlap queries (exact overloads)
   game/                 generated, committed
     GameLayout.h        every managed type: fields at exact offsets + methods
     GameEnums.h         every enum
@@ -65,6 +66,20 @@ if (player != nullptr && !player->isDead) {
 Game classes are real layout types: they inherit the Unity hierarchy, so
 `GetComponent<T>()`, `GetTransform()`, `SetName()` and the rest are inherited
 from `unity::Object`/`Component`/`Behaviour`/`MonoBehaviour`.
+
+Static fields are exposed as typed accessors (`Player::GetStatic_instance()`),
+resolved through `il2cpp_field_static_get_value`.
+
+Unity types outside Assembly-CSharp have no generated wrappers (there is no C#
+dump for them). Either hand-write them like `unity::Physics`, which resolves
+overloads by parameter types (`Class::GetMethodExact`), or call them directly:
+
+```cpp
+auto klass = pha::il2cpp::Class::Find("UnityEngine.Physics");
+auto raycast = klass.GetMethodExact("Raycast", {"UnityEngine.Ray", "UnityEngine.RaycastHit&",
+                                                "System.Single", "System.Int32"});
+bool hit = raycast.InvokeStatic<bool>(ray, &hitInfo, distance, mask);
+```
 
 `Sdk::Initialize()` must run before any wrapper call: wrappers cache the
 resolved `MethodInfo` on first use.

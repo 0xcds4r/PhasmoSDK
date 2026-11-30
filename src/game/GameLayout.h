@@ -31560,6 +31560,9 @@ struct alignas(8) RateLimit : ::pha::il2cpp::Il2CppObject {
         static const il2cpp::Class klass = il2cpp::Class::Find("RateLimit");
         return klass;
     }
+    static Il2CppObject* GetStatic_requestTimestamps() {
+        return StaticClass().GetStaticField<Il2CppObject*>("requestTimestamps");
+    }
     static Il2CppObject* WaitIfNeeded() {
         static const il2cpp::Method method = StaticClass().GetMethod("WaitIfNeeded", 0);
         if (!method) {
@@ -32203,6 +32206,15 @@ struct Voxelize : ::pha::unity::MonoBehaviour {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Voxelize");
         return klass;
+    }
+    static uint8_t GetStatic_bits() {
+        return StaticClass().GetStaticField<uint8_t>("bits");
+    }
+    static Il2CppObject* GetStatic_voxelizedLookup() {
+        return StaticClass().GetStaticField<Il2CppObject*>("voxelizedLookup");
+    }
+    static Il2CppObject* GetStatic_intersectList() {
+        return StaticClass().GetStaticField<Il2CppObject*>("intersectList");
     }
     void Update() {
         static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
@@ -34711,6 +34723,60 @@ struct AnalogTVNoise_RLPRO_AnalogTVNoise_RLPROPass : ::pha::game::UnityEngine_Re
         static const il2cpp::Class klass = il2cpp::Class::Find("AnalogTVNoise_RLPRO.AnalogTVNoise_RLPROPass");
         return klass;
     }
+    static Il2CppString* GetStatic_k_RenderTag() {
+        return StaticClass().GetStaticField<Il2CppString*>("k_RenderTag");
+    }
+    static int32_t GetStatic_MainTexId() {
+        return StaticClass().GetStaticField<int32_t>("MainTexId");
+    }
+    static int32_t GetStatic_TimeXV() {
+        return StaticClass().GetStaticField<int32_t>("TimeXV");
+    }
+    static int32_t GetStatic__PatternV() {
+        return StaticClass().GetStaticField<int32_t>("_PatternV");
+    }
+    static int32_t GetStatic_barHeightV() {
+        return StaticClass().GetStaticField<int32_t>("barHeightV");
+    }
+    static int32_t GetStatic_barSpeedV() {
+        return StaticClass().GetStaticField<int32_t>("barSpeedV");
+    }
+    static int32_t GetStatic_cutV() {
+        return StaticClass().GetStaticField<int32_t>("cutV");
+    }
+    static int32_t GetStatic_edgeCutOffV() {
+        return StaticClass().GetStaticField<int32_t>("edgeCutOffV");
+    }
+    static int32_t GetStatic_angleV() {
+        return StaticClass().GetStaticField<int32_t>("angleV");
+    }
+    static int32_t GetStatic_tileXV() {
+        return StaticClass().GetStaticField<int32_t>("tileXV");
+    }
+    static int32_t GetStatic_tileYV() {
+        return StaticClass().GetStaticField<int32_t>("tileYV");
+    }
+    static int32_t GetStatic_horizontalV() {
+        return StaticClass().GetStaticField<int32_t>("horizontalV");
+    }
+    static int32_t GetStatic__OffsetNoiseXV() {
+        return StaticClass().GetStaticField<int32_t>("_OffsetNoiseXV");
+    }
+    static int32_t GetStatic__OffsetNoiseYV() {
+        return StaticClass().GetStaticField<int32_t>("_OffsetNoiseYV");
+    }
+    static int32_t GetStatic__FadeV() {
+        return StaticClass().GetStaticField<int32_t>("_FadeV");
+    }
+    static int32_t GetStatic_TempTargetId() {
+        return StaticClass().GetStaticField<int32_t>("TempTargetId");
+    }
+    static int32_t GetStatic__Mask() {
+        return StaticClass().GetStaticField<int32_t>("_Mask");
+    }
+    static int32_t GetStatic__FadeMultiplier() {
+        return StaticClass().GetStaticField<int32_t>("_FadeMultiplier");
+    }
     void OnCameraSetup(Il2CppObject* a0, Il2CppObject** a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
         if (!method) {
@@ -34802,6 +34868,24 @@ struct Bleed_RLPRO_Bleed_RLPROPass : ::pha::game::UnityEngine_Rendering_Universa
         static const il2cpp::Class klass = il2cpp::Class::Find("Bleed_RLPRO.Bleed_RLPROPass");
         return klass;
     }
+    static Il2CppString* GetStatic_k_RenderTag() {
+        return StaticClass().GetStaticField<Il2CppString*>("k_RenderTag");
+    }
+    static int32_t GetStatic_MainTexId() {
+        return StaticClass().GetStaticField<int32_t>("MainTexId");
+    }
+    static int32_t GetStatic_bleedAmount() {
+        return StaticClass().GetStaticField<int32_t>("bleedAmount");
+    }
+    static int32_t GetStatic_TempTargetId() {
+        return StaticClass().GetStaticField<int32_t>("TempTargetId");
+    }
+    static int32_t GetStatic__Mask() {
+        return StaticClass().GetStaticField<int32_t>("_Mask");
+    }
+    static int32_t GetStatic__FadeMultiplier() {
+        return StaticClass().GetStaticField<int32_t>("_FadeMultiplier");
+    }
     void OnCameraSetup(Il2CppObject* a0, Il2CppObject** a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
         if (!method) {
@@ -34884,6 +34968,21 @@ struct CinematicBars_RLPRO_CinematicBars_RLPROPass : ::pha::game::UnityEngine_Re
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("CinematicBars_RLPRO.CinematicBars_RLPROPass");
         return klass;
+    }
+    static Il2CppString* GetStatic_k_RenderTag() {
+        return StaticClass().GetStaticField<Il2CppString*>("k_RenderTag");
+    }
+    static int32_t GetStatic_MainTexId() {
+        return StaticClass().GetStaticField<int32_t>("MainTexId");
+    }
+    static int32_t GetStatic__StripesV() {
+        return StaticClass().GetStaticField<int32_t>("_StripesV");
+    }
+    static int32_t GetStatic__FadeV() {
+        return StaticClass().GetStaticField<int32_t>("_FadeV");
+    }
+    static int32_t GetStatic_TempTargetId() {
+        return StaticClass().GetStaticField<int32_t>("TempTargetId");
     }
     void OnCameraSetup(Il2CppObject* a0, Il2CppObject** a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
@@ -34974,6 +35073,42 @@ struct ColormapPalette_RLPRO_ColormapPalette_RLPROPass : ::pha::game::UnityEngin
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ColormapPalette_RLPRO.ColormapPalette_RLPROPass");
         return klass;
+    }
+    static Il2CppString* GetStatic_k_RenderTag() {
+        return StaticClass().GetStaticField<Il2CppString*>("k_RenderTag");
+    }
+    static int32_t GetStatic_MainTexId() {
+        return StaticClass().GetStaticField<int32_t>("MainTexId");
+    }
+    static int32_t GetStatic_heightV() {
+        return StaticClass().GetStaticField<int32_t>("heightV");
+    }
+    static int32_t GetStatic_widthV() {
+        return StaticClass().GetStaticField<int32_t>("widthV");
+    }
+    static int32_t GetStatic__DitherV() {
+        return StaticClass().GetStaticField<int32_t>("_DitherV");
+    }
+    static int32_t GetStatic__OpacityV() {
+        return StaticClass().GetStaticField<int32_t>("_OpacityV");
+    }
+    static int32_t GetStatic__BlueNoiseV() {
+        return StaticClass().GetStaticField<int32_t>("_BlueNoiseV");
+    }
+    static int32_t GetStatic__PaletteV() {
+        return StaticClass().GetStaticField<int32_t>("_PaletteV");
+    }
+    static int32_t GetStatic__ColormapV() {
+        return StaticClass().GetStaticField<int32_t>("_ColormapV");
+    }
+    static int32_t GetStatic_TempTargetId() {
+        return StaticClass().GetStaticField<int32_t>("TempTargetId");
+    }
+    static int32_t GetStatic__FadeMultiplier() {
+        return StaticClass().GetStaticField<int32_t>("_FadeMultiplier");
+    }
+    static int32_t GetStatic__Mask() {
+        return StaticClass().GetStaticField<int32_t>("_Mask");
     }
     void OnCameraSetup(Il2CppObject* a0, Il2CppObject** a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
@@ -35106,6 +35241,42 @@ struct CRTAperture_RLPRO_CRTAperture_RLPROPass : ::pha::game::UnityEngine_Render
         static const il2cpp::Class klass = il2cpp::Class::Find("CRTAperture_RLPRO.CRTAperture_RLPROPass");
         return klass;
     }
+    static Il2CppString* GetStatic_k_RenderTag() {
+        return StaticClass().GetStaticField<Il2CppString*>("k_RenderTag");
+    }
+    static int32_t GetStatic_MainTexId() {
+        return StaticClass().GetStaticField<int32_t>("MainTexId");
+    }
+    static int32_t GetStatic_GLOW_HALATIONV() {
+        return StaticClass().GetStaticField<int32_t>("GLOW_HALATIONV");
+    }
+    static int32_t GetStatic_GLOW_DIFFUSIONV() {
+        return StaticClass().GetStaticField<int32_t>("GLOW_DIFFUSIONV");
+    }
+    static int32_t GetStatic_MASK_COLORSV() {
+        return StaticClass().GetStaticField<int32_t>("MASK_COLORSV");
+    }
+    static int32_t GetStatic_MASK_STRENGTHV() {
+        return StaticClass().GetStaticField<int32_t>("MASK_STRENGTHV");
+    }
+    static int32_t GetStatic_GAMMA_INPUTV() {
+        return StaticClass().GetStaticField<int32_t>("GAMMA_INPUTV");
+    }
+    static int32_t GetStatic_GAMMA_OUTPUTV() {
+        return StaticClass().GetStaticField<int32_t>("GAMMA_OUTPUTV");
+    }
+    static int32_t GetStatic_BRIGHTNESSV() {
+        return StaticClass().GetStaticField<int32_t>("BRIGHTNESSV");
+    }
+    static int32_t GetStatic_TempTargetId() {
+        return StaticClass().GetStaticField<int32_t>("TempTargetId");
+    }
+    static int32_t GetStatic__FadeMultiplier() {
+        return StaticClass().GetStaticField<int32_t>("_FadeMultiplier");
+    }
+    static int32_t GetStatic__Mask() {
+        return StaticClass().GetStaticField<int32_t>("_Mask");
+    }
     void OnCameraSetup(Il2CppObject* a0, Il2CppObject** a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
         if (!method) {
@@ -35189,6 +35360,21 @@ struct CustomTexture_RLPRO_CustomTexture_RLPROPass : ::pha::game::UnityEngine_Re
         static const il2cpp::Class klass = il2cpp::Class::Find("CustomTexture_RLPRO.CustomTexture_RLPROPass");
         return klass;
     }
+    static Il2CppString* GetStatic_k_RenderTag() {
+        return StaticClass().GetStaticField<Il2CppString*>("k_RenderTag");
+    }
+    static int32_t GetStatic_MainTexId() {
+        return StaticClass().GetStaticField<int32_t>("MainTexId");
+    }
+    static int32_t GetStatic__CustomTextureV() {
+        return StaticClass().GetStaticField<int32_t>("_CustomTextureV");
+    }
+    static int32_t GetStatic_fadeV() {
+        return StaticClass().GetStaticField<int32_t>("fadeV");
+    }
+    static int32_t GetStatic_TempTargetId() {
+        return StaticClass().GetStaticField<int32_t>("TempTargetId");
+    }
     void OnCameraSetup(Il2CppObject* a0, Il2CppObject** a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
         if (!method) {
@@ -35264,6 +35450,36 @@ struct EdgeNoise_RLPRO_EdgeNoise_RLPROPass : ::pha::game::UnityEngine_Rendering_
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("EdgeNoise_RLPRO.EdgeNoise_RLPROPass");
         return klass;
+    }
+    static Il2CppString* GetStatic_k_RenderTag() {
+        return StaticClass().GetStaticField<Il2CppString*>("k_RenderTag");
+    }
+    static int32_t GetStatic_MainTexId() {
+        return StaticClass().GetStaticField<int32_t>("MainTexId");
+    }
+    static int32_t GetStatic__OffsetNoiseYV() {
+        return StaticClass().GetStaticField<int32_t>("_OffsetNoiseYV");
+    }
+    static int32_t GetStatic__OffsetNoiseXV() {
+        return StaticClass().GetStaticField<int32_t>("_OffsetNoiseXV");
+    }
+    static int32_t GetStatic__NoiseBottomHeightV() {
+        return StaticClass().GetStaticField<int32_t>("_NoiseBottomHeightV");
+    }
+    static int32_t GetStatic__NoiseBottomIntensityV() {
+        return StaticClass().GetStaticField<int32_t>("_NoiseBottomIntensityV");
+    }
+    static int32_t GetStatic__NoiseTextureV() {
+        return StaticClass().GetStaticField<int32_t>("_NoiseTextureV");
+    }
+    static int32_t GetStatic_tileXV() {
+        return StaticClass().GetStaticField<int32_t>("tileXV");
+    }
+    static int32_t GetStatic_tileYV() {
+        return StaticClass().GetStaticField<int32_t>("tileYV");
+    }
+    static int32_t GetStatic_TempTargetId() {
+        return StaticClass().GetStaticField<int32_t>("TempTargetId");
     }
     void OnCameraSetup(Il2CppObject* a0, Il2CppObject** a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
@@ -35348,6 +35564,30 @@ struct EdgeStretch_RLPRO_EdgeStretch_RLPROPass : ::pha::game::UnityEngine_Render
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("EdgeStretch_RLPRO.EdgeStretch_RLPROPass");
         return klass;
+    }
+    static Il2CppString* GetStatic_k_RenderTag() {
+        return StaticClass().GetStaticField<Il2CppString*>("k_RenderTag");
+    }
+    static int32_t GetStatic_MainTexId() {
+        return StaticClass().GetStaticField<int32_t>("MainTexId");
+    }
+    static int32_t GetStatic_TimeV() {
+        return StaticClass().GetStaticField<int32_t>("TimeV");
+    }
+    static int32_t GetStatic__NoiseBottomHeightV() {
+        return StaticClass().GetStaticField<int32_t>("_NoiseBottomHeightV");
+    }
+    static int32_t GetStatic_frequencyV() {
+        return StaticClass().GetStaticField<int32_t>("frequencyV");
+    }
+    static int32_t GetStatic_amplitudeV() {
+        return StaticClass().GetStaticField<int32_t>("amplitudeV");
+    }
+    static int32_t GetStatic_speedV() {
+        return StaticClass().GetStaticField<int32_t>("speedV");
+    }
+    static int32_t GetStatic_TempTargetId() {
+        return StaticClass().GetStaticField<int32_t>("TempTargetId");
     }
     void OnCameraSetup(Il2CppObject* a0, Il2CppObject** a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
@@ -35435,6 +35675,33 @@ struct Fisheye_RLPRO_Fisheye_RLPROPass : ::pha::game::UnityEngine_Rendering_Univ
         static const il2cpp::Class klass = il2cpp::Class::Find("Fisheye_RLPRO.Fisheye_RLPROPass");
         return klass;
     }
+    static Il2CppString* GetStatic_k_RenderTag() {
+        return StaticClass().GetStaticField<Il2CppString*>("k_RenderTag");
+    }
+    static int32_t GetStatic_MainTexId() {
+        return StaticClass().GetStaticField<int32_t>("MainTexId");
+    }
+    static int32_t GetStatic_cutoffXV() {
+        return StaticClass().GetStaticField<int32_t>("cutoffXV");
+    }
+    static int32_t GetStatic_cutoffYV() {
+        return StaticClass().GetStaticField<int32_t>("cutoffYV");
+    }
+    static int32_t GetStatic_cutoffFadeXV() {
+        return StaticClass().GetStaticField<int32_t>("cutoffFadeXV");
+    }
+    static int32_t GetStatic_cutoffFadeYV() {
+        return StaticClass().GetStaticField<int32_t>("cutoffFadeYV");
+    }
+    static int32_t GetStatic_fisheyeBendV() {
+        return StaticClass().GetStaticField<int32_t>("fisheyeBendV");
+    }
+    static int32_t GetStatic_fisheyeSizeV() {
+        return StaticClass().GetStaticField<int32_t>("fisheyeSizeV");
+    }
+    static int32_t GetStatic_TempTargetId() {
+        return StaticClass().GetStaticField<int32_t>("TempTargetId");
+    }
     void OnCameraSetup(Il2CppObject* a0, Il2CppObject** a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
         if (!method) {
@@ -35518,6 +35785,54 @@ struct Glitch1_Glitch1Pass : ::pha::game::UnityEngine_Rendering_Universal_Script
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Glitch1.Glitch1Pass");
         return klass;
+    }
+    static Il2CppString* GetStatic_k_RenderTag() {
+        return StaticClass().GetStaticField<Il2CppString*>("k_RenderTag");
+    }
+    static int32_t GetStatic_MainTexId() {
+        return StaticClass().GetStaticField<int32_t>("MainTexId");
+    }
+    static int32_t GetStatic_Strength() {
+        return StaticClass().GetStaticField<int32_t>("Strength");
+    }
+    static int32_t GetStatic_x() {
+        return StaticClass().GetStaticField<int32_t>("x");
+    }
+    static int32_t GetStatic_y() {
+        return StaticClass().GetStaticField<int32_t>("y");
+    }
+    static int32_t GetStatic_angleY() {
+        return StaticClass().GetStaticField<int32_t>("angleY");
+    }
+    static int32_t GetStatic_Stretch() {
+        return StaticClass().GetStaticField<int32_t>("Stretch");
+    }
+    static int32_t GetStatic_Speed() {
+        return StaticClass().GetStaticField<int32_t>("Speed");
+    }
+    static int32_t GetStatic_mR() {
+        return StaticClass().GetStaticField<int32_t>("mR");
+    }
+    static int32_t GetStatic_mG() {
+        return StaticClass().GetStaticField<int32_t>("mG");
+    }
+    static int32_t GetStatic_mB() {
+        return StaticClass().GetStaticField<int32_t>("mB");
+    }
+    static int32_t GetStatic_Fade() {
+        return StaticClass().GetStaticField<int32_t>("Fade");
+    }
+    static int32_t GetStatic_m_T() {
+        return StaticClass().GetStaticField<int32_t>("m_T");
+    }
+    static int32_t GetStatic__FadeMultiplier() {
+        return StaticClass().GetStaticField<int32_t>("_FadeMultiplier");
+    }
+    static int32_t GetStatic__Mask() {
+        return StaticClass().GetStaticField<int32_t>("_Mask");
+    }
+    static int32_t GetStatic_TempTargetId() {
+        return StaticClass().GetStaticField<int32_t>("TempTargetId");
     }
     void OnCameraSetup(Il2CppObject* a0, Il2CppObject** a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
@@ -35607,6 +35922,30 @@ struct Glitch2_Glitch2Pass : ::pha::game::UnityEngine_Rendering_Universal_Script
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Glitch2.Glitch2Pass");
         return klass;
+    }
+    static Il2CppString* GetStatic_k_RenderTag() {
+        return StaticClass().GetStaticField<Il2CppString*>("k_RenderTag");
+    }
+    static int32_t GetStatic_MainTexId() {
+        return StaticClass().GetStaticField<int32_t>("MainTexId");
+    }
+    static int32_t GetStatic__FadeMultiplier() {
+        return StaticClass().GetStaticField<int32_t>("_FadeMultiplier");
+    }
+    static int32_t GetStatic__Mask() {
+        return StaticClass().GetStaticField<int32_t>("_Mask");
+    }
+    static int32_t GetStatic_TempTargetId() {
+        return StaticClass().GetStaticField<int32_t>("TempTargetId");
+    }
+    static int32_t GetStatic__trashFrame1Id() {
+        return StaticClass().GetStaticField<int32_t>("_trashFrame1Id");
+    }
+    static int32_t GetStatic__trashFrame2Id() {
+        return StaticClass().GetStaticField<int32_t>("_trashFrame2Id");
+    }
+    static int32_t GetStatic__trashFrameId() {
+        return StaticClass().GetStaticField<int32_t>("_trashFrameId");
     }
     void OnCameraSetup(Il2CppObject* a0, Il2CppObject** a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
@@ -35716,6 +36055,33 @@ struct Glitch3_Glitch3Pass : ::pha::game::UnityEngine_Rendering_Universal_Script
         static const il2cpp::Class klass = il2cpp::Class::Find("Glitch3.Glitch3Pass");
         return klass;
     }
+    static Il2CppString* GetStatic_k_RenderTag() {
+        return StaticClass().GetStaticField<Il2CppString*>("k_RenderTag");
+    }
+    static int32_t GetStatic_MainTexId() {
+        return StaticClass().GetStaticField<int32_t>("MainTexId");
+    }
+    static int32_t GetStatic_maxOffsetY() {
+        return StaticClass().GetStaticField<int32_t>("maxOffsetY");
+    }
+    static int32_t GetStatic_maxOffsetX() {
+        return StaticClass().GetStaticField<int32_t>("maxOffsetX");
+    }
+    static int32_t GetStatic_blockSize() {
+        return StaticClass().GetStaticField<int32_t>("blockSize");
+    }
+    static int32_t GetStatic_speed() {
+        return StaticClass().GetStaticField<int32_t>("speed");
+    }
+    static int32_t GetStatic__FadeMultiplier() {
+        return StaticClass().GetStaticField<int32_t>("_FadeMultiplier");
+    }
+    static int32_t GetStatic__Mask() {
+        return StaticClass().GetStaticField<int32_t>("_Mask");
+    }
+    static int32_t GetStatic_TempTargetId() {
+        return StaticClass().GetStaticField<int32_t>("TempTargetId");
+    }
     void OnCameraSetup(Il2CppObject* a0, Il2CppObject** a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
         if (!method) {
@@ -35799,6 +36165,42 @@ struct Jitter_RLPRO_Jitter_RLPROPass : ::pha::game::UnityEngine_Rendering_Univer
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Jitter_RLPRO.Jitter_RLPROPass");
         return klass;
+    }
+    static Il2CppString* GetStatic_k_RenderTag() {
+        return StaticClass().GetStaticField<Il2CppString*>("k_RenderTag");
+    }
+    static int32_t GetStatic_MainTexId() {
+        return StaticClass().GetStaticField<int32_t>("MainTexId");
+    }
+    static int32_t GetStatic_screenLinesNumV() {
+        return StaticClass().GetStaticField<int32_t>("screenLinesNumV");
+    }
+    static int32_t GetStatic_time_V() {
+        return StaticClass().GetStaticField<int32_t>("time_V");
+    }
+    static int32_t GetStatic_twitchHFreqV() {
+        return StaticClass().GetStaticField<int32_t>("twitchHFreqV");
+    }
+    static int32_t GetStatic_twitchVFreqV() {
+        return StaticClass().GetStaticField<int32_t>("twitchVFreqV");
+    }
+    static int32_t GetStatic_jitterHAmountV() {
+        return StaticClass().GetStaticField<int32_t>("jitterHAmountV");
+    }
+    static int32_t GetStatic_jitterVAmountV() {
+        return StaticClass().GetStaticField<int32_t>("jitterVAmountV");
+    }
+    static int32_t GetStatic_jitterVSpeedV() {
+        return StaticClass().GetStaticField<int32_t>("jitterVSpeedV");
+    }
+    static int32_t GetStatic_TempTargetId() {
+        return StaticClass().GetStaticField<int32_t>("TempTargetId");
+    }
+    static int32_t GetStatic__FadeMultiplier() {
+        return StaticClass().GetStaticField<int32_t>("_FadeMultiplier");
+    }
+    static int32_t GetStatic__Mask() {
+        return StaticClass().GetStaticField<int32_t>("_Mask");
     }
     void OnCameraSetup(Il2CppObject* a0, Il2CppObject** a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
@@ -35886,6 +36288,15 @@ struct LimitlessCustomTexture_LimitlessCustomTexturePass : ::pha::game::UnityEng
         static const il2cpp::Class klass = il2cpp::Class::Find("LimitlessCustomTexture.LimitlessCustomTexturePass");
         return klass;
     }
+    static Il2CppString* GetStatic_k_RenderTag() {
+        return StaticClass().GetStaticField<Il2CppString*>("k_RenderTag");
+    }
+    static int32_t GetStatic_MainTexId() {
+        return StaticClass().GetStaticField<int32_t>("MainTexId");
+    }
+    static int32_t GetStatic_TempTargetId() {
+        return StaticClass().GetStaticField<int32_t>("TempTargetId");
+    }
     void OnCameraSetup(Il2CppObject* a0, Il2CppObject** a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
         if (!method) {
@@ -35962,6 +36373,24 @@ struct LimitlessVHSTapeRewind_LimitlessVHSTapeRewindPass : ::pha::game::UnityEng
         static const il2cpp::Class klass = il2cpp::Class::Find("LimitlessVHSTapeRewind.LimitlessVHSTapeRewindPass");
         return klass;
     }
+    static Il2CppString* GetStatic_k_RenderTag() {
+        return StaticClass().GetStaticField<Il2CppString*>("k_RenderTag");
+    }
+    static int32_t GetStatic_MainTexId() {
+        return StaticClass().GetStaticField<int32_t>("MainTexId");
+    }
+    static int32_t GetStatic_TempTargetId() {
+        return StaticClass().GetStaticField<int32_t>("TempTargetId");
+    }
+    static int32_t GetStatic_NOISE_STATIC() {
+        return StaticClass().GetStaticField<int32_t>("NOISE_STATIC");
+    }
+    static int32_t GetStatic_intencity() {
+        return StaticClass().GetStaticField<int32_t>("intencity");
+    }
+    static int32_t GetStatic_fade() {
+        return StaticClass().GetStaticField<int32_t>("fade");
+    }
     void OnCameraSetup(Il2CppObject* a0, Il2CppObject** a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
         if (!method) {
@@ -36037,6 +36466,27 @@ struct LowRes_RLPRO_LowRes_RLPROPass : ::pha::game::UnityEngine_Rendering_Univer
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LowRes_RLPRO.LowRes_RLPROPass");
         return klass;
+    }
+    static Il2CppString* GetStatic_k_RenderTag() {
+        return StaticClass().GetStaticField<Il2CppString*>("k_RenderTag");
+    }
+    static int32_t GetStatic_MainTexId() {
+        return StaticClass().GetStaticField<int32_t>("MainTexId");
+    }
+    static int32_t GetStatic_HeightV() {
+        return StaticClass().GetStaticField<int32_t>("HeightV");
+    }
+    static int32_t GetStatic_WidthV() {
+        return StaticClass().GetStaticField<int32_t>("WidthV");
+    }
+    static int32_t GetStatic_TempTargetId() {
+        return StaticClass().GetStaticField<int32_t>("TempTargetId");
+    }
+    static int32_t GetStatic__FadeMultiplier() {
+        return StaticClass().GetStaticField<int32_t>("_FadeMultiplier");
+    }
+    static int32_t GetStatic__Mask() {
+        return StaticClass().GetStaticField<int32_t>("_Mask");
     }
     void OnCameraSetup(Il2CppObject* a0, Il2CppObject** a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
@@ -36121,6 +36571,36 @@ struct Negative_RLPRO_Negative_RLPROPass : ::pha::game::UnityEngine_Rendering_Un
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Negative_RLPRO.Negative_RLPROPass");
         return klass;
+    }
+    static Il2CppString* GetStatic_k_RenderTag() {
+        return StaticClass().GetStaticField<Il2CppString*>("k_RenderTag");
+    }
+    static int32_t GetStatic_MainTexId() {
+        return StaticClass().GetStaticField<int32_t>("MainTexId");
+    }
+    static int32_t GetStatic_TV() {
+        return StaticClass().GetStaticField<int32_t>("TV");
+    }
+    static int32_t GetStatic_LuminosityV() {
+        return StaticClass().GetStaticField<int32_t>("LuminosityV");
+    }
+    static int32_t GetStatic_ContrastV() {
+        return StaticClass().GetStaticField<int32_t>("ContrastV");
+    }
+    static int32_t GetStatic_VignetteV() {
+        return StaticClass().GetStaticField<int32_t>("VignetteV");
+    }
+    static int32_t GetStatic_NegativeV() {
+        return StaticClass().GetStaticField<int32_t>("NegativeV");
+    }
+    static int32_t GetStatic_TempTargetId() {
+        return StaticClass().GetStaticField<int32_t>("TempTargetId");
+    }
+    static int32_t GetStatic__FadeMultiplier() {
+        return StaticClass().GetStaticField<int32_t>("_FadeMultiplier");
+    }
+    static int32_t GetStatic__Mask() {
+        return StaticClass().GetStaticField<int32_t>("_Mask");
     }
     void OnCameraSetup(Il2CppObject* a0, Il2CppObject** a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
@@ -36211,6 +36691,69 @@ struct Noise_RLPRO_Noise_RLPROPass : ::pha::game::UnityEngine_Rendering_Universa
         static const il2cpp::Class klass = il2cpp::Class::Find("Noise_RLPRO.Noise_RLPROPass");
         return klass;
     }
+    static Il2CppString* GetStatic_k_RenderTag() {
+        return StaticClass().GetStaticField<Il2CppString*>("k_RenderTag");
+    }
+    static int32_t GetStatic_MainTexId() {
+        return StaticClass().GetStaticField<int32_t>("MainTexId");
+    }
+    static int32_t GetStatic_alphaTexV() {
+        return StaticClass().GetStaticField<int32_t>("alphaTexV");
+    }
+    static int32_t GetStatic__AlphaMapTexV() {
+        return StaticClass().GetStaticField<int32_t>("_AlphaMapTexV");
+    }
+    static int32_t GetStatic_tapeLinesAmountV() {
+        return StaticClass().GetStaticField<int32_t>("tapeLinesAmountV");
+    }
+    static int32_t GetStatic_time_V() {
+        return StaticClass().GetStaticField<int32_t>("time_V");
+    }
+    static int32_t GetStatic_screenLinesNumV() {
+        return StaticClass().GetStaticField<int32_t>("screenLinesNumV");
+    }
+    static int32_t GetStatic_noiseLinesNumV() {
+        return StaticClass().GetStaticField<int32_t>("noiseLinesNumV");
+    }
+    static int32_t GetStatic_noiseQuantizeXV() {
+        return StaticClass().GetStaticField<int32_t>("noiseQuantizeXV");
+    }
+    static int32_t GetStatic_signalNoisePowerV() {
+        return StaticClass().GetStaticField<int32_t>("signalNoisePowerV");
+    }
+    static int32_t GetStatic_signalNoiseAmountV() {
+        return StaticClass().GetStaticField<int32_t>("signalNoiseAmountV");
+    }
+    static int32_t GetStatic_filmGrainAmountV() {
+        return StaticClass().GetStaticField<int32_t>("filmGrainAmountV");
+    }
+    static int32_t GetStatic_tapeNoiseTHV() {
+        return StaticClass().GetStaticField<int32_t>("tapeNoiseTHV");
+    }
+    static int32_t GetStatic_tapeNoiseAmountV() {
+        return StaticClass().GetStaticField<int32_t>("tapeNoiseAmountV");
+    }
+    static int32_t GetStatic_tapeNoiseSpeedV() {
+        return StaticClass().GetStaticField<int32_t>("tapeNoiseSpeedV");
+    }
+    static int32_t GetStatic_lineNoiseAmountV() {
+        return StaticClass().GetStaticField<int32_t>("lineNoiseAmountV");
+    }
+    static int32_t GetStatic_lineNoiseSpeedV() {
+        return StaticClass().GetStaticField<int32_t>("lineNoiseSpeedV");
+    }
+    static int32_t GetStatic__TapeTexV() {
+        return StaticClass().GetStaticField<int32_t>("_TapeTexV");
+    }
+    static int32_t GetStatic_TempTargetId() {
+        return StaticClass().GetStaticField<int32_t>("TempTargetId");
+    }
+    static int32_t GetStatic__FadeMultiplier() {
+        return StaticClass().GetStaticField<int32_t>("_FadeMultiplier");
+    }
+    static int32_t GetStatic__Mask() {
+        return StaticClass().GetStaticField<int32_t>("_Mask");
+    }
     void OnCameraSetup(Il2CppObject* a0, Il2CppObject** a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
         if (!method) {
@@ -36299,6 +36842,33 @@ struct NTSCEncode_RLPRO_NTSCEncode_RLPROPass : ::pha::game::UnityEngine_Renderin
         static const il2cpp::Class klass = il2cpp::Class::Find("NTSCEncode_RLPRO.NTSCEncode_RLPROPass");
         return klass;
     }
+    static Il2CppString* GetStatic_k_RenderTag() {
+        return StaticClass().GetStaticField<Il2CppString*>("k_RenderTag");
+    }
+    static int32_t GetStatic_MainTexId() {
+        return StaticClass().GetStaticField<int32_t>("MainTexId");
+    }
+    static int32_t GetStatic_TV() {
+        return StaticClass().GetStaticField<int32_t>("TV");
+    }
+    static int32_t GetStatic_BsizeV() {
+        return StaticClass().GetStaticField<int32_t>("BsizeV");
+    }
+    static int32_t GetStatic_val1V() {
+        return StaticClass().GetStaticField<int32_t>("val1V");
+    }
+    static int32_t GetStatic_val2V() {
+        return StaticClass().GetStaticField<int32_t>("val2V");
+    }
+    static int32_t GetStatic_TempTargetId() {
+        return StaticClass().GetStaticField<int32_t>("TempTargetId");
+    }
+    static int32_t GetStatic__FadeMultiplier() {
+        return StaticClass().GetStaticField<int32_t>("_FadeMultiplier");
+    }
+    static int32_t GetStatic__Mask() {
+        return StaticClass().GetStaticField<int32_t>("_Mask");
+    }
     void OnCameraSetup(Il2CppObject* a0, Il2CppObject** a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
         if (!method) {
@@ -36385,6 +36955,39 @@ struct OldFilm_RLPRO_OldFilm_RLPROPass : ::pha::game::UnityEngine_Rendering_Univ
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("OldFilm_RLPRO.OldFilm_RLPROPass");
         return klass;
+    }
+    static Il2CppString* GetStatic_k_RenderTag() {
+        return StaticClass().GetStaticField<Il2CppString*>("k_RenderTag");
+    }
+    static int32_t GetStatic_MainTexId() {
+        return StaticClass().GetStaticField<int32_t>("MainTexId");
+    }
+    static int32_t GetStatic_TV() {
+        return StaticClass().GetStaticField<int32_t>("TV");
+    }
+    static int32_t GetStatic_FPSV() {
+        return StaticClass().GetStaticField<int32_t>("FPSV");
+    }
+    static int32_t GetStatic_ContrastV() {
+        return StaticClass().GetStaticField<int32_t>("ContrastV");
+    }
+    static int32_t GetStatic_BurnV() {
+        return StaticClass().GetStaticField<int32_t>("BurnV");
+    }
+    static int32_t GetStatic_SceneCutV() {
+        return StaticClass().GetStaticField<int32_t>("SceneCutV");
+    }
+    static int32_t GetStatic_FadeV() {
+        return StaticClass().GetStaticField<int32_t>("FadeV");
+    }
+    static int32_t GetStatic_TempTargetId() {
+        return StaticClass().GetStaticField<int32_t>("TempTargetId");
+    }
+    static int32_t GetStatic__FadeMultiplier() {
+        return StaticClass().GetStaticField<int32_t>("_FadeMultiplier");
+    }
+    static int32_t GetStatic__Mask() {
+        return StaticClass().GetStaticField<int32_t>("_Mask");
     }
     void OnCameraSetup(Il2CppObject* a0, Il2CppObject** a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
@@ -36474,6 +37077,33 @@ struct Phosphor_RLPRO_Phosphor_RLPROPass : ::pha::game::UnityEngine_Rendering_Un
         static const il2cpp::Class klass = il2cpp::Class::Find("Phosphor_RLPRO.Phosphor_RLPROPass");
         return klass;
     }
+    static Il2CppString* GetStatic_k_RenderTag() {
+        return StaticClass().GetStaticField<Il2CppString*>("k_RenderTag");
+    }
+    static int32_t GetStatic_MainTexId() {
+        return StaticClass().GetStaticField<int32_t>("MainTexId");
+    }
+    static int32_t GetStatic_TV() {
+        return StaticClass().GetStaticField<int32_t>("TV");
+    }
+    static int32_t GetStatic_speedV() {
+        return StaticClass().GetStaticField<int32_t>("speedV");
+    }
+    static int32_t GetStatic_fadeV() {
+        return StaticClass().GetStaticField<int32_t>("fadeV");
+    }
+    static int32_t GetStatic__TexV() {
+        return StaticClass().GetStaticField<int32_t>("_TexV");
+    }
+    static int32_t GetStatic_TempTargetId() {
+        return StaticClass().GetStaticField<int32_t>("TempTargetId");
+    }
+    static int32_t GetStatic__FadeMultiplier() {
+        return StaticClass().GetStaticField<int32_t>("_FadeMultiplier");
+    }
+    static int32_t GetStatic__Mask() {
+        return StaticClass().GetStaticField<int32_t>("_Mask");
+    }
     void OnCameraSetup(Il2CppObject* a0, Il2CppObject** a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
         if (!method) {
@@ -36562,6 +37192,42 @@ struct PictureCorrection_RLPRO_PictureCorrection_RLPROPass : ::pha::game::UnityE
         static const il2cpp::Class klass = il2cpp::Class::Find("PictureCorrection_RLPRO.PictureCorrection_RLPROPass");
         return klass;
     }
+    static Il2CppString* GetStatic_k_RenderTag() {
+        return StaticClass().GetStaticField<Il2CppString*>("k_RenderTag");
+    }
+    static int32_t GetStatic_MainTexId() {
+        return StaticClass().GetStaticField<int32_t>("MainTexId");
+    }
+    static int32_t GetStatic_signalAdjustY() {
+        return StaticClass().GetStaticField<int32_t>("signalAdjustY");
+    }
+    static int32_t GetStatic_signalAdjustI() {
+        return StaticClass().GetStaticField<int32_t>("signalAdjustI");
+    }
+    static int32_t GetStatic_signalAdjustQ() {
+        return StaticClass().GetStaticField<int32_t>("signalAdjustQ");
+    }
+    static int32_t GetStatic_signalShiftY() {
+        return StaticClass().GetStaticField<int32_t>("signalShiftY");
+    }
+    static int32_t GetStatic_signalShiftI() {
+        return StaticClass().GetStaticField<int32_t>("signalShiftI");
+    }
+    static int32_t GetStatic_signalShiftQ() {
+        return StaticClass().GetStaticField<int32_t>("signalShiftQ");
+    }
+    static int32_t GetStatic_gammaCorection() {
+        return StaticClass().GetStaticField<int32_t>("gammaCorection");
+    }
+    static int32_t GetStatic_TempTargetId() {
+        return StaticClass().GetStaticField<int32_t>("TempTargetId");
+    }
+    static int32_t GetStatic__Mask() {
+        return StaticClass().GetStaticField<int32_t>("_Mask");
+    }
+    static int32_t GetStatic__FadeMultiplier() {
+        return StaticClass().GetStaticField<int32_t>("_FadeMultiplier");
+    }
     void OnCameraSetup(Il2CppObject* a0, Il2CppObject** a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
         if (!method) {
@@ -36646,6 +37312,24 @@ struct PulsatingVignette_RLPRO_PulsatingVignette_RLPROPass : ::pha::game::UnityE
         static const il2cpp::Class klass = il2cpp::Class::Find("PulsatingVignette_RLPRO.PulsatingVignette_RLPROPass");
         return klass;
     }
+    static Il2CppString* GetStatic_k_RenderTag() {
+        return StaticClass().GetStaticField<Il2CppString*>("k_RenderTag");
+    }
+    static int32_t GetStatic_MainTexId() {
+        return StaticClass().GetStaticField<int32_t>("MainTexId");
+    }
+    static int32_t GetStatic_TimeV() {
+        return StaticClass().GetStaticField<int32_t>("TimeV");
+    }
+    static int32_t GetStatic_vignetteSpeed() {
+        return StaticClass().GetStaticField<int32_t>("vignetteSpeed");
+    }
+    static int32_t GetStatic_vignetteAmount() {
+        return StaticClass().GetStaticField<int32_t>("vignetteAmount");
+    }
+    static int32_t GetStatic_TempTargetId() {
+        return StaticClass().GetStaticField<int32_t>("TempTargetId");
+    }
     void OnCameraSetup(Il2CppObject* a0, Il2CppObject** a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
         if (!method) {
@@ -36726,6 +37410,45 @@ struct TVEffect_RLPRO_TVEffect_RLPROPass : ::pha::game::UnityEngine_Rendering_Un
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TVEffect_RLPRO.TVEffect_RLPROPass");
         return klass;
+    }
+    static Il2CppString* GetStatic_k_RenderTag() {
+        return StaticClass().GetStaticField<Il2CppString*>("k_RenderTag");
+    }
+    static int32_t GetStatic_MainTexId() {
+        return StaticClass().GetStaticField<int32_t>("MainTexId");
+    }
+    static int32_t GetStatic_fade() {
+        return StaticClass().GetStaticField<int32_t>("fade");
+    }
+    static int32_t GetStatic_scale() {
+        return StaticClass().GetStaticField<int32_t>("scale");
+    }
+    static int32_t GetStatic_hardScan() {
+        return StaticClass().GetStaticField<int32_t>("hardScan");
+    }
+    static int32_t GetStatic_hardPix() {
+        return StaticClass().GetStaticField<int32_t>("hardPix");
+    }
+    static int32_t GetStatic_resScale() {
+        return StaticClass().GetStaticField<int32_t>("resScale");
+    }
+    static int32_t GetStatic_maskDark() {
+        return StaticClass().GetStaticField<int32_t>("maskDark");
+    }
+    static int32_t GetStatic_maskLight() {
+        return StaticClass().GetStaticField<int32_t>("maskLight");
+    }
+    static int32_t GetStatic_warp() {
+        return StaticClass().GetStaticField<int32_t>("warp");
+    }
+    static int32_t GetStatic_TempTargetId() {
+        return StaticClass().GetStaticField<int32_t>("TempTargetId");
+    }
+    static int32_t GetStatic__FadeMultiplier() {
+        return StaticClass().GetStaticField<int32_t>("_FadeMultiplier");
+    }
+    static int32_t GetStatic__Mask() {
+        return StaticClass().GetStaticField<int32_t>("_Mask");
     }
     void OnCameraSetup(Il2CppObject* a0, Il2CppObject** a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
@@ -36821,6 +37544,33 @@ struct UltimateVignette_RLPRO_UltimateVignette_RLPROPass : ::pha::game::UnityEng
         static const il2cpp::Class klass = il2cpp::Class::Find("UltimateVignette_RLPRO.UltimateVignette_RLPROPass");
         return klass;
     }
+    static Il2CppString* GetStatic_k_RenderTag() {
+        return StaticClass().GetStaticField<Il2CppString*>("k_RenderTag");
+    }
+    static int32_t GetStatic_MainTexId() {
+        return StaticClass().GetStaticField<int32_t>("MainTexId");
+    }
+    static int32_t GetStatic__Params() {
+        return StaticClass().GetStaticField<int32_t>("_Params");
+    }
+    static int32_t GetStatic__InnerColor() {
+        return StaticClass().GetStaticField<int32_t>("_InnerColor");
+    }
+    static int32_t GetStatic__Center() {
+        return StaticClass().GetStaticField<int32_t>("_Center");
+    }
+    static int32_t GetStatic__Params1() {
+        return StaticClass().GetStaticField<int32_t>("_Params1");
+    }
+    static int32_t GetStatic_TempTargetId() {
+        return StaticClass().GetStaticField<int32_t>("TempTargetId");
+    }
+    static int32_t GetStatic__FadeMultiplier() {
+        return StaticClass().GetStaticField<int32_t>("_FadeMultiplier");
+    }
+    static int32_t GetStatic__Mask() {
+        return StaticClass().GetStaticField<int32_t>("_Mask");
+    }
     void OnCameraSetup(Il2CppObject* a0, Il2CppObject** a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
         if (!method) {
@@ -36898,6 +37648,72 @@ struct VHSEffect_RLPRO_VHSEffect_RLPROPass : ::pha::game::UnityEngine_Rendering_
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VHSEffect_RLPRO.VHSEffect_RLPROPass");
         return klass;
+    }
+    static Il2CppString* GetStatic_k_RenderTag() {
+        return StaticClass().GetStaticField<Il2CppString*>("k_RenderTag");
+    }
+    static int32_t GetStatic_MainTexId() {
+        return StaticClass().GetStaticField<int32_t>("MainTexId");
+    }
+    static int32_t GetStatic_TimeV() {
+        return StaticClass().GetStaticField<int32_t>("TimeV");
+    }
+    static int32_t GetStatic__OffsetPosY() {
+        return StaticClass().GetStaticField<int32_t>("_OffsetPosY");
+    }
+    static int32_t GetStatic_smoothSize() {
+        return StaticClass().GetStaticField<int32_t>("smoothSize");
+    }
+    static int32_t GetStatic__StandardDeviation() {
+        return StaticClass().GetStaticField<int32_t>("_StandardDeviation");
+    }
+    static int32_t GetStatic_iterations() {
+        return StaticClass().GetStaticField<int32_t>("iterations");
+    }
+    static int32_t GetStatic_tileX() {
+        return StaticClass().GetStaticField<int32_t>("tileX");
+    }
+    static int32_t GetStatic_smooth() {
+        return StaticClass().GetStaticField<int32_t>("smooth");
+    }
+    static int32_t GetStatic_tileY() {
+        return StaticClass().GetStaticField<int32_t>("tileY");
+    }
+    static int32_t GetStatic__OffsetDistortion() {
+        return StaticClass().GetStaticField<int32_t>("_OffsetDistortion");
+    }
+    static int32_t GetStatic__Stripes() {
+        return StaticClass().GetStaticField<int32_t>("_Stripes");
+    }
+    static int32_t GetStatic__OffsetColorAngle() {
+        return StaticClass().GetStaticField<int32_t>("_OffsetColorAngle");
+    }
+    static int32_t GetStatic__OffsetColor() {
+        return StaticClass().GetStaticField<int32_t>("_OffsetColor");
+    }
+    static int32_t GetStatic__OffsetNoiseX() {
+        return StaticClass().GetStaticField<int32_t>("_OffsetNoiseX");
+    }
+    static int32_t GetStatic__SecondaryTex() {
+        return StaticClass().GetStaticField<int32_t>("_SecondaryTex");
+    }
+    static int32_t GetStatic__OffsetNoiseY() {
+        return StaticClass().GetStaticField<int32_t>("_OffsetNoiseY");
+    }
+    static int32_t GetStatic__TexIntensity() {
+        return StaticClass().GetStaticField<int32_t>("_TexIntensity");
+    }
+    static int32_t GetStatic__TexCut() {
+        return StaticClass().GetStaticField<int32_t>("_TexCut");
+    }
+    static int32_t GetStatic__FadeMultiplier() {
+        return StaticClass().GetStaticField<int32_t>("_FadeMultiplier");
+    }
+    static int32_t GetStatic__Mask() {
+        return StaticClass().GetStaticField<int32_t>("_Mask");
+    }
+    static int32_t GetStatic_TempTargetId() {
+        return StaticClass().GetStaticField<int32_t>("TempTargetId");
     }
     void OnCameraSetup(Il2CppObject* a0, Il2CppObject** a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
@@ -36986,6 +37802,48 @@ struct VHSScanlines_RLPRO_VHSScanlines_RLPROPass : ::pha::game::UnityEngine_Rend
         static const il2cpp::Class klass = il2cpp::Class::Find("VHSScanlines_RLPRO.VHSScanlines_RLPROPass");
         return klass;
     }
+    static Il2CppString* GetStatic_k_RenderTag() {
+        return StaticClass().GetStaticField<Il2CppString*>("k_RenderTag");
+    }
+    static int32_t GetStatic_MainTexId() {
+        return StaticClass().GetStaticField<int32_t>("MainTexId");
+    }
+    static int32_t GetStatic_TimeV() {
+        return StaticClass().GetStaticField<int32_t>("TimeV");
+    }
+    static int32_t GetStatic__ScanLinesV() {
+        return StaticClass().GetStaticField<int32_t>("_ScanLinesV");
+    }
+    static int32_t GetStatic_speedV() {
+        return StaticClass().GetStaticField<int32_t>("speedV");
+    }
+    static int32_t GetStatic_fadeV() {
+        return StaticClass().GetStaticField<int32_t>("fadeV");
+    }
+    static int32_t GetStatic__OffsetDistortionV() {
+        return StaticClass().GetStaticField<int32_t>("_OffsetDistortionV");
+    }
+    static int32_t GetStatic_sfericalV() {
+        return StaticClass().GetStaticField<int32_t>("sfericalV");
+    }
+    static int32_t GetStatic_barrelV() {
+        return StaticClass().GetStaticField<int32_t>("barrelV");
+    }
+    static int32_t GetStatic_scaleV() {
+        return StaticClass().GetStaticField<int32_t>("scaleV");
+    }
+    static int32_t GetStatic__ScanLinesColorV() {
+        return StaticClass().GetStaticField<int32_t>("_ScanLinesColorV");
+    }
+    static int32_t GetStatic_TempTargetId() {
+        return StaticClass().GetStaticField<int32_t>("TempTargetId");
+    }
+    static int32_t GetStatic__FadeMultiplier() {
+        return StaticClass().GetStaticField<int32_t>("_FadeMultiplier");
+    }
+    static int32_t GetStatic__Mask() {
+        return StaticClass().GetStaticField<int32_t>("_Mask");
+    }
     void OnCameraSetup(Il2CppObject* a0, Il2CppObject** a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
         if (!method) {
@@ -37070,6 +37928,30 @@ struct Warp_RLPRO_Warp_RLPROPass : ::pha::game::UnityEngine_Rendering_Universal_
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Warp_RLPRO.Warp_RLPROPass");
         return klass;
+    }
+    static Il2CppString* GetStatic_k_RenderTag() {
+        return StaticClass().GetStaticField<Il2CppString*>("k_RenderTag");
+    }
+    static int32_t GetStatic_MainTexId() {
+        return StaticClass().GetStaticField<int32_t>("MainTexId");
+    }
+    static int32_t GetStatic_fadeV() {
+        return StaticClass().GetStaticField<int32_t>("fadeV");
+    }
+    static int32_t GetStatic_scaleV() {
+        return StaticClass().GetStaticField<int32_t>("scaleV");
+    }
+    static int32_t GetStatic_warpV() {
+        return StaticClass().GetStaticField<int32_t>("warpV");
+    }
+    static int32_t GetStatic__FadeMultiplier() {
+        return StaticClass().GetStaticField<int32_t>("_FadeMultiplier");
+    }
+    static int32_t GetStatic__Mask() {
+        return StaticClass().GetStaticField<int32_t>("_Mask");
+    }
+    static int32_t GetStatic_TempTargetId() {
+        return StaticClass().GetStaticField<int32_t>("TempTargetId");
     }
     void OnCameraSetup(Il2CppObject* a0, Il2CppObject** a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
@@ -37577,6 +38459,9 @@ struct RebindActionUI : ::pha::unity::MonoBehaviour {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("RebindActionUI");
         return klass;
+    }
+    static Il2CppObject* GetStatic_s_RebindActionUIs() {
+        return StaticClass().GetStaticField<Il2CppObject*>("s_RebindActionUIs");
     }
     bool ResolveActionAndBinding(Il2CppObject** a0, int32_t* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("ResolveActionAndBinding", 2);
@@ -38269,6 +39154,24 @@ struct AutomaticLOD : ::pha::unity::MonoBehaviour {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("AutomaticLOD");
         return klass;
+    }
+    static int32_t GetStatic_s_currentCheckIndex() {
+        return StaticClass().GetStaticField<int32_t>("s_currentCheckIndex");
+    }
+    static int32_t GetStatic_s_currentFrameCheckIndex() {
+        return StaticClass().GetStaticField<int32_t>("s_currentFrameCheckIndex");
+    }
+    static int32_t GetStatic_s_checkLoopLength() {
+        return StaticClass().GetStaticField<int32_t>("s_checkLoopLength");
+    }
+    static int32_t GetStatic_s_lastFrameComputedModulus() {
+        return StaticClass().GetStaticField<int32_t>("s_lastFrameComputedModulus");
+    }
+    static int32_t GetStatic_s_currentFrameInLoop() {
+        return StaticClass().GetStaticField<int32_t>("s_currentFrameInLoop");
+    }
+    static Il2CppObject* GetStatic_s_userDefinedCamera() {
+        return StaticClass().GetStaticField<Il2CppObject*>("s_userDefinedCamera");
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -43454,6 +44357,15 @@ struct AudioCullingManager : ::pha::unity::MonoBehaviour {
         static const il2cpp::Class klass = il2cpp::Class::Find("AudioCullingManager");
         return klass;
     }
+    static Il2CppObject* GetStatic__audioSources() {
+        return StaticClass().GetStaticField<Il2CppObject*>("_audioSources");
+    }
+    static Il2CppObject* GetStatic__audioData() {
+        return StaticClass().GetStaticField<Il2CppObject*>("_audioData");
+    }
+    static ::pha::game::AudioCullingManager* GetStatic__instance() {
+        return StaticClass().GetStaticField<::pha::game::AudioCullingManager*>("_instance");
+    }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
@@ -43527,6 +44439,9 @@ struct MenuAudio : ::pha::unity::MonoBehaviour {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("MenuAudio");
         return klass;
+    }
+    static ::pha::game::MenuAudio* GetStatic_instance() {
+        return StaticClass().GetStaticField<::pha::game::MenuAudio*>("instance");
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -43881,6 +44796,9 @@ struct ChallengesController : ::pha::il2cpp::Il2CppObject {
         static const il2cpp::Class klass = il2cpp::Class::Find("ChallengesController");
         return klass;
     }
+    static ::pha::game::ChallengesController* GetStatic__instance() {
+        return StaticClass().GetStaticField<::pha::game::ChallengesController*>("_instance");
+    }
     void Finalize() {
         static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
         if (!method) {
@@ -44051,6 +44969,9 @@ struct ChallengesManager : ::pha::unity::MonoBehaviour {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ChallengesManager");
         return klass;
+    }
+    static bool GetStatic_hasInitedController() {
+        return StaticClass().GetStaticField<bool>("hasInitedController");
     }
     void OnEnable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
@@ -44640,6 +45561,9 @@ struct CCTVController : ::pha::game::Photon_Pun_MonoBehaviourPun {
         static const il2cpp::Class klass = il2cpp::Class::Find("CCTVController");
         return klass;
     }
+    static ::pha::game::CCTVController* GetStatic_instance() {
+        return StaticClass().GetStaticField<::pha::game::CCTVController*>("instance");
+    }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
@@ -45092,6 +46016,21 @@ struct alignas(8) CloudEvents : ::pha::il2cpp::Il2CppObject {
         static const il2cpp::Class klass = il2cpp::Class::Find("CloudEvents");
         return klass;
     }
+    static Il2CppObject* GetStatic_playerModule() {
+        return StaticClass().GetStaticField<Il2CppObject*>("playerModule");
+    }
+    static Il2CppObject* GetStatic_moderationModule() {
+        return StaticClass().GetStaticField<Il2CppObject*>("moderationModule");
+    }
+    static Il2CppString* GetStatic_localPlayerBadges() {
+        return StaticClass().GetStaticField<Il2CppString*>("localPlayerBadges");
+    }
+    static Il2CppObject* GetStatic_lastServerTime() {
+        return StaticClass().GetStaticField<Il2CppObject*>("lastServerTime");
+    }
+    static Il2CppObject* GetStatic_lastServerTimeRetrievalTime() {
+        return StaticClass().GetStaticField<Il2CppObject*>("lastServerTimeRetrievalTime");
+    }
     static Il2CppObject* HasReservedName(Il2CppString* a0, Il2CppString* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("HasReservedName", 2);
         if (!method) {
@@ -45225,6 +46164,9 @@ struct CursedItemsController : ::pha::unity::MonoBehaviour {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("CursedItemsController");
         return klass;
+    }
+    static ::pha::game::CursedItemsController* GetStatic_instance() {
+        return StaticClass().GetStaticField<::pha::game::CursedItemsController*>("instance");
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -45427,6 +46369,9 @@ struct DeadZoneController : ::pha::unity::MonoBehaviour {
         static const il2cpp::Class klass = il2cpp::Class::Find("DeadZoneController");
         return klass;
     }
+    static ::pha::game::DeadZoneController* GetStatic_instance() {
+        return StaticClass().GetStaticField<::pha::game::DeadZoneController*>("instance");
+    }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
@@ -45517,6 +46462,9 @@ struct EvidenceController : ::pha::unity::MonoBehaviour {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("EvidenceController");
         return klass;
+    }
+    static ::pha::game::EvidenceController* GetStatic_instance() {
+        return StaticClass().GetStaticField<::pha::game::EvidenceController*>("instance");
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -45754,6 +46702,9 @@ struct GameController : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         static const il2cpp::Class klass = il2cpp::Class::Find("GameController");
         return klass;
     }
+    static ::pha::game::GameController* GetStatic_instance() {
+        return StaticClass().GetStaticField<::pha::game::GameController*>("instance");
+    }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
@@ -45968,6 +46919,9 @@ struct GhostController : ::pha::unity::MonoBehaviour {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GhostController");
         return klass;
+    }
+    static ::pha::game::GhostController* GetStatic_instance() {
+        return StaticClass().GetStaticField<::pha::game::GhostController*>("instance");
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -46886,6 +47840,9 @@ struct LevelController : ::pha::game::Photon_Pun_MonoBehaviourPun {
         static const il2cpp::Class klass = il2cpp::Class::Find("LevelController");
         return klass;
     }
+    static ::pha::game::LevelController* GetStatic_instance() {
+        return StaticClass().GetStaticField<::pha::game::LevelController*>("instance");
+    }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
@@ -47141,6 +48098,9 @@ struct LevelStats : ::pha::il2cpp::Il2CppObject {
         static const il2cpp::Class klass = il2cpp::Class::Find("LevelStats");
         return klass;
     }
+    static ::pha::game::LevelStats* GetStatic__instance() {
+        return StaticClass().GetStaticField<::pha::game::LevelStats*>("_instance");
+    }
     void SendData() {
         static const il2cpp::Method method = StaticClass().GetMethod("SendData", 0);
         if (!method) {
@@ -47326,6 +48286,9 @@ struct LevelValues : ::pha::unity::MonoBehaviour {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LevelValues");
         return klass;
+    }
+    static ::pha::game::LevelValues* GetStatic__instance() {
+        return StaticClass().GetStaticField<::pha::game::LevelValues*>("_instance");
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -47571,6 +48534,9 @@ struct MapController : ::pha::unity::MonoBehaviour {
         static const il2cpp::Class klass = il2cpp::Class::Find("MapController");
         return klass;
     }
+    static ::pha::game::MapController* GetStatic_instance() {
+        return StaticClass().GetStaticField<::pha::game::MapController*>("instance");
+    }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
@@ -47708,6 +48674,9 @@ struct MultiplayerController : ::pha::unity::MonoBehaviour {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("MultiplayerController");
         return klass;
+    }
+    static ::pha::game::MultiplayerController* GetStatic_instance() {
+        return StaticClass().GetStaticField<::pha::game::MultiplayerController*>("instance");
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -48418,6 +49387,9 @@ struct Network : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         static const il2cpp::Class klass = il2cpp::Class::Find("Network");
         return klass;
     }
+    static ::pha::game::Network* GetStatic__instance() {
+        return StaticClass().GetStaticField<::pha::game::Network*>("_instance");
+    }
     void AddRoomToKickedFromList(Il2CppString* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("AddRoomToKickedFromList", 1);
         if (!method) {
@@ -48911,6 +49883,9 @@ struct ObjectPooler : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         static const il2cpp::Class klass = il2cpp::Class::Find("ObjectPooler");
         return klass;
     }
+    static ::pha::game::ObjectPooler* GetStatic_instance() {
+        return StaticClass().GetStaticField<::pha::game::ObjectPooler*>("instance");
+    }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
@@ -49358,6 +50333,9 @@ struct SaveFileController : ::pha::unity::MonoBehaviour {
         static const il2cpp::Class klass = il2cpp::Class::Find("SaveFileController");
         return klass;
     }
+    static ::pha::game::SaveFileController* GetStatic_m_instance() {
+        return StaticClass().GetStaticField<::pha::game::SaveFileController*>("m_instance");
+    }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
@@ -49505,6 +50483,9 @@ struct alignas(8) SaveFileTypeExtensions : ::pha::il2cpp::Il2CppObject {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SaveFileTypeExtensions");
         return klass;
+    }
+    static Il2CppObject* GetStatic_m_filenames() {
+        return StaticClass().GetStaticField<Il2CppObject*>("m_filenames");
     }
     static void RequestLoad(Il2CppObject* a0, ::pha::game::SaveFile a1, Il2CppObject* a2, Il2CppObject* a3) {
         static const il2cpp::Method method = StaticClass().GetMethod("RequestLoad", 4);
@@ -49730,6 +50711,9 @@ struct SeasonalEventController : ::pha::il2cpp::Il2CppObject {
         static const il2cpp::Class klass = il2cpp::Class::Find("SeasonalEventController");
         return klass;
     }
+    static ::pha::game::SeasonalEventController* GetStatic__instance() {
+        return StaticClass().GetStaticField<::pha::game::SeasonalEventController*>("_instance");
+    }
     ::pha::game::SeasonalEventController_SeasonalEventType GetSeasonalEvent() {
         static const il2cpp::Method method = StaticClass().GetMethod("GetSeasonalEvent", 0);
         if (!method) {
@@ -49859,6 +50843,9 @@ struct SetupPhaseController : ::pha::game::Photon_Pun_MonoBehaviourPun {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SetupPhaseController");
         return klass;
+    }
+    static ::pha::game::SetupPhaseController* GetStatic_instance() {
+        return StaticClass().GetStaticField<::pha::game::SetupPhaseController*>("instance");
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -49998,6 +50985,9 @@ struct SoundController : ::pha::game::Photon_Pun_MonoBehaviourPun {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SoundController");
         return klass;
+    }
+    static ::pha::game::SoundController* GetStatic_instance() {
+        return StaticClass().GetStaticField<::pha::game::SoundController*>("instance");
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -50155,6 +51145,9 @@ struct SpeechRecognitionController : ::pha::unity::MonoBehaviour {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SpeechRecognitionController");
         return klass;
+    }
+    static ::pha::game::SpeechRecognitionController* GetStatic_instance() {
+        return StaticClass().GetStaticField<::pha::game::SpeechRecognitionController*>("instance");
     }
     int32_t CurrentVoiceRecognitionMode() {
         static const il2cpp::Method method = StaticClass().GetMethod("CurrentVoiceRecognitionMode", 0);
@@ -50325,6 +51318,9 @@ struct alignas(8) TaskQueue : ::pha::il2cpp::Il2CppObject {
         static const il2cpp::Class klass = il2cpp::Class::Find("TaskQueue");
         return klass;
     }
+    static Il2CppObject* GetStatic__previousTask() {
+        return StaticClass().GetStaticField<Il2CppObject*>("_previousTask");
+    }
     static Il2CppObject* Enqueue(Il2CppObject* a0, bool a1, Il2CppObject* a2) {
         static const il2cpp::Method method = StaticClass().GetMethod("Enqueue", 3);
         if (!method) {
@@ -50354,6 +51350,9 @@ struct TrainingController : ::pha::unity::MonoBehaviour {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TrainingController");
         return klass;
+    }
+    static ::pha::game::TrainingController* GetStatic_instance() {
+        return StaticClass().GetStaticField<::pha::game::TrainingController*>("instance");
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -50574,6 +51573,9 @@ struct RandomWeather : ::pha::unity::MonoBehaviour {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("RandomWeather");
         return klass;
+    }
+    static ::pha::game::RandomWeather* GetStatic_Instance() {
+        return StaticClass().GetStaticField<::pha::game::RandomWeather*>("Instance");
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -51316,6 +52318,24 @@ struct alignas(8) BannedWords : ::pha::unity::MonoBehaviour {
         static const il2cpp::Class klass = il2cpp::Class::Find("BannedWords");
         return klass;
     }
+    static bool GetStatic_isInit() {
+        return StaticClass().GetStaticField<bool>("isInit");
+    }
+    static Il2CppObject* GetStatic_bannedWordFile() {
+        return StaticClass().GetStaticField<Il2CppObject*>("bannedWordFile");
+    }
+    static Il2CppObject* GetStatic_bannedWordTable() {
+        return StaticClass().GetStaticField<Il2CppObject*>("bannedWordTable");
+    }
+    static Il2CppObject* GetStatic_bannedWords() {
+        return StaticClass().GetStaticField<Il2CppObject*>("bannedWords");
+    }
+    static Il2CppObject* GetStatic_bannedWordsFull() {
+        return StaticClass().GetStaticField<Il2CppObject*>("bannedWordsFull");
+    }
+    static Il2CppObject* GetStatic_bannedWordsServerOnly() {
+        return StaticClass().GetStaticField<Il2CppObject*>("bannedWordsServerOnly");
+    }
     static void InitBannedWords() {
         static const il2cpp::Method method = StaticClass().GetMethod("InitBannedWords", 0);
         if (!method) {
@@ -51531,6 +52551,12 @@ struct alignas(8) ConnectionManager : ::pha::il2cpp::Il2CppObject {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ConnectionManager");
         return klass;
+    }
+    static bool GetStatic_hold() {
+        return StaticClass().GetStaticField<bool>("hold");
+    }
+    static Il2CppString* GetStatic_message() {
+        return StaticClass().GetStaticField<Il2CppString*>("message");
     }
     static void SubsystemRegistration() {
         static const il2cpp::Method method = StaticClass().GetMethod("SubsystemRegistration", 0);
@@ -51934,6 +52960,9 @@ struct GamepadUISelector : ::pha::unity::MonoBehaviour {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GamepadUISelector");
         return klass;
+    }
+    static ::pha::game::GamepadUISelector* GetStatic_instance() {
+        return StaticClass().GetStaticField<::pha::game::GamepadUISelector*>("instance");
     }
     void OnEnable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
@@ -52397,6 +53426,9 @@ struct alignas(8) PlayerLoopInterface : ::pha::il2cpp::Il2CppObject {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PlayerLoopInterface");
         return klass;
+    }
+    static Il2CppObject* GetStatic_insertedSystems() {
+        return StaticClass().GetStaticField<Il2CppObject*>("insertedSystems");
     }
     static void Initialize() {
         static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
@@ -55724,6 +56756,9 @@ struct Equipment : ::pha::game::Prop {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Equipment");
         return klass;
+    }
+    static Il2CppObject* GetStatic_hitMask() {
+        return StaticClass().GetStaticField<Il2CppObject*>("hitMask");
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -62882,6 +63917,9 @@ struct DifficultySettings : ::pha::game::Photon_Pun_MonoBehaviourPun {
         static const il2cpp::Class klass = il2cpp::Class::Find("DifficultySettings");
         return klass;
     }
+    static ::pha::game::DifficultySettings* GetStatic_Instance() {
+        return StaticClass().GetStaticField<::pha::game::DifficultySettings*>("Instance");
+    }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
@@ -63351,6 +64389,27 @@ struct alignas(8) LocalisationSystem : ::pha::unity::MonoBehaviour {
         static const il2cpp::Class klass = il2cpp::Class::Find("LocalisationSystem");
         return klass;
     }
+    static Il2CppObject* GetStatic_OnLanguageChanged() {
+        return StaticClass().GetStaticField<Il2CppObject*>("OnLanguageChanged");
+    }
+    static int32_t GetStatic_LanguageCount() {
+        return StaticClass().GetStaticField<int32_t>("LanguageCount");
+    }
+    static ::pha::game::LocalisationSystem_Language GetStatic_m_language() {
+        return StaticClass().GetStaticField<::pha::game::LocalisationSystem_Language>("m_language");
+    }
+    static ::pha::game::LocalisationSystem_Language GetStatic_m_voiceLanguage() {
+        return StaticClass().GetStaticField<::pha::game::LocalisationSystem_Language>("m_voiceLanguage");
+    }
+    static bool GetStatic_isInit() {
+        return StaticClass().GetStaticField<bool>("isInit");
+    }
+    static Il2CppString* GetStatic_csvFileText() {
+        return StaticClass().GetStaticField<Il2CppString*>("csvFileText");
+    }
+    static Il2CppObject* GetStatic_table() {
+        return StaticClass().GetStaticField<Il2CppObject*>("table");
+    }
     static ::pha::game::LocalisationSystem_Language GetNextOrPreviousLanguage(::pha::game::LocalisationSystem_Language a0, int32_t a1, bool a2) {
         static const il2cpp::Method method = StaticClass().GetMethod("GetNextOrPreviousLanguage", 3);
         if (!method) {
@@ -63699,6 +64758,9 @@ struct ConnectToServer : ::pha::unity::MonoBehaviour {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ConnectToServer");
         return klass;
+    }
+    static ::pha::game::ConnectToServer* GetStatic__instance() {
+        return StaticClass().GetStaticField<::pha::game::ConnectToServer*>("_instance");
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
@@ -65543,6 +66605,12 @@ struct alignas(8) ErrorSystem : ::pha::il2cpp::Il2CppObject {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ErrorSystem");
         return klass;
+    }
+    static Il2CppObject* GetStatic_errorMessageQueue() {
+        return StaticClass().GetStaticField<Il2CppObject*>("errorMessageQueue");
+    }
+    static uint16_t GetStatic_fatalBootflowError() {
+        return StaticClass().GetStaticField<uint16_t>("fatalBootflowError");
     }
     static bool HasErrors() {
         static const il2cpp::Method method = StaticClass().GetMethod("HasErrors", 0);
@@ -70592,6 +71660,9 @@ struct MainManager : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         static const il2cpp::Class klass = il2cpp::Class::Find("MainManager");
         return klass;
     }
+    static ::pha::game::MainManager* GetStatic_instance() {
+        return StaticClass().GetStaticField<::pha::game::MainManager*>("instance");
+    }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
@@ -73732,6 +74803,9 @@ struct ObjectiveManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
         static const il2cpp::Class klass = il2cpp::Class::Find("ObjectiveManager");
         return klass;
     }
+    static ::pha::game::ObjectiveManager* GetStatic_instance() {
+        return StaticClass().GetStaticField<::pha::game::ObjectiveManager*>("instance");
+    }
     int32_t photosAmount() {
         static const il2cpp::Method method = StaticClass().GetMethod("photosAmount", 0);
         if (!method) {
@@ -76579,6 +77653,9 @@ struct LoadingController : ::pha::unity::MonoBehaviour {
         static const il2cpp::Class klass = il2cpp::Class::Find("LoadingController");
         return klass;
     }
+    static ::pha::game::LoadingController* GetStatic_Instance() {
+        return StaticClass().GetStaticField<::pha::game::LoadingController*>("Instance");
+    }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
@@ -79165,6 +80242,33 @@ struct QACommandConsole : ::pha::unity::MonoBehaviour {
         static const il2cpp::Class klass = il2cpp::Class::Find("QACommandConsole");
         return klass;
     }
+    static ::pha::game::QACommandConsole* GetStatic__instance() {
+        return StaticClass().GetStaticField<::pha::game::QACommandConsole*>("_instance");
+    }
+    static ::pha::game::QACommandNode* GetStatic_commandTreeRoot() {
+        return StaticClass().GetStaticField<::pha::game::QACommandNode*>("commandTreeRoot");
+    }
+    static Il2CppObject* GetStatic_commandHistory() {
+        return StaticClass().GetStaticField<Il2CppObject*>("commandHistory");
+    }
+    static Il2CppObject* GetStatic__suggestions() {
+        return StaticClass().GetStaticField<Il2CppObject*>("_suggestions");
+    }
+    static int32_t GetStatic__currentHistoryIndex() {
+        return StaticClass().GetStaticField<int32_t>("_currentHistoryIndex");
+    }
+    static int32_t GetStatic__currentSuggestionIndex() {
+        return StaticClass().GetStaticField<int32_t>("_currentSuggestionIndex");
+    }
+    static Il2CppObject* GetStatic_floatStats() {
+        return StaticClass().GetStaticField<Il2CppObject*>("floatStats");
+    }
+    static Il2CppObject* GetStatic_stringStats() {
+        return StaticClass().GetStaticField<Il2CppObject*>("stringStats");
+    }
+    static Il2CppObject* GetStatic_boolStats() {
+        return StaticClass().GetStaticField<Il2CppObject*>("boolStats");
+    }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
@@ -79448,6 +80552,9 @@ struct alignas(8) RecentPlayers : ::pha::il2cpp::Il2CppObject {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("RecentPlayers");
         return klass;
+    }
+    static Il2CppObject* GetStatic_recentPlayers() {
+        return StaticClass().GetStaticField<Il2CppObject*>("recentPlayers");
     }
     static void AddPlayer(::pha::game::Photon_Realtime_Player* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("AddPlayer", 1);
@@ -79898,6 +81005,12 @@ struct alignas(8) AchievementsManager : ::pha::il2cpp::Il2CppObject {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("AchievementsManager");
         return klass;
+    }
+    static Il2CppObject* GetStatic_OnAchievementUnlocked() {
+        return StaticClass().GetStaticField<Il2CppObject*>("OnAchievementUnlocked");
+    }
+    static ::pha::game::Achievement_t* GetStatic_m_Achievements() {
+        return StaticClass().GetStaticField<::pha::game::Achievement_t*>("m_Achievements");
     }
     static void Initialize() {
         static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
@@ -80363,6 +81476,9 @@ struct SDKMainThreadDispatcher : ::pha::unity::MonoBehaviour {
         static const il2cpp::Class klass = il2cpp::Class::Find("SDKMainThreadDispatcher");
         return klass;
     }
+    static ::pha::game::SDKMainThreadDispatcher* GetStatic_s_Instance() {
+        return StaticClass().GetStaticField<::pha::game::SDKMainThreadDispatcher*>("s_Instance");
+    }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
@@ -80421,6 +81537,12 @@ struct PS5InputDevice : ::pha::il2cpp::Il2CppObject {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PS5InputDevice");
         return klass;
+    }
+    static Il2CppObject* GetStatic__objectLock() {
+        return StaticClass().GetStaticField<Il2CppObject*>("_objectLock");
+    }
+    static ::pha::game::PS5InputDevice* GetStatic_m_instance() {
+        return StaticClass().GetStaticField<::pha::game::PS5InputDevice*>("m_instance");
     }
     static void CreateInstance() {
         static const il2cpp::Method method = StaticClass().GetMethod("CreateInstance", 0);
@@ -80753,6 +81875,18 @@ struct SteamAuth : ::pha::il2cpp::Il2CppObject {
         static const il2cpp::Class klass = il2cpp::Class::Find("SteamAuth");
         return klass;
     }
+    static Il2CppString* GetStatic_SteamAuthSessionTicket() {
+        return StaticClass().GetStaticField<Il2CppString*>("SteamAuthSessionTicket");
+    }
+    static Il2CppObject* GetStatic_hAuthTicket() {
+        return StaticClass().GetStaticField<Il2CppObject*>("hAuthTicket");
+    }
+    static Il2CppObject* GetStatic_m_AuthTicketResponseCallback() {
+        return StaticClass().GetStaticField<Il2CppObject*>("m_AuthTicketResponseCallback");
+    }
+    static ::pha::game::SteamAchievements* GetStatic_achievements() {
+        return StaticClass().GetStaticField<::pha::game::SteamAchievements*>("achievements");
+    }
     bool RequiresSignInForAuth() {
         static const il2cpp::Method method = StaticClass().GetMethod("RequiresSignInForAuth", 0);
         if (!method) {
@@ -80886,6 +82020,12 @@ struct SteamManager : ::pha::unity::MonoBehaviour {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SteamManager");
         return klass;
+    }
+    static bool GetStatic_s_EverInitialized() {
+        return StaticClass().GetStaticField<bool>("s_EverInitialized");
+    }
+    static ::pha::game::SteamManager* GetStatic_s_instance() {
+        return StaticClass().GetStaticField<::pha::game::SteamManager*>("s_instance");
     }
     static void SteamAPIDebugTextHook(int32_t a0, Il2CppObject* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("SteamAPIDebugTextHook", 2);
@@ -81280,6 +82420,12 @@ struct StoreSDKManager : ::pha::unity::MonoBehaviour {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("StoreSDKManager");
         return klass;
+    }
+    static ::pha::game::StoreSDKManager* GetStatic_m_instance() {
+        return StaticClass().GetStaticField<::pha::game::StoreSDKManager*>("m_instance");
+    }
+    static Il2CppObject* GetStatic_OnUserBlockListChanged() {
+        return StaticClass().GetStaticField<Il2CppObject*>("OnUserBlockListChanged");
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -81740,6 +82886,9 @@ struct ViveportAuth : ::pha::il2cpp::Il2CppObject {
         static const il2cpp::Class klass = il2cpp::Class::Find("ViveportAuth");
         return klass;
     }
+    static Il2CppString* GetStatic_APP_ID() {
+        return StaticClass().GetStaticField<Il2CppString*>("APP_ID");
+    }
     bool RequiresSignInForAuth() {
         static const il2cpp::Method method = StaticClass().GetMethod("RequiresSignInForAuth", 0);
         if (!method) {
@@ -81996,6 +83145,9 @@ struct alignas(8) EventItem : ::pha::game::Photon_Pun_MonoBehaviourPun {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("EventItem");
         return klass;
+    }
+    static Il2CppObject* GetStatic_eventItems() {
+        return StaticClass().GetStaticField<Il2CppObject*>("eventItems");
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
@@ -82373,6 +83525,9 @@ struct alignas(8) JackOLanternGhost : ::pha::unity::MonoBehaviour {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("JackOLanternGhost");
         return klass;
+    }
+    static Il2CppObject* GetStatic_pumpkinHead() {
+        return StaticClass().GetStaticField<Il2CppObject*>("pumpkinHead");
     }
     static void TurnOnHead() {
         static const il2cpp::Method method = StaticClass().GetMethod("TurnOnHead", 0);
@@ -83056,6 +84211,12 @@ struct GameSettings : ::pha::il2cpp::Il2CppObject {
         static const il2cpp::Class klass = il2cpp::Class::Find("GameSettings");
         return klass;
     }
+    static bool GetStatic_Initialized() {
+        return StaticClass().GetStaticField<bool>("Initialized");
+    }
+    static ::pha::game::GameSettings* GetStatic__Instance() {
+        return StaticClass().GetStaticField<::pha::game::GameSettings*>("_Instance");
+    }
     static void LoadFromFile(::pha::game::ISaveFileProvider* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("LoadFromFile", 1);
         if (!method) {
@@ -83291,6 +84452,30 @@ struct alignas(8) ExposeURPSettings : ::pha::il2cpp::Il2CppObject {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ExposeURPSettings");
         return klass;
+    }
+    static Il2CppObject* GetStatic_MainLightShadowmapResolution_FieldInfo() {
+        return StaticClass().GetStaticField<Il2CppObject*>("MainLightShadowmapResolution_FieldInfo");
+    }
+    static Il2CppObject* GetStatic_AdditionalLightShadowmapResolution_FieldInfo() {
+        return StaticClass().GetStaticField<Il2CppObject*>("AdditionalLightShadowmapResolution_FieldInfo");
+    }
+    static Il2CppObject* GetStatic_SoftShadowsEnabled_FieldInfo() {
+        return StaticClass().GetStaticField<Il2CppObject*>("SoftShadowsEnabled_FieldInfo");
+    }
+    static Il2CppObject* GetStatic_MSAA_FieldInfo() {
+        return StaticClass().GetStaticField<Il2CppObject*>("MSAA_FieldInfo");
+    }
+    static Il2CppObject* GetStatic_UpscalingFilter_FieldInfo() {
+        return StaticClass().GetStaticField<Il2CppObject*>("UpscalingFilter_FieldInfo");
+    }
+    static Il2CppObject* GetStatic_RenderScale_FieldInfo() {
+        return StaticClass().GetStaticField<Il2CppObject*>("RenderScale_FieldInfo");
+    }
+    static Il2CppObject* GetStatic_FSROverrideSharpness_FieldInfo() {
+        return StaticClass().GetStaticField<Il2CppObject*>("FSROverrideSharpness_FieldInfo");
+    }
+    static Il2CppObject* GetStatic_FSRSharpness_FieldInfo() {
+        return StaticClass().GetStaticField<Il2CppObject*>("FSRSharpness_FieldInfo");
     }
     static Il2CppObject* get_MainLightShadowResolution() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_MainLightShadowResolution", 0);
@@ -84017,6 +85202,9 @@ struct ChangeLightmap : ::pha::unity::MonoBehaviour {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ChangeLightmap");
         return klass;
+    }
+    static ::pha::game::ChangeLightmap* GetStatic_instance() {
+        return StaticClass().GetStaticField<::pha::game::ChangeLightmap*>("instance");
     }
     Il2CppString* GetResourcesDirectory(Il2CppString* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("GetResourcesDirectory", 1);
@@ -87163,6 +88351,9 @@ struct VirtualMouse : ::pha::unity::MonoBehaviour {
         static const il2cpp::Class klass = il2cpp::Class::Find("VirtualMouse");
         return klass;
     }
+    static Il2CppObject* GetStatic_mousePosition() {
+        return StaticClass().GetStaticField<Il2CppObject*>("mousePosition");
+    }
     void OnEnable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
         if (!method) {
@@ -88065,6 +89256,12 @@ struct TrainingLightSwitch : ::pha::game::Photon_Pun_MonoBehaviourPun {
         static const il2cpp::Class klass = il2cpp::Class::Find("TrainingLightSwitch");
         return klass;
     }
+    static Il2CppObject* GetStatic_offLeverRot() {
+        return StaticClass().GetStaticField<Il2CppObject*>("offLeverRot");
+    }
+    static Il2CppObject* GetStatic_onLeverRot() {
+        return StaticClass().GetStaticField<Il2CppObject*>("onLeverRot");
+    }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
@@ -88529,6 +89726,9 @@ struct EMFData : ::pha::unity::MonoBehaviour {
         static const il2cpp::Class klass = il2cpp::Class::Find("EMFData");
         return klass;
     }
+    static ::pha::game::EMFData* GetStatic_instance() {
+        return StaticClass().GetStaticField<::pha::game::EMFData*>("instance");
+    }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
@@ -88988,6 +90188,9 @@ struct MotionSensorData : ::pha::unity::MonoBehaviour {
         static const il2cpp::Class klass = il2cpp::Class::Find("MotionSensorData");
         return klass;
     }
+    static ::pha::game::MotionSensorData* GetStatic_instance() {
+        return StaticClass().GetStaticField<::pha::game::MotionSensorData*>("instance");
+    }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
@@ -89070,6 +90273,9 @@ struct SoundSensorData : ::pha::unity::MonoBehaviour {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SoundSensorData");
         return klass;
+    }
+    static ::pha::game::SoundSensorData* GetStatic_instance() {
+        return StaticClass().GetStaticField<::pha::game::SoundSensorData*>("instance");
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -92006,6 +93212,9 @@ struct VoiceRecognitionUI : ::pha::unity::MonoBehaviour {
         static const il2cpp::Class klass = il2cpp::Class::Find("VoiceRecognitionUI");
         return klass;
     }
+    static bool GetStatic_isActive() {
+        return StaticClass().GetStaticField<bool>("isActive");
+    }
     bool IsActive() {
         static const il2cpp::Method method = StaticClass().GetMethod("IsActive", 0);
         if (!method) {
@@ -92196,6 +93405,12 @@ struct VivoxVoiceManager : ::pha::unity::MonoBehaviour {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VivoxVoiceManager");
         return klass;
+    }
+    static Il2CppObject* GetStatic_m_Lock() {
+        return StaticClass().GetStaticField<Il2CppObject*>("m_Lock");
+    }
+    static ::pha::game::VivoxVoiceManager* GetStatic_m_Instance() {
+        return StaticClass().GetStaticField<::pha::game::VivoxVoiceManager*>("m_Instance");
     }
     void Awake() {
         static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
@@ -93043,6 +94258,15 @@ struct alignas(8) OpenXRDevice : ::pha::il2cpp::Il2CppObject {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("OpenXRDevice");
         return klass;
+    }
+    static bool GetStatic_isPresent() {
+        return StaticClass().GetStaticField<bool>("isPresent");
+    }
+    static bool GetStatic_hasChecked() {
+        return StaticClass().GetStaticField<bool>("hasChecked");
+    }
+    static Il2CppObject* GetStatic_activeDisplaySubsystem() {
+        return StaticClass().GetStaticField<Il2CppObject*>("activeDisplaySubsystem");
     }
     static bool IsPresent() {
         static const il2cpp::Method method = StaticClass().GetMethod("IsPresent", 0);

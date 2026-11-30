@@ -129,6 +129,7 @@ bool Init(std::string_view module_name) {
     Bind(module, "il2cpp_field_set_value", g_bindings.field_set_value, false);
 
     Bind(module, "il2cpp_type_get_object", g_bindings.type_get_object, false);
+    Bind(module, "il2cpp_type_get_name", g_bindings.type_get_name, false);
 
     Bind(module, "il2cpp_gchandle_new", g_bindings.gchandle_new, false);
     Bind(module, "il2cpp_gchandle_free", g_bindings.gchandle_free, false);

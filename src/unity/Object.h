@@ -54,6 +54,18 @@ public:
     static Object* Instantiate(Object* original);
 };
 
+// Convenience wrappers for generated game classes:
+//   auto* player = unity::FindObjectOfType<game::Player>();
+template <typename T>
+T* FindObjectOfType() {
+    return static_cast<T*>(Object::FindObjectOfType(T::StaticClass()));
+}
+
+template <typename T>
+T* FindFirstObjectByType() {
+    return static_cast<T*>(Object::FindFirstObjectByType(T::StaticClass()));
+}
+
 static_assert(sizeof(Object) == 0x18, "UnityEngine.Object layout");
 static_assert(offsetof(Object, m_CachedPtr) == 0x10, "Object::m_CachedPtr");
 

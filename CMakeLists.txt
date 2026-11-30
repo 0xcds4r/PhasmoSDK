@@ -15,6 +15,7 @@ add_library(PhasmoSDK STATIC
     src/unity/Component.cpp
     src/unity/GameObject.cpp
     src/unity/Object.cpp
+    src/unity/Physics.cpp
     src/unity/Time.cpp
     src/unity/Transform.cpp
 )

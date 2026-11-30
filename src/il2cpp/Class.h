@@ -1,6 +1,7 @@
 // Il2CppClass handle: name/namespace lookup, hierarchy walk, metadata access.
 #pragma once
 
+#include <initializer_list>
 #include <string>
 #include <string_view>
 
@@ -39,6 +40,12 @@ public:
     Method MethodAt(size_t index) const;
     Method GetMethod(const char* name, int argc = -1) const;
     Method GetMethod(std::string_view name, int argc = -1) const;
+
+    // Overload resolution by parameter type names ("UnityEngine.Vector3",
+    // "System.Single", "System.Int32", ...). Needed for methods whose runtime
+    // overloads share a name and arity (Physics.Raycast is the classic case).
+    // A trailing '&' marks a by-ref/out parameter.
+    Method GetMethodExact(const char* name, std::initializer_list<const char*> paramTypes) const;
 
     size_t FieldCount() const;
     FieldInfo* FieldAt(size_t index) const;

@@ -237,7 +237,8 @@ class Property:
 
 class DumpType:
     __slots__ = (
-        "namespace", "name", "kind", "methods", "properties", "enum_values", "fields"
+        "namespace", "name", "kind", "methods", "properties", "enum_values",
+        "fields", "static_fields"
     )
 
     def __init__(self) -> None:
@@ -248,6 +249,7 @@ class DumpType:
         self.properties: list[Property] = []
         self.enum_values: list[tuple[str, int]] = []
         self.fields: list[tuple[str, int]] = []
+        self.static_fields: list[tuple[str, str]] = []
 
     @property
     def full_name(self) -> str:
@@ -370,15 +372,18 @@ def _parse_type_body(
         if pending_field_offset is not None:
             field_match = re.match(
                 r"^\s*(?:public|private|internal|protected|static|readonly|const|\s)+"
-                r"[\w\.<>\[\],\? ]+?\s+([A-Za-z_]\w*)\s*;\s*$",
+                r"(?P<type>[\w\.<>\[\],\? ]+?)\s+(?P<name>[A-Za-z_]\w*)\s*;\s*$",
                 line,
             )
             if field_match:
-                is_static = re.search(r"\bstatic\b", line) is not None
-                if is_static:
+                field_name = field_match.group("name")
+                if re.search(r"\bstatic\b", line):
+                    dumped.static_fields.append(
+                        (field_name, field_match.group("type").strip())
+                    )
                     stats["static_fields"] += 1
                 else:
-                    dumped.fields.append((field_match.group(1), pending_field_offset))
+                    dumped.fields.append((field_name, pending_field_offset))
                     stats["fields"] += 1
             pending_field_offset = None
             continue
@@ -931,6 +936,15 @@ def render_methods(
         "        return klass;",
         "    }",
     ]
+
+    for field_name, type_text in dumped.static_fields:
+        cpp = mapper.csharp_type(type_text, lifetime="value")
+        if cpp is None or cpp == "void":
+            stats["skip_static_field"] += 1
+            continue
+        lines.append(f"    static {cpp} GetStatic_{sanitize_ident(field_name)}() {{")
+        lines.append(f'        return StaticClass().GetStaticField<{cpp}>("{field_name}");')
+        lines.append("    }")
 
     for name, returns, params, is_static, _ambiguous in entries:
         static_prefix = "static " if is_static else ""

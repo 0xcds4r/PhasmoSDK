@@ -7,6 +7,7 @@
 
 #include "Sdk.h"
 #include "game/Game.h"
+#include "unity/Physics.h"
 #include "unity/Time.h"
 
 using namespace pha;
@@ -34,8 +35,14 @@ int main() {
         return 2;
     }
 
-    auto* player = static_cast<game::Player*>(unity::Object::FindObjectOfType(game::Player::StaticClass()));
+    auto* player = unity::FindObjectOfType<game::Player>();
     PrintPlayer(player);
+
+    // Physics queries with exact overload resolution.
+    unity::RaycastHit hit{};
+    if (unity::Physics::Raycast({0.0f, 1.0f, 0.0f}, {0.0f, -1.0f, 0.0f}, 10.0f, -1, &hit)) {
+        std::printf("ground at %.2f\n", hit.point.y);
+    }
 
     if (player != nullptr) {
         // Methods from the generated class itself.
