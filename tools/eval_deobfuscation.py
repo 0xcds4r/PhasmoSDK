@@ -66,6 +66,36 @@ def main() -> int:
     print(f"precision: {precision:.1f}%  recall: {recall:.1f}%")
     for entry in mismatched[:15]:
         print("  ", entry)
+
+    # Second ground truth: methods whose names survived obfuscation. The
+    # matcher must not contradict them, so they measure alignment accuracy.
+    method_ok = method_wrong = method_miss = 0
+    method_examples: list[str] = []
+    for flat, old_flat in matcher.new_to_old.items():
+        reference = old[old_flat]
+        dumped = new[flat]
+        reference_names = {name for _s, _r, _p, name in reference.methods}
+        assigned = matcher.method_names.get(flat, [""] * len(dumped.methods))
+        for index, method in enumerate(dumped.methods):
+            if dumpcs.is_obfuscated(method.name) or method.name not in reference_names:
+                continue
+            got = assigned[index] if index < len(assigned) else ""
+            if got == method.name:
+                method_ok += 1
+            elif not got:
+                method_miss += 1
+            else:
+                method_wrong += 1
+                if len(method_examples) < 5:
+                    method_examples.append(f"{flat}: expected {method.name}, got {got}")
+    method_precision = 100.0 * method_ok / max(method_ok + method_wrong, 1)
+    print(
+        f"methods verified against surviving names: {method_ok + method_wrong} "
+        f"(correct {method_ok}, wrong {method_wrong}, unassigned {method_miss})"
+    )
+    print(f"method precision: {method_precision:.1f}%")
+    for entry in method_examples:
+        print("  ", entry)
     return 0
 
 
