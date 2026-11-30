@@ -204,6 +204,132 @@ RENAME = {
     "UnityEngine_LayerMask": "unity::LayerMask",
 }
 
+# Methods for engine types that have no C# dump. Layout stays generated from
+# the type database; only the wrappers are hand-written here.
+# Entry: class flat name -> (runtime full name, [(name, cpp return, [(cpp type,
+# arg)], [exact parameter type names])]).
+EXTRA_METHODS: dict[str, tuple[str, list[tuple[str, str, list[tuple[str, str]], list[str]]]]] = {
+    "UnityEngine_Animator": (
+        "UnityEngine.Animator",
+        [
+            ("get_speed", "float", [], []),
+            ("set_speed", "void", [("float", "value")], ["System.Single"]),
+            ("SetFloat", "void", [("Il2CppString*", "name"), ("float", "value")],
+             ["System.String", "System.Single"]),
+            ("GetFloat", "float", [("Il2CppString*", "name")], ["System.String"]),
+            ("SetBool", "void", [("Il2CppString*", "name"), ("bool", "value")],
+             ["System.String", "System.Boolean"]),
+            ("GetBool", "bool", [("Il2CppString*", "name")], ["System.String"]),
+            ("SetInteger", "void", [("Il2CppString*", "name"), ("int32_t", "value")],
+             ["System.String", "System.Int32"]),
+            ("GetInteger", "int32_t", [("Il2CppString*", "name")], ["System.String"]),
+            ("SetTrigger", "void", [("Il2CppString*", "name")], ["System.String"]),
+            ("ResetTrigger", "void", [("Il2CppString*", "name")], ["System.String"]),
+            ("Play", "void", [("Il2CppString*", "state")], ["System.String"]),
+            ("CrossFade", "void", [("Il2CppString*", "state"), ("float", "transition")],
+             ["System.String", "System.Single"]),
+            ("get_layerCount", "int32_t", [], []),
+            ("SetLayerWeight", "void", [("int32_t", "layer"), ("float", "weight")],
+             ["System.Int32", "System.Single"]),
+            ("GetLayerWeight", "float", [("int32_t", "layer")], ["System.Int32"]),
+            ("GetCurrentAnimatorStateInfo",
+             "::pha::game::UnityEngine_AnimatorStateInfo", [("int32_t", "layer")],
+             ["System.Int32"]),
+            ("GetBoneTransform", "::pha::unity::Transform*", [("int32_t", "human_bone")],
+             ["UnityEngine.HumanBodyBones"]),
+        ],
+    ),
+    "UnityEngine_Light": (
+        "UnityEngine.Light",
+        [
+            ("get_intensity", "float", [], []),
+            ("set_intensity", "void", [("float", "value")], ["System.Single"]),
+            ("get_range", "float", [], []),
+            ("set_range", "void", [("float", "value")], ["System.Single"]),
+            ("get_shadowStrength", "float", [], []),
+            ("set_shadowStrength", "void", [("float", "value")], ["System.Single"]),
+            ("get_innerSpotAngle", "float", [], []),
+            ("set_innerSpotAngle", "void", [("float", "value")], ["System.Single"]),
+            ("get_bounceIntensity", "float", [], []),
+            ("get_color", "::pha::unity::Color", [], []),
+            ("set_color", "void", [("::pha::unity::Color", "value")], ["UnityEngine.Color"]),
+            ("get_cullingMask", "int32_t", [], []),
+            ("set_cullingMask", "void", [("int32_t", "value")], ["System.Int32"]),
+            ("get_shadows", "int32_t", [], []),
+            ("set_shadows", "void", [("int32_t", "value")], ["UnityEngine.LightShadows"]),
+            ("get_type", "int32_t", [], []),
+            ("set_type", "void", [("int32_t", "value")], ["UnityEngine.LightType"]),
+        ],
+    ),
+    "UnityEngine_LineRenderer": (
+        "UnityEngine.LineRenderer",
+        [
+            ("get_positionCount", "int32_t", [], []),
+            ("set_positionCount", "void", [("int32_t", "value")], ["System.Int32"]),
+            ("GetPosition", "::pha::unity::Vector3", [("int32_t", "index")], ["System.Int32"]),
+            ("SetPosition", "void", [("int32_t", "index"), ("::pha::unity::Vector3", "position")],
+             ["System.Int32", "UnityEngine.Vector3"]),
+            ("SetPositions", "void", [("Il2CppArray<::pha::unity::Vector3>*", "positions")],
+             ["UnityEngine.Vector3[]"]),
+            ("get_startWidth", "float", [], []),
+            ("set_startWidth", "void", [("float", "value")], ["System.Single"]),
+            ("get_endWidth", "float", [], []),
+            ("set_endWidth", "void", [("float", "value")], ["System.Single"]),
+            ("set_widthMultiplier", "void", [("float", "value")], ["System.Single"]),
+            ("get_startColor", "::pha::unity::Color", [], []),
+            ("set_startColor", "void", [("::pha::unity::Color", "value")], ["UnityEngine.Color"]),
+            ("get_endColor", "::pha::unity::Color", [], []),
+            ("set_endColor", "void", [("::pha::unity::Color", "value")], ["UnityEngine.Color"]),
+            ("get_useWorldSpace", "bool", [], []),
+            ("set_useWorldSpace", "void", [("bool", "value")], ["System.Boolean"]),
+        ],
+    ),
+    "UnityEngine_ParticleSystem": (
+        "UnityEngine.ParticleSystem",
+        [
+            ("Play", "void", [], []),
+            ("Stop", "void", [], []),
+            ("Pause", "void", [], []),
+            ("Clear", "void", [], []),
+            ("Emit", "void", [("int32_t", "count")], ["System.Int32"]),
+            ("get_isPlaying", "bool", [], []),
+            ("get_isStopped", "bool", [], []),
+            ("get_isPaused", "bool", [], []),
+            ("get_particleCount", "int32_t", [], []),
+            ("get_time", "float", [], []),
+            ("set_time", "void", [("float", "value")], ["System.Single"]),
+        ],
+    ),
+    "ErrorSystem": (
+        "ErrorSystem",
+        [
+            ("SetErrorMessage", "void", [("Il2CppObject*", "notification")],
+             ["*Notification"], True),
+        ],
+    ),
+    "TMPro_TMP_Text": (
+        "TMPro.TMP_Text",
+        [
+            ("get_text", "Il2CppString*", [], []),
+            ("set_text", "void", [("Il2CppString*", "value")], ["System.String"]),
+            ("SetText", "void", [("Il2CppString*", "value")], ["System.String"]),
+            ("get_fontSize", "float", [], []),
+            ("set_fontSize", "void", [("float", "value")], ["System.Single"]),
+            ("get_color", "::pha::unity::Color", [], []),
+            ("set_color", "void", [("::pha::unity::Color", "value")], ["UnityEngine.Color"]),
+            ("get_enableWordWrapping", "bool", [], []),
+            ("set_enableWordWrapping", "void", [("bool", "value")], ["System.Boolean"]),
+            ("get_richText", "bool", [], []),
+            ("set_richText", "void", [("bool", "value")], ["System.Boolean"]),
+            ("get_alignment", "int32_t", [], []),
+            ("set_alignment", "void", [("int32_t", "value")], ["TMPro.TextAlignmentOptions"]),
+            ("get_preferredWidth", "float", [], []),
+            ("get_textBounds", "::pha::unity::Bounds", [], []),
+            ("ForceMeshUpdate", "void", [], []),
+        ],
+    ),
+}
+
 CPP_KEYWORDS = {
     "alignas", "alignof", "and", "asm", "auto", "bitand", "bitor", "bool", "break",
     "case", "catch", "char", "class", "compl", "concept", "const", "consteval",
@@ -1020,10 +1146,10 @@ def render_enums(dumps: dict[str, DumpType]) -> tuple[str, set[str]]:
 
 
 def render_methods(
-    dumped: DumpType, mapper: Mapper, stats: Counter
+    dumped: DumpType, mapper: Mapper, stats: Counter, extra=()
 ) -> list[str]:
     """Member functions for one class, resolved through il2cpp metadata."""
-    if not dumped.methods and not dumped.properties:
+    if not dumped.methods and not dumped.properties and not extra:
         return []
 
     entries: list[tuple[str, str, list[tuple[str, str]], bool, list[str]]] = []
@@ -1049,7 +1175,9 @@ def render_methods(
             # A zero-argument overload cannot be ambiguous by type; it falls
             # back to name+arity below and is deduplicated by signature.
             if method.params and not signature_types:
-                stats["skip_ambiguous"] += 1
+                # Covered by a hand-written extra entry with the same name?
+                if method.name not in {spec[0] for spec in extra}:
+                    stats["skip_ambiguous"] += 1
                 continue
             if signature_types:
                 stats["exact_overloads"] += 1
@@ -1081,6 +1209,11 @@ def render_methods(
             continue
         seen.add(signature_key)
         entries.append((method.name, returns, params, method.is_static, signature_types))
+
+    for spec in extra:
+        name, returns, params, exact_types = spec[0], spec[1], spec[2], spec[3]
+        is_static = bool(spec[4]) if len(spec) > 4 else False
+        entries.append((name, returns, list(params), is_static, list(exact_types)))
 
     for prop in dumped.properties:
         cpp = mapper.csharp_type(prop.type, lifetime="value")
@@ -1276,8 +1409,21 @@ def render_layout(
             cursor = absolute + size
             field_offsets.append((member_name, absolute))
 
-        if dumped is not None and dumped.kind in ("class", "struct"):
-            lines.extend(render_methods(dumped, mapper, stats))
+        extra = EXTRA_METHODS.get(name)
+        method_source = dumped
+        if method_source is None and extra is not None:
+            full_name, _methods = extra
+            namespace, _, short_name = full_name.rpartition(".")
+            method_source = DumpType()
+            method_source.namespace = namespace
+            method_source.name = short_name
+            method_source.kind = "class"
+        if method_source is not None and method_source.kind in ("class", "struct"):
+            lines.extend(
+                render_methods(
+                    method_source, mapper, stats, extra[1] if extra is not None else ()
+                )
+            )
 
         body_size = align_up(cursor, info.alignment) or 1
         if body_size > cursor:

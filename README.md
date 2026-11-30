@@ -7,7 +7,7 @@ Everything under `src/game/` is generated from the game's own metadata, so the
 whole managed class tree is available, not just a hand-picked subset:
 
 * **22,900 layout structs** with absolute field offsets
-* **5,188 method/property wrappers** for game code (72 of them resolved by exact
+* **5,266 method/property wrappers** for game code (115 of them resolved by exact
   parameter types where name+arity is ambiguous)
 * **86 enums** with their values
 
@@ -126,9 +126,16 @@ Generic classes (`PriorityQueue<T>`, `SerializableDictionary<TKey,TValue>`,
 the type database, so they exist as layouts but expose no methods (a closed
 generic has no stable name to look up).
 
-Exactly one method stays unwrapped: `ErrorSystem.SetErrorMessage(Notification)`
-takes a type that is not declared in Assembly-CSharp, so its runtime name cannot
-be resolved. Every other overload is wrapped (72 by exact type matching).
+Engine types without a C# dump get their wrappers from a curated table in the
+generator (`EXTRA_METHODS`) instead of hand-written classes: Animator, Light,
+LineRenderer, ParticleSystem and TMPro.TMP_Text/TextMeshProUGUI (which inherit
+each other's wrappers through the generated hierarchy). Their layout still comes
+from the type database, so embedded fields such as `Light.m_BakedIndex` stay
+intact.
+
+`ErrorSystem.SetErrorMessage(Notification)` is wrapped too: the parameter type
+lives in an assembly we have no dump for, so its type name is matched by suffix
+(`*Notification` in `Class::GetMethodExact`). Nothing is skipped any more.
 
 Regenerate after updating the static-analysis artifacts:
 

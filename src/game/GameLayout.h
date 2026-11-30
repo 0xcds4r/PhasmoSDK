@@ -66900,6 +66900,13 @@ struct alignas(8) ErrorSystem : ::pha::il2cpp::Il2CppObject {
         }
         method.InvokeStatic<void>(a0);
     }
+    static void SetErrorMessage(Il2CppObject* notification) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetErrorMessage", {"*Notification"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(notification);
+    }
 };
 
 struct ErrorManager_BanJsonObject : ::pha::il2cpp::Il2CppObject {
@@ -145876,6 +145883,122 @@ struct alignas(8) UnityEngine_TrailRenderer : ::pha::unity::Renderer {
 };
 
 struct alignas(8) UnityEngine_LineRenderer : ::pha::unity::Renderer {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.LineRenderer");
+        return klass;
+    }
+    int32_t get_positionCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_positionCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_positionCount(int32_t value) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("set_positionCount", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, value);
+    }
+    ::pha::unity::Vector3 GetPosition(int32_t index) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetPosition", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::unity::Vector3>(this, index);
+    }
+    void SetPosition(int32_t index, ::pha::unity::Vector3 position) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetPosition", {"System.Int32", "UnityEngine.Vector3"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, index, position);
+    }
+    void SetPositions(Il2CppArray<::pha::unity::Vector3>* positions) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetPositions", {"UnityEngine.Vector3[]"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, positions);
+    }
+    float get_startWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_startWidth(float value) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("set_startWidth", {"System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, value);
+    }
+    float get_endWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_endWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_endWidth(float value) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("set_endWidth", {"System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, value);
+    }
+    void set_widthMultiplier(float value) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("set_widthMultiplier", {"System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, value);
+    }
+    ::pha::unity::Color get_startColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::unity::Color>(this);
+    }
+    void set_startColor(::pha::unity::Color value) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("set_startColor", {"UnityEngine.Color"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, value);
+    }
+    ::pha::unity::Color get_endColor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_endColor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::unity::Color>(this);
+    }
+    void set_endColor(::pha::unity::Color value) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("set_endColor", {"UnityEngine.Color"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, value);
+    }
+    bool get_useWorldSpace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useWorldSpace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_useWorldSpace(bool value) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("set_useWorldSpace", {"System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, value);
+    }
 };
 
 struct alignas(8) UnityEngine_MaterialPropertyBlock : ::pha::il2cpp::Il2CppObject {
@@ -145925,6 +146048,129 @@ struct alignas(8) UnityEngine_LightBakingOutput : ::pha::il2cpp::Il2CppObject {
 
 struct alignas(8) UnityEngine_Light : ::pha::unity::Behaviour {
     int32_t m_BakedIndex;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Light");
+        return klass;
+    }
+    float get_intensity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_intensity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_intensity(float value) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("set_intensity", {"System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, value);
+    }
+    float get_range() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_range", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_range(float value) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("set_range", {"System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, value);
+    }
+    float get_shadowStrength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shadowStrength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_shadowStrength(float value) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("set_shadowStrength", {"System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, value);
+    }
+    float get_innerSpotAngle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_innerSpotAngle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_innerSpotAngle(float value) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("set_innerSpotAngle", {"System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, value);
+    }
+    float get_bounceIntensity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bounceIntensity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    ::pha::unity::Color get_color() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_color", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::unity::Color>(this);
+    }
+    void set_color(::pha::unity::Color value) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("set_color", {"UnityEngine.Color"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, value);
+    }
+    int32_t get_cullingMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cullingMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_cullingMask(int32_t value) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("set_cullingMask", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, value);
+    }
+    int32_t get_shadows() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shadows", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_shadows(int32_t value) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("set_shadows", {"UnityEngine.LightShadows"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, value);
+    }
+    int32_t get_type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_type(int32_t value) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("set_type", {"UnityEngine.LightType"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, value);
+    }
     uint8_t _tail_0x1c[0x4];
 };
 
@@ -164619,6 +164865,122 @@ struct alignas(8) TMPro_TMP_Text : ::pha::game::UnityEngine_UI_MaskableGraphic {
     uint8_t _pad_0x6c5[0x3];
     ::pha::game::TMPro_TMP_Text_TextBackingContainer m_TextBackingArray;  // 0x6c8
     Il2CppArray<::pha::game::System_Decimal*>* k_Power;  // 0x6d8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_Text");
+        return klass;
+    }
+    Il2CppString* get_text() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_text", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_text(Il2CppString* value) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("set_text", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, value);
+    }
+    void SetText(Il2CppString* value) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetText", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, value);
+    }
+    float get_fontSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fontSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_fontSize(float value) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("set_fontSize", {"System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, value);
+    }
+    ::pha::unity::Color get_color() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_color", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::unity::Color>(this);
+    }
+    void set_color(::pha::unity::Color value) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("set_color", {"UnityEngine.Color"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, value);
+    }
+    bool get_enableWordWrapping() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enableWordWrapping", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_enableWordWrapping(bool value) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("set_enableWordWrapping", {"System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, value);
+    }
+    bool get_richText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_richText", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_richText(bool value) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("set_richText", {"System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, value);
+    }
+    int32_t get_alignment() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_alignment", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_alignment(int32_t value) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("set_alignment", {"TMPro.TextAlignmentOptions"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, value);
+    }
+    float get_preferredWidth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_preferredWidth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    ::pha::unity::Bounds get_textBounds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_textBounds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::unity::Bounds>(this);
+    }
+    void ForceMeshUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForceMeshUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
 
 struct alignas(8) TMPro_TextMeshPro : ::pha::game::TMPro_TMP_Text {
@@ -186171,6 +186533,87 @@ struct alignas(8) UnityEngine_ParticleSystem_TrailModule : ::pha::il2cpp::Il2Cpp
 };
 
 struct alignas(8) UnityEngine_ParticleSystem : ::pha::unity::Component {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.ParticleSystem");
+        return klass;
+    }
+    void Play() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Play", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Stop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stop", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Pause() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Pause", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Emit(int32_t count) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Emit", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, count);
+    }
+    bool get_isPlaying() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isPlaying", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isStopped() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isStopped", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isPaused() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isPaused", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_particleCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_particleCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    float get_time() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_time", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_time(float value) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("set_time", {"System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, value);
+    }
 };
 
 struct alignas(8) UnityEngine_ParticlePhysicsExtensions : ::pha::il2cpp::Il2CppObject {
@@ -190707,6 +191150,129 @@ struct alignas(8) UnityEngine_AnimatorTransitionInfo : ::pha::il2cpp::Il2CppObje
 };
 
 struct alignas(8) UnityEngine_Animator : ::pha::unity::Behaviour {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Animator");
+        return klass;
+    }
+    float get_speed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_speed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_speed(float value) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("set_speed", {"System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, value);
+    }
+    void SetFloat(Il2CppString* name, float value) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetFloat", {"System.String", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, name, value);
+    }
+    float GetFloat(Il2CppString* name) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetFloat", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, name);
+    }
+    void SetBool(Il2CppString* name, bool value) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetBool", {"System.String", "System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, name, value);
+    }
+    bool GetBool(Il2CppString* name) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetBool", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, name);
+    }
+    void SetInteger(Il2CppString* name, int32_t value) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetInteger", {"System.String", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, name, value);
+    }
+    int32_t GetInteger(Il2CppString* name) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetInteger", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, name);
+    }
+    void SetTrigger(Il2CppString* name) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetTrigger", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, name);
+    }
+    void ResetTrigger(Il2CppString* name) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ResetTrigger", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, name);
+    }
+    void Play(Il2CppString* state) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Play", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, state);
+    }
+    void CrossFade(Il2CppString* state, float transition) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CrossFade", {"System.String", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, state, transition);
+    }
+    int32_t get_layerCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_layerCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void SetLayerWeight(int32_t layer, float weight) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetLayerWeight", {"System.Int32", "System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, layer, weight);
+    }
+    float GetLayerWeight(int32_t layer) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetLayerWeight", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, layer);
+    }
+    ::pha::game::UnityEngine_AnimatorStateInfo GetCurrentAnimatorStateInfo(int32_t layer) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetCurrentAnimatorStateInfo", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::UnityEngine_AnimatorStateInfo>(this, layer);
+    }
+    ::pha::unity::Transform* GetBoneTransform(int32_t human_bone) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetBoneTransform", {"UnityEngine.HumanBodyBones"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::unity::Transform*>(this, human_bone);
+    }
 };
 
 struct alignas(8) UnityEngine_AnimatorOverrideController_OnOverrideControllerDirtyCallback : ::pha::game::System_MulticastDelegate {

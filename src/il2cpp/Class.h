@@ -44,7 +44,8 @@ public:
     // Overload resolution by parameter type names ("UnityEngine.Vector3",
     // "System.Single", "System.Int32", ...). Needed for methods whose runtime
     // overloads share a name and arity (Physics.Raycast is the classic case).
-    // A trailing '&' marks a by-ref/out parameter.
+    // A trailing '&' marks a by-ref/out parameter; a leading '*' matches the
+    // name suffix instead of the full name.
     Method GetMethodExact(const char* name, std::initializer_list<const char*> paramTypes) const;
 
     size_t FieldCount() const;

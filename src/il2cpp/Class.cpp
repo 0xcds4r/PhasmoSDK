@@ -223,9 +223,17 @@ Method Class::GetMethodExact(
                 matches = false;
                 break;
             }
-            // Generic instances carry their arguments in the name; match on the
-            // leading type name only.
-            if (!std::string_view(actual).starts_with(wanted)) {
+            const std::string_view actual_name(actual);
+            if (wanted.starts_with('*')) {
+                // Suffix match for types whose namespace is unknown (declared
+                // in an assembly we have no dump for).
+                if (!actual_name.ends_with(wanted.substr(1))) {
+                    matches = false;
+                    break;
+                }
+            } else if (!actual_name.starts_with(wanted)) {
+                // Generic instances carry their arguments in the name; match on
+                // the leading type name only.
                 matches = false;
                 break;
             }

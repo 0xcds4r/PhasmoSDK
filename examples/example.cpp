@@ -88,6 +88,37 @@ int main() {
         source->Play();
     }
 
+    // Engine types with injected wrappers (layout still generated from the
+    // type database, methods resolved through il2cpp metadata).
+    if (auto* animator = player->GetComponent<game::UnityEngine_Animator>()) {
+        animator->SetFloat(il2cpp::String::FromUtf8("Speed"), 1.0f);
+        animator->SetBool(il2cpp::String::FromUtf8("Grounded"), true);
+        animator->SetTrigger(il2cpp::String::FromUtf8("Jump"));
+        animator->Play(il2cpp::String::FromUtf8("Idle"));
+        const game::UnityEngine_AnimatorStateInfo state = animator->GetCurrentAnimatorStateInfo(0);
+        (void)state;
+    }
+    if (auto* light = player->GetComponent<game::UnityEngine_Light>()) {
+        light->set_intensity(2.0f);
+        light->set_color({1.0f, 0.9f, 0.8f, 1.0f});
+        light->set_range(12.0f);
+    }
+    if (auto* text = player->GetComponent<game::TMPro_TMP_Text>()) {
+        text->set_text(il2cpp::String::FromUtf8("evidence"));
+        text->set_fontSize(3.0f);
+        (void)text->get_textBounds();
+    }
+    if (auto* line = player->GetComponent<game::UnityEngine_LineRenderer>()) {
+        line->set_positionCount(2);
+        line->SetPosition(0, {0.0f, 0.0f, 0.0f});
+        line->SetPosition(1, {1.0f, 0.0f, 0.0f});
+        line->set_startWidth(0.05f);
+    }
+    if (auto* particles = player->GetComponent<game::UnityEngine_ParticleSystem>()) {
+        particles->Play();
+        std::printf("particles: %d\n", particles->get_particleCount());
+    }
+
     // Generated enum and static property wrappers.
     game::Achievement achievement = game::Achievement::ACH_REACH_PRESTIGE_ONE;
     std::printf("achievement: %d\n", static_cast<int>(achievement));
