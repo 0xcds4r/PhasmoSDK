@@ -3,8 +3,11 @@
 #include <array>
 #include <cstddef>
 
+#include <string>
+
 #include "il2cpp/Api.h"
 #include "il2cpp/Class.h"
+#include "unity/Application.h"
 #include "unity/Camera.h"
 #include "unity/GameObject.h"
 #include "unity/Object.h"
@@ -61,6 +64,38 @@ bool Sdk::Validate() {
         if (!il2cpp::Class::Find(name)) {
             return false;
         }
+    }
+    return true;
+}
+
+Sdk::Version Sdk::GetVersion() {
+    Version version;
+    if (!IsReady()) {
+        return version;
+    }
+    version.game = unity::Application::version().ToUtf8();
+    version.unity = unity::Application::unityVersion().ToUtf8();
+    version.build_guid = unity::Application::buildGUID().ToUtf8();
+    return version;
+}
+
+const char* Sdk::ExpectedUnityVersion() {
+    // Recovered from the analyzed GameAssembly.dll (the only "20xx.y.z(...)"
+    // string embedded in the binary). A different value means the game ships a
+    // different Unity runtime, so the managed layout may have moved.
+    return "2022.3.40f1";
+}
+
+bool Sdk::CheckVersion(std::string_view expected_game_version) {
+    if (!IsReady()) {
+        return false;
+    }
+    const Version version = GetVersion();
+    if (version.unity != ExpectedUnityVersion()) {
+        return false;
+    }
+    if (!expected_game_version.empty() && version.game != expected_game_version) {
+        return false;
     }
     return true;
 }

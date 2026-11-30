@@ -36,6 +36,20 @@ int main() {
         return 2;
     }
 
+    // Version check: the generated layout is tied to the Unity runtime the game
+    // was built with. The player bundle version is printed as well, but it is
+    // not embedded in the analyzed binary, so by default only the engine
+    // version is enforced (pass an expected game version to CheckVersion() to
+    // pin that too).
+    const Sdk::Version version = Sdk::GetVersion();
+    std::printf("Phasmophobia %s | Unity %s | build %s\n", version.game.c_str(),
+                version.unity.c_str(), version.build_guid.c_str());
+    if (!Sdk::CheckVersion()) {
+        std::printf("unsupported build: Unity %s, expected %s\n", version.unity.c_str(),
+                    Sdk::ExpectedUnityVersion());
+        return 3;
+    }
+
     auto* player = unity::FindObjectOfType<game::Player>();
     PrintPlayer(player);
 

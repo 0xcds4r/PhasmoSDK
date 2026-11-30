@@ -37,6 +37,16 @@ if (!pha::Sdk::Initialize() || !pha::Sdk::Validate()) {
     return;  // not attached to GameAssembly.dll, or an unexpected build
 }
 
+// Version check: the layout is tied to the Unity runtime the game was built
+// with. The player version is reported too; pass it to CheckVersion() to pin
+// the exact game release as well.
+const pha::Sdk::Version version = pha::Sdk::GetVersion();
+std::printf("Phasmophobia %s | Unity %s | build %s\n", version.game.c_str(),
+            version.unity.c_str(), version.build_guid.c_str());
+if (!pha::Sdk::CheckVersion()) {
+    return;  // engine version differs from what the SDK was generated for
+}
+
 auto* player = pha::unity::FindObjectOfType<pha::game::Player>();
 if (player != nullptr && !player->isDead) {
     player->GetTransform()->SetPosition({0.0f, 1.0f, 0.0f});  // inherited Unity API
@@ -171,6 +181,20 @@ reliable way to pick the right one — `Physics.Raycast` has several.
 `Sdk::Initialize()` must run before any wrapper call: wrappers cache the resolved
 `MethodInfo` on first use. `Sdk::Validate()` resolves a set of Unity and game
 classes and fails when the loaded build does not match the generated layout.
+
+### Version
+
+`Sdk::GetVersion()` reads `Application.version`, `Application.unityVersion` and
+`Application.buildGUID` from the running game. `Sdk::CheckVersion()` compares the
+engine version against `Sdk::ExpectedUnityVersion()` (`2022.3.40f1`, recovered
+from the analyzed `GameAssembly.dll`); the player version can be pinned by
+passing it explicitly:
+
+```cpp
+if (!pha::Sdk::CheckVersion("0.16.2.1")) {
+    // different game release: layout may have moved
+}
+```
 
 ## How it works
 

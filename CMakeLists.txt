@@ -11,6 +11,7 @@ add_library(PhasmoSDK STATIC
     src/il2cpp/Class.cpp
     src/il2cpp/Method.cpp
     src/il2cpp/String.cpp
+    src/unity/Application.cpp
     src/unity/Camera.cpp
     src/unity/Component.cpp
     src/unity/Components.cpp
