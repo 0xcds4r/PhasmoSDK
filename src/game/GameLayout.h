@@ -47370,6 +47370,13 @@ struct JournalController : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void GoToPage(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GoToPage", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     int32_t GetCurrentTabIndex() {
         static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentTabIndex", 0);
         if (!method) {
@@ -51632,6 +51639,34 @@ struct RandomWeather : ::pha::unity::MonoBehaviour {
             return;
         }
         method.Invoke<void>(this);
+    }
+    void SetWeatherProfile(::pha::game::LevelValues_WeatherProfiles a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetWeatherProfile", {"LevelValues.WeatherProfiles"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void TransitionWeatherProfile(::pha::game::LevelValues_WeatherProfiles a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("TransitionWeatherProfile", {"LevelValues.WeatherProfiles", "System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void TransitionWeatherProfile(::pha::game::WeatherProfile* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("TransitionWeatherProfile", {"WeatherProfile", "System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetWeatherProfile(::pha::game::WeatherProfile* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetWeatherProfile", {"WeatherProfile"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void SetCurrentWeatherProfile() {
         static const il2cpp::Method method = StaticClass().GetMethod("SetCurrentWeatherProfile", 0);
@@ -64431,6 +64466,20 @@ struct alignas(8) LocalisationSystem : ::pha::unity::MonoBehaviour {
         }
         method.InvokeStatic<void>();
     }
+    static Il2CppString* GetLocalisedValue(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetLocalisedValue", {"System.String", "System.Boolean"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppString* GetLocalisedValue(::pha::game::LocalisationSystem_Language a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetLocalisedValue", {"LocalisationSystem.Language", "System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
     static void ChangeLanguage(::pha::game::LocalisationSystem_Language a0, ::pha::game::LocalisationSystem_Language a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("ChangeLanguage", 2);
         if (!method) {
@@ -66482,6 +66531,20 @@ struct EquipmentSlot : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void SetTier(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetTier", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetTier(::pha::game::Tier a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetTier", {"Tier"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     void SetOwner(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("SetOwner", 1);
         if (!method) {
@@ -66647,6 +66710,13 @@ struct alignas(8) ErrorSystem : ::pha::il2cpp::Il2CppObject {
         }
         method.InvokeStatic<void>();
     }
+    static void SetErrorMessage(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetErrorMessage", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
     static void SetFatalBootflowError(uint16_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("SetFatalBootflowError", 1);
         if (!method) {
@@ -66745,6 +66815,34 @@ struct ErrorManager : ::pha::unity::MonoBehaviour {
             return;
         }
         method.Invoke<void>(this);
+    }
+    void GetBanData(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetBanData", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetBanData(::pha::game::ErrorManager_BanJsonObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetBanData", {"ErrorManager.BanJsonObject"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppString* CreateBanMessage(::pha::game::StoreSDKManager_BanInfo* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CreateBanMessage", {"StoreSDKManager.BanInfo"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    Il2CppString* CreateBanMessage(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CreateBanMessage", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
     }
     static Il2CppString* GetBanLength(Il2CppString* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("GetBanLength", 1);
@@ -68889,6 +68987,20 @@ struct GhostOS : ::pha::unity::MonoBehaviour {
             return;
         }
         method.Invoke<void>(this);
+    }
+    void OpenShop(::pha::game::InventoryEquipment* a0, ::pha::game::InventoryEquipmentTier* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("OpenShop", {"InventoryEquipment", "InventoryEquipmentTier"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OpenShop(::pha::game::LoadoutEquipment* a0, ::pha::game::LoadoutEquipmentTier* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("OpenShop", {"LoadoutEquipment", "LoadoutEquipmentTier"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
     }
     void OpenShop() {
         static const il2cpp::Method method = StaticClass().GetMethod("OpenShop", 0);
@@ -72707,6 +72819,13 @@ struct ServerManager : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         }
         method.Invoke<void>(this);
     }
+    void UpdateInventory(::pha::game::InventoryEquipment* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("UpdateInventory", {"InventoryEquipment"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     void UpdateUI(bool a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("UpdateUI", 1);
         if (!method) {
@@ -73393,6 +73512,27 @@ struct StoreEquipment : ::pha::game::EquipmentInfo {
         }
         method.Invoke<void>(this);
     }
+    ::pha::game::StoreEquipmentTier* GetStoreEquipmentTier(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetStoreEquipmentTier", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::StoreEquipmentTier*>(this, a0);
+    }
+    ::pha::game::StoreEquipmentTier* GetStoreEquipmentTier(::pha::game::InventoryEquipmentTier* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetStoreEquipmentTier", {"InventoryEquipmentTier"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::StoreEquipmentTier*>(this, a0);
+    }
+    ::pha::game::StoreEquipmentTier* GetStoreEquipmentTier(::pha::game::LoadoutEquipmentTier* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetStoreEquipmentTier", {"LoadoutEquipmentTier"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::StoreEquipmentTier*>(this, a0);
+    }
     int32_t GetBuyCost(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("GetBuyCost", 1);
         if (!method) {
@@ -73626,6 +73766,20 @@ struct StoreManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void DisplayStoreInfo(::pha::game::StoreEquipment* a0, ::pha::game::StoreEquipmentTier* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DisplayStoreInfo", {"StoreEquipment", "StoreEquipmentTier"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DisplayStoreInfo(::pha::game::InventoryEquipment* a0, ::pha::game::InventoryEquipmentTier* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("DisplayStoreInfo", {"InventoryEquipment", "InventoryEquipmentTier"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
     void OnStoreFocused() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnStoreFocused", 0);
         if (!method) {
@@ -73660,6 +73814,20 @@ struct StoreManager : ::pha::unity::MonoBehaviour {
             return;
         }
         method.Invoke<void>(this);
+    }
+    ::pha::game::StoreEquipment* GetStoreEquipment(::pha::game::InventoryEquipment* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetStoreEquipment", {"InventoryEquipment"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::StoreEquipment*>(this, a0);
+    }
+    ::pha::game::StoreEquipment* GetStoreEquipment(::pha::game::LoadoutEquipment* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetStoreEquipment", {"LoadoutEquipment"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::StoreEquipment*>(this, a0);
     }
 };
 
@@ -78935,6 +79103,20 @@ struct PlayerSanity : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    void ChangeSanity(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ChangeSanity", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ChangeSanity(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ChangeSanity", {"System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     void ChangeSanityOverTime(float a0, float a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("ChangeSanityOverTime", 2);
         if (!method) {
@@ -79124,6 +79306,13 @@ struct PlayersList : ::pha::unity::MonoBehaviour {
             return;
         }
         method.Invoke<void>(this);
+    }
+    void RefreshUI(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("RefreshUI", {"System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void UpdateCardsUI() {
         static const il2cpp::Method method = StaticClass().GetMethod("UpdateCardsUI", 0);
@@ -79888,6 +80077,27 @@ struct LegacyBadge : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    void SetColor(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetColor", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetBackground(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetBackground", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetAccent(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetAccent", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x51[0x7];
 };
 
@@ -80095,6 +80305,41 @@ struct UnlockPopupUI : ::pha::unity::MonoBehaviour {
             return;
         }
         method.Invoke<void>(this);
+    }
+    void AddUnlock(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AddUnlock", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddUnlock(::pha::game::StoreItem* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AddUnlock", {"StoreItem"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddUnlock(::pha::game::Map* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AddUnlock", {"Map"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddUnlock(::pha::game::Prestige* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AddUnlock", {"Prestige"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddUnlock(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("AddUnlock", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void AddPrestigeUnlock() {
         static const il2cpp::Method method = StaticClass().GetMethod("AddPrestigeUnlock", 0);
@@ -80652,6 +80897,13 @@ struct RecentPlayersUI : ::pha::unity::MonoBehaviour {
             return;
         }
         method.Invoke<void>(this);
+    }
+    void ReportPlayerButton(::pha::game::RecentPlayer* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ReportPlayerButton", {"RecentPlayer"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void BlockPlayerButton(::pha::game::RecentPlayer* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("BlockPlayerButton", 1);
@@ -81723,6 +81975,48 @@ struct alignas(8) Utils : ::pha::il2cpp::Il2CppObject {
             return {};
         }
         return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsPowerOf2(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IsPowerOf2", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static int32_t RoundNumberUpToPowerOf2Boundary(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("RoundNumberUpToPowerOf2Boundary", {"System.Int32", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static bool IsPowerOf2(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IsPowerOf2", {"System.UInt32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static uint32_t RoundNumberUpToPowerOf2Boundary(uint32_t a0, uint32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("RoundNumberUpToPowerOf2Boundary", {"System.UInt32", "System.UInt32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+    static bool IsPowerOf2(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IsPowerOf2", {"System.UInt64"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static uint64_t RoundNumberUpToPowerOf2Boundary(uint64_t a0, uint64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("RoundNumberUpToPowerOf2Boundary", {"System.UInt64", "System.UInt64"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0, a1);
     }
 };
 
@@ -88117,6 +88411,34 @@ struct SaveVariableHolder : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<Il2CppString*>(this);
     }
+    void SetValue(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetValue", {"System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetValue", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetValue(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetValue", {"System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetValue(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetValue", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
 
 static_assert(offsetof(SaveVariableHolder, saveKey) == 0x20, "SaveVariableHolder.saveKey");
@@ -93096,6 +93418,38 @@ struct StatsUI : ::pha::unity::MonoBehaviour {
     ::pha::game::TMPro_TextMeshProUGUI* statValueText;  // 0x20
     ::pha::game::UnityEngine_UI_Image* statValueImage;  // 0x28
     int32_t statType;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("StatsUI");
+        return klass;
+    }
+    void SetStat(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetStat", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetStat(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetStat", {"System.Single"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetStat(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetStat", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetStat(::pha::game::Map* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetStat", {"Map"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x34[0x4];
 };
 
@@ -93235,6 +93589,20 @@ struct VoiceRecognitionUI : ::pha::unity::MonoBehaviour {
             return;
         }
         method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void ButtonClick(::pha::game::Question_QuestionType a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ButtonClick", {"Question.QuestionType", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ButtonClick(::pha::game::Wish_WishType a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ButtonClick", {"Wish.WishType", "System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
     }
     void ToggleUI(bool a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ToggleUI", 1);
@@ -93446,6 +93814,20 @@ struct VivoxVoiceManager : ::pha::unity::MonoBehaviour {
             return;
         }
         method.Invoke<void>(this, a0);
+    }
+    void SetBlockVivoxCommunication(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetBlockVivoxCommunication", {"System.String", "System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetBlockVivoxCommunication(::pha::game::Network_PlayerSpot* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetBlockVivoxCommunication", {"Network.PlayerSpot", "System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
     }
     void OnParticipantRemoved(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnParticipantRemoved", 1);
@@ -95405,6 +95787,13 @@ struct VRSocket : ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRSocketIntera
     }
     bool CanGrab(::pha::game::VRGrabbable* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("CanGrab", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool CanHover(::pha::game::VRGrabbable* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CanHover", {"VRGrabbable"});
         if (!method) {
             return {};
         }

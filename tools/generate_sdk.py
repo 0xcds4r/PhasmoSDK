@@ -70,6 +70,40 @@ SYSTEM_PRIMITIVES = {
     "System_Void": "void",
 }
 
+RUNTIME_NAMES = {
+    "void": "System.Void",
+    "bool": "System.Boolean",
+    "byte": "System.Byte",
+    "sbyte": "System.SByte",
+    "short": "System.Int16",
+    "ushort": "System.UInt16",
+    "int": "System.Int32",
+    "uint": "System.UInt32",
+    "long": "System.Int64",
+    "ulong": "System.UInt64",
+    "float": "System.Single",
+    "double": "System.Double",
+    "char": "System.Char",
+    "string": "System.String",
+    "object": "System.Object",
+}
+
+UNITY_FULL_NAMES = {
+    "UnityEngine_Vector2": "UnityEngine.Vector2",
+    "UnityEngine_Vector3": "UnityEngine.Vector3",
+    "UnityEngine_Vector4": "UnityEngine.Vector4",
+    "UnityEngine_Quaternion": "UnityEngine.Quaternion",
+    "UnityEngine_Color": "UnityEngine.Color",
+    "UnityEngine_Color32": "UnityEngine.Color32",
+    "UnityEngine_Rect": "UnityEngine.Rect",
+    "UnityEngine_Matrix4x4": "UnityEngine.Matrix4x4",
+    "UnityEngine_Ray": "UnityEngine.Ray",
+    "UnityEngine_RaycastHit": "UnityEngine.RaycastHit",
+    "UnityEngine_Bounds": "UnityEngine.Bounds",
+    "UnityEngine_Plane": "UnityEngine.Plane",
+    "UnityEngine_LayerMask": "UnityEngine.LayerMask",
+}
+
 CSHARP_PRIMITIVES = {
     "void": "void",
     "bool": "bool",
@@ -575,6 +609,23 @@ class Mapper:
             return element
         return f"{element}*"
 
+    def runtime_type_name(self, text: str) -> str | None:
+        """il2cpp type name used by GetMethodExact for overload matching."""
+        text = re.sub(r"\[[^\]]*\]", "", text.strip()).strip()
+        if text.endswith("[]"):
+            inner = self.runtime_type_name(text[:-2])
+            return f"{inner}[]" if inner else None
+        if text in RUNTIME_NAMES:
+            return RUNTIME_NAMES[text]
+        if "<" in text or text.startswith("(") or text.endswith("*"):
+            return None
+        flat = text.replace(".", "_")
+        if flat in self.dumps:
+            return self.dumps[flat].full_name
+        if flat in UNITY_FULL_NAMES:
+            return UNITY_FULL_NAMES[flat]
+        return None
+
     def csharp_type(self, text: str, lifetime: str = "pointer") -> str | None:
         text = re.sub(r"\[[^\]]*\]", "", text.strip()).strip()
         if not text:
@@ -880,7 +931,7 @@ def render_methods(
     if not dumped.methods and not dumped.properties:
         return []
 
-    entries: list[tuple[str, str, list[tuple[str, str]], bool, bool]] = []
+    entries: list[tuple[str, str, list[tuple[str, str]], bool, list[str]]] = []
     # (kind, name, params[(cpp_type, cpp_name)], is_static, ambiguous)
 
     # Ambiguous overloads (same name and arity) are skipped: resolving them by
@@ -889,10 +940,21 @@ def render_methods(
     for method in dumped.methods:
         arity[(method.name, len(method.params))] += 1
 
+    seen: set[tuple[str, tuple[str, ...]]] = set()
     for method in dumped.methods:
-        if arity[(method.name, len(method.params))] > 1:
-            stats["skip_ambiguous"] += 1
-            continue
+        ambiguous = arity[(method.name, len(method.params))] > 1
+        signature_types: list[str] = []
+        if ambiguous:
+            for kind, type_text in method.params:
+                runtime = mapper.runtime_type_name(type_text)
+                if runtime is None:
+                    signature_types = []
+                    break
+                signature_types.append(runtime + ("&" if kind in ("out", "ref") else ""))
+            if not signature_types:
+                stats["skip_ambiguous"] += 1
+                continue
+            stats["exact_overloads"] += 1
         if any(kind == "params" for kind, _ in method.params):
             stats["skip_params_array"] += 1
             continue
@@ -915,7 +977,12 @@ def render_methods(
         if returns is None:
             stats["skip_return_type"] += 1
             continue
-        entries.append((method.name, returns, params, method.is_static, False))
+        signature_key = (method.name, tuple(cpp for cpp, _arg in params))
+        if signature_key in seen:
+            stats["skip_duplicate_signature"] += 1
+            continue
+        seen.add(signature_key)
+        entries.append((method.name, returns, params, method.is_static, signature_types))
 
     for prop in dumped.properties:
         cpp = mapper.csharp_type(prop.type, lifetime="value")
@@ -923,9 +990,9 @@ def render_methods(
             stats["skip_property"] += 1
             continue
         if prop.has_get:
-            entries.append((f"get_{prop.name}", cpp, [], prop.is_static, False))
+            entries.append((f"get_{prop.name}", cpp, [], prop.is_static, []))
         if prop.has_set and cpp != "void":
-            entries.append((f"set_{prop.name}", "void", [(cpp, "value")], prop.is_static, False))
+            entries.append((f"set_{prop.name}", "void", [(cpp, "value")], prop.is_static, []))
 
     if not entries:
         return []
@@ -946,14 +1013,22 @@ def render_methods(
         lines.append(f'        return StaticClass().GetStaticField<{cpp}>("{field_name}");')
         lines.append("    }")
 
-    for name, returns, params, is_static, _ambiguous in entries:
+    for name, returns, params, is_static, exact_types in entries:
+        exact = bool(exact_types)
         static_prefix = "static " if is_static else ""
         signature = ", ".join(f"{cpp} {arg}" for cpp, arg in params)
         lines.append(f"    {static_prefix}{returns} {sanitize_ident(name)}({signature}) {{")
-        lines.append(
-            f'        static const il2cpp::Method method = '
-            f'StaticClass().GetMethod("{name}", {len(params)});'
-        )
+        if exact:
+            query = ", ".join(f'"{t}"' for t in exact_types)
+            lines.append(
+                f'        static const il2cpp::Method method = StaticClass().GetMethodExact('
+                f'"{name}", {{{query}}});'
+            )
+        else:
+            lines.append(
+                f'        static const il2cpp::Method method = '
+                f'StaticClass().GetMethod("{name}", {len(params)});'
+            )
         lines.append("        if (!method) {")
         if returns == "void":
             lines.append("            return;")

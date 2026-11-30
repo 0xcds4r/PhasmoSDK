@@ -6,8 +6,9 @@ game's managed classes, fields and methods from native code.
 Everything under `src/game/` is generated from the game's own metadata, so the
 whole managed class tree is available, not just a hand-picked subset:
 
-* **23,011 layout structs** with absolute field offsets
-* **4,882 method wrappers** and **241 property accessors** for game code
+* **22,902 layout structs** with absolute field offsets
+* **5,170 method/property wrappers** for game code (55 of them resolved by exact
+  parameter types where name+arity is ambiguous)
 * **86 enums** with their values
 
 ## Layout
