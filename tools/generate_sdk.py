@@ -88,6 +88,54 @@ RUNTIME_NAMES = {
     "object": "System.Object",
 }
 
+SIMPLE_FULL_NAMES = {
+    "Color": "UnityEngine.Color",
+    "Color32": "UnityEngine.Color32",
+    "Vector2": "UnityEngine.Vector2",
+    "Vector3": "UnityEngine.Vector3",
+    "Vector4": "UnityEngine.Vector4",
+    "Quaternion": "UnityEngine.Quaternion",
+    "Rect": "UnityEngine.Rect",
+    "Matrix4x4": "UnityEngine.Matrix4x4",
+    "Ray": "UnityEngine.Ray",
+    "RaycastHit": "UnityEngine.RaycastHit",
+    "Bounds": "UnityEngine.Bounds",
+    "Plane": "UnityEngine.Plane",
+    "LayerMask": "UnityEngine.LayerMask",
+    "Photon.Realtime.Player": "Photon.Realtime.Player",
+    "Object": "UnityEngine.Object",
+    "Component": "UnityEngine.Component",
+    "Behaviour": "UnityEngine.Behaviour",
+    "MonoBehaviour": "UnityEngine.MonoBehaviour",
+    "GameObject": "UnityEngine.GameObject",
+    "Transform": "UnityEngine.Transform",
+    "Camera": "UnityEngine.Camera",
+    "Time": "UnityEngine.Time",
+    "Material": "UnityEngine.Material",
+    "Shader": "UnityEngine.Shader",
+    "Texture": "UnityEngine.Texture",
+    "Texture2D": "UnityEngine.Texture2D",
+    "Sprite": "UnityEngine.Sprite",
+    "AudioClip": "UnityEngine.AudioClip",
+    "Renderer": "UnityEngine.Renderer",
+    "Collider": "UnityEngine.Collider",
+    "Rigidbody": "UnityEngine.Rigidbody",
+    "AudioSource": "UnityEngine.AudioSource",
+    "Animator": "UnityEngine.Animator",
+    "Text": "UnityEngine.UI.Text",
+    "Image": "UnityEngine.UI.Image",
+    "Button": "UnityEngine.UI.Button",
+    "TMP_Text": "TMPro.TMP_Text",
+    "TextMeshProUGUI": "TMPro.TextMeshProUGUI",
+    "TextMeshPro": "TMPro.TextMeshPro",
+    "PlayerInput": "UnityEngine.InputSystem.PlayerInput",
+    "RuntimePlatform": "UnityEngine.RuntimePlatform",
+    "SelectEnterEventArgs": "UnityEngine.XR.Interaction.Toolkit.SelectEnterEventArgs",
+    "SelectExitEventArgs": "UnityEngine.XR.Interaction.Toolkit.SelectExitEventArgs",
+    "IXRHoverInteractable": "UnityEngine.XR.Interaction.Toolkit.IXRHoverInteractable",
+    "IXRSelectInteractable": "UnityEngine.XR.Interaction.Toolkit.IXRSelectInteractable",
+}
+
 UNITY_FULL_NAMES = {
     "UnityEngine_Vector2": "UnityEngine.Vector2",
     "UnityEngine_Vector3": "UnityEngine.Vector3",
@@ -132,6 +180,12 @@ RENAME = {
     "UnityEngine_GameObject": "unity::GameObject",
     "UnityEngine_Transform": "unity::Transform",
     "UnityEngine_Camera": "unity::Camera",
+    "UnityEngine_Renderer": "unity::Renderer",
+    "UnityEngine_Collider": "unity::Collider",
+    "UnityEngine_Rigidbody": "unity::Rigidbody",
+    "UnityEngine_AudioBehaviour": "unity::AudioBehaviour",
+    "UnityEngine_AudioSource": "unity::AudioSource",
+    "UnityEngine_AI_NavMeshAgent": "unity::NavMeshAgent",
     "UnityEngine_Vector2": "unity::Vector2",
     "UnityEngine_Vector3": "unity::Vector3",
     "UnityEngine_Vector4": "unity::Vector4",
@@ -192,6 +246,25 @@ class LayoutClass:
 
 
 def load_layout() -> dict[str, LayoutClass]:
+    return _load_layout()
+
+
+def alias_generic_layouts(layout: dict[str, LayoutClass], dumps: dict[str, DumpType]) -> None:
+    """Maps generic SharpDump types onto their single IDA instantiation.
+
+    A generic class has no single runtime layout; IL2CPP materialises one per
+    closed instantiation. When exactly one instantiation exists in the database
+    (`Name_T_` / `Name_TKey__TValue_`), it is used as the layout.
+    """
+    for name in list(dumps.keys()):
+        if name in layout:
+            continue
+        candidates = [key for key in layout if key.startswith(name + "_T")]
+        if len(candidates) == 1:
+            layout[name] = layout[candidates[0]]
+
+
+def _load_layout() -> dict[str, LayoutClass]:
     with open(TYPES_JSON, "r", encoding="utf-8") as handle:
         types = json.load(handle)
 
@@ -317,7 +390,7 @@ def split_params(text: str) -> list[tuple[str, str]]:
         if not part:
             continue
         kind = "value"
-        for prefix in ("out ", "ref ", "in ", "params "):
+        for prefix in ("this ", "out ", "ref ", "in ", "params "):
             if part.startswith(prefix):
                 kind = prefix.strip()
                 part = part[len(prefix):].strip()
@@ -624,6 +697,8 @@ class Mapper:
             return self.dumps[flat].full_name
         if flat in UNITY_FULL_NAMES:
             return UNITY_FULL_NAMES[flat]
+        if text in SIMPLE_FULL_NAMES:
+            return SIMPLE_FULL_NAMES[text]
         return None
 
     def csharp_type(self, text: str, lifetime: str = "pointer") -> str | None:
@@ -671,7 +746,7 @@ def merge_sharpdump_offsets(layout: dict[str, LayoutClass], dumps: dict[str, Dum
     stats = Counter()
     for name, dumped in dumps.items():
         info = layout.get(name)
-        if info is None or not dumped.fields:
+        if info is None or not dumped.fields or "-generic" in dumped.kind:
             continue
         header = 0 if info.is_value_type else HEADER_SIZE
         by_name = {member[0]: member for member in info.members}
@@ -714,6 +789,26 @@ def clamp_external_bases(
         if first < 0:
             continue
         bounds[info.base] = min(bounds.get(info.base, first), first)
+    # Propagate the certification one level up the chain: a class whose start
+    # is proven also pins where its own direct base ends.
+    changed = True
+    while changed:
+        changed = False
+        for name, info in layout.items():
+            if name not in bounds or not info.members or not info.base:
+                continue
+            parent = layout.get(info.base)
+            if parent is None:
+                continue
+            first = min(member[1] for member in info.members)
+            if first <= 0:
+                continue
+            current = bounds.get(info.base)
+            if current is None or first < current:
+                bounds[info.base] = first
+                parent.fields_size = first
+                changed = True
+
     for base_name, first in bounds.items():
         layout[base_name].fields_size = min(layout[base_name].fields_size, max(first, 0))
     # Every bounded base is truncated at the proven size, even when its size
@@ -1125,7 +1220,18 @@ def render_layout(
         # those with flattened explicit-layout unions, so its offsets are not
         # trustworthy there.
         dumped = dumps.get(name)
-        exact = dumped is not None and bool(dumped.fields)
+        is_generic = dumped is not None and "-generic" in dumped.kind
+        exact = dumped is not None and bool(dumped.fields) and not is_generic
+        limit = header + info.fields_size if name in clamped else None
+        if (
+            not exact
+            and limit is not None
+            and info.members
+            and header + max(off + size for _n, off, size, _t in info.members) <= limit
+        ):
+            # The database offsets fit inside the size SharpDump proved for this
+            # base, so they are usable as-is instead of drifting sequentially.
+            exact = True
 
         if not exact and not info.is_value_type:
             # Pin the alignment so sizeof matches the size recorded for
@@ -1137,7 +1243,6 @@ def render_layout(
         # A base whose size SharpDump contradicts is truncated at the proven
         # bound: the remaining members cannot be placed without corrupting
         # every derived class.
-        limit = header + info.fields_size if name in clamped else None
         ordered_members = (
             sorted(info.members, key=lambda m: m[1]) if exact else info.members
         )
@@ -1168,8 +1273,7 @@ def render_layout(
             cursor = absolute + size
             field_offsets.append((member_name, absolute))
 
-        dumped = dumps.get(name)
-        if dumped is not None and dumped.kind not in ("enum", "interface"):
+        if dumped is not None and dumped.kind in ("class", "struct"):
             lines.extend(render_methods(dumped, mapper, stats))
 
         body_size = align_up(cursor, info.alignment) or 1
@@ -1208,6 +1312,7 @@ def main() -> int:
     dumps, stats = parse_sharpdump()
     log(f"  {stats['types']} types, {stats['methods']} methods, {stats['properties']} properties")
 
+    alias_generic_layouts(layout, dumps)
     mapper = Mapper(layout, dumps)
     for name in mapper.value_types:
         info = layout.get(name)
@@ -1253,6 +1358,7 @@ def main() -> int:
 #include "il2cpp/Types.h"
 #include "unity/Camera.h"
 #include "unity/Component.h"
+#include "unity/Components.h"
 #include "unity/GameObject.h"
 #include "unity/Math.h"
 #include "unity/Object.h"

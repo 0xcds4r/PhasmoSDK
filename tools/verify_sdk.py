@@ -19,6 +19,7 @@ import generate_sdk as gen
 def main(argv: list[str]) -> int:
     layout = gen.load_layout()
     dumps, stats = gen.parse_sharpdump()
+    gen.alias_generic_layouts(layout, dumps)
     mapper = gen.Mapper(layout, dumps)
     for name in mapper.value_types:
         info = layout.get(name)
@@ -34,7 +35,9 @@ def main(argv: list[str]) -> int:
     missing_field: list[str] = []
 
     for name, dumped in dumps.items():
-        if not dumped.fields:
+        # Generic types have one layout per closed instantiation; their
+        # [FieldOffset] values are not comparable to a single aliased layout.
+        if not dumped.fields or "-generic" in dumped.kind:
             continue
         info = layout.get(name)
         if info is None:

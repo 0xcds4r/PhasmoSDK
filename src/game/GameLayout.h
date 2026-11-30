@@ -14,6 +14,7 @@
 #include "il2cpp/Types.h"
 #include "unity/Camera.h"
 #include "unity/Component.h"
+#include "unity/Components.h"
 #include "unity/GameObject.h"
 #include "unity/Math.h"
 #include "unity/Object.h"
@@ -9050,7 +9051,6 @@ struct UnityEngine_QualitySettings;
 struct UnityEngine_ImageEffectTransformsToLDR;
 struct UnityEngine_ImageEffectAllowedInSceneView;
 struct UnityEngine_ImageEffectOpaque;
-struct UnityEngine_Renderer;
 struct UnityEngine_TrailRenderer;
 struct UnityEngine_LineRenderer;
 struct UnityEngine_MaterialPropertyBlock;
@@ -16347,8 +16347,6 @@ struct UnityEngine_Physics_ContactEventDelegate;
 struct UnityEngine_Physics;
 struct UnityEngine_ModifiableContactPair;
 struct UnityEngine_PhysicMaterial;
-struct UnityEngine_Rigidbody;
-struct UnityEngine_Collider;
 struct UnityEngine_CharacterController;
 struct UnityEngine_MeshCollider;
 struct UnityEngine_CapsuleCollider;
@@ -17060,9 +17058,7 @@ struct UnityEngine_AudioSettings;
 struct UnityEngine_AudioClip_PCMReaderCallback;
 struct UnityEngine_AudioClip_PCMSetPositionCallback;
 struct UnityEngine_AudioClip;
-struct UnityEngine_AudioBehaviour;
 struct UnityEngine_AudioListener;
-struct UnityEngine_AudioSource;
 struct UnityEngine_AudioReverbZone;
 struct UnityEngine_Microphone;
 struct UnityEngine_Experimental_Audio_AudioSampleProvider_SampleFramesHandler;
@@ -17076,7 +17072,6 @@ struct UnityEngine_Audio_AudioPlayableOutput;
 struct _Module__69;
 struct UnityEngine_AI_NavMeshBuilder;
 struct UnityEngine_AI_ObstacleAvoidanceType;
-struct UnityEngine_AI_NavMeshAgent;
 struct UnityEngine_AI_NavMeshObstacleShape;
 struct UnityEngine_AI_NavMeshObstacle;
 struct UnityEngine_AI_NavMeshData;
@@ -21774,6 +21769,10 @@ struct System_Collections_Generic_KeyValuePair_int__string_;
 struct System_Collections_Generic_KeyValuePair_string__JsonData_;
 struct System_ValueTuple_string__string_;
 struct System_ValueTuple_RTHandle__int_;
+struct MonoBehaviourSingleton;
+struct PriorityQueue;
+struct SerializableDictionary;
+struct Singleton;
 
 struct InputActions_PlayerActions {
     ::pha::game::InputActions* m_Wrapper;  // 0x0
@@ -23628,7 +23627,7 @@ struct VLB_DynamicOcclusionRaycasting_HitResult {
     float distance;  // 0x18
     uint8_t _pad_0x1c[0x4];
     ::pha::game::UnityEngine_Collider2D* collider2D;  // 0x20
-    ::pha::game::UnityEngine_Collider* collider3D;  // 0x28
+    ::pha::unity::Collider* collider3D;  // 0x28
 };
 
 struct MeshCombineStudio_Int2 {
@@ -29175,7 +29174,7 @@ struct Micosmo_SensorToolkit_RayHit {
     float Distance;  // 0x1c
     float DistanceFraction;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::UnityEngine_Collider* Collider;  // 0x28
+    ::pha::unity::Collider* Collider;  // 0x28
     ::pha::game::UnityEngine_Collider2D* Collider2D;  // 0x30
 };
 
@@ -31679,7 +31678,7 @@ static_assert(offsetof(AzureOverridePropertiesManually, directionalLight) == 0x4
 static_assert(sizeof(AzureOverridePropertiesManually) == 0x48, "sizeof(AzureOverridePropertiesManually)");
 
 struct Wobble : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Renderer* rend;  // 0x20
+    ::pha::unity::Renderer* rend;  // 0x20
     float MaxWobble;  // 0x28
     float WobbleSpeed;  // 0x2c
     float Recovery;  // 0x30
@@ -32104,7 +32103,7 @@ static_assert(sizeof(ListMeshVertCount) == 0x28, "sizeof(ListMeshVertCount)");
 
 struct RaycastTest : ::pha::unity::MonoBehaviour {
     ::pha::game::UnityEngine_MeshRenderer* mr;  // 0x20
-    ::pha::game::UnityEngine_Collider* collider;  // 0x28
+    ::pha::unity::Collider* collider;  // 0x28
     ::pha::unity::LayerMask layerMask;  // 0x30
     bool createTriangle;  // 0x34
     uint8_t _pad_0x35[0x3];
@@ -32343,7 +32342,7 @@ struct alignas(8) WheelController__PushWheelChair_d__10 : ::pha::il2cpp::Il2CppO
 };
 
 struct WheelController : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Rigidbody* rigid;  // 0x20
+    ::pha::unity::Rigidbody* rigid;  // 0x20
     Il2CppArray<::pha::game::UnityEngine_WheelCollider*>* wheelColliders;  // 0x28
     Il2CppArray<::pha::unity::Transform*>* wheelTransforms;  // 0x30
     float acceleration;  // 0x38
@@ -32406,7 +32405,7 @@ static_assert(offsetof(WheelController, rotationCache) == 0x4c, "WheelController
 static_assert(sizeof(WheelController) == 0x60, "sizeof(WheelController)");
 
 struct WallDripper : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Renderer* rend;  // 0x20
+    ::pha::unity::Renderer* rend;  // 0x20
     float bloodDryAmount;  // 0x28
     float autoDrySpeed;  // 0x2c
     float dripSpeed;  // 0x30
@@ -32838,10 +32837,10 @@ struct alignas(8) Lightning__Storm_d__13 : ::pha::il2cpp::Il2CppObject {
 struct Lightning : ::pha::unity::MonoBehaviour {
     float offMin;  // 0x20
     float offMax;  // 0x24
-    ::pha::game::UnityEngine_AudioSource* ThunderAudioA;  // 0x28
-    ::pha::game::UnityEngine_AudioSource* ThunderAudioB;  // 0x30
-    ::pha::game::UnityEngine_AudioSource* ThunderAudioC;  // 0x38
-    ::pha::game::UnityEngine_AudioSource* ThunderAudioD;  // 0x40
+    ::pha::unity::AudioSource* ThunderAudioA;  // 0x28
+    ::pha::unity::AudioSource* ThunderAudioB;  // 0x30
+    ::pha::unity::AudioSource* ThunderAudioC;  // 0x38
+    ::pha::unity::AudioSource* ThunderAudioD;  // 0x40
     ::pha::unity::GameObject* LightningBolt;  // 0x48
     float onMin;  // 0x50
     float onMax;  // 0x54
@@ -32912,9 +32911,9 @@ struct alignas(8) ProtonPack__ProtonPackFire_d__10 : ::pha::il2cpp::Il2CppObject
 struct ProtonPack : ::pha::unity::MonoBehaviour {
     ::pha::unity::GameObject* ProtonMainFX;  // 0x20
     ::pha::unity::GameObject* ProtonExtraFX;  // 0x28
-    ::pha::game::UnityEngine_AudioSource* beamMainAudio;  // 0x30
-    ::pha::game::UnityEngine_AudioSource* beamStartAudio;  // 0x38
-    ::pha::game::UnityEngine_AudioSource* beamStopAudio;  // 0x40
+    ::pha::unity::AudioSource* beamMainAudio;  // 0x30
+    ::pha::unity::AudioSource* beamStartAudio;  // 0x38
+    ::pha::unity::AudioSource* beamStopAudio;  // 0x40
     ::pha::game::UnityEngine_ParticleSystem* lightningBoltParticles;  // 0x48
     ::pha::game::UnityEngine_ParticleSystem* protonBeamParticles;  // 0x50
     int32_t protonBeamFlag;  // 0x58
@@ -32974,7 +32973,7 @@ static_assert(sizeof(ProtonPack) == 0x60, "sizeof(ProtonPack)");
 struct ScrollUV_Clouds : ::pha::unity::MonoBehaviour {
     float horizontalScrollSpeed;  // 0x20
     float verticalScrollSpeed;  // 0x24
-    ::pha::game::UnityEngine_Renderer* _myRenderer;  // 0x28
+    ::pha::unity::Renderer* _myRenderer;  // 0x28
     bool scroll;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ScrollUV_Clouds");
@@ -33250,7 +33249,7 @@ struct Smear : ::pha::unity::MonoBehaviour {
     ::pha::game::System_Collections_Generic_Queue_Vector3_* m_recentPositions;  // 0x20
     int32_t FramesBufferSize;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::UnityEngine_Renderer* Renderer;  // 0x30
+    ::pha::unity::Renderer* Renderer;  // 0x30
     ::pha::game::UnityEngine_Material* m_instancedMaterial;  // 0x38
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Smear");
@@ -33438,13 +33437,23 @@ struct alignas(8) maskChannelModeParameter : ::pha::game::UnityEngine_Rendering_
 struct alignas(8) UnityEngine_ScriptableObject : ::pha::unity::Object {
 };
 
-struct alignas(8) UnityEngine_Rendering_VolumeComponent : ::pha::game::UnityEngine_ScriptableObject {
+struct UnityEngine_Rendering_VolumeComponent : ::pha::game::UnityEngine_ScriptableObject {
     bool active;  // 0x18
     uint8_t _pad_0x19[0x7];
     ::pha::game::System_String* _displayName_k__BackingField;  // 0x20
     ::pha::game::System_Collections_Generic_List_VolumeParameter_* parameterList;  // 0x28
     ::pha::game::System_Collections_ObjectModel_ReadOnlyCollection_VolumeParameter_* m_ParameterReadOnlyCollection;  // 0x30
 };
+
+static_assert(offsetof(UnityEngine_Rendering_VolumeComponent, active) == 0x18, "UnityEngine_Rendering_VolumeComponent.active");
+
+static_assert(offsetof(UnityEngine_Rendering_VolumeComponent, _displayName_k__BackingField) == 0x20, "UnityEngine_Rendering_VolumeComponent._displayName_k__BackingField");
+
+static_assert(offsetof(UnityEngine_Rendering_VolumeComponent, parameterList) == 0x28, "UnityEngine_Rendering_VolumeComponent.parameterList");
+
+static_assert(offsetof(UnityEngine_Rendering_VolumeComponent, m_ParameterReadOnlyCollection) == 0x30, "UnityEngine_Rendering_VolumeComponent.m_ParameterReadOnlyCollection");
+
+static_assert(sizeof(UnityEngine_Rendering_VolumeComponent) == 0x38, "sizeof(UnityEngine_Rendering_VolumeComponent)");
 
 struct AnalogTVNoise : ::pha::game::UnityEngine_Rendering_VolumeComponent {
     ::pha::game::UnityEngine_Rendering_BoolParameter* enable;  // 0x38
@@ -34683,7 +34692,7 @@ static_assert(offsetof(RNoise, unscaledTime) == 0xd0, "RNoise.unscaledTime");
 
 static_assert(sizeof(RNoise) == 0xd8, "sizeof(RNoise)");
 
-struct alignas(8) UnityEngine_Rendering_Universal_ScriptableRenderPass : ::pha::il2cpp::Il2CppObject {
+struct UnityEngine_Rendering_Universal_ScriptableRenderPass : ::pha::il2cpp::Il2CppObject {
     int32_t _renderPassEvent_k__BackingField;  // 0x10
     uint8_t _pad_0x14[0x4];
     Il2CppArray<::pha::game::UnityEngine_Rendering_RenderBufferStoreAction*>* m_ColorStoreActions;  // 0x18
@@ -34713,6 +34722,54 @@ struct alignas(8) UnityEngine_Rendering_Universal_ScriptableRenderPass : ::pha::
     int32_t m_ClearFlag;  // 0xcc
     ::pha::unity::Color m_ClearColor;  // 0xd0
 };
+
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRenderPass, _renderPassEvent_k__BackingField) == 0x10, "UnityEngine_Rendering_Universal_ScriptableRenderPass._renderPassEvent_k__BackingField");
+
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRenderPass, m_ColorStoreActions) == 0x18, "UnityEngine_Rendering_Universal_ScriptableRenderPass.m_ColorStoreActions");
+
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRenderPass, m_DepthStoreAction) == 0x20, "UnityEngine_Rendering_Universal_ScriptableRenderPass.m_DepthStoreAction");
+
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRenderPass, m_OverriddenColorStoreActions) == 0x28, "UnityEngine_Rendering_Universal_ScriptableRenderPass.m_OverriddenColorStoreActions");
+
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRenderPass, m_OverriddenDepthStoreAction) == 0x30, "UnityEngine_Rendering_Universal_ScriptableRenderPass.m_OverriddenDepthStoreAction");
+
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRenderPass, _profilingSampler_k__BackingField) == 0x38, "UnityEngine_Rendering_Universal_ScriptableRenderPass._profilingSampler_k__BackingField");
+
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRenderPass, _overrideCameraTarget_k__BackingField) == 0x40, "UnityEngine_Rendering_Universal_ScriptableRenderPass._overrideCameraTarget_k__BackingField");
+
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRenderPass, _isBlitRenderPass_k__BackingField) == 0x41, "UnityEngine_Rendering_Universal_ScriptableRenderPass._isBlitRenderPass_k__BackingField");
+
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRenderPass, _useNativeRenderPass_k__BackingField) == 0x42, "UnityEngine_Rendering_Universal_ScriptableRenderPass._useNativeRenderPass_k__BackingField");
+
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRenderPass, _renderPassQueueIndex_k__BackingField) == 0x44, "UnityEngine_Rendering_Universal_ScriptableRenderPass._renderPassQueueIndex_k__BackingField");
+
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRenderPass, m_ColorAttachmentIndices) == 0x48, "UnityEngine_Rendering_Universal_ScriptableRenderPass.m_ColorAttachmentIndices");
+
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRenderPass, m_InputAttachmentIndices) == 0x58, "UnityEngine_Rendering_Universal_ScriptableRenderPass.m_InputAttachmentIndices");
+
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRenderPass, _renderTargetFormat_k__BackingField) == 0x68, "UnityEngine_Rendering_Universal_ScriptableRenderPass._renderTargetFormat_k__BackingField");
+
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRenderPass, m_UsesRTHandles) == 0x70, "UnityEngine_Rendering_Universal_ScriptableRenderPass.m_UsesRTHandles");
+
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRenderPass, m_ColorAttachments) == 0x78, "UnityEngine_Rendering_Universal_ScriptableRenderPass.m_ColorAttachments");
+
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRenderPass, m_ColorAttachmentIds) == 0x80, "UnityEngine_Rendering_Universal_ScriptableRenderPass.m_ColorAttachmentIds");
+
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRenderPass, m_InputAttachments) == 0x88, "UnityEngine_Rendering_Universal_ScriptableRenderPass.m_InputAttachments");
+
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRenderPass, m_InputAttachmentIsTransient) == 0x90, "UnityEngine_Rendering_Universal_ScriptableRenderPass.m_InputAttachmentIsTransient");
+
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRenderPass, m_DepthAttachment) == 0x98, "UnityEngine_Rendering_Universal_ScriptableRenderPass.m_DepthAttachment");
+
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRenderPass, m_DepthAttachmentId) == 0xa0, "UnityEngine_Rendering_Universal_ScriptableRenderPass.m_DepthAttachmentId");
+
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRenderPass, m_Input) == 0xc8, "UnityEngine_Rendering_Universal_ScriptableRenderPass.m_Input");
+
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRenderPass, m_ClearFlag) == 0xcc, "UnityEngine_Rendering_Universal_ScriptableRenderPass.m_ClearFlag");
+
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRenderPass, m_ClearColor) == 0xd0, "UnityEngine_Rendering_Universal_ScriptableRenderPass.m_ClearColor");
+
+static_assert(sizeof(UnityEngine_Rendering_Universal_ScriptableRenderPass) == 0xe0, "sizeof(UnityEngine_Rendering_Universal_ScriptableRenderPass)");
 
 struct AnalogTVNoise_RLPRO_AnalogTVNoise_RLPROPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
     ::pha::game::AnalogTVNoise* retroEffect;  // 0xe0
@@ -34825,10 +34882,14 @@ static_assert(offsetof(AnalogTVNoise_RLPRO_AnalogTVNoise_RLPROPass, TimeX) == 0x
 
 static_assert(sizeof(AnalogTVNoise_RLPRO_AnalogTVNoise_RLPROPass) == 0x120, "sizeof(AnalogTVNoise_RLPRO_AnalogTVNoise_RLPROPass)");
 
-struct alignas(8) UnityEngine_Rendering_Universal_ScriptableRendererFeature : ::pha::game::UnityEngine_ScriptableObject {
+struct UnityEngine_Rendering_Universal_ScriptableRendererFeature : ::pha::game::UnityEngine_ScriptableObject {
     bool m_Active;  // 0x18
     uint8_t _tail_0x19[0x7];
 };
+
+static_assert(offsetof(UnityEngine_Rendering_Universal_ScriptableRendererFeature, m_Active) == 0x18, "UnityEngine_Rendering_Universal_ScriptableRendererFeature.m_Active");
+
+static_assert(sizeof(UnityEngine_Rendering_Universal_ScriptableRendererFeature) == 0x20, "sizeof(UnityEngine_Rendering_Universal_ScriptableRendererFeature)");
 
 struct AnalogTVNoise_RLPRO : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRendererFeature {
     ::pha::game::AnalogTVNoise_RLPRO_AnalogTVNoise_RLPROPass* RetroPass;  // 0x20
@@ -41103,7 +41164,7 @@ static_assert(sizeof(ObakePower) == 0x18, "sizeof(ObakePower)");
 struct PhantomPower : ::pha::il2cpp::Il2CppObject {
     ::pha::game::GhostInteraction* ghostInteraction;  // 0x10
     ::pha::game::GhostAI* ghostAI;  // 0x18
-    ::pha::game::UnityEngine_AI_NavMeshAgent* agent;  // 0x20
+    ::pha::unity::NavMeshAgent* agent;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PhantomPower");
         return klass;
@@ -41213,7 +41274,7 @@ static_assert(sizeof(PoltergeistPower) == 0x30, "sizeof(PoltergeistPower)");
 struct WraithPower : ::pha::il2cpp::Il2CppObject {
     ::pha::game::GhostInteraction* ghostInteraction;  // 0x10
     ::pha::game::GhostAI* ghostAI;  // 0x18
-    ::pha::game::UnityEngine_AI_NavMeshAgent* agent;  // 0x20
+    ::pha::unity::NavMeshAgent* agent;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("WraithPower");
         return klass;
@@ -41545,16 +41606,20 @@ struct alignas(8) GhostAI__TrapWish_d__77 : ::pha::il2cpp::Il2CppObject {
     uint8_t _tail_0x2d[0x3];
 };
 
-struct alignas(8) Photon_Pun_MonoBehaviourPun : ::pha::unity::MonoBehaviour {
+struct Photon_Pun_MonoBehaviourPun : ::pha::unity::MonoBehaviour {
     ::pha::game::Photon_Pun_PhotonView* pvCache;  // 0x20
 };
+
+static_assert(offsetof(Photon_Pun_MonoBehaviourPun, pvCache) == 0x20, "Photon_Pun_MonoBehaviourPun.pvCache");
+
+static_assert(sizeof(Photon_Pun_MonoBehaviourPun) == 0x28, "sizeof(Photon_Pun_MonoBehaviourPun)");
 
 struct GhostAI : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::StateMachine* stateMachine;  // 0x28
     int32_t currentState;  // 0x30
     uint8_t _pad_0x34[0x4];
     ::pha::game::GhostInfo* ghostInfo;  // 0x38
-    ::pha::game::UnityEngine_AI_NavMeshAgent* agent;  // 0x40
+    ::pha::unity::NavMeshAgent* agent;  // 0x40
     ::pha::game::GhostAudio* ghostAudio;  // 0x48
     ::pha::game::GhostInteraction* ghostInteraction;  // 0x50
     ::pha::game::GhostActivity* ghostActivity;  // 0x58
@@ -42051,7 +42116,7 @@ static_assert(sizeof(GhostAI) == 0x198, "sizeof(GhostAI)");
 
 struct GhostAudio : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::GhostAI* ghostAI;  // 0x28
-    ::pha::game::UnityEngine_AudioSource* musicBoxSource;  // 0x30
+    ::pha::unity::AudioSource* musicBoxSource;  // 0x30
     ::pha::game::Noise* sfxNoise;  // 0x38
     ::pha::game::Noise* loopNoise;  // 0x40
     Il2CppArray<::pha::game::UnityEngine_AudioClip*>* screamSoundClips;  // 0x48
@@ -42180,7 +42245,7 @@ static_assert(offsetof(GhostCustomization, hatObject) == 0x20, "GhostCustomizati
 static_assert(sizeof(GhostCustomization) == 0x28, "sizeof(GhostCustomization)");
 
 struct GhostEventPlayer : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    ::pha::game::UnityEngine_AI_NavMeshAgent* agent;  // 0x28
+    ::pha::unity::NavMeshAgent* agent;  // 0x28
     ::pha::game::Noise* noise;  // 0x30
     ::pha::game::UnityEngine_ParticleSystem* particles;  // 0x38
     static il2cpp::Class StaticClass() {
@@ -42523,8 +42588,8 @@ struct alignas(8) GhostModel___c__DisplayClass21_0 : ::pha::il2cpp::Il2CppObject
 
 struct GhostModel : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::GhostAI* ghostAI;  // 0x28
-    Il2CppArray<::pha::game::UnityEngine_Renderer*>* myRends;  // 0x30
-    Il2CppArray<::pha::game::UnityEngine_Renderer*>* emissionRends;  // 0x38
+    Il2CppArray<::pha::unity::Renderer*>* myRends;  // 0x30
+    Il2CppArray<::pha::unity::Renderer*>* emissionRends;  // 0x38
     ::pha::game::System_Collections_Generic_List_Material_* originalMaterials;  // 0x40
     ::pha::game::UnityEngine_Animator* anim;  // 0x48
     ::pha::game::UnityEngine_AudioClip* hummingSound;  // 0x50
@@ -42639,7 +42704,7 @@ static_assert(sizeof(GhostModel) == 0x98, "sizeof(GhostModel)");
 struct SanityDrainer : ::pha::unity::MonoBehaviour {
     ::pha::game::GhostAI* ghostAI;  // 0x20
     ::pha::game::Micosmo_SensorToolkit_LOSSensor* sensor;  // 0x28
-    ::pha::game::UnityEngine_AudioSource* source;  // 0x30
+    ::pha::unity::AudioSource* source;  // 0x30
     ::pha::game::DG_Tweening_Sequence* fadeSequence;  // 0x38
     ::pha::unity::GameObject* detectedObject;  // 0x40
     static il2cpp::Class StaticClass() {
@@ -42697,7 +42762,7 @@ static_assert(sizeof(SanityDrainer) == 0x48, "sizeof(SanityDrainer)");
 
 struct AppearState : ::pha::il2cpp::Il2CppObject {
     ::pha::game::GhostAI* ghostAI;  // 0x10
-    ::pha::game::UnityEngine_AI_NavMeshAgent* agent;  // 0x18
+    ::pha::unity::NavMeshAgent* agent;  // 0x18
     ::pha::game::LightSwitch* mainLight;  // 0x20
     ::pha::game::Player* targetPlayer;  // 0x28
     float appearTimer;  // 0x30
@@ -42897,7 +42962,7 @@ static_assert(sizeof(DoorState) == 0x20, "sizeof(DoorState)");
 
 struct DOTSState : ::pha::il2cpp::Il2CppObject {
     ::pha::game::GhostAI* ghostAI;  // 0x10
-    ::pha::game::UnityEngine_AI_NavMeshAgent* agent;  // 0x18
+    ::pha::unity::NavMeshAgent* agent;  // 0x18
     float stuckTimer;  // 0x20
     int32_t distance;  // 0x24
     bool positionSet;  // 0x28
@@ -43237,7 +43302,7 @@ static_assert(sizeof(GhostEvent_4) == 0x40, "sizeof(GhostEvent_4)");
 
 struct FavouriteRoomState : ::pha::il2cpp::Il2CppObject {
     ::pha::game::GhostAI* ghostAI;  // 0x10
-    ::pha::game::UnityEngine_AI_NavMeshAgent* agent;  // 0x18
+    ::pha::unity::NavMeshAgent* agent;  // 0x18
     float stuckTimer;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("FavouriteRoomState");
@@ -43323,7 +43388,7 @@ struct alignas(8) HuntingState___c : ::pha::il2cpp::Il2CppObject {
 
 struct HuntingState : ::pha::il2cpp::Il2CppObject {
     ::pha::game::GhostAI* ghostAI;  // 0x10
-    ::pha::game::UnityEngine_AI_NavMeshAgent* agent;  // 0x18
+    ::pha::unity::NavMeshAgent* agent;  // 0x18
     ::pha::game::Photon_Pun_PhotonView* view;  // 0x20
     float huntDurationTimer;  // 0x28
     uint8_t _pad_0x2c[0x4];
@@ -44161,7 +44226,7 @@ static_assert(sizeof(ThrowingState) == 0x30, "sizeof(ThrowingState)");
 
 struct WanderState : ::pha::il2cpp::Il2CppObject {
     ::pha::game::GhostAI* ghostAI;  // 0x10
-    ::pha::game::UnityEngine_AI_NavMeshAgent* agent;  // 0x18
+    ::pha::unity::NavMeshAgent* agent;  // 0x18
     float stuckTimer;  // 0x20
     int32_t distance;  // 0x24
     bool positionSet;  // 0x28
@@ -44305,7 +44370,7 @@ static_assert(offsetof(StateMachine, currentState) == 0x10, "StateMachine.curren
 static_assert(sizeof(StateMachine) == 0x18, "sizeof(StateMachine)");
 
 struct AudioBox : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_AudioSource* source;  // 0x20
+    ::pha::unity::AudioSource* source;  // 0x20
     Il2CppArray<::pha::game::UnityEngine_AudioClip*>* clips;  // 0x28
     ::pha::game::UnityEngine_BoxCollider* col;  // 0x30
     float timer;  // 0x38
@@ -44429,7 +44494,7 @@ struct alignas(8) MenuAudio__Start_d__9 : ::pha::il2cpp::Il2CppObject {
 };
 
 struct MenuAudio : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_AudioSource* source;  // 0x20
+    ::pha::unity::AudioSource* source;  // 0x20
     ::pha::game::UnityEngine_AudioClip* firstSessionClip;  // 0x28
     Il2CppArray<::pha::game::UnityEngine_AudioClip*>* welcomeBackClips;  // 0x30
     Il2CppArray<::pha::game::UnityEngine_AudioClip*>* lobbyNoPlayersClips;  // 0x38
@@ -44596,7 +44661,7 @@ static_assert(offsetof(MicrophoneHandler, currentDeviceName) == 0x38, "Microphon
 static_assert(sizeof(MicrophoneHandler) == 0x40, "sizeof(MicrophoneHandler)");
 
 struct RandomAudioClip : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_AudioSource* audioSource;  // 0x20
+    ::pha::unity::AudioSource* audioSource;  // 0x20
     ::pha::game::Noise* noise;  // 0x28
     Il2CppArray<::pha::game::UnityEngine_AudioClip*>* soundClips;  // 0x30
     bool playRandomOnEnable;  // 0x38
@@ -44642,7 +44707,7 @@ static_assert(offsetof(RandomAudioClip, currentClipIndex) == 0x3c, "RandomAudioC
 static_assert(sizeof(RandomAudioClip) == 0x40, "sizeof(RandomAudioClip)");
 
 struct RandomSoundStart : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_AudioSource* MyAudioSource;  // 0x20
+    ::pha::unity::AudioSource* MyAudioSource;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("RandomSoundStart");
         return klass;
@@ -45150,7 +45215,7 @@ struct AdaptiveClipVolume : ::pha::unity::MonoBehaviour {
     float maxAffectedAngle;  // 0x38
     uint8_t _pad_0x3c[0x4];
     ::pha::game::UnityEngine_AnimationCurve* directionalityFalloff;  // 0x40
-    ::pha::game::UnityEngine_Collider* _collider;  // 0x48
+    ::pha::unity::Collider* _collider;  // 0x48
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("AdaptiveClipVolume");
         return klass;
@@ -45537,7 +45602,7 @@ static_assert(offsetof(Authenticate, notifications) == 0x30, "Authenticate.notif
 static_assert(sizeof(Authenticate) == 0x38, "sizeof(Authenticate)");
 
 struct CCTVController : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    ::pha::game::UnityEngine_Renderer* screen;  // 0x28
+    ::pha::unity::Renderer* screen;  // 0x28
     ::pha::game::System_Collections_Generic_List_CCTV_* cctvCameras;  // 0x30
     int32_t index;  // 0x38
     uint8_t _pad_0x3c[0x4];
@@ -46279,7 +46344,7 @@ static_assert(offsetof(CursedItemsController, usedCursedItems) == 0x90, "CursedI
 
 static_assert(sizeof(CursedItemsController) == 0x98, "sizeof(CursedItemsController)");
 
-struct alignas(8) Recognissimo_SpeechProcessorDependency : ::pha::unity::MonoBehaviour {
+struct Recognissimo_SpeechProcessorDependency : ::pha::unity::MonoBehaviour {
     ::pha::game::System_Collections_Generic_Dictionary_int__Action_* _actions;  // 0x20
     ::pha::game::System_Collections_Generic_Dictionary_int__Func_IEnumerator__* _coroutines;  // 0x28
     ::pha::game::System_Collections_Generic_List_SpeechProcessorDependency_TaskData_* _tasks;  // 0x30
@@ -46289,13 +46354,37 @@ struct alignas(8) Recognissimo_SpeechProcessorDependency : ::pha::unity::MonoBeh
     int32_t _taskRegistrationIndex;  // 0x4c
 };
 
-struct alignas(8) Recognissimo_SpeechSource : ::pha::game::Recognissimo_SpeechProcessorDependency {
+static_assert(offsetof(Recognissimo_SpeechProcessorDependency, _actions) == 0x20, "Recognissimo_SpeechProcessorDependency._actions");
+
+static_assert(offsetof(Recognissimo_SpeechProcessorDependency, _coroutines) == 0x28, "Recognissimo_SpeechProcessorDependency._coroutines");
+
+static_assert(offsetof(Recognissimo_SpeechProcessorDependency, _tasks) == 0x30, "Recognissimo_SpeechProcessorDependency._tasks");
+
+static_assert(offsetof(Recognissimo_SpeechProcessorDependency, _initializationState) == 0x38, "Recognissimo_SpeechProcessorDependency._initializationState");
+
+static_assert(offsetof(Recognissimo_SpeechProcessorDependency, _isFirstRun) == 0x48, "Recognissimo_SpeechProcessorDependency._isFirstRun");
+
+static_assert(offsetof(Recognissimo_SpeechProcessorDependency, _taskRegistrationIndex) == 0x4c, "Recognissimo_SpeechProcessorDependency._taskRegistrationIndex");
+
+static_assert(sizeof(Recognissimo_SpeechProcessorDependency) == 0x50, "sizeof(Recognissimo_SpeechProcessorDependency)");
+
+struct Recognissimo_SpeechSource : ::pha::game::Recognissimo_SpeechProcessorDependency {
     int32_t _SampleRate_k__BackingField;  // 0x50
     uint8_t _pad_0x54[0x4];
     ::pha::game::System_EventHandler_SamplesReadyEventArgs_* SamplesReady;  // 0x58
     ::pha::game::System_EventHandler* Dried;  // 0x60
     ::pha::game::System_EventHandler_RuntimeFailureEventArgs_* RuntimeFailure;  // 0x68
 };
+
+static_assert(offsetof(Recognissimo_SpeechSource, _SampleRate_k__BackingField) == 0x50, "Recognissimo_SpeechSource._SampleRate_k__BackingField");
+
+static_assert(offsetof(Recognissimo_SpeechSource, SamplesReady) == 0x58, "Recognissimo_SpeechSource.SamplesReady");
+
+static_assert(offsetof(Recognissimo_SpeechSource, Dried) == 0x60, "Recognissimo_SpeechSource.Dried");
+
+static_assert(offsetof(Recognissimo_SpeechSource, RuntimeFailure) == 0x68, "Recognissimo_SpeechSource.RuntimeFailure");
+
+static_assert(sizeof(Recognissimo_SpeechSource) == 0x70, "sizeof(Recognissimo_SpeechSource)");
 
 struct CustomSpeechSource : ::pha::game::Recognissimo_SpeechSource {
     bool _isProducing;  // 0x70
@@ -46363,7 +46452,7 @@ struct DeadZoneController : ::pha::unity::MonoBehaviour {
     ::pha::unity::Vector3 oldPlayerPos;  // 0x38
     uint8_t _pad_0x44[0x4];
     ::pha::game::LightSource* deadZoneLightObj;  // 0x48
-    ::pha::game::UnityEngine_AudioSource* deadZoneLightSmashAudio;  // 0x50
+    ::pha::unity::AudioSource* deadZoneLightSmashAudio;  // 0x50
     ::pha::game::GameController* gameController;  // 0x58
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("DeadZoneController");
@@ -47233,7 +47322,7 @@ struct JournalController : ::pha::unity::MonoBehaviour {
     ::pha::game::GameGraphicsManager* graphicManager;  // 0x58
     ::pha::game::Journal_PhotoPage* photoPage;  // 0x60
     ::pha::game::UnityEngine_Canvas* canvas;  // 0x68
-    ::pha::game::UnityEngine_AudioSource* openSource;  // 0x70
+    ::pha::unity::AudioSource* openSource;  // 0x70
     ::pha::game::UnityEngine_AudioClip* openClip;  // 0x78
     ::pha::game::UnityEngine_AudioClip* closeClip;  // 0x80
     ::pha::game::UnityEngine_AudioClip* pauseFlip;  // 0x88
@@ -47372,6 +47461,13 @@ struct JournalController : ::pha::unity::MonoBehaviour {
     }
     void GoToPage(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethodExact("GoToPage", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GoToPage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GoToPage", {"UnityEngine.GameObject"});
         if (!method) {
             return;
         }
@@ -50494,21 +50590,21 @@ struct alignas(8) SaveFileTypeExtensions : ::pha::il2cpp::Il2CppObject {
     static Il2CppObject* GetStatic_m_filenames() {
         return StaticClass().GetStaticField<Il2CppObject*>("m_filenames");
     }
-    static void RequestLoad(Il2CppObject* a0, ::pha::game::SaveFile a1, Il2CppObject* a2, Il2CppObject* a3) {
+    static void RequestLoad(::pha::game::ISaveFileProvider* a0, ::pha::game::SaveFile a1, Il2CppObject* a2, Il2CppObject* a3) {
         static const il2cpp::Method method = StaticClass().GetMethod("RequestLoad", 4);
         if (!method) {
             return;
         }
         method.InvokeStatic<void>(a0, a1, a2, a3);
     }
-    static void RequestSave(Il2CppObject* a0, uint8_t a1, ::pha::game::SaveFile a2, Il2CppObject* a3, Il2CppObject* a4) {
+    static void RequestSave(::pha::game::ISaveFileProvider* a0, uint8_t a1, ::pha::game::SaveFile a2, Il2CppObject* a3, Il2CppObject* a4) {
         static const il2cpp::Method method = StaticClass().GetMethod("RequestSave", 5);
         if (!method) {
             return;
         }
         method.InvokeStatic<void>(a0, a1, a2, a3, a4);
     }
-    static Il2CppString* ToFilename(Il2CppObject* a0) {
+    static Il2CppString* ToFilename(::pha::game::SaveFile a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ToFilename", 1);
         if (!method) {
             return {};
@@ -50840,7 +50936,7 @@ struct SetupPhaseController : ::pha::game::Photon_Pun_MonoBehaviourPun {
     bool isSetupPhase;  // 0x28
     uint8_t _pad_0x29[0x7];
     ::pha::game::TMPro_TMP_Text* clockText;  // 0x30
-    ::pha::game::UnityEngine_AudioSource* clockAudio;  // 0x38
+    ::pha::unity::AudioSource* clockAudio;  // 0x38
     float setupPhaseTimer;  // 0x40
     bool mainDoorHasUnlocked;  // 0x44
     bool allPlayersAreLoadedIn;  // 0x45
@@ -50979,7 +51075,7 @@ struct alignas(8) SoundController__RestoreVolume_d__16 : ::pha::il2cpp::Il2CppOb
 
 struct SoundController : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::System_Collections_Generic_List_AudioGroupOverride_* audioGroupOverrides;  // 0x28
-    ::pha::game::UnityEngine_AudioSource* doorAudioSource;  // 0x30
+    ::pha::unity::AudioSource* doorAudioSource;  // 0x30
     ::pha::game::UnityEngine_Audio_AudioMixerGroup* exteriorGroup;  // 0x38
     ::pha::game::UnityEngine_Audio_AudioMixerGroup* TruckGroup;  // 0x40
     ::pha::game::UnityEngine_Audio_AudioMixerGroup* radioGroup;  // 0x48
@@ -51352,7 +51448,7 @@ struct TrainingController : ::pha::unity::MonoBehaviour {
     bool malfunctionEquipment;  // 0x40
     bool canAnswerSpiritBox;  // 0x41
     uint8_t _pad_0x42[0x6];
-    ::pha::game::UnityEngine_AudioSource* audioSource;  // 0x48
+    ::pha::unity::AudioSource* audioSource;  // 0x48
     ::pha::game::UnityEngine_AudioClip* introClip;  // 0x50
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TrainingController");
@@ -51407,8 +51503,8 @@ struct EnvironmentEffects : ::pha::game::Photon_Pun_MonoBehaviourPun {
     bool requiresPower;  // 0x2c
     uint8_t _pad_0x2d[0x3];
     ::pha::game::UnityEngine_Animator* anim;  // 0x30
-    ::pha::game::UnityEngine_AudioSource* toggleSource;  // 0x38
-    ::pha::game::UnityEngine_AudioSource* loopSource;  // 0x40
+    ::pha::unity::AudioSource* toggleSource;  // 0x38
+    ::pha::unity::AudioSource* loopSource;  // 0x40
     Il2CppArray<::pha::game::UnityEngine_AudioClip*>* onSounds;  // 0x48
     Il2CppArray<::pha::game::UnityEngine_AudioClip*>* offSounds;  // 0x50
     ::pha::game::UnityEngine_ParticleSystem* particles;  // 0x58
@@ -51569,7 +51665,7 @@ struct RandomWeather : ::pha::unity::MonoBehaviour {
     Il2CppArray<::pha::game::UnityEngine_VFX_VisualEffect*>* weatherParticles;  // 0x48
     ::pha::game::UnityEngine_Rendering_VolumeProfile* cameraNightVisionPostProcess;  // 0x50
     ::pha::game::UnityEngine_Rendering_Volume* transitionPP;  // 0x58
-    ::pha::game::UnityEngine_AudioSource* transitionAudio;  // 0x60
+    ::pha::unity::AudioSource* transitionAudio;  // 0x60
     ::pha::game::UnityEngine_Light* directionalLight;  // 0x68
     Il2CppArray<::pha::game::WeatherProfile*>* allWeatherProfiles;  // 0x70
     ::pha::game::WeatherProfile* deadWeatherProfile;  // 0x78
@@ -51744,7 +51840,7 @@ struct WeatherObject : ::pha::unity::MonoBehaviour {
     Il2CppArray<::pha::game::LevelValues_WeatherProfiles*>* OnForWeathers;  // 0x20
     ::pha::game::UnityEngine_Events_UnityEvent* OnOnActiveWeather;  // 0x28
     ::pha::game::UnityEngine_Events_UnityEvent* OffOnActiveWeather;  // 0x30
-    Il2CppArray<::pha::game::UnityEngine_AudioSource*>* _audioSources;  // 0x38
+    Il2CppArray<::pha::unity::AudioSource*>* _audioSources;  // 0x38
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("WeatherObject");
         return klass;
@@ -51840,7 +51936,7 @@ struct alignas(8) DNAEvidence__PhysicsDelayNetworked_d__10 : ::pha::il2cpp::Il2C
 struct DNAEvidence : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x28
     ::pha::unity::Transform* losTarget;  // 0x30
-    ::pha::game::UnityEngine_Rigidbody* rigid;  // 0x38
+    ::pha::unity::Rigidbody* rigid;  // 0x38
     ::pha::game::UnityEngine_MeshFilter* meshFilter;  // 0x40
     ::pha::game::UnityEngine_MeshCollider* meshCollider;  // 0x48
     ::pha::game::LevelRoom* levelRoom;  // 0x50
@@ -52037,7 +52133,7 @@ static_assert(sizeof(Fingerprint) == 0x60, "sizeof(Fingerprint)");
 
 struct Footstep : ::pha::unity::MonoBehaviour {
     Il2CppArray<::pha::game::UnityEngine_Texture*>* leftTextures;  // 0x20
-    ::pha::game::UnityEngine_Renderer* rend;  // 0x28
+    ::pha::unity::Renderer* rend;  // 0x28
     ::pha::game::Noise* noise;  // 0x30
     ::pha::game::Evidence* evidence;  // 0x38
     ::pha::game::GhostAI* currentGhost;  // 0x40
@@ -52192,7 +52288,7 @@ static_assert(offsetof(Footstep, disableTimer) == 0x100, "Footstep.disableTimer"
 static_assert(sizeof(Footstep) == 0x108, "sizeof(Footstep)");
 
 struct Noise : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_AudioSource* source;  // 0x20
+    ::pha::unity::AudioSource* source;  // 0x20
     bool changeMixerOnPlay;  // 0x28
     bool parabolicOnly;  // 0x29
     uint8_t _pad_0x2a[0x2];
@@ -52915,7 +53011,7 @@ static_assert(sizeof(FaceCamera) == 0x28, "sizeof(FaceCamera)");
 struct alignas(8) UnityEngine_EventSystems_UIBehaviour : ::pha::unity::MonoBehaviour {
 };
 
-struct alignas(8) UnityEngine_EventSystems_BaseInputModule : ::pha::game::UnityEngine_EventSystems_UIBehaviour {
+struct UnityEngine_EventSystems_BaseInputModule : ::pha::game::UnityEngine_EventSystems_UIBehaviour {
     ::pha::game::System_Collections_Generic_List_RaycastResult_* m_RaycastResultCache;  // 0x20
     bool m_SendPointerHoverToParent;  // 0x28
     uint8_t _pad_0x29[0x7];
@@ -52926,12 +53022,34 @@ struct alignas(8) UnityEngine_EventSystems_BaseInputModule : ::pha::game::UnityE
     ::pha::game::UnityEngine_EventSystems_BaseInput* m_DefaultInput;  // 0x50
 };
 
-struct alignas(8) UnityEngine_EventSystems_PointerInputModule : ::pha::game::UnityEngine_EventSystems_BaseInputModule {
+static_assert(offsetof(UnityEngine_EventSystems_BaseInputModule, m_RaycastResultCache) == 0x20, "UnityEngine_EventSystems_BaseInputModule.m_RaycastResultCache");
+
+static_assert(offsetof(UnityEngine_EventSystems_BaseInputModule, m_SendPointerHoverToParent) == 0x28, "UnityEngine_EventSystems_BaseInputModule.m_SendPointerHoverToParent");
+
+static_assert(offsetof(UnityEngine_EventSystems_BaseInputModule, m_AxisEventData) == 0x30, "UnityEngine_EventSystems_BaseInputModule.m_AxisEventData");
+
+static_assert(offsetof(UnityEngine_EventSystems_BaseInputModule, m_EventSystem) == 0x38, "UnityEngine_EventSystems_BaseInputModule.m_EventSystem");
+
+static_assert(offsetof(UnityEngine_EventSystems_BaseInputModule, m_BaseEventData) == 0x40, "UnityEngine_EventSystems_BaseInputModule.m_BaseEventData");
+
+static_assert(offsetof(UnityEngine_EventSystems_BaseInputModule, m_InputOverride) == 0x48, "UnityEngine_EventSystems_BaseInputModule.m_InputOverride");
+
+static_assert(offsetof(UnityEngine_EventSystems_BaseInputModule, m_DefaultInput) == 0x50, "UnityEngine_EventSystems_BaseInputModule.m_DefaultInput");
+
+static_assert(sizeof(UnityEngine_EventSystems_BaseInputModule) == 0x58, "sizeof(UnityEngine_EventSystems_BaseInputModule)");
+
+struct UnityEngine_EventSystems_PointerInputModule : ::pha::game::UnityEngine_EventSystems_BaseInputModule {
     ::pha::game::System_Collections_Generic_Dictionary_int__PointerEventData_* m_PointerData;  // 0x58
     ::pha::game::UnityEngine_EventSystems_PointerInputModule_MouseState* m_MouseState;  // 0x60
 };
 
-struct alignas(8) UnityEngine_EventSystems_StandaloneInputModule : ::pha::game::UnityEngine_EventSystems_PointerInputModule {
+static_assert(offsetof(UnityEngine_EventSystems_PointerInputModule, m_PointerData) == 0x58, "UnityEngine_EventSystems_PointerInputModule.m_PointerData");
+
+static_assert(offsetof(UnityEngine_EventSystems_PointerInputModule, m_MouseState) == 0x60, "UnityEngine_EventSystems_PointerInputModule.m_MouseState");
+
+static_assert(sizeof(UnityEngine_EventSystems_PointerInputModule) == 0x68, "sizeof(UnityEngine_EventSystems_PointerInputModule)");
+
+struct UnityEngine_EventSystems_StandaloneInputModule : ::pha::game::UnityEngine_EventSystems_PointerInputModule {
     float m_PrevActionTime;  // 0x68
     ::pha::unity::Vector2 m_LastMoveVector;  // 0x6c
     int32_t m_ConsecutiveMoveCount;  // 0x74
@@ -52948,6 +53066,36 @@ struct alignas(8) UnityEngine_EventSystems_StandaloneInputModule : ::pha::game::
     bool m_ForceModuleActive;  // 0xc0
     uint8_t _tail_0xc1[0x7];
 };
+
+static_assert(offsetof(UnityEngine_EventSystems_StandaloneInputModule, m_PrevActionTime) == 0x68, "UnityEngine_EventSystems_StandaloneInputModule.m_PrevActionTime");
+
+static_assert(offsetof(UnityEngine_EventSystems_StandaloneInputModule, m_LastMoveVector) == 0x6c, "UnityEngine_EventSystems_StandaloneInputModule.m_LastMoveVector");
+
+static_assert(offsetof(UnityEngine_EventSystems_StandaloneInputModule, m_ConsecutiveMoveCount) == 0x74, "UnityEngine_EventSystems_StandaloneInputModule.m_ConsecutiveMoveCount");
+
+static_assert(offsetof(UnityEngine_EventSystems_StandaloneInputModule, m_LastMousePosition) == 0x78, "UnityEngine_EventSystems_StandaloneInputModule.m_LastMousePosition");
+
+static_assert(offsetof(UnityEngine_EventSystems_StandaloneInputModule, m_MousePosition) == 0x80, "UnityEngine_EventSystems_StandaloneInputModule.m_MousePosition");
+
+static_assert(offsetof(UnityEngine_EventSystems_StandaloneInputModule, m_CurrentFocusedGameObject) == 0x88, "UnityEngine_EventSystems_StandaloneInputModule.m_CurrentFocusedGameObject");
+
+static_assert(offsetof(UnityEngine_EventSystems_StandaloneInputModule, m_InputPointerEvent) == 0x90, "UnityEngine_EventSystems_StandaloneInputModule.m_InputPointerEvent");
+
+static_assert(offsetof(UnityEngine_EventSystems_StandaloneInputModule, m_HorizontalAxis) == 0x98, "UnityEngine_EventSystems_StandaloneInputModule.m_HorizontalAxis");
+
+static_assert(offsetof(UnityEngine_EventSystems_StandaloneInputModule, m_VerticalAxis) == 0xa0, "UnityEngine_EventSystems_StandaloneInputModule.m_VerticalAxis");
+
+static_assert(offsetof(UnityEngine_EventSystems_StandaloneInputModule, m_SubmitButton) == 0xa8, "UnityEngine_EventSystems_StandaloneInputModule.m_SubmitButton");
+
+static_assert(offsetof(UnityEngine_EventSystems_StandaloneInputModule, m_CancelButton) == 0xb0, "UnityEngine_EventSystems_StandaloneInputModule.m_CancelButton");
+
+static_assert(offsetof(UnityEngine_EventSystems_StandaloneInputModule, m_InputActionsPerSecond) == 0xb8, "UnityEngine_EventSystems_StandaloneInputModule.m_InputActionsPerSecond");
+
+static_assert(offsetof(UnityEngine_EventSystems_StandaloneInputModule, m_RepeatDelay) == 0xbc, "UnityEngine_EventSystems_StandaloneInputModule.m_RepeatDelay");
+
+static_assert(offsetof(UnityEngine_EventSystems_StandaloneInputModule, m_ForceModuleActive) == 0xc0, "UnityEngine_EventSystems_StandaloneInputModule.m_ForceModuleActive");
+
+static_assert(sizeof(UnityEngine_EventSystems_StandaloneInputModule) == 0xc8, "sizeof(UnityEngine_EventSystems_StandaloneInputModule)");
 
 struct alignas(8) FirstPersonInputModule : ::pha::game::UnityEngine_EventSystems_StandaloneInputModule {
     static il2cpp::Class StaticClass() {
@@ -53093,9 +53241,9 @@ static_assert(offsetof(GiveChallengeOnEnable, challengeType) == 0x20, "GiveChall
 static_assert(sizeof(GiveChallengeOnEnable) == 0x28, "sizeof(GiveChallengeOnEnable)");
 
 struct KinematicToPhysics : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Rigidbody* _body;  // 0x20
+    ::pha::unity::Rigidbody* _body;  // 0x20
     ::pha::game::UnityEngine_FixedJoint* _joint;  // 0x28
-    ::pha::game::UnityEngine_Rigidbody* _parentBody;  // 0x30
+    ::pha::unity::Rigidbody* _parentBody;  // 0x30
     bool _wasFullPhysics;  // 0x38
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("KinematicToPhysics");
@@ -53758,7 +53906,7 @@ struct alignas(8) SetSoundMixerOutput__SetSoundMixer_d__4 : ::pha::il2cpp::Il2Cp
 };
 
 struct SetSoundMixerOutput : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_AudioSource* source;  // 0x20
+    ::pha::unity::AudioSource* source;  // 0x20
     float delay;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SetSoundMixerOutput");
@@ -53912,7 +54060,7 @@ static_assert(sizeof(WorldUIPointer) == 0xd0, "sizeof(WorldUIPointer)");
 
 struct BlockedZone_Block : ::pha::il2cpp::Il2CppObject {
     ::pha::unity::GameObject* clutterObject;  // 0x10
-    Il2CppArray<::pha::game::UnityEngine_Renderer*>* allRenderers;  // 0x18
+    Il2CppArray<::pha::unity::Renderer*>* allRenderers;  // 0x18
 };
 
 static_assert(offsetof(BlockedZone_Block, clutterObject) == 0x10, "BlockedZone_Block.clutterObject");
@@ -54041,7 +54189,7 @@ struct Car : ::pha::game::Photon_Pun_MonoBehaviourPun {
     bool isOn;  // 0x29
     uint8_t _pad_0x2a[0x6];
     Il2CppArray<::pha::game::UnityEngine_Light*>* lights;  // 0x30
-    ::pha::game::UnityEngine_Renderer* rend;  // 0x38
+    ::pha::unity::Renderer* rend;  // 0x38
     int32_t materialID;  // 0x40
     uint8_t _pad_0x44[0x4];
     ::pha::game::UnityEngine_AudioClip* alarmClip;  // 0x48
@@ -54280,7 +54428,7 @@ static_assert(sizeof(ClothAttachCharacters) == 0x30, "sizeof(ClothAttachCharacte
 struct ClothDoor : ::pha::unity::MonoBehaviour {
     ::pha::unity::GameObject* clothDoor;  // 0x20
     ::pha::unity::GameObject* staticDoor;  // 0x28
-    Il2CppArray<::pha::game::UnityEngine_Rigidbody*>* allJoints;  // 0x30
+    Il2CppArray<::pha::unity::Rigidbody*>* allJoints;  // 0x30
     Il2CppArray<::pha::unity::Vector3*>* allJointsPos;  // 0x38
     Il2CppArray<::pha::unity::Quaternion*>* allJointsRot;  // 0x40
     static il2cpp::Class StaticClass() {
@@ -54332,7 +54480,7 @@ static_assert(sizeof(ClothDoor) == 0x48, "sizeof(ClothDoor)");
 struct ComputerMonitor : ::pha::unity::MonoBehaviour {
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x20
     ::pha::game::Photon_Pun_PhotonView* view;  // 0x28
-    ::pha::game::UnityEngine_Renderer* screen;  // 0x30
+    ::pha::unity::Renderer* screen;  // 0x30
     ::pha::game::UnityEngine_Texture* tex;  // 0x38
     ::pha::game::UnityEngine_Light* myLight;  // 0x40
     ::pha::game::LightSwitch* mainRoomLight;  // 0x48
@@ -54490,7 +54638,7 @@ struct Door : ::pha::unity::MonoBehaviour {
     Il2CppArray<::pha::game::UnityEngine_AudioClip*>* doorOpenClips;  // 0x40
     float closedVolume;  // 0x48
     float unlockVolume;  // 0x4c
-    ::pha::game::UnityEngine_AudioSource* loopSource;  // 0x50
+    ::pha::unity::AudioSource* loopSource;  // 0x50
     ::pha::game::UnityEngine_OcclusionPortal* occlusionPortal;  // 0x58
     ::pha::game::UnityEngine_Rendering_Volume* deadPostProcessVolume;  // 0x60
     bool hasBeenUnlocked;  // 0x68
@@ -54498,15 +54646,15 @@ struct Door : ::pha::unity::MonoBehaviour {
     bool canBeOpenedByGhostInHunts;  // 0x6a
     uint8_t _pad_0x6b[0x5];
     ::pha::game::Photon_Pun_PhotonView* view;  // 0x70
-    ::pha::game::UnityEngine_Rigidbody* body;  // 0x78
+    ::pha::unity::Rigidbody* body;  // 0x78
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x80
     ::pha::game::Fingerprint* fingerprint;  // 0x88
-    ::pha::game::UnityEngine_Collider* col;  // 0x90
+    ::pha::unity::Collider* col;  // 0x90
     float closedYRot;  // 0x98
     uint8_t _pad_0x9c[0x4];
     ::pha::game::Noise* noise;  // 0xa0
     ::pha::game::UnityEngine_ConfigurableJoint* hinge;  // 0xa8
-    Il2CppArray<::pha::game::UnityEngine_Renderer*>* rends;  // 0xb0
+    Il2CppArray<::pha::unity::Renderer*>* rends;  // 0xb0
     bool isDoorRotationBackwards;  // 0xb8
     uint8_t _pad_0xb9[0x3];
     int32_t doorType;  // 0xbc
@@ -54526,7 +54674,7 @@ struct Door : ::pha::unity::MonoBehaviour {
     ::pha::unity::Transform* clothAnchor;  // 0x118
     float maxDistanceFromAnchor;  // 0x120
     uint8_t _pad_0x124[0x4];
-    Il2CppArray<::pha::game::UnityEngine_Collider*>* collideWithColliders;  // 0x128
+    Il2CppArray<::pha::unity::Collider*>* collideWithColliders;  // 0x128
     float closeDoorDistance;  // 0x130
     uint8_t _pad_0x134[0x4];
     ::pha::game::UnityEngine_Events_UnityEvent* OnDoorOpened;  // 0x138
@@ -54998,8 +55146,8 @@ struct Drawer : ::pha::game::Photon_Pun_MonoBehaviourPun {
     bool closed;  // 0x44
     uint8_t _pad_0x45[0x3];
     Il2CppArray<::pha::game::UnityEngine_AudioClip*>* doorClosedClips;  // 0x48
-    ::pha::game::UnityEngine_AudioSource* loopSource;  // 0x50
-    ::pha::game::UnityEngine_AudioSource* closedSource;  // 0x58
+    ::pha::unity::AudioSource* loopSource;  // 0x50
+    ::pha::unity::AudioSource* closedSource;  // 0x58
     ::pha::unity::Vector3 startWorldPos;  // 0x60
     ::pha::unity::Vector3 oldPos;  // 0x6c
     float velocity;  // 0x78
@@ -55093,7 +55241,7 @@ struct DynamicNavMeshObstacle : ::pha::unity::MonoBehaviour {
     bool targetActivity;  // 0x28
     uint8_t _pad_0x29[0x7];
     ::pha::game::DebouncerFilter keepAvailable;  // 0x30
-    ::pha::game::UnityEngine_Collider* matchingCollider;  // 0x40
+    ::pha::unity::Collider* matchingCollider;  // 0x40
     bool isOccupied;  // 0x48
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("DynamicNavMeshObstacle");
@@ -55183,14 +55331,14 @@ struct alignas(8) FuseBox__TurnOffAllLights_d__37 : ::pha::il2cpp::Il2CppObject 
 struct FuseBox : ::pha::game::Photon_Pun_MonoBehaviourPun {
     int32_t fuseboxType;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::UnityEngine_Renderer* rend;  // 0x30
+    ::pha::unity::Renderer* rend;  // 0x30
     Il2CppArray<::pha::game::UnityEngine_Light*>* lights;  // 0x38
     Il2CppArray<::pha::game::VLB_VolumetricLightBeamHD*>* volumetricLights;  // 0x40
     Il2CppArray<::pha::game::LightPulse*>* lightPulses;  // 0x48
-    Il2CppArray<::pha::game::UnityEngine_Renderer*>* rendsToTurnOff;  // 0x50
+    Il2CppArray<::pha::unity::Renderer*>* rendsToTurnOff;  // 0x50
     Il2CppArray<::pha::game::LightSource*>* lightSourcesWithoutSwitches;  // 0x58
     Il2CppArray<::pha::game::DOTweenRotate*>* rotatingObjects;  // 0x60
-    ::pha::game::UnityEngine_AudioSource* loopSource;  // 0x68
+    ::pha::unity::AudioSource* loopSource;  // 0x68
     ::pha::game::Noise* noise;  // 0x70
     ::pha::unity::Transform* parentObject;  // 0x78
     ::pha::game::UnityEngine_AudioClip* onClip;  // 0x80
@@ -55955,7 +56103,7 @@ struct alignas(8) Painting__DisableAfterTimer_d__8 : ::pha::il2cpp::Il2CppObject
 };
 
 struct Painting : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Rigidbody* rigid;  // 0x20
+    ::pha::unity::Rigidbody* rigid;  // 0x20
     bool hasUsed;  // 0x28
     bool useKnockOverForce;  // 0x29
     uint8_t _pad_0x2a[0x2];
@@ -56253,7 +56401,7 @@ static_assert(offsetof(Prop, unparentOnAwake) == 0x48, "Prop.unparentOnAwake");
 static_assert(sizeof(Prop) == 0x50, "sizeof(Prop)");
 
 struct RandomObjectSpawn : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Renderer* rend;  // 0x20
+    ::pha::unity::Renderer* rend;  // 0x20
     ::pha::game::Photon_Pun_PhotonView* view;  // 0x28
     Il2CppArray<::pha::unity::Transform*>* spawns;  // 0x30
     int32_t chanceToSpawn;  // 0x38
@@ -56484,7 +56632,7 @@ static_assert(sizeof(Sink) == 0x78, "sizeof(Sink)");
 struct Sound : ::pha::unity::MonoBehaviour {
     ::pha::game::Noise* noise;  // 0x20
     Il2CppArray<::pha::game::UnityEngine_AudioClip*>* clips;  // 0x28
-    ::pha::game::UnityEngine_AudioSource* source;  // 0x30
+    ::pha::unity::AudioSource* source;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Sound");
         return klass;
@@ -56509,7 +56657,7 @@ static_assert(sizeof(Sound) == 0x38, "sizeof(Sound)");
 struct TeleportableObject : ::pha::unity::MonoBehaviour {
     ::pha::game::Photon_Pun_PhotonView* view;  // 0x20
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x28
-    ::pha::game::UnityEngine_Rigidbody* body;  // 0x30
+    ::pha::unity::Rigidbody* body;  // 0x30
     ::pha::unity::Transform* specificLocation;  // 0x38
     ::pha::unity::GameObject* mainModel;  // 0x40
     ::pha::unity::GameObject* changedModel;  // 0x48
@@ -56570,7 +56718,7 @@ static_assert(sizeof(TeleportableObject) == 0x50, "sizeof(TeleportableObject)");
 
 struct Toilet : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x28
-    ::pha::game::UnityEngine_AudioSource* source;  // 0x30
+    ::pha::unity::AudioSource* source;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Toilet");
         return klass;
@@ -56755,7 +56903,7 @@ struct Equipment : ::pha::game::Prop {
     ::pha::unity::Transform* helperObject;  // 0x88
     ::pha::unity::Transform* openHelper;  // 0x90
     ::pha::unity::Transform* closedHelper;  // 0x98
-    Il2CppArray<::pha::game::UnityEngine_Renderer*>* helperObjectRends;  // 0xa0
+    Il2CppArray<::pha::unity::Renderer*>* helperObjectRends;  // 0xa0
     ::pha::unity::Vector3 helperOffsetRot;  // 0xa8
     ::pha::unity::Vector3 manualRotationOffset;  // 0xb4
     bool isElectronic;  // 0xc0
@@ -56771,7 +56919,7 @@ struct Equipment : ::pha::game::Prop {
     ::pha::game::Noise* noise;  // 0xd8
     ::pha::game::UnityEngine_AudioClip* onSound;  // 0xe0
     ::pha::game::UnityEngine_AudioClip* offSound;  // 0xe8
-    ::pha::game::UnityEngine_AudioSource* disturbanceSource;  // 0xf0
+    ::pha::unity::AudioSource* disturbanceSource;  // 0xf0
     bool isConsumable;  // 0xf8
     bool isOn;  // 0xf9
     bool isBeingUsed;  // 0xfa
@@ -57366,7 +57514,7 @@ struct CCTV : ::pha::game::Equipment {
     ::pha::game::UnityEngine_Light* myLight;  // 0x188
     bool activeOnMonitor;  // 0x190
     uint8_t _pad_0x191[0x7];
-    Il2CppArray<::pha::game::UnityEngine_Renderer*>* rends;  // 0x198
+    Il2CppArray<::pha::unity::Renderer*>* rends;  // 0x198
     int32_t cameraType;  // 0x1a0
     uint8_t _pad_0x1a4[0x4];
     ::pha::game::UnityEngine_Rendering_Volume* postProcessingVolume;  // 0x1a8
@@ -57884,8 +58032,8 @@ struct alignas(8) EMFReader___c__DisplayClass35_0 : ::pha::il2cpp::Il2CppObject 
 
 struct EMFReader : ::pha::game::Equipment {
     ::pha::game::Micosmo_SensorToolkit_RangeSensor* sensor;  // 0x170
-    ::pha::game::UnityEngine_AudioSource* beepSource;  // 0x178
-    ::pha::game::UnityEngine_Renderer* modelRend;  // 0x180
+    ::pha::unity::AudioSource* beepSource;  // 0x178
+    ::pha::unity::Renderer* modelRend;  // 0x180
     ::pha::game::DG_Tweening_Sequence* flickerSequence;  // 0x188
     ::pha::game::System_Collections_Generic_List_EMF_* emfZones;  // 0x190
     int32_t strength;  // 0x198
@@ -58198,8 +58346,8 @@ struct EVPRecorder : ::pha::game::Equipment {
     ::pha::game::SpeechRecognitionController* speechRecognitionController;  // 0x1a0
     float interactionRange;  // 0x1a8
     uint8_t _pad_0x1ac[0x4];
-    ::pha::game::UnityEngine_AudioSource* loopSource;  // 0x1b0
-    ::pha::game::UnityEngine_AudioSource* responseSource;  // 0x1b8
+    ::pha::unity::AudioSource* loopSource;  // 0x1b0
+    ::pha::unity::AudioSource* responseSource;  // 0x1b8
     Il2CppArray<::pha::game::EVPRecorder_CurveAudioClip*>* difficultyClips;  // 0x1c0
     Il2CppArray<::pha::game::EVPRecorder_CurveAudioClip*>* locationAnswerClips;  // 0x1c8
     Il2CppArray<::pha::game::EVPRecorder_CurveAudioClip*>* aboutAnswerClips;  // 0x1d0
@@ -58560,8 +58708,8 @@ struct FireSource : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::unity::GameObject* flame;  // 0x30
     ::pha::game::UnityEngine_Light* flameLight;  // 0x38
     ::pha::game::Equipment* equipment;  // 0x40
-    ::pha::game::UnityEngine_AudioSource* blowOutSource;  // 0x48
-    ::pha::game::UnityEngine_AudioSource* igniteSource;  // 0x50
+    ::pha::unity::AudioSource* blowOutSource;  // 0x48
+    ::pha::unity::AudioSource* igniteSource;  // 0x50
     ::pha::game::UnityEngine_ParticleSystem* flameParticles;  // 0x58
     ::pha::game::LevelRoom* effectedRoom;  // 0x60
     ::pha::game::HeatSpot* heatSpot;  // 0x68
@@ -58759,8 +58907,8 @@ static_assert(offsetof(FireSource, roomColliderMask) == 0x9c, "FireSource.roomCo
 static_assert(sizeof(FireSource) == 0xa0, "sizeof(FireSource)");
 
 struct GhostWriting : ::pha::game::Equipment {
-    ::pha::game::UnityEngine_Renderer* openBookRend;  // 0x170
-    ::pha::game::UnityEngine_Renderer* closedBookRend;  // 0x178
+    ::pha::unity::Renderer* openBookRend;  // 0x170
+    ::pha::unity::Renderer* closedBookRend;  // 0x178
     ::pha::game::UnityEngine_MeshRenderer* openBiroRend;  // 0x180
     ::pha::game::UnityEngine_MeshRenderer* closedBiroRend;  // 0x188
     Il2CppArray<::pha::game::UnityEngine_Texture2D*>* writingTextures;  // 0x190
@@ -58768,13 +58916,13 @@ struct GhostWriting : ::pha::game::Equipment {
     ::pha::game::UnityEngine_BoxCollider* bookCollider;  // 0x1a0
     ::pha::game::UnityEngine_AudioClip* biroClip;  // 0x1a8
     ::pha::game::UnityEngine_AudioClip* closeBookClip;  // 0x1b0
-    ::pha::game::UnityEngine_Rigidbody* biroRigidbody;  // 0x1b8
+    ::pha::unity::Rigidbody* biroRigidbody;  // 0x1b8
     ::pha::game::UnityEngine_Animator* anim;  // 0x1c0
     ::pha::unity::Vector3 openColliderSize;  // 0x1c8
     ::pha::unity::Vector3 closedColliderSize;  // 0x1d4
     ::pha::unity::Vector3 openColliderCenter;  // 0x1e0
     ::pha::unity::Vector3 closedColliderCenter;  // 0x1ec
-    ::pha::game::UnityEngine_Renderer* writingRend;  // 0x1f8
+    ::pha::unity::Renderer* writingRend;  // 0x1f8
     ::pha::game::Evidence* evidence;  // 0x200
     float interactionRange;  // 0x208
     bool hasUsed;  // 0x20c
@@ -58935,8 +59083,8 @@ struct Glowstick : ::pha::game::Equipment {
     ::pha::game::UnityEngine_AudioClip* shakeClip;  // 0x180
     ::pha::game::Micosmo_SensorToolkit_RangeSensor* rangeSensor;  // 0x188
     ::pha::game::Micosmo_SensorToolkit_Sensor* losSensor;  // 0x190
-    ::pha::game::UnityEngine_Renderer* rend;  // 0x198
-    ::pha::game::UnityEngine_Renderer* liquidRend;  // 0x1a0
+    ::pha::unity::Renderer* rend;  // 0x198
+    ::pha::unity::Renderer* liquidRend;  // 0x1a0
     ::pha::unity::Color glowColor;  // 0x1a8
     ::pha::game::DG_Tweening_Sequence* glowSequence;  // 0x1b8
     bool canShake;  // 0x1c0
@@ -59095,8 +59243,8 @@ struct HandCamera : ::pha::game::Equipment {
     ::pha::game::PhotoValues* ghostPhotoValue;  // 0x190
     ::pha::unity::Transform* flipHinge;  // 0x198
     ::pha::game::UnityEngine_AudioClip* flipUpClip;  // 0x1a0
-    ::pha::game::UnityEngine_Renderer* screen;  // 0x1a8
-    ::pha::game::UnityEngine_Renderer* animatedScreen;  // 0x1b0
+    ::pha::unity::Renderer* screen;  // 0x1a8
+    ::pha::unity::Renderer* animatedScreen;  // 0x1b0
     ::pha::unity::Vector3 viewPos;  // 0x1b8
     uint8_t _pad_0x1c4[0x4];
     ::pha::game::DG_Tweening_Sequence* screenshotSequence;  // 0x1c8
@@ -59590,7 +59738,7 @@ static_assert(sizeof(KeyInfo) == 0x30, "sizeof(KeyInfo)");
 
 struct Lighter : ::pha::game::Equipment {
     ::pha::game::FireSource* fire;  // 0x170
-    ::pha::game::UnityEngine_Renderer* liquidRend;  // 0x178
+    ::pha::unity::Renderer* liquidRend;  // 0x178
     float duration;  // 0x180
     float maxDuration;  // 0x184
     ::pha::unity::LayerMask mask;  // 0x188
@@ -59681,7 +59829,7 @@ struct Matchbox : ::pha::game::Equipment {
     ::pha::game::UnityEngine_AudioClip* matchClip;  // 0x178
     ::pha::game::Matchstick* pcMatchstick;  // 0x180
     Il2CppArray<::pha::game::Matchstick*>* vrMatchsticks;  // 0x188
-    Il2CppArray<::pha::game::UnityEngine_Collider*>* vrMatchStickColliders;  // 0x190
+    Il2CppArray<::pha::unity::Collider*>* vrMatchStickColliders;  // 0x190
     Il2CppArray<::pha::unity::GameObject*>* matchstickObjects;  // 0x198
     int32_t matchsticksLeft;  // 0x1a0
     int32_t currentMatch;  // 0x1a4
@@ -60321,7 +60469,7 @@ struct alignas(8) MotionSensor__MotionSensorIconDetection_d__27 : ::pha::il2cpp:
 };
 
 struct MotionSensor : ::pha::game::Equipment {
-    ::pha::game::UnityEngine_Renderer* sensorRenderer;  // 0x170
+    ::pha::unity::Renderer* sensorRenderer;  // 0x170
     Il2CppArray<::pha::game::MotionSensor_MotionSensorSensor*>* sensors;  // 0x178
     ::pha::game::LookAtTarget* lookAt;  // 0x180
     ::pha::unity::Transform* mapIcon;  // 0x188
@@ -60485,7 +60633,7 @@ static_assert(sizeof(MotionSensor) == 0x1c8, "sizeof(MotionSensor)");
 
 struct MusicBox : ::pha::game::CursedItem {
     ::pha::unity::Transform* lid;  // 0x178
-    ::pha::game::UnityEngine_AudioSource* musicSource;  // 0x180
+    ::pha::unity::AudioSource* musicSource;  // 0x180
     ::pha::game::UnityEngine_AudioClip* clashSound;  // 0x188
     ::pha::game::UnityEngine_AudioClip* openSound;  // 0x190
     ::pha::game::UnityEngine_AudioClip* closeSound;  // 0x198
@@ -60728,7 +60876,7 @@ struct OuijaBoard : ::pha::game::CursedItem {
     ::pha::unity::Transform* marker;  // 0x180
     ::pha::game::System_Collections_Generic_List_Transform_* letterPositions;  // 0x188
     ::pha::game::System_Collections_Generic_List_string_* lettersList;  // 0x190
-    ::pha::game::UnityEngine_Renderer* rend;  // 0x198
+    ::pha::unity::Renderer* rend;  // 0x198
     ::pha::game::Evidence* evidence;  // 0x1a0
     ::pha::unity::Color glowColor;  // 0x1a8
     Il2CppArray<::pha::game::UnityEngine_MeshRenderer*>* brokenPieces;  // 0x1b8
@@ -61202,9 +61350,9 @@ struct alignas(8) ParabolicMicrophone___c : ::pha::il2cpp::Il2CppObject {
 
 struct ParabolicMicrophone : ::pha::game::Equipment {
     ::pha::game::Micosmo_SensorToolkit_Sensor* sensor;  // 0x170
-    ::pha::game::UnityEngine_Renderer* emissionRend;  // 0x178
+    ::pha::unity::Renderer* emissionRend;  // 0x178
     ::pha::game::ParabolicRadar* radar;  // 0x180
-    Il2CppArray<::pha::game::UnityEngine_AudioSource*>* allSources;  // 0x188
+    Il2CppArray<::pha::unity::AudioSource*>* allSources;  // 0x188
     ::pha::game::UnityEngine_MeshRenderer* glassRenderer;  // 0x190
     ::pha::game::System_Collections_Generic_List_Noise_* noises;  // 0x198
     float totalVolume;  // 0x1a0
@@ -61818,7 +61966,7 @@ struct SoundSensor : ::pha::game::Equipment {
     Il2CppArray<::pha::game::SoundSensor_SensorShape*>* sensorShapes;  // 0x178
     int32_t sizes;  // 0x180
     uint8_t _pad_0x184[0x4];
-    ::pha::game::UnityEngine_Renderer* sensorRenderer;  // 0x188
+    ::pha::unity::Renderer* sensorRenderer;  // 0x188
     ::pha::unity::GameObject* openLegs;  // 0x190
     ::pha::unity::GameObject* closedLegs;  // 0x198
     ::pha::game::System_Collections_Generic_List_Noise_* allNoises;  // 0x1a0
@@ -62066,7 +62214,7 @@ struct TarotCard : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::TarotCards* cards;  // 0x28
     ::pha::game::UnityEngine_MeshFilter* meshFilter;  // 0x30
     ::pha::game::UnityEngine_MeshRenderer* meshRend;  // 0x38
-    ::pha::game::UnityEngine_Collider* col;  // 0x40
+    ::pha::unity::Collider* col;  // 0x40
     ::pha::game::UnityEngine_ParticleSystem* smoke;  // 0x48
     ::pha::game::UnityEngine_ParticleSystem* sparks;  // 0x50
     Il2CppArray<::pha::game::UnityEngine_Mesh*>* allCardMeshes;  // 0x58
@@ -62295,7 +62443,7 @@ struct TarotCards : ::pha::game::CursedItem {
     Il2CppArray<::pha::game::UnityEngine_AudioClip*>* cardDrawClips;  // 0x198
     ::pha::game::System_Collections_Generic_List_GameObject_* cardsInDeck;  // 0x1a0
     ::pha::game::TarotCard* vrTarotCard;  // 0x1a8
-    ::pha::game::UnityEngine_Collider* vrTarotCardCollider;  // 0x1b0
+    ::pha::unity::Collider* vrTarotCardCollider;  // 0x1b0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TarotCards");
         return klass;
@@ -62661,7 +62809,7 @@ struct Torch : ::pha::game::Equipment {
     ::pha::game::UnityEngine_Light* myLight;  // 0x170
     int32_t lightType;  // 0x178
     uint8_t _pad_0x17c[0x4];
-    Il2CppArray<::pha::game::UnityEngine_Renderer*>* glowRends;  // 0x180
+    Il2CppArray<::pha::unity::Renderer*>* glowRends;  // 0x180
     ::pha::game::Micosmo_SensorToolkit_Sensor* uvSensor;  // 0x188
     ::pha::unity::Transform* vrBeltAttach;  // 0x190
     ::pha::unity::Transform* originalVRAttach;  // 0x198
@@ -62761,7 +62909,7 @@ static_assert(sizeof(Torch) == 0x1b0, "sizeof(Torch)");
 struct TrainingRemote : ::pha::unity::MonoBehaviour {
     ::pha::game::Photon_Pun_PhotonView* view;  // 0x20
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x28
-    ::pha::game::UnityEngine_AudioSource* source;  // 0x30
+    ::pha::unity::AudioSource* source;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TrainingRemote");
         return klass;
@@ -62926,8 +63074,8 @@ struct VoodooDoll : ::pha::game::CursedItem {
     ::pha::game::UnityEngine_AudioClip* heartPinSound;  // 0x178
     Il2CppArray<::pha::game::UnityEngine_AudioClip*>* pinSounds;  // 0x180
     ::pha::game::System_Collections_Generic_List_VoodooDollPin_* allPins;  // 0x188
-    Il2CppArray<::pha::game::UnityEngine_Rigidbody*>* allRigids;  // 0x190
-    Il2CppArray<::pha::game::UnityEngine_Collider*>* jointColliders;  // 0x198
+    Il2CppArray<::pha::unity::Rigidbody*>* allRigids;  // 0x190
+    Il2CppArray<::pha::unity::Collider*>* jointColliders;  // 0x198
     int32_t huntCount;  // 0x1a0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VoodooDoll");
@@ -63350,11 +63498,11 @@ struct WiccanAltar : ::pha::unity::MonoBehaviour {
     ::pha::game::Candle* candle_1;  // 0x28
     ::pha::game::Candle* candle_2;  // 0x30
     ::pha::game::UnityEngine_Light* myLight;  // 0x38
-    ::pha::game::UnityEngine_AudioSource* source;  // 0x40
+    ::pha::unity::AudioSource* source;  // 0x40
     ::pha::game::UnityEngine_ParticleSystem* particles;  // 0x48
     Il2CppArray<::pha::game::UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor*>* zones;  // 0x50
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x58
-    ::pha::game::UnityEngine_Renderer* rend;  // 0x60
+    ::pha::unity::Renderer* rend;  // 0x60
     ::pha::game::Photon_Pun_PhotonView* view;  // 0x68
     bool inUse;  // 0x70
     uint8_t _tail_0x71[0x7];
@@ -64041,7 +64189,7 @@ struct alignas(8) LevelArea__PhotoTakenDelay_d__14 : ::pha::il2cpp::Il2CppObject
     int32_t __1__state;  // 0x10
     uint8_t _pad_0x14[0x4];
     Il2CppObject* __2__current;  // 0x18
-    ::pha::game::UnityEngine_Renderer* renderer;  // 0x20
+    ::pha::unity::Renderer* renderer;  // 0x20
     ::pha::game::LevelArea* __4__this;  // 0x28
     float delay;  // 0x30
     bool _startState_5__2;  // 0x34
@@ -64717,7 +64865,7 @@ struct AccessibilityManager : ::pha::unity::MonoBehaviour {
     int32_t speakerModeValue;  // 0x20
     uint8_t _pad_0x24[0x4];
     ::pha::game::UnityEngine_UI_Text* speakerModeValueText;  // 0x28
-    Il2CppArray<::pha::game::UnityEngine_AudioSource*>* audioSources;  // 0x30
+    Il2CppArray<::pha::unity::AudioSource*>* audioSources;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("AccessibilityManager");
         return klass;
@@ -72104,7 +72252,7 @@ static_assert(offsetof(PasswordManager, prefix) == 0x50, "PasswordManager.prefix
 static_assert(sizeof(PasswordManager) == 0x58, "sizeof(PasswordManager)");
 
 struct PhotosManager : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::game::UnityEngine_Renderer*>* photoRends;  // 0x20
+    Il2CppArray<::pha::unity::Renderer*>* photoRends;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PhotosManager");
         return klass;
@@ -72182,7 +72330,7 @@ struct RewardManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::Prestige* rangerTheme;  // 0x60
     ::pha::game::Prestige* inmateTheme;  // 0x68
     ::pha::unity::Color textOnColor;  // 0x70
-    ::pha::game::UnityEngine_AudioSource* audioSource;  // 0x80
+    ::pha::unity::AudioSource* audioSource;  // 0x80
     ::pha::game::UnityEngine_AudioClip* successClip;  // 0x88
     ::pha::game::UnityEngine_AudioClip* failClip;  // 0x90
     ::pha::game::UnityEngine_AudioClip* xpLoopClip;  // 0x98
@@ -74304,8 +74452,8 @@ struct DisablePlayerComponents : ::pha::unity::MonoBehaviour {
     Il2CppArray<::pha::unity::GameObject*>* multiplayerOnlyObjects;  // 0x68
     ::pha::game::UnityEngine_Light* shoulderFlashlightLight;  // 0x70
     Il2CppArray<::pha::unity::GameObject*>* characterModels;  // 0x78
-    ::pha::game::UnityEngine_Renderer* leftHandRend;  // 0x80
-    ::pha::game::UnityEngine_Renderer* rightHandRend;  // 0x88
+    ::pha::unity::Renderer* leftHandRend;  // 0x80
+    ::pha::unity::Renderer* rightHandRend;  // 0x88
     Il2CppArray<::pha::game::UnityEngine_Material*>* handMaterials;  // 0x90
     Il2CppArray<::pha::game::Photon_Pun_PhotonTransformView*>* transformViews;  // 0x98
     Il2CppArray<::pha::game::VRCalibration*>* calibrations;  // 0xa0
@@ -74395,8 +74543,8 @@ static_assert(sizeof(DisablePlayerComponents) == 0xe0, "sizeof(DisablePlayerComp
 
 struct PCDisablePlayerComponents : ::pha::game::Photon_Pun_MonoBehaviourPun {
     Il2CppArray<::pha::unity::GameObject*>* characterModels;  // 0x28
-    ::pha::game::UnityEngine_Renderer* leftHandRend;  // 0x30
-    ::pha::game::UnityEngine_Renderer* rightHandRend;  // 0x38
+    ::pha::unity::Renderer* leftHandRend;  // 0x30
+    ::pha::unity::Renderer* rightHandRend;  // 0x38
     Il2CppArray<::pha::game::UnityEngine_Material*>* handMaterials;  // 0x40
     ::pha::unity::GameObject* playerHead;  // 0x48
     ::pha::unity::Camera* shadowCamera;  // 0x50
@@ -74543,7 +74691,7 @@ struct PhotonObjectInteract : ::pha::unity::MonoBehaviour {
     ::pha::game::Photon_Pun_PhotonView* view;  // 0x20
     ::pha::game::Photon_Pun_PhotonTransformView* transformView;  // 0x28
     ::pha::game::VRGrabbable* vrPropGrab;  // 0x30
-    ::pha::game::UnityEngine_Rigidbody* rigidBody;  // 0x38
+    ::pha::unity::Rigidbody* rigidBody;  // 0x38
     uint8_t _pad_0x40[0x1];
     bool isProp;  // 0x41
     bool isItem;  // 0x42
@@ -74554,9 +74702,9 @@ struct PhotonObjectInteract : ::pha::unity::MonoBehaviour {
     bool bothHandsOnPCGrab;  // 0x47
     ::pha::game::Drawer* drawer;  // 0x48
     ::pha::game::Door* door;  // 0x50
-    Il2CppArray<::pha::game::UnityEngine_Collider*>* nonParentObjectColliders;  // 0x58
-    Il2CppArray<::pha::game::UnityEngine_Collider*>* mainObjectColliders;  // 0x60
-    Il2CppArray<::pha::game::UnityEngine_Collider*>* ignoreColliders;  // 0x68
+    Il2CppArray<::pha::unity::Collider*>* nonParentObjectColliders;  // 0x58
+    Il2CppArray<::pha::unity::Collider*>* mainObjectColliders;  // 0x60
+    Il2CppArray<::pha::unity::Collider*>* ignoreColliders;  // 0x68
     float throwMultiplier;  // 0x70
     uint8_t _pad_0x74[0x4];
     ::pha::unity::Transform* emfOverride;  // 0x78
@@ -75818,7 +75966,7 @@ struct PCFlashlight : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::UnityEngine_Light* headLight;  // 0x28
     ::pha::game::PCPropGrab* pcPropGrab;  // 0x30
     ::pha::game::Player* player;  // 0x38
-    ::pha::game::UnityEngine_AudioSource* source;  // 0x40
+    ::pha::unity::AudioSource* source;  // 0x40
     bool isOn;  // 0x48
     uint8_t _pad_0x49[0x7];
     ::pha::game::Torch* inventoryLight;  // 0x50
@@ -76177,12 +76325,12 @@ struct PCPropGrab : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::unity::Transform* cameraItemSpot;  // 0x70
     bool canSwap;  // 0x78
     uint8_t _pad_0x79[0x7];
-    ::pha::game::UnityEngine_Collider* lastHitCollider;  // 0x80
+    ::pha::unity::Collider* lastHitCollider;  // 0x80
     ::pha::game::FixedEventTrigger* lastHitFixedEvent;  // 0x88
     ::pha::unity::Ray playerAim;  // 0x90
     ::pha::unity::RaycastHit hit;  // 0xa8
     uint8_t _pad_0xd4[0x4];
-    ::pha::game::UnityEngine_Collider* hitCollider;  // 0xd8
+    ::pha::unity::Collider* hitCollider;  // 0xd8
     bool canInteract;  // 0xe0
     bool lockInteract;  // 0xe1
     static il2cpp::Class StaticClass() {
@@ -76422,11 +76570,11 @@ static_assert(sizeof(PCPropGrab) == 0xe8, "sizeof(PCPropGrab)");
 struct PlayerVoice : ::pha::unity::MonoBehaviour {
     ::pha::game::Player* player;  // 0x20
     ::pha::game::PlayerAudio* playerAudio;  // 0x28
-    ::pha::game::UnityEngine_AudioSource* templateSource;  // 0x30
+    ::pha::unity::AudioSource* templateSource;  // 0x30
     bool isPressingPushToTalk;  // 0x38
     bool isMicrophoneActive;  // 0x39
     uint8_t _pad_0x3a[0x6];
-    ::pha::game::UnityEngine_AudioSource* toggleVoiceAudioSource;  // 0x40
+    ::pha::unity::AudioSource* toggleVoiceAudioSource;  // 0x40
     Il2CppArray<::pha::game::UnityEngine_AudioClip*>* maleToggleVoiceOffClips;  // 0x48
     Il2CppArray<::pha::game::UnityEngine_AudioClip*>* maleToggleVoiceOnClips;  // 0x50
     Il2CppArray<::pha::game::UnityEngine_AudioClip*>* femaleToggleVoiceOffClips;  // 0x58
@@ -76434,7 +76582,7 @@ struct PlayerVoice : ::pha::unity::MonoBehaviour {
     ::pha::game::Unity_Services_Vivox_AudioTaps_VivoxParticipantTap* globalVivoxAudioTap;  // 0x68
     ::pha::game::Unity_Services_Vivox_AudioTaps_VivoxParticipantTap* localVivoxAudioTap;  // 0x70
     ::pha::game::UnityEngine_UI_Image* toggleImage;  // 0x78
-    ::pha::game::UnityEngine_Renderer* toggleRend;  // 0x80
+    ::pha::unity::Renderer* toggleRend;  // 0x80
     int32_t VoiceChatType;  // 0x88
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PlayerVoice");
@@ -76585,7 +76733,7 @@ static_assert(offsetof(PCVoice, walkieTalkie) == 0x90, "PCVoice.walkieTalkie");
 
 static_assert(sizeof(PCVoice) == 0x98, "sizeof(PCVoice)");
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_LocomotionProvider : ::pha::unity::MonoBehaviour {
+struct UnityEngine_XR_Interaction_Toolkit_LocomotionProvider : ::pha::unity::MonoBehaviour {
     ::pha::game::System_Action_LocomotionSystem_* beginLocomotion;  // 0x20
     ::pha::game::System_Action_LocomotionSystem_* endLocomotion;  // 0x28
     ::pha::game::UnityEngine_XR_Interaction_Toolkit_LocomotionSystem* m_System;  // 0x30
@@ -76593,6 +76741,18 @@ struct alignas(8) UnityEngine_XR_Interaction_Toolkit_LocomotionProvider : ::pha:
     uint8_t _pad_0x3c[0x4];
     ::pha::game::System_Action_LocomotionSystem_* startLocomotion;  // 0x40
 };
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_LocomotionProvider, beginLocomotion) == 0x20, "UnityEngine_XR_Interaction_Toolkit_LocomotionProvider.beginLocomotion");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_LocomotionProvider, endLocomotion) == 0x28, "UnityEngine_XR_Interaction_Toolkit_LocomotionProvider.endLocomotion");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_LocomotionProvider, m_System) == 0x30, "UnityEngine_XR_Interaction_Toolkit_LocomotionProvider.m_System");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_LocomotionProvider, _locomotionPhase_k__BackingField) == 0x38, "UnityEngine_XR_Interaction_Toolkit_LocomotionProvider._locomotionPhase_k__BackingField");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_LocomotionProvider, startLocomotion) == 0x40, "UnityEngine_XR_Interaction_Toolkit_LocomotionProvider.startLocomotion");
+
+static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_LocomotionProvider) == 0x48, "sizeof(UnityEngine_XR_Interaction_Toolkit_LocomotionProvider)");
 
 struct ContinuousPhysicsMoveProviderBase : ::pha::game::UnityEngine_XR_Interaction_Toolkit_LocomotionProvider {
     float m_MoveSpeed;  // 0x48
@@ -76865,12 +77025,12 @@ struct PhysicsCharacterController : ::pha::unity::MonoBehaviour {
     int32_t playerLayer;  // 0x78
     uint8_t _pad_0x7c[0x4];
     Il2CppArray<::pha::unity::RaycastHit*>* _sweepHits;  // 0x80
-    Il2CppArray<::pha::game::UnityEngine_Collider*>* _overlapCapsuleColliders;  // 0x88
+    Il2CppArray<::pha::unity::Collider*>* _overlapCapsuleColliders;  // 0x88
     ::pha::unity::RaycastHit _penetrationHitInfo;  // 0x90
     ::pha::unity::Vector3 _p1;  // 0xbc
     ::pha::unity::Vector3 _p2;  // 0xc8
     uint8_t _pad_0xd4[0x4];
-    ::pha::game::UnityEngine_Rigidbody* _rigidBody;  // 0xd8
+    ::pha::unity::Rigidbody* _rigidBody;  // 0xd8
     ::pha::game::UnityEngine_CapsuleCollider* _collider;  // 0xe0
     int32_t _maxIterationCount;  // 0xe8
     int32_t _numPenetrationProbes;  // 0xec
@@ -77457,6 +77617,34 @@ struct alignas(8) PlatformExtensions : ::pha::il2cpp::Il2CppObject {
         }
         return method.InvokeStatic<::pha::game::Platform>(a0);
     }
+    static bool IsConsole(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IsConsole", {"UnityEngine.RuntimePlatform"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsConsole(::pha::game::Platform a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IsConsole", {"Platform"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsPC(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IsPC", {"UnityEngine.RuntimePlatform"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsPC(::pha::game::Platform a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IsPC", {"Platform"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
 
 struct Breath : ::pha::unity::MonoBehaviour {
@@ -77497,8 +77685,8 @@ struct alignas(8) DeadPlayer__EnableRagdoll_d__7 : ::pha::il2cpp::Il2CppObject {
 
 struct DeadPlayer : ::pha::unity::MonoBehaviour {
     Il2CppArray<::pha::unity::GameObject*>* characterModels;  // 0x20
-    ::pha::game::UnityEngine_AudioSource* source;  // 0x28
-    Il2CppArray<::pha::game::UnityEngine_Collider*>* ragdollColliders;  // 0x30
+    ::pha::unity::AudioSource* source;  // 0x28
+    Il2CppArray<::pha::unity::Collider*>* ragdollColliders;  // 0x30
     Il2CppArray<::pha::game::UnityEngine_Animator*>* ragdollAnims;  // 0x38
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("DeadPlayer");
@@ -77864,7 +78052,7 @@ static_assert(offsetof(LoadingController, canLoadScene) == 0x30, "LoadingControl
 static_assert(sizeof(LoadingController) == 0x38, "sizeof(LoadingController)");
 
 struct PlayerStamina : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_AudioSource* outOfStaminaSource;  // 0x20
+    ::pha::unity::AudioSource* outOfStaminaSource;  // 0x20
     Il2CppArray<::pha::game::UnityEngine_AudioClip*>* outOfBreathMale;  // 0x28
     Il2CppArray<::pha::game::UnityEngine_AudioClip*>* outOfBreathFemale;  // 0x30
     ::pha::game::Player* player;  // 0x38
@@ -78106,21 +78294,21 @@ struct alignas(8) PhotonPlayerExtensions : ::pha::il2cpp::Il2CppObject {
         static const il2cpp::Class klass = il2cpp::Class::Find("PhotonPlayerExtensions");
         return klass;
     }
-    static ::pha::game::StoreSDKManager_StoreSDKType GetUserCurrentPlatform(Il2CppObject* a0) {
+    static ::pha::game::StoreSDKManager_StoreSDKType GetUserCurrentPlatform(::pha::game::Photon_Realtime_Player* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("GetUserCurrentPlatform", 1);
         if (!method) {
             return {};
         }
         return method.InvokeStatic<::pha::game::StoreSDKManager_StoreSDKType>(a0);
     }
-    static ::pha::game::PhotonPlayerId GetPhotonPlayerId(Il2CppObject* a0) {
+    static ::pha::game::PhotonPlayerId GetPhotonPlayerId(::pha::game::Photon_Realtime_Player* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("GetPhotonPlayerId", 1);
         if (!method) {
             return {};
         }
         return method.InvokeStatic<::pha::game::PhotonPlayerId>(a0);
     }
-    static bool GetPlatformUserId(Il2CppObject* a0, ::pha::game::PlatformPlayerId** a1) {
+    static bool GetPlatformUserId(::pha::game::Photon_Realtime_Player* a0, ::pha::game::PlatformPlayerId** a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("GetPlatformUserId", 2);
         if (!method) {
             return {};
@@ -78184,7 +78372,7 @@ struct Player : ::pha::unity::MonoBehaviour {
     ::pha::game::PlayerStats* playerStats;  // 0xc8
     ::pha::game::FootstepController* footstepController;  // 0xd0
     ::pha::game::JournalController* journalController;  // 0xd8
-    Il2CppArray<::pha::game::UnityEngine_Renderer*>* allRends;  // 0xe0
+    Il2CppArray<::pha::unity::Renderer*>* allRends;  // 0xe0
     bool isSafeGhostCursed;  // 0xe8
     uint8_t _pad_0xe9[0x7];
     ::pha::game::PlayerAudio* playerAudio;  // 0xf0
@@ -78566,12 +78754,12 @@ struct PlayerAudio : ::pha::unity::MonoBehaviour {
     ::pha::game::Player* player;  // 0x20
     ::pha::game::WalkieTalkie* walkieTalkie;  // 0x28
     ::pha::game::VoiceVolume* voiceVolume;  // 0x30
-    ::pha::game::UnityEngine_AudioSource* keysAudioSource;  // 0x38
-    ::pha::game::UnityEngine_AudioSource* deathAudioSource;  // 0x40
-    ::pha::game::UnityEngine_AudioSource* chokingAudioSource;  // 0x48
-    ::pha::game::UnityEngine_AudioSource* heartBeatAudioSource;  // 0x50
-    ::pha::game::UnityEngine_AudioSource* sanityPillsAudioSource;  // 0x58
-    ::pha::game::UnityEngine_AudioSource* outOfBreathSource;  // 0x60
+    ::pha::unity::AudioSource* keysAudioSource;  // 0x38
+    ::pha::unity::AudioSource* deathAudioSource;  // 0x40
+    ::pha::unity::AudioSource* chokingAudioSource;  // 0x48
+    ::pha::unity::AudioSource* heartBeatAudioSource;  // 0x50
+    ::pha::unity::AudioSource* sanityPillsAudioSource;  // 0x58
+    ::pha::unity::AudioSource* outOfBreathSource;  // 0x60
     ::pha::game::VoiceOcclusion* voiceOcclusion;  // 0x68
     ::pha::game::UnityEngine_Audio_AudioMixer* masterAudio;  // 0x70
     ::pha::game::Unity_Services_Vivox_VivoxParticipant* localParticipant;  // 0x78
@@ -79015,11 +79203,43 @@ static_assert(offsetof(PlayerGraphics, aliveProfile) == 0x58, "PlayerGraphics.al
 static_assert(sizeof(PlayerGraphics) == 0x60, "sizeof(PlayerGraphics)");
 
 struct alignas(8) PlayerInputExtensions : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("PlayerInputExtensions");
+        return klass;
+    }
+    static bool IsUsingGamepad(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IsUsingGamepad", {"Player"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsUsingKeyboard(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IsUsingKeyboard", {"Player"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsUsingGamepad(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IsUsingGamepad", {"UnityEngine.InputSystem.PlayerInput"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsUsingKeyboard(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("IsUsingKeyboard", {"UnityEngine.InputSystem.PlayerInput"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
 
 struct PlayerRevivePostProcessing : ::pha::unity::MonoBehaviour {
     ::pha::game::UnityEngine_Rendering_Volume* postProcessingVolume;  // 0x20
-    ::pha::game::UnityEngine_AudioSource* source;  // 0x28
+    ::pha::unity::AudioSource* source;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PlayerRevivePostProcessing");
         return klass;
@@ -79306,6 +79526,13 @@ struct PlayersList : ::pha::unity::MonoBehaviour {
             return;
         }
         method.Invoke<void>(this);
+    }
+    void RefreshUI(::pha::game::Photon_Realtime_Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("RefreshUI", {"Photon.Realtime.Player"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void RefreshUI(bool a0) {
         static const il2cpp::Method method = StaticClass().GetMethodExact("RefreshUI", {"System.Boolean"});
@@ -79923,9 +80150,9 @@ static_assert(offsetof(VRStamina, sprintingDisabled) == 0x93, "VRStamina.sprinti
 static_assert(sizeof(VRStamina) == 0x98, "sizeof(VRStamina)");
 
 struct WalkieTalkie : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_AudioSource* source;  // 0x20
+    ::pha::unity::AudioSource* source;  // 0x20
     ::pha::game::Player* player;  // 0x28
-    ::pha::game::UnityEngine_AudioSource* staticSource;  // 0x30
+    ::pha::unity::AudioSource* staticSource;  // 0x30
     ::pha::game::UnityEngine_Audio_AudioMixerGroup* staticEffect;  // 0x38
     ::pha::game::Photon_Pun_PhotonView* view;  // 0x40
     bool isOn;  // 0x48
@@ -80040,7 +80267,7 @@ struct alignas(8) LegacyBadge__Start_d__7 : ::pha::il2cpp::Il2CppObject {
 struct LegacyBadge : ::pha::unity::MonoBehaviour {
     ::pha::game::Player* player;  // 0x20
     ::pha::game::UnityEngine_Rendering_Universal_DecalProjector* decal;  // 0x28
-    ::pha::game::UnityEngine_Renderer* anyRend;  // 0x30
+    ::pha::unity::Renderer* anyRend;  // 0x30
     Il2CppArray<::pha::unity::Color*>* allColors;  // 0x38
     Il2CppArray<::pha::game::UnityEngine_Texture2D*>* allBackgrounds;  // 0x40
     Il2CppArray<::pha::game::UnityEngine_Texture2D*>* allAccents;  // 0x48
@@ -80084,6 +80311,13 @@ struct LegacyBadge : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    void SetColor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetColor", {"UnityEngine.Color"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     void SetBackground(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethodExact("SetBackground", {"System.Int32"});
         if (!method) {
@@ -80091,8 +80325,22 @@ struct LegacyBadge : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    void SetBackground(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetBackground", {"UnityEngine.Texture2D"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     void SetAccent(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethodExact("SetAccent", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetAccent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetAccent", {"UnityEngine.Texture2D"});
         if (!method) {
             return;
         }
@@ -80907,6 +81155,13 @@ struct RecentPlayersUI : ::pha::unity::MonoBehaviour {
     }
     void BlockPlayerButton(::pha::game::RecentPlayer* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("BlockPlayerButton", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReportPlayerButton(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ReportPlayerButton", {"TMPro.TMP_Text"});
         if (!method) {
             return;
         }
@@ -81933,7 +82188,7 @@ struct alignas(8) Assert : ::pha::il2cpp::Il2CppObject {
 struct alignas(8) SaveConstants : ::pha::il2cpp::Il2CppObject {
 };
 
-struct alignas(8) System_Exception : ::pha::il2cpp::Il2CppObject {
+struct System_Exception : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_String* _className;  // 0x10
     ::pha::game::System_String* _message;  // 0x18
     ::pha::game::System_Collections_IDictionary* _data;  // 0x20
@@ -81954,6 +82209,40 @@ struct alignas(8) System_Exception : ::pha::il2cpp::Il2CppObject {
     int32_t caught_in_unmanaged;  // 0x88
     uint8_t _tail_0x8c[0x4];
 };
+
+static_assert(offsetof(System_Exception, _className) == 0x10, "System_Exception._className");
+
+static_assert(offsetof(System_Exception, _message) == 0x18, "System_Exception._message");
+
+static_assert(offsetof(System_Exception, _data) == 0x20, "System_Exception._data");
+
+static_assert(offsetof(System_Exception, _innerException) == 0x28, "System_Exception._innerException");
+
+static_assert(offsetof(System_Exception, _helpURL) == 0x30, "System_Exception._helpURL");
+
+static_assert(offsetof(System_Exception, _stackTrace) == 0x38, "System_Exception._stackTrace");
+
+static_assert(offsetof(System_Exception, _stackTraceString) == 0x40, "System_Exception._stackTraceString");
+
+static_assert(offsetof(System_Exception, _remoteStackTraceString) == 0x48, "System_Exception._remoteStackTraceString");
+
+static_assert(offsetof(System_Exception, _remoteStackIndex) == 0x50, "System_Exception._remoteStackIndex");
+
+static_assert(offsetof(System_Exception, _dynamicMethods) == 0x58, "System_Exception._dynamicMethods");
+
+static_assert(offsetof(System_Exception, _HResult) == 0x60, "System_Exception._HResult");
+
+static_assert(offsetof(System_Exception, _source) == 0x68, "System_Exception._source");
+
+static_assert(offsetof(System_Exception, _safeSerializationManager) == 0x70, "System_Exception._safeSerializationManager");
+
+static_assert(offsetof(System_Exception, captured_traces) == 0x78, "System_Exception.captured_traces");
+
+static_assert(offsetof(System_Exception, native_trace_ips) == 0x80, "System_Exception.native_trace_ips");
+
+static_assert(offsetof(System_Exception, caught_in_unmanaged) == 0x88, "System_Exception.caught_in_unmanaged");
+
+static_assert(sizeof(System_Exception) == 0x90, "sizeof(System_Exception)");
 
 struct SceErrorException : ::pha::game::System_Exception {
     int32_t SceErrorCode;  // 0x90
@@ -83574,7 +83863,7 @@ struct alignas(8) Jackalope__DisableJackalope_d__39 : ::pha::il2cpp::Il2CppObjec
 
 struct Jackalope : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::DOTSSignal* jackalopeDotsSignal;  // 0x28
-    ::pha::game::UnityEngine_AudioSource* audioSource;  // 0x30
+    ::pha::unity::AudioSource* audioSource;  // 0x30
     ::pha::game::EventItem* eventItem;  // 0x38
     int32_t attackChance;  // 0x40
     int32_t runAwayChance;  // 0x44
@@ -83989,7 +84278,7 @@ static_assert(offsetof(Snowball, triggered) == 0x38, "Snowball.triggered");
 static_assert(sizeof(Snowball) == 0x40, "sizeof(Snowball)");
 
 struct UVGroup : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    ::pha::game::UnityEngine_Renderer* uvChargeToCheck;  // 0x28
+    ::pha::unity::Renderer* uvChargeToCheck;  // 0x28
     float uvCheckPercentage;  // 0x30
     uint8_t _pad_0x34[0x4];
     ::pha::game::UnityEngine_Events_UnityEvent* onUVCharged;  // 0x38
@@ -84660,7 +84949,7 @@ struct alignas(8) GraphicsSettingsExtension : ::pha::il2cpp::Il2CppObject {
         static const il2cpp::Class klass = il2cpp::Class::Find("GraphicsSettingsExtension");
         return klass;
     }
-    static void ApplyGlobalSettings(Il2CppObject* a0) {
+    static void ApplyGlobalSettings(::pha::game::GameSettings_GraphicsSettings* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ApplyGlobalSettings", 1);
         if (!method) {
             return;
@@ -84698,7 +84987,7 @@ struct alignas(8) GraphicsSettingsExtension : ::pha::il2cpp::Il2CppObject {
 };
 
 struct AIPathDebug : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_AI_NavMeshAgent* agent;  // 0x20
+    ::pha::unity::NavMeshAgent* agent;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("AIPathDebug");
         return klass;
@@ -85036,7 +85325,7 @@ static_assert(sizeof(VREventDebugger) == 0x28, "sizeof(VREventDebugger)");
 struct AllowCollisionPassThrough : ::pha::unity::MonoBehaviour {
     ::pha::unity::LayerMask layersToIgnore;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::UnityEngine_Collider* myCollider;  // 0x28
+    ::pha::unity::Collider* myCollider;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("AllowCollisionPassThrough");
         return klass;
@@ -85066,7 +85355,7 @@ static_assert(sizeof(AllowCollisionPassThrough) == 0x30, "sizeof(AllowCollisionP
 struct AudioEffects : ::pha::unity::MonoBehaviour {
     bool isOn;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::UnityEngine_AudioSource* source;  // 0x28
+    ::pha::unity::AudioSource* source;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("AudioEffects");
         return klass;
@@ -85109,7 +85398,7 @@ struct alignas(8) AutoPlayAudio__PlayAudio_d__11 : ::pha::il2cpp::Il2CppObject {
 
 struct AutoPlayAudio : ::pha::unity::MonoBehaviour {
     ::pha::game::Photon_Pun_PhotonView* view;  // 0x20
-    ::pha::game::UnityEngine_AudioSource* audioSource;  // 0x28
+    ::pha::unity::AudioSource* audioSource;  // 0x28
     ::pha::game::System_Collections_Generic_List_AudioClip_* allAudio;  // 0x30
     ::pha::game::System_Collections_Generic_List_AudioClip_* themedAudio;  // 0x38
     bool isThemed;  // 0x40
@@ -85448,7 +85737,7 @@ static_assert(offsetof(ChangeLightmap_SphericalHarmonics, coefficients) == 0x10,
 static_assert(sizeof(ChangeLightmap_SphericalHarmonics) == 0x18, "sizeof(ChangeLightmap_SphericalHarmonics)");
 
 struct ChangeLightmap_RendererInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Renderer* renderer;  // 0x10
+    ::pha::unity::Renderer* renderer;  // 0x10
     int32_t lightmapIndex;  // 0x18
     ::pha::unity::Vector4 lightmapOffsetScale;  // 0x1c
     uint8_t _tail_0x2c[0x4];
@@ -86518,21 +86807,21 @@ struct alignas(8) ExtensionMethods : ::pha::il2cpp::Il2CppObject {
         }
         return method.InvokeStatic<bool>(a0, a1, a2);
     }
-    static bool ToBooleon(Il2CppObject* a0) {
+    static bool ToBooleon(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ToBooleon", 1);
         if (!method) {
             return {};
         }
         return method.InvokeStatic<bool>(a0);
     }
-    static Il2CppString* ToRoman(Il2CppObject* a0) {
+    static Il2CppString* ToRoman(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ToRoman", 1);
         if (!method) {
             return {};
         }
         return method.InvokeStatic<Il2CppString*>(a0);
     }
-    static ::pha::game::RoleType ToRole(Il2CppObject* a0) {
+    static ::pha::game::RoleType ToRole(Il2CppString* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ToRole", 1);
         if (!method) {
             return {};
@@ -86546,7 +86835,7 @@ struct alignas(8) ExtensionMethods : ::pha::il2cpp::Il2CppObject {
         }
         return method.InvokeStatic<bool>(a0);
     }
-    static Il2CppString* AddSpacesToString(Il2CppObject* a0) {
+    static Il2CppString* AddSpacesToString(Il2CppString* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("AddSpacesToString", 1);
         if (!method) {
             return {};
@@ -86574,6 +86863,13 @@ struct alignas(8) ExtensionMethods : ::pha::il2cpp::Il2CppObject {
         }
         return method.InvokeStatic<float>(a0);
     }
+    static void Flash(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Flash", {"TMPro.TMP_Text", "UnityEngine.Color", "UnityEngine.Color"});
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
     static void FlashFace(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
         static const il2cpp::Method method = StaticClass().GetMethod("FlashFace", 3);
         if (!method) {
@@ -86581,7 +86877,7 @@ struct alignas(8) ExtensionMethods : ::pha::il2cpp::Il2CppObject {
         }
         method.InvokeStatic<void>(a0, a1, a2);
     }
-    static bool IsEmptyString(Il2CppObject* a0) {
+    static bool IsEmptyString(Il2CppString* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("IsEmptyString", 1);
         if (!method) {
             return {};
@@ -86623,21 +86919,21 @@ struct alignas(8) ExtensionMethods : ::pha::il2cpp::Il2CppObject {
         }
         return method.InvokeStatic<Il2CppObject*>(a0);
     }
-    static ::pha::game::Difficulty_WeatherValueType ToDifficultyWeather(Il2CppObject* a0) {
+    static ::pha::game::Difficulty_WeatherValueType ToDifficultyWeather(::pha::game::LevelValues_WeatherProfiles a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ToDifficultyWeather", 1);
         if (!method) {
             return {};
         }
         return method.InvokeStatic<::pha::game::Difficulty_WeatherValueType>(a0);
     }
-    static ::pha::game::LevelValues_WeatherProfiles ToWeatherProfile(Il2CppObject* a0) {
+    static ::pha::game::LevelValues_WeatherProfiles ToWeatherProfile(::pha::game::Difficulty_WeatherValueType a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ToWeatherProfile", 1);
         if (!method) {
             return {};
         }
         return method.InvokeStatic<::pha::game::LevelValues_WeatherProfiles>(a0);
     }
-    static Il2CppObject* ToColor(Il2CppObject* a0) {
+    static Il2CppObject* ToColor(Il2CppString* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ToColor", 1);
         if (!method) {
             return {};
@@ -86799,7 +87095,7 @@ static_assert(offsetof(FixTextMeshPro, scaleFactor) == 0x20, "FixTextMeshPro.sca
 
 static_assert(sizeof(FixTextMeshPro) == 0x28, "sizeof(FixTextMeshPro)");
 
-struct alignas(8) UnityEngine_UI_LayoutGroup : ::pha::game::UnityEngine_EventSystems_UIBehaviour {
+struct UnityEngine_UI_LayoutGroup : ::pha::game::UnityEngine_EventSystems_UIBehaviour {
     ::pha::game::UnityEngine_RectOffset* m_Padding;  // 0x20
     int32_t m_ChildAlignment;  // 0x28
     uint8_t _pad_0x2c[0x4];
@@ -86812,6 +87108,24 @@ struct alignas(8) UnityEngine_UI_LayoutGroup : ::pha::game::UnityEngine_EventSys
     uint8_t _pad_0x54[0x4];
     ::pha::game::System_Collections_Generic_List_RectTransform_* m_RectChildren;  // 0x58
 };
+
+static_assert(offsetof(UnityEngine_UI_LayoutGroup, m_Padding) == 0x20, "UnityEngine_UI_LayoutGroup.m_Padding");
+
+static_assert(offsetof(UnityEngine_UI_LayoutGroup, m_ChildAlignment) == 0x28, "UnityEngine_UI_LayoutGroup.m_ChildAlignment");
+
+static_assert(offsetof(UnityEngine_UI_LayoutGroup, m_Rect) == 0x30, "UnityEngine_UI_LayoutGroup.m_Rect");
+
+static_assert(offsetof(UnityEngine_UI_LayoutGroup, m_Tracker) == 0x38, "UnityEngine_UI_LayoutGroup.m_Tracker");
+
+static_assert(offsetof(UnityEngine_UI_LayoutGroup, m_TotalMinSize) == 0x3c, "UnityEngine_UI_LayoutGroup.m_TotalMinSize");
+
+static_assert(offsetof(UnityEngine_UI_LayoutGroup, m_TotalPreferredSize) == 0x44, "UnityEngine_UI_LayoutGroup.m_TotalPreferredSize");
+
+static_assert(offsetof(UnityEngine_UI_LayoutGroup, m_TotalFlexibleSize) == 0x4c, "UnityEngine_UI_LayoutGroup.m_TotalFlexibleSize");
+
+static_assert(offsetof(UnityEngine_UI_LayoutGroup, m_RectChildren) == 0x58, "UnityEngine_UI_LayoutGroup.m_RectChildren");
+
+static_assert(sizeof(UnityEngine_UI_LayoutGroup) == 0x60, "sizeof(UnityEngine_UI_LayoutGroup)");
 
 struct FlexibleGridLayout : ::pha::game::UnityEngine_UI_LayoutGroup {
     ::pha::unity::Vector2 spacing;  // 0x60
@@ -87935,7 +88249,7 @@ static_assert(sizeof(MeshRandomizer) == 0x38, "sizeof(MeshRandomizer)");
 struct MotionSensorLight : ::pha::unity::MonoBehaviour {
     ::pha::game::Micosmo_SensorToolkit_Sensor* sensor;  // 0x20
     ::pha::game::UnityEngine_Light* sensorLight;  // 0x28
-    ::pha::game::UnityEngine_Renderer* meshRend;  // 0x30
+    ::pha::unity::Renderer* meshRend;  // 0x30
     ::pha::game::System_String* emissionString;  // 0x38
     ::pha::game::System_String* emission2String;  // 0x40
     float lightIntensity;  // 0x48
@@ -88222,7 +88536,7 @@ static_assert(sizeof(RandomSpawner) == 0x38, "sizeof(RandomSpawner)");
 struct RemoveCollisionLayers : ::pha::unity::MonoBehaviour {
     ::pha::unity::LayerMask excludeLayerMask;  // 0x20
     uint8_t _pad_0x24[0x4];
-    Il2CppArray<::pha::game::UnityEngine_Collider*>* colliders;  // 0x28
+    Il2CppArray<::pha::unity::Collider*>* colliders;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("RemoveCollisionLayers");
         return klass;
@@ -88250,7 +88564,7 @@ static_assert(offsetof(RemoveCollisionLayers, colliders) == 0x28, "RemoveCollisi
 static_assert(sizeof(RemoveCollisionLayers) == 0x30, "sizeof(RemoveCollisionLayers)");
 
 struct RigidbodyQuality : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Rigidbody* rigid;  // 0x20
+    ::pha::unity::Rigidbody* rigid;  // 0x20
     int32_t m_solverIterations;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("RigidbodyQuality");
@@ -88551,7 +88865,7 @@ static_assert(offsetof(UpdatePlayerColor, canvasGroup) == 0x40, "UpdatePlayerCol
 static_assert(sizeof(UpdatePlayerColor) == 0x48, "sizeof(UpdatePlayerColor)");
 
 struct UVCharge : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Renderer* uvRenderer;  // 0x20
+    ::pha::unity::Renderer* uvRenderer;  // 0x20
     float chargeDuration;  // 0x28
     uint8_t _pad_0x2c[0x4];
     ::pha::game::UnityEngine_Events_UnityEvent* OnChargeComplete;  // 0x30
@@ -88889,7 +89203,7 @@ static_assert(offsetof(VirtualMouse, deviceAdded) == 0xc0, "VirtualMouse.deviceA
 static_assert(sizeof(VirtualMouse) == 0xc8, "sizeof(VirtualMouse)");
 
 struct WalkthroughCollision : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Collider* collision;  // 0x20
+    ::pha::unity::Collider* collision;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("WalkthroughCollision");
         return klass;
@@ -89390,7 +89704,7 @@ struct TrainingHuntRoom : ::pha::unity::MonoBehaviour {
     ::pha::game::Door* exitDoor;  // 0x20
     ::pha::game::Door* entranceDoor;  // 0x28
     ::pha::game::LightSource* lightSource;  // 0x30
-    ::pha::game::UnityEngine_AI_NavMeshAgent* ghost;  // 0x38
+    ::pha::unity::NavMeshAgent* ghost;  // 0x38
     ::pha::game::GhostModel* ghostModel;  // 0x40
     ::pha::unity::Transform* target;  // 0x48
     ::pha::unity::Vector3 ghostStartPosition;  // 0x50
@@ -89568,7 +89882,7 @@ static_assert(offsetof(TrainingLightsRoom, completeClip) == 0x40, "TrainingLight
 static_assert(sizeof(TrainingLightsRoom) == 0x48, "sizeof(TrainingLightsRoom)");
 
 struct TrainingLightSwitch : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    ::pha::game::UnityEngine_AudioSource* source;  // 0x28
+    ::pha::unity::AudioSource* source;  // 0x28
     Il2CppArray<::pha::game::UnityEngine_AudioClip*>* clips;  // 0x30
     ::pha::game::System_Collections_Generic_List_LightSource_* lights;  // 0x38
     ::pha::unity::Transform* lever;  // 0x40
@@ -89730,7 +90044,7 @@ struct TrainingSpiritBoxRoom : ::pha::unity::MonoBehaviour {
     bool isRoomOne;  // 0x58
     bool hasUsed;  // 0x59
     uint8_t _pad_0x5a[0x6];
-    Il2CppArray<::pha::game::UnityEngine_Renderer*>* spiritBoxMaterials;  // 0x60
+    Il2CppArray<::pha::unity::Renderer*>* spiritBoxMaterials;  // 0x60
     Il2CppArray<::pha::game::EVPRecorder*>* spiritBoxes;  // 0x68
     ::pha::game::Door* door;  // 0x70
     ::pha::game::UnityEngine_AudioClip* completeClip;  // 0x78
@@ -89806,7 +90120,7 @@ static_assert(offsetof(TrainingSpiritBoxRoom, completeClip) == 0x78, "TrainingSp
 static_assert(sizeof(TrainingSpiritBoxRoom) == 0x80, "sizeof(TrainingSpiritBoxRoom)");
 
 struct TrainingUVRoom : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Renderer* footprintRenderer;  // 0x20
+    ::pha::unity::Renderer* footprintRenderer;  // 0x20
     ::pha::game::Door* door;  // 0x28
     bool hasOpened;  // 0x30
     uint8_t _pad_0x31[0x7];
@@ -90126,7 +90440,7 @@ struct ExitLevel : ::pha::game::Photon_Pun_MonoBehaviourPun {
     bool isExiting;  // 0x28
     uint8_t _pad_0x29[0x7];
     ::pha::game::ExitLevelTrigger* trigger;  // 0x30
-    ::pha::game::UnityEngine_AudioSource* source;  // 0x38
+    ::pha::unity::AudioSource* source;  // 0x38
     ::pha::game::UnityEngine_AudioClip* startExitSound;  // 0x40
     ::pha::game::UnityEngine_AudioClip* stopExitSound;  // 0x48
     ::pha::game::UnityEngine_BoxCollider* invisibleWall;  // 0x50
@@ -90415,14 +90729,14 @@ struct LiftButton : ::pha::unity::MonoBehaviour {
     ::pha::game::UnityEngine_Animator* anim;  // 0x20
     ::pha::game::Photon_Pun_PhotonView* view;  // 0x28
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x30
-    ::pha::game::UnityEngine_AudioSource* source;  // 0x38
+    ::pha::unity::AudioSource* source;  // 0x38
     ::pha::game::ExitLevel* exitLevel;  // 0x40
     ::pha::unity::GameObject* truckRamp;  // 0x48
     float timer;  // 0x50
     bool isAnimating;  // 0x54
     bool isClosed;  // 0x55
     uint8_t _pad_0x56[0x2];
-    ::pha::game::UnityEngine_Collider* wallCollider;  // 0x58
+    ::pha::unity::Collider* wallCollider;  // 0x58
     bool canClose;  // 0x60
     bool isSingleUse;  // 0x61
     bool hasUsed;  // 0x62
@@ -90504,7 +90818,7 @@ static_assert(offsetof(LiftButton, hasUsed) == 0x62, "LiftButton.hasUsed");
 static_assert(sizeof(LiftButton) == 0x68, "sizeof(LiftButton)");
 
 struct MotionSensorData : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_AudioSource* source;  // 0x20
+    ::pha::unity::AudioSource* source;  // 0x20
     ::pha::game::TMPro_TextMeshProUGUI* mapNameText;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("MotionSensorData");
@@ -90585,7 +90899,7 @@ struct alignas(8) SoundSensorData___c__DisplayClass22_0 : ::pha::il2cpp::Il2CppO
 
 struct SoundSensorData : ::pha::unity::MonoBehaviour {
     ::pha::game::System_Collections_Generic_List_SoundSensor_* Sensors;  // 0x20
-    Il2CppArray<::pha::game::UnityEngine_AudioSource*>* tvSources;  // 0x28
+    Il2CppArray<::pha::unity::AudioSource*>* tvSources;  // 0x28
     Il2CppArray<::pha::game::UnityEngine_UI_Image*>* sensorBars;  // 0x30
     Il2CppArray<::pha::game::TMPro_TextMeshProUGUI*>* sensorTexts;  // 0x38
     Il2CppArray<::pha::game::TMPro_TextMeshProUGUI*>* sensorValueTexts;  // 0x40
@@ -90720,7 +91034,7 @@ static_assert(sizeof(SoundSensorData) == 0x60, "sizeof(SoundSensorData)");
 
 struct SoundSensorMute : ::pha::unity::MonoBehaviour {
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x20
-    ::pha::game::UnityEngine_AudioSource* source;  // 0x28
+    ::pha::unity::AudioSource* source;  // 0x28
     ::pha::game::UnityEngine_UI_Image* iconImage;  // 0x30
     ::pha::game::UnityEngine_Sprite* unmutedIcon;  // 0x38
     ::pha::game::UnityEngine_Sprite* mutedIcon;  // 0x40
@@ -90786,7 +91100,7 @@ static_assert(sizeof(SoundSensorMute) == 0x50, "sizeof(SoundSensorMute)");
 
 struct SoundSensorSizeSwitch : ::pha::unity::MonoBehaviour {
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x20
-    ::pha::game::UnityEngine_AudioSource* source;  // 0x28
+    ::pha::unity::AudioSource* source;  // 0x28
     int32_t sensorIndex;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SoundSensorSizeSwitch");
@@ -90886,7 +91200,7 @@ static_assert(sizeof(TierSocket) == 0x50, "sizeof(TierSocket)");
 
 struct TruckMapSwitch : ::pha::unity::MonoBehaviour {
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x20
-    ::pha::game::UnityEngine_AudioSource* source;  // 0x28
+    ::pha::unity::AudioSource* source;  // 0x28
     bool up;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TruckMapSwitch");
@@ -90938,7 +91252,7 @@ struct alignas(8) TruckRadioController__PlayAudioClip_d__13 : ::pha::il2cpp::Il2
 
 struct TruckRadioController : ::pha::unity::MonoBehaviour {
     ::pha::game::Photon_Pun_PhotonView* view;  // 0x20
-    ::pha::game::UnityEngine_AudioSource* source;  // 0x28
+    ::pha::unity::AudioSource* source;  // 0x28
     bool playedKeyAudio;  // 0x30
     uint8_t _pad_0x31[0x7];
     Il2CppArray<::pha::game::UnityEngine_AudioClip*>* introductionClips;  // 0x38
@@ -93122,7 +93436,7 @@ struct SelectableSound : ::pha::unity::MonoBehaviour {
     Il2CppArray<::pha::game::UnityEngine_UI_Toggle*>* allToggles;  // 0x30
     Il2CppArray<::pha::game::Doozy_Runtime_UIManager_Components_UIToggle*>* allUIToggles;  // 0x38
     Il2CppArray<::pha::game::HoverEvent*>* allHoverEvents;  // 0x40
-    ::pha::game::UnityEngine_AudioSource* audioSource;  // 0x48
+    ::pha::unity::AudioSource* audioSource;  // 0x48
     Il2CppArray<::pha::game::UnityEngine_AudioClip*>* clickSounds;  // 0x50
     Il2CppArray<::pha::game::UnityEngine_AudioClip*>* hoverSounds;  // 0x58
     static il2cpp::Class StaticClass() {
@@ -94156,7 +94470,7 @@ static_assert(offsetof(VoiceTestMultiplayer, DissonanceVoiceObj) == 0x20, "Voice
 
 static_assert(sizeof(VoiceTestMultiplayer) == 0x28, "sizeof(VoiceTestMultiplayer)");
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_TeleportationProvider : ::pha::game::UnityEngine_XR_Interaction_Toolkit_LocomotionProvider {
+struct UnityEngine_XR_Interaction_Toolkit_TeleportationProvider : ::pha::game::UnityEngine_XR_Interaction_Toolkit_LocomotionProvider {
     ::pha::game::UnityEngine_XR_Interaction_Toolkit_TeleportRequest _currentRequest_k__BackingField;  // 0x48
     bool _validRequest_k__BackingField;  // 0x6c
     uint8_t _pad_0x6d[0x3];
@@ -94166,6 +94480,18 @@ struct alignas(8) UnityEngine_XR_Interaction_Toolkit_TeleportationProvider : ::p
     float m_TimeStarted;  // 0x78
     uint8_t _tail_0x7c[0x4];
 };
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_TeleportationProvider, _currentRequest_k__BackingField) == 0x48, "UnityEngine_XR_Interaction_Toolkit_TeleportationProvider._currentRequest_k__BackingField");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_TeleportationProvider, _validRequest_k__BackingField) == 0x6c, "UnityEngine_XR_Interaction_Toolkit_TeleportationProvider._validRequest_k__BackingField");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_TeleportationProvider, m_DelayTime) == 0x70, "UnityEngine_XR_Interaction_Toolkit_TeleportationProvider.m_DelayTime");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_TeleportationProvider, m_HasExclusiveLocomotion) == 0x74, "UnityEngine_XR_Interaction_Toolkit_TeleportationProvider.m_HasExclusiveLocomotion");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_TeleportationProvider, m_TimeStarted) == 0x78, "UnityEngine_XR_Interaction_Toolkit_TeleportationProvider.m_TimeStarted");
+
+static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_TeleportationProvider) == 0x80, "sizeof(UnityEngine_XR_Interaction_Toolkit_TeleportationProvider)");
 
 struct BlinkTeleportationProvider : ::pha::game::UnityEngine_XR_Interaction_Toolkit_TeleportationProvider {
     ::pha::game::UnityEngine_Rendering_Volume* postProcessing;  // 0x80
@@ -94542,7 +94868,7 @@ static_assert(sizeof(HandTeleportController) == 0x60, "sizeof(HandTeleportContro
 struct LIVHelper : ::pha::unity::MonoBehaviour {
     ::pha::game::LIV_SDK_Unity_LIV* LIVSDK;  // 0x20
     ::pha::game::Photon_Pun_PhotonView* view;  // 0x28
-    Il2CppArray<::pha::game::UnityEngine_Renderer*>* rends;  // 0x30
+    Il2CppArray<::pha::unity::Renderer*>* rends;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LIVHelper");
         return klass;
@@ -95012,6 +95338,13 @@ struct VRClothGrabber : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void TryPickCloth(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("TryPickCloth", {"UnityEngine.XR.Interaction.Toolkit.SelectEnterEventArgs"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     void GrabCloth() {
         static const il2cpp::Method method = StaticClass().GetMethod("GrabCloth", 0);
         if (!method) {
@@ -95160,163 +95493,432 @@ struct alignas(8) VRGrabbable__OwnershipDelay_d__27 : ::pha::il2cpp::Il2CppObjec
     ::pha::game::VRGrabbable* __4__this;  // 0x20
 };
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable : ::pha::unity::MonoBehaviour {
+struct UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable : ::pha::unity::MonoBehaviour {
     ::pha::game::System_Action_InteractableRegisteredEventArgs_* registered;  // 0x20
     ::pha::game::System_Action_InteractableUnregisteredEventArgs_* unregistered;  // 0x28
     ::pha::game::System_Func_IXRInteractable__Vector3__DistanceInfo_* _getDistanceOverride_k__BackingField;  // 0x30
     ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractionManager* m_InteractionManager;  // 0x38
     ::pha::game::System_Collections_Generic_List_Collider_* m_Colliders;  // 0x40
     ::pha::unity::LayerMask m_InteractionLayerMask;  // 0x48
-    uint8_t _pad_0x4c[0x4];
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_InteractionLayerMask m_InteractionLayers;  // 0x50
-    int32_t m_DistanceCalculationMode;  // 0x58
-    int32_t m_SelectMode;  // 0x5c
-    int32_t m_FocusMode;  // 0x60
-    uint8_t _pad_0x64[0x4];
-    ::pha::unity::GameObject* m_CustomReticle;  // 0x68
-    bool m_AllowGazeInteraction;  // 0x70
-    bool m_AllowGazeSelect;  // 0x71
-    bool m_OverrideGazeTimeToSelect;  // 0x72
-    uint8_t _pad_0x73[0x1];
-    float m_GazeTimeToSelect;  // 0x74
-    bool m_OverrideTimeToAutoDeselectGaze;  // 0x78
-    uint8_t _pad_0x79[0x3];
-    float m_TimeToAutoDeselectGaze;  // 0x7c
-    bool m_AllowGazeAssistance;  // 0x80
-    uint8_t _pad_0x81[0x7];
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_HoverEnterEvent* m_FirstHoverEntered;  // 0x88
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_HoverExitEvent* m_LastHoverExited;  // 0x90
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_HoverEnterEvent* m_HoverEntered;  // 0x98
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_HoverExitEvent* m_HoverExited;  // 0xa0
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_SelectEnterEvent* m_FirstSelectEntered;  // 0xa8
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_SelectExitEvent* m_LastSelectExited;  // 0xb0
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_SelectEnterEvent* m_SelectEntered;  // 0xb8
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_SelectExitEvent* m_SelectExited;  // 0xc0
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_FocusEnterEvent* m_FirstFocusEntered;  // 0xc8
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_FocusExitEvent* m_LastFocusExited;  // 0xd0
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_FocusEnterEvent* m_FocusEntered;  // 0xd8
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_FocusExitEvent* m_FocusExited;  // 0xe0
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_ActivateEvent* m_Activated;  // 0xe8
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_DeactivateEvent* m_Deactivated;  // 0xf0
-    ::pha::game::Unity_XR_CoreUtils_Collections_HashSetList_IXRHoverInteractor_* m_InteractorsHovering;  // 0xf8
-    ::pha::game::Unity_XR_CoreUtils_Collections_HashSetList_IXRSelectInteractor_* m_InteractorsSelecting;  // 0x100
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_IXRSelectInteractor* _firstInteractorSelecting_k__BackingField;  // 0x108
-    ::pha::game::Unity_XR_CoreUtils_Collections_HashSetList_IXRInteractionGroup_* m_InteractionGroupsFocusing;  // 0x110
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_IXRInteractionGroup* _firstInteractionGroupFocusing_k__BackingField;  // 0x118
-    ::pha::game::System_Collections_Generic_List_Object_* m_StartingHoverFilters;  // 0x120
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_ExposedRegistrationList_IXRHoverFilter_* m_HoverFilters;  // 0x128
-    ::pha::game::System_Collections_Generic_List_Object_* m_StartingSelectFilters;  // 0x130
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_ExposedRegistrationList_IXRSelectFilter_* m_SelectFilters;  // 0x138
-    ::pha::game::System_Collections_Generic_List_Object_* m_StartingInteractionStrengthFilters;  // 0x140
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_ExposedRegistrationList_IXRInteractionStrengthFilter_* m_InteractionStrengthFilters;  // 0x148
-    ::pha::game::Unity_XR_CoreUtils_Bindings_Variables_BindableVariable_float_* m_LargestInteractionStrength;  // 0x150
-    ::pha::game::System_Collections_Generic_Dictionary_IXRSelectInteractor__Pose_* m_AttachPoseOnSelect;  // 0x158
-    ::pha::game::System_Collections_Generic_Dictionary_IXRSelectInteractor__Pose_* m_LocalAttachPoseOnSelect;  // 0x160
-    ::pha::game::System_Collections_Generic_Dictionary_IXRInteractor__GameObject_* m_ReticleCache;  // 0x168
-    ::pha::game::Unity_XR_CoreUtils_Collections_HashSetList_XRBaseControllerInteractor_* m_VariableSelectInteractors;  // 0x170
-    ::pha::game::System_Collections_Generic_Dictionary_IXRInteractor__float_* m_InteractionStrengths;  // 0x178
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractionManager* m_RegisteredInteractionManager;  // 0x180
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractableEvent* m_OnFirstHoverEntered;  // 0x188
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractableEvent* m_OnLastHoverExited;  // 0x190
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractableEvent* m_OnHoverEntered;  // 0x198
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractableEvent* m_OnHoverExited;  // 0x1a0
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractableEvent* m_OnSelectEntered;  // 0x1a8
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractableEvent* m_OnSelectExited;  // 0x1b0
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractableEvent* m_OnSelectCanceled;  // 0x1b8
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractableEvent* m_OnActivate;  // 0x1c0
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractableEvent* m_OnDeactivate;  // 0x1c8
-    ::pha::game::System_Collections_Generic_List_XRBaseInteractor_* _hoveringInteractors_k__BackingField;  // 0x1d0
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_InteractionLayerMask m_InteractionLayers;  // 0x4c
+    int32_t m_DistanceCalculationMode;  // 0x54
+    int32_t m_SelectMode;  // 0x58
+    int32_t m_FocusMode;  // 0x5c
+    ::pha::unity::GameObject* m_CustomReticle;  // 0x60
+    bool m_AllowGazeInteraction;  // 0x68
+    bool m_AllowGazeSelect;  // 0x69
+    bool m_OverrideGazeTimeToSelect;  // 0x6a
+    uint8_t _pad_0x6b[0x1];
+    float m_GazeTimeToSelect;  // 0x6c
+    bool m_OverrideTimeToAutoDeselectGaze;  // 0x70
+    uint8_t _pad_0x71[0x3];
+    float m_TimeToAutoDeselectGaze;  // 0x74
+    bool m_AllowGazeAssistance;  // 0x78
+    uint8_t _pad_0x79[0x7];
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_HoverEnterEvent* m_FirstHoverEntered;  // 0x80
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_HoverExitEvent* m_LastHoverExited;  // 0x88
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_HoverEnterEvent* m_HoverEntered;  // 0x90
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_HoverExitEvent* m_HoverExited;  // 0x98
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_SelectEnterEvent* m_FirstSelectEntered;  // 0xa0
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_SelectExitEvent* m_LastSelectExited;  // 0xa8
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_SelectEnterEvent* m_SelectEntered;  // 0xb0
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_SelectExitEvent* m_SelectExited;  // 0xb8
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_FocusEnterEvent* m_FirstFocusEntered;  // 0xc0
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_FocusExitEvent* m_LastFocusExited;  // 0xc8
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_FocusEnterEvent* m_FocusEntered;  // 0xd0
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_FocusExitEvent* m_FocusExited;  // 0xd8
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_ActivateEvent* m_Activated;  // 0xe0
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_DeactivateEvent* m_Deactivated;  // 0xe8
+    ::pha::game::Unity_XR_CoreUtils_Collections_HashSetList_IXRHoverInteractor_* m_InteractorsHovering;  // 0xf0
+    ::pha::game::Unity_XR_CoreUtils_Collections_HashSetList_IXRSelectInteractor_* m_InteractorsSelecting;  // 0xf8
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_IXRSelectInteractor* _firstInteractorSelecting_k__BackingField;  // 0x100
+    ::pha::game::Unity_XR_CoreUtils_Collections_HashSetList_IXRInteractionGroup_* m_InteractionGroupsFocusing;  // 0x108
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_IXRInteractionGroup* _firstInteractionGroupFocusing_k__BackingField;  // 0x110
+    ::pha::game::System_Collections_Generic_List_Object_* m_StartingHoverFilters;  // 0x118
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_ExposedRegistrationList_IXRHoverFilter_* m_HoverFilters;  // 0x120
+    ::pha::game::System_Collections_Generic_List_Object_* m_StartingSelectFilters;  // 0x128
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_ExposedRegistrationList_IXRSelectFilter_* m_SelectFilters;  // 0x130
+    ::pha::game::System_Collections_Generic_List_Object_* m_StartingInteractionStrengthFilters;  // 0x138
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_ExposedRegistrationList_IXRInteractionStrengthFilter_* m_InteractionStrengthFilters;  // 0x140
+    ::pha::game::Unity_XR_CoreUtils_Bindings_Variables_BindableVariable_float_* m_LargestInteractionStrength;  // 0x148
+    ::pha::game::System_Collections_Generic_Dictionary_IXRSelectInteractor__Pose_* m_AttachPoseOnSelect;  // 0x150
+    ::pha::game::System_Collections_Generic_Dictionary_IXRSelectInteractor__Pose_* m_LocalAttachPoseOnSelect;  // 0x158
+    ::pha::game::System_Collections_Generic_Dictionary_IXRInteractor__GameObject_* m_ReticleCache;  // 0x160
+    ::pha::game::Unity_XR_CoreUtils_Collections_HashSetList_XRBaseControllerInteractor_* m_VariableSelectInteractors;  // 0x168
+    ::pha::game::System_Collections_Generic_Dictionary_IXRInteractor__float_* m_InteractionStrengths;  // 0x170
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractionManager* m_RegisteredInteractionManager;  // 0x178
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractableEvent* m_OnFirstHoverEntered;  // 0x180
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractableEvent* m_OnLastHoverExited;  // 0x188
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractableEvent* m_OnHoverEntered;  // 0x190
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractableEvent* m_OnHoverExited;  // 0x198
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractableEvent* m_OnSelectEntered;  // 0x1a0
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractableEvent* m_OnSelectExited;  // 0x1a8
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractableEvent* m_OnSelectCanceled;  // 0x1b0
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractableEvent* m_OnActivate;  // 0x1b8
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractableEvent* m_OnDeactivate;  // 0x1c0
+    ::pha::game::System_Collections_Generic_List_XRBaseInteractor_* _hoveringInteractors_k__BackingField;  // 0x1c8
 };
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable : ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable {
-    ::pha::unity::Transform* m_AttachTransform;  // 0x1d8
-    ::pha::unity::Transform* m_SecondaryAttachTransform;  // 0x1e0
-    bool m_UseDynamicAttach;  // 0x1e8
-    bool m_MatchAttachPosition;  // 0x1e9
-    bool m_MatchAttachRotation;  // 0x1ea
-    bool m_SnapToColliderVolume;  // 0x1eb
-    bool m_ReinitializeDynamicAttachEverySingleGrab;  // 0x1ec
-    uint8_t _pad_0x1ed[0x3];
-    float m_AttachEaseInTime;  // 0x1f0
-    int32_t m_MovementType;  // 0x1f4
-    float m_VelocityDamping;  // 0x1f8
-    float m_VelocityScale;  // 0x1fc
-    float m_AngularVelocityDamping;  // 0x200
-    float m_AngularVelocityScale;  // 0x204
-    bool m_TrackPosition;  // 0x208
-    bool m_SmoothPosition;  // 0x209
-    uint8_t _pad_0x20a[0x2];
-    float m_SmoothPositionAmount;  // 0x20c
-    float m_TightenPosition;  // 0x210
-    bool m_TrackRotation;  // 0x214
-    bool m_SmoothRotation;  // 0x215
-    uint8_t _pad_0x216[0x2];
-    float m_SmoothRotationAmount;  // 0x218
-    float m_TightenRotation;  // 0x21c
-    bool m_TrackScale;  // 0x220
-    bool m_SmoothScale;  // 0x221
-    uint8_t _pad_0x222[0x2];
-    float m_SmoothScaleAmount;  // 0x224
-    float m_TightenScale;  // 0x228
-    bool m_ThrowOnDetach;  // 0x22c
-    uint8_t _pad_0x22d[0x3];
-    float m_ThrowSmoothingDuration;  // 0x230
-    uint8_t _pad_0x234[0x4];
-    ::pha::game::UnityEngine_AnimationCurve* m_ThrowSmoothingCurve;  // 0x238
-    float m_ThrowVelocityScale;  // 0x240
-    float m_ThrowAngularVelocityScale;  // 0x244
-    bool m_ForceGravityOnDetach;  // 0x248
-    bool m_RetainTransformParent;  // 0x249
-    uint8_t _pad_0x24a[0x2];
-    int32_t m_AttachPointCompatibilityMode;  // 0x24c
-    ::pha::game::System_Collections_Generic_List_XRBaseGrabTransformer_* m_StartingSingleGrabTransformers;  // 0x250
-    ::pha::game::System_Collections_Generic_List_XRBaseGrabTransformer_* m_StartingMultipleGrabTransformers;  // 0x258
-    bool m_AddDefaultGrabTransformers;  // 0x260
-    uint8_t _pad_0x261[0x7];
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_SmallRegistrationList_IXRGrabTransformer_* m_SingleGrabTransformers;  // 0x268
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_SmallRegistrationList_IXRGrabTransformer_* m_MultipleGrabTransformers;  // 0x270
-    ::pha::game::System_Collections_Generic_List_IXRGrabTransformer_* m_GrabTransformersAddedWhenGrabbed;  // 0x278
-    bool m_GrabCountChanged;  // 0x280
-    uint8_t _pad_0x281[0x7];
-    ::pha::game::System_ValueTuple_int__int_ m_GrabCountBeforeAndAfterChange;  // 0x288
-    bool m_IsProcessingGrabTransformers;  // 0x290
-    uint8_t _pad_0x291[0x3];
-    int32_t m_DropTransformersCount;  // 0x294
-    ::pha::game::UnityEngine_Pose m_TargetPose;  // 0x298
-    ::pha::unity::Vector3 m_TargetLocalScale;  // 0x2b4
-    bool m_IsTargetPoseDirty;  // 0x2c0
-    bool m_IsTargetLocalScaleDirty;  // 0x2c1
-    uint8_t _pad_0x2c2[0x2];
-    float m_CurrentAttachEaseTime;  // 0x2c4
-    int32_t m_CurrentMovementType;  // 0x2c8
-    bool m_DetachInLateUpdate;  // 0x2cc
-    uint8_t _pad_0x2cd[0x3];
-    ::pha::unity::Vector3 m_DetachLinearVelocity;  // 0x2d0
-    ::pha::unity::Vector3 m_DetachAngularVelocity;  // 0x2dc
-    int32_t m_ThrowSmoothingCurrentFrame;  // 0x2e8
-    uint8_t _pad_0x2ec[0x4];
-    Il2CppArray<float>* m_ThrowSmoothingFrameTimes;  // 0x2f0
-    Il2CppArray<::pha::unity::Vector3*>* m_ThrowSmoothingLinearVelocityFrames;  // 0x2f8
-    Il2CppArray<::pha::unity::Vector3*>* m_ThrowSmoothingAngularVelocityFrames;  // 0x300
-    bool m_ThrowSmoothingFirstUpdate;  // 0x308
-    uint8_t _pad_0x309[0x7];
-    ::pha::game::UnityEngine_Pose m_LastThrowReferencePose;  // 0x310
-    uint8_t _pad_0x32c[0x4];
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_IXRAimAssist* m_ThrowAssist;  // 0x330
-    ::pha::game::UnityEngine_Rigidbody* m_Rigidbody;  // 0x338
-    bool m_WasKinematic;  // 0x340
-    bool m_UsedGravity;  // 0x341
-    uint8_t _pad_0x342[0x2];
-    float m_OldLinearDamping;  // 0x344
-    float m_OldAngularDamping;  // 0x348
-    bool m_IgnoringCharacterCollision;  // 0x34c
-    bool m_StopIgnoringCollisionInLateUpdate;  // 0x34d
-    uint8_t _pad_0x34e[0x2];
-    ::pha::game::UnityEngine_CharacterController* m_SelectingCharacterController;  // 0x350
-    ::pha::game::System_Collections_Generic_HashSet_IXRSelectInteractor_* m_SelectingCharacterInteractors;  // 0x358
-    ::pha::game::System_Collections_Generic_List_Collider_* m_RigidbodyColliders;  // 0x360
-    ::pha::game::System_Collections_Generic_HashSet_Collider_* m_CollidersThatAllowedCharacterCollision;  // 0x368
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, registered) == 0x20, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.registered");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, unregistered) == 0x28, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.unregistered");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, _getDistanceOverride_k__BackingField) == 0x30, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable._getDistanceOverride_k__BackingField");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_InteractionManager) == 0x38, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_InteractionManager");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_Colliders) == 0x40, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_Colliders");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_InteractionLayerMask) == 0x48, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_InteractionLayerMask");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_InteractionLayers) == 0x4c, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_InteractionLayers");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_DistanceCalculationMode) == 0x54, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_DistanceCalculationMode");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_SelectMode) == 0x58, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_SelectMode");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_FocusMode) == 0x5c, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_FocusMode");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_CustomReticle) == 0x60, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_CustomReticle");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_AllowGazeInteraction) == 0x68, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_AllowGazeInteraction");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_AllowGazeSelect) == 0x69, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_AllowGazeSelect");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_OverrideGazeTimeToSelect) == 0x6a, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_OverrideGazeTimeToSelect");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_GazeTimeToSelect) == 0x6c, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_GazeTimeToSelect");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_OverrideTimeToAutoDeselectGaze) == 0x70, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_OverrideTimeToAutoDeselectGaze");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_TimeToAutoDeselectGaze) == 0x74, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_TimeToAutoDeselectGaze");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_AllowGazeAssistance) == 0x78, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_AllowGazeAssistance");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_FirstHoverEntered) == 0x80, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_FirstHoverEntered");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_LastHoverExited) == 0x88, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_LastHoverExited");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_HoverEntered) == 0x90, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_HoverEntered");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_HoverExited) == 0x98, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_HoverExited");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_FirstSelectEntered) == 0xa0, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_FirstSelectEntered");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_LastSelectExited) == 0xa8, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_LastSelectExited");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_SelectEntered) == 0xb0, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_SelectEntered");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_SelectExited) == 0xb8, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_SelectExited");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_FirstFocusEntered) == 0xc0, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_FirstFocusEntered");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_LastFocusExited) == 0xc8, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_LastFocusExited");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_FocusEntered) == 0xd0, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_FocusEntered");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_FocusExited) == 0xd8, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_FocusExited");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_Activated) == 0xe0, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_Activated");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_Deactivated) == 0xe8, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_Deactivated");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_InteractorsHovering) == 0xf0, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_InteractorsHovering");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_InteractorsSelecting) == 0xf8, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_InteractorsSelecting");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, _firstInteractorSelecting_k__BackingField) == 0x100, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable._firstInteractorSelecting_k__BackingField");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_InteractionGroupsFocusing) == 0x108, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_InteractionGroupsFocusing");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, _firstInteractionGroupFocusing_k__BackingField) == 0x110, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable._firstInteractionGroupFocusing_k__BackingField");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_StartingHoverFilters) == 0x118, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_StartingHoverFilters");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_HoverFilters) == 0x120, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_HoverFilters");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_StartingSelectFilters) == 0x128, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_StartingSelectFilters");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_SelectFilters) == 0x130, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_SelectFilters");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_StartingInteractionStrengthFilters) == 0x138, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_StartingInteractionStrengthFilters");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_InteractionStrengthFilters) == 0x140, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_InteractionStrengthFilters");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_LargestInteractionStrength) == 0x148, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_LargestInteractionStrength");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_AttachPoseOnSelect) == 0x150, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_AttachPoseOnSelect");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_LocalAttachPoseOnSelect) == 0x158, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_LocalAttachPoseOnSelect");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_ReticleCache) == 0x160, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_ReticleCache");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_VariableSelectInteractors) == 0x168, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_VariableSelectInteractors");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_InteractionStrengths) == 0x170, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_InteractionStrengths");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_RegisteredInteractionManager) == 0x178, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_RegisteredInteractionManager");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_OnFirstHoverEntered) == 0x180, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_OnFirstHoverEntered");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_OnLastHoverExited) == 0x188, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_OnLastHoverExited");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_OnHoverEntered) == 0x190, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_OnHoverEntered");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_OnHoverExited) == 0x198, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_OnHoverExited");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_OnSelectEntered) == 0x1a0, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_OnSelectEntered");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_OnSelectExited) == 0x1a8, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_OnSelectExited");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_OnSelectCanceled) == 0x1b0, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_OnSelectCanceled");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_OnActivate) == 0x1b8, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_OnActivate");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, m_OnDeactivate) == 0x1c0, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable.m_OnDeactivate");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable, _hoveringInteractors_k__BackingField) == 0x1c8, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable._hoveringInteractors_k__BackingField");
+
+static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable) == 0x1d0, "sizeof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable)");
+
+struct UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable : ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable {
+    ::pha::unity::Transform* m_AttachTransform;  // 0x1d0
+    ::pha::unity::Transform* m_SecondaryAttachTransform;  // 0x1d8
+    bool m_UseDynamicAttach;  // 0x1e0
+    bool m_MatchAttachPosition;  // 0x1e1
+    bool m_MatchAttachRotation;  // 0x1e2
+    bool m_SnapToColliderVolume;  // 0x1e3
+    bool m_ReinitializeDynamicAttachEverySingleGrab;  // 0x1e4
+    uint8_t _pad_0x1e5[0x3];
+    float m_AttachEaseInTime;  // 0x1e8
+    int32_t m_MovementType;  // 0x1ec
+    float m_VelocityDamping;  // 0x1f0
+    float m_VelocityScale;  // 0x1f4
+    float m_AngularVelocityDamping;  // 0x1f8
+    float m_AngularVelocityScale;  // 0x1fc
+    bool m_TrackPosition;  // 0x200
+    bool m_SmoothPosition;  // 0x201
+    uint8_t _pad_0x202[0x2];
+    float m_SmoothPositionAmount;  // 0x204
+    float m_TightenPosition;  // 0x208
+    bool m_TrackRotation;  // 0x20c
+    bool m_SmoothRotation;  // 0x20d
+    uint8_t _pad_0x20e[0x2];
+    float m_SmoothRotationAmount;  // 0x210
+    float m_TightenRotation;  // 0x214
+    bool m_TrackScale;  // 0x218
+    bool m_SmoothScale;  // 0x219
+    uint8_t _pad_0x21a[0x2];
+    float m_SmoothScaleAmount;  // 0x21c
+    float m_TightenScale;  // 0x220
+    bool m_ThrowOnDetach;  // 0x224
+    uint8_t _pad_0x225[0x3];
+    float m_ThrowSmoothingDuration;  // 0x228
+    uint8_t _pad_0x22c[0x4];
+    ::pha::game::UnityEngine_AnimationCurve* m_ThrowSmoothingCurve;  // 0x230
+    float m_ThrowVelocityScale;  // 0x238
+    float m_ThrowAngularVelocityScale;  // 0x23c
+    bool m_ForceGravityOnDetach;  // 0x240
+    bool m_RetainTransformParent;  // 0x241
+    uint8_t _pad_0x242[0x2];
+    int32_t m_AttachPointCompatibilityMode;  // 0x244
+    ::pha::game::System_Collections_Generic_List_XRBaseGrabTransformer_* m_StartingSingleGrabTransformers;  // 0x248
+    ::pha::game::System_Collections_Generic_List_XRBaseGrabTransformer_* m_StartingMultipleGrabTransformers;  // 0x250
+    bool m_AddDefaultGrabTransformers;  // 0x258
+    uint8_t _pad_0x259[0x7];
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_SmallRegistrationList_IXRGrabTransformer_* m_SingleGrabTransformers;  // 0x260
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_SmallRegistrationList_IXRGrabTransformer_* m_MultipleGrabTransformers;  // 0x268
+    ::pha::game::System_Collections_Generic_List_IXRGrabTransformer_* m_GrabTransformersAddedWhenGrabbed;  // 0x270
+    bool m_GrabCountChanged;  // 0x278
+    uint8_t _pad_0x279[0x3];
+    ::pha::game::System_ValueTuple_int__int_ m_GrabCountBeforeAndAfterChange;  // 0x27c
+    bool m_IsProcessingGrabTransformers;  // 0x284
+    uint8_t _pad_0x285[0x3];
+    int32_t m_DropTransformersCount;  // 0x288
+    ::pha::game::UnityEngine_Pose m_TargetPose;  // 0x28c
+    ::pha::unity::Vector3 m_TargetLocalScale;  // 0x2a8
+    bool m_IsTargetPoseDirty;  // 0x2b4
+    bool m_IsTargetLocalScaleDirty;  // 0x2b5
+    uint8_t _pad_0x2b6[0x2];
+    float m_CurrentAttachEaseTime;  // 0x2b8
+    int32_t m_CurrentMovementType;  // 0x2bc
+    bool m_DetachInLateUpdate;  // 0x2c0
+    uint8_t _pad_0x2c1[0x3];
+    ::pha::unity::Vector3 m_DetachLinearVelocity;  // 0x2c4
+    ::pha::unity::Vector3 m_DetachAngularVelocity;  // 0x2d0
+    int32_t m_ThrowSmoothingCurrentFrame;  // 0x2dc
+    Il2CppArray<float>* m_ThrowSmoothingFrameTimes;  // 0x2e0
+    Il2CppArray<::pha::unity::Vector3*>* m_ThrowSmoothingLinearVelocityFrames;  // 0x2e8
+    Il2CppArray<::pha::unity::Vector3*>* m_ThrowSmoothingAngularVelocityFrames;  // 0x2f0
+    bool m_ThrowSmoothingFirstUpdate;  // 0x2f8
+    uint8_t _pad_0x2f9[0x3];
+    ::pha::game::UnityEngine_Pose m_LastThrowReferencePose;  // 0x2fc
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_IXRAimAssist* m_ThrowAssist;  // 0x318
+    ::pha::unity::Rigidbody* m_Rigidbody;  // 0x320
+    bool m_WasKinematic;  // 0x328
+    bool m_UsedGravity;  // 0x329
+    uint8_t _pad_0x32a[0x2];
+    float m_OldLinearDamping;  // 0x32c
+    float m_OldAngularDamping;  // 0x330
+    bool m_IgnoringCharacterCollision;  // 0x334
+    bool m_StopIgnoringCollisionInLateUpdate;  // 0x335
+    uint8_t _pad_0x336[0x2];
+    ::pha::game::UnityEngine_CharacterController* m_SelectingCharacterController;  // 0x338
+    ::pha::game::System_Collections_Generic_HashSet_IXRSelectInteractor_* m_SelectingCharacterInteractors;  // 0x340
+    ::pha::game::System_Collections_Generic_List_Collider_* m_RigidbodyColliders;  // 0x348
+    ::pha::game::System_Collections_Generic_HashSet_Collider_* m_CollidersThatAllowedCharacterCollision;  // 0x350
+    ::pha::unity::Transform* m_OriginalSceneParent;  // 0x358
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_TeleportationMonitor* m_TeleportationMonitor;  // 0x360
+    ::pha::game::System_Collections_Generic_Dictionary_IXRSelectInteractor__Transform_* m_DynamicAttachTransforms;  // 0x368
 };
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_AttachTransform) == 0x1d0, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_AttachTransform");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_SecondaryAttachTransform) == 0x1d8, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_SecondaryAttachTransform");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_UseDynamicAttach) == 0x1e0, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_UseDynamicAttach");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_MatchAttachPosition) == 0x1e1, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_MatchAttachPosition");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_MatchAttachRotation) == 0x1e2, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_MatchAttachRotation");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_SnapToColliderVolume) == 0x1e3, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_SnapToColliderVolume");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_ReinitializeDynamicAttachEverySingleGrab) == 0x1e4, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_ReinitializeDynamicAttachEverySingleGrab");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_AttachEaseInTime) == 0x1e8, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_AttachEaseInTime");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_MovementType) == 0x1ec, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_MovementType");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_VelocityDamping) == 0x1f0, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_VelocityDamping");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_VelocityScale) == 0x1f4, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_VelocityScale");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_AngularVelocityDamping) == 0x1f8, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_AngularVelocityDamping");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_AngularVelocityScale) == 0x1fc, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_AngularVelocityScale");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_TrackPosition) == 0x200, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_TrackPosition");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_SmoothPosition) == 0x201, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_SmoothPosition");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_SmoothPositionAmount) == 0x204, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_SmoothPositionAmount");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_TightenPosition) == 0x208, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_TightenPosition");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_TrackRotation) == 0x20c, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_TrackRotation");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_SmoothRotation) == 0x20d, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_SmoothRotation");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_SmoothRotationAmount) == 0x210, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_SmoothRotationAmount");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_TightenRotation) == 0x214, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_TightenRotation");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_TrackScale) == 0x218, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_TrackScale");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_SmoothScale) == 0x219, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_SmoothScale");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_SmoothScaleAmount) == 0x21c, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_SmoothScaleAmount");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_TightenScale) == 0x220, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_TightenScale");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_ThrowOnDetach) == 0x224, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_ThrowOnDetach");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_ThrowSmoothingDuration) == 0x228, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_ThrowSmoothingDuration");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_ThrowSmoothingCurve) == 0x230, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_ThrowSmoothingCurve");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_ThrowVelocityScale) == 0x238, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_ThrowVelocityScale");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_ThrowAngularVelocityScale) == 0x23c, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_ThrowAngularVelocityScale");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_ForceGravityOnDetach) == 0x240, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_ForceGravityOnDetach");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_RetainTransformParent) == 0x241, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_RetainTransformParent");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_AttachPointCompatibilityMode) == 0x244, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_AttachPointCompatibilityMode");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_StartingSingleGrabTransformers) == 0x248, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_StartingSingleGrabTransformers");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_StartingMultipleGrabTransformers) == 0x250, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_StartingMultipleGrabTransformers");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_AddDefaultGrabTransformers) == 0x258, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_AddDefaultGrabTransformers");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_SingleGrabTransformers) == 0x260, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_SingleGrabTransformers");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_MultipleGrabTransformers) == 0x268, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_MultipleGrabTransformers");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_GrabTransformersAddedWhenGrabbed) == 0x270, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_GrabTransformersAddedWhenGrabbed");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_GrabCountChanged) == 0x278, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_GrabCountChanged");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_GrabCountBeforeAndAfterChange) == 0x27c, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_GrabCountBeforeAndAfterChange");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_IsProcessingGrabTransformers) == 0x284, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_IsProcessingGrabTransformers");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_DropTransformersCount) == 0x288, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_DropTransformersCount");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_TargetPose) == 0x28c, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_TargetPose");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_TargetLocalScale) == 0x2a8, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_TargetLocalScale");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_IsTargetPoseDirty) == 0x2b4, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_IsTargetPoseDirty");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_IsTargetLocalScaleDirty) == 0x2b5, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_IsTargetLocalScaleDirty");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_CurrentAttachEaseTime) == 0x2b8, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_CurrentAttachEaseTime");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_CurrentMovementType) == 0x2bc, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_CurrentMovementType");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_DetachInLateUpdate) == 0x2c0, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_DetachInLateUpdate");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_DetachLinearVelocity) == 0x2c4, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_DetachLinearVelocity");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_DetachAngularVelocity) == 0x2d0, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_DetachAngularVelocity");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_ThrowSmoothingCurrentFrame) == 0x2dc, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_ThrowSmoothingCurrentFrame");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_ThrowSmoothingFrameTimes) == 0x2e0, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_ThrowSmoothingFrameTimes");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_ThrowSmoothingLinearVelocityFrames) == 0x2e8, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_ThrowSmoothingLinearVelocityFrames");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_ThrowSmoothingAngularVelocityFrames) == 0x2f0, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_ThrowSmoothingAngularVelocityFrames");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_ThrowSmoothingFirstUpdate) == 0x2f8, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_ThrowSmoothingFirstUpdate");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_LastThrowReferencePose) == 0x2fc, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_LastThrowReferencePose");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_ThrowAssist) == 0x318, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_ThrowAssist");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_Rigidbody) == 0x320, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_Rigidbody");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_WasKinematic) == 0x328, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_WasKinematic");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_UsedGravity) == 0x329, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_UsedGravity");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_OldLinearDamping) == 0x32c, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_OldLinearDamping");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_OldAngularDamping) == 0x330, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_OldAngularDamping");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_IgnoringCharacterCollision) == 0x334, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_IgnoringCharacterCollision");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_StopIgnoringCollisionInLateUpdate) == 0x335, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_StopIgnoringCollisionInLateUpdate");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_SelectingCharacterController) == 0x338, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_SelectingCharacterController");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_SelectingCharacterInteractors) == 0x340, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_SelectingCharacterInteractors");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_RigidbodyColliders) == 0x348, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_RigidbodyColliders");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_CollidersThatAllowedCharacterCollision) == 0x350, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_CollidersThatAllowedCharacterCollision");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_OriginalSceneParent) == 0x358, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_OriginalSceneParent");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_TeleportationMonitor) == 0x360, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_TeleportationMonitor");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable, m_DynamicAttachTransforms) == 0x368, "UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable.m_DynamicAttachTransforms");
+
+static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable) == 0x370, "sizeof(UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable)");
 
 struct VRGrabbable : ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable {
     ::pha::game::PhotonObjectInteract* photonInteract;  // 0x370
@@ -95682,14 +96284,14 @@ static_assert(offsetof(VRLoading, actualFadeTime) == 0x4c, "VRLoading.actualFade
 
 static_assert(sizeof(VRLoading) == 0x50, "sizeof(VRLoading)");
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor : ::pha::unity::MonoBehaviour {
+struct UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor : ::pha::unity::MonoBehaviour {
     ::pha::game::System_Action_InteractorRegisteredEventArgs_* registered;  // 0x20
     ::pha::game::System_Action_InteractorUnregisteredEventArgs_* unregistered;  // 0x28
     ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractionManager* m_InteractionManager;  // 0x30
     ::pha::game::UnityEngine_XR_Interaction_Toolkit_IXRInteractionGroup* _containingGroup_k__BackingField;  // 0x38
     ::pha::unity::LayerMask m_InteractionLayerMask;  // 0x40
-    uint8_t _pad_0x44[0x4];
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_InteractionLayerMask m_InteractionLayers;  // 0x48
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_InteractionLayerMask m_InteractionLayers;  // 0x44
+    uint8_t _pad_0x4c[0x4];
     ::pha::unity::Transform* m_AttachTransform;  // 0x50
     bool m_KeepSelectedTargetValid;  // 0x58
     bool m_DisableVisualsWhenBlockedInGroup;  // 0x59
@@ -95732,7 +96334,95 @@ struct alignas(8) UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor : ::pha::u
     ::pha::game::System_Collections_Generic_List_XRBaseInteractable_* _hoverTargets_k__BackingField;  // 0x148
 };
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor : ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor {
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, registered) == 0x20, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.registered");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, unregistered) == 0x28, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.unregistered");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_InteractionManager) == 0x30, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_InteractionManager");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, _containingGroup_k__BackingField) == 0x38, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor._containingGroup_k__BackingField");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_InteractionLayerMask) == 0x40, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_InteractionLayerMask");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_InteractionLayers) == 0x44, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_InteractionLayers");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_AttachTransform) == 0x50, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_AttachTransform");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_KeepSelectedTargetValid) == 0x58, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_KeepSelectedTargetValid");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_DisableVisualsWhenBlockedInGroup) == 0x59, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_DisableVisualsWhenBlockedInGroup");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_StartingSelectedInteractable) == 0x60, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_StartingSelectedInteractable");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_StartingTargetFilter) == 0x68, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_StartingTargetFilter");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_HoverEntered) == 0x70, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_HoverEntered");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_HoverExited) == 0x78, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_HoverExited");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_SelectEntered) == 0x80, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_SelectEntered");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_SelectExited) == 0x88, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_SelectExited");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_TargetFilter) == 0x90, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_TargetFilter");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_AllowHover) == 0x98, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_AllowHover");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_AllowSelect) == 0x99, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_AllowSelect");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_IsPerformingManualInteraction) == 0x9a, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_IsPerformingManualInteraction");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_InteractablesHovered) == 0xa0, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_InteractablesHovered");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_InteractablesSelected) == 0xa8, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_InteractablesSelected");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, _firstInteractableSelected_k__BackingField) == 0xb0, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor._firstInteractableSelected_k__BackingField");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_StartingHoverFilters) == 0xb8, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_StartingHoverFilters");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_HoverFilters) == 0xc0, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_HoverFilters");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_StartingSelectFilters) == 0xc8, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_StartingSelectFilters");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_SelectFilters) == 0xd0, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_SelectFilters");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_LargestInteractionStrength) == 0xd8, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_LargestInteractionStrength");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_AttachPoseOnSelect) == 0xe0, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_AttachPoseOnSelect");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_LocalAttachPoseOnSelect) == 0xe8, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_LocalAttachPoseOnSelect");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_InteractionStrengthInteractables) == 0xf0, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_InteractionStrengthInteractables");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_InteractionStrengths) == 0xf8, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_InteractionStrengths");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_ManualInteractionInteractable) == 0x100, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_ManualInteractionInteractable");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_RegisteredInteractionManager) == 0x108, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_RegisteredInteractionManager");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_XROriginTransform) == 0x110, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_XROriginTransform");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_HasXROrigin) == 0x118, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_HasXROrigin");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_FailedToFindXROrigin) == 0x119, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_FailedToFindXROrigin");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, _targetPriorityMode_k__BackingField) == 0x11c, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor._targetPriorityMode_k__BackingField");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, _targetsForSelection_k__BackingField) == 0x120, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor._targetsForSelection_k__BackingField");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_OnHoverEntered) == 0x128, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_OnHoverEntered");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_OnHoverExited) == 0x130, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_OnHoverExited");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_OnSelectEntered) == 0x138, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_OnSelectEntered");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, m_OnSelectExited) == 0x140, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor.m_OnSelectExited");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor, _hoverTargets_k__BackingField) == 0x148, "UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor._hoverTargets_k__BackingField");
+
+static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor) == 0x150, "sizeof(UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor)");
+
+struct UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor : ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRBaseInteractor {
     bool m_ShowInteractableHoverMeshes;  // 0x150
     uint8_t _pad_0x151[0x7];
     ::pha::game::UnityEngine_Material* m_InteractableHoverMeshMaterial;  // 0x158
@@ -95757,6 +96447,46 @@ struct alignas(8) UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor : ::pha:
     ::pha::game::UnityEngine_XR_Interaction_Toolkit_Transformers_XRSocketGrabTransformer* m_SocketGrabTransformer;  // 0x1c8
     ::pha::game::Unity_XR_CoreUtils_Collections_HashSetList_XRGrabInteractable_* m_InteractablesWithSocketTransformer;  // 0x1d0
 };
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor, m_ShowInteractableHoverMeshes) == 0x150, "UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor.m_ShowInteractableHoverMeshes");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor, m_InteractableHoverMeshMaterial) == 0x158, "UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor.m_InteractableHoverMeshMaterial");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor, m_InteractableCantHoverMeshMaterial) == 0x160, "UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor.m_InteractableCantHoverMeshMaterial");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor, m_SocketActive) == 0x168, "UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor.m_SocketActive");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor, m_InteractableHoverScale) == 0x16c, "UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor.m_InteractableHoverScale");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor, m_RecycleDelayTime) == 0x170, "UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor.m_RecycleDelayTime");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor, m_LastRemoveTime) == 0x174, "UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor.m_LastRemoveTime");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor, m_HoverSocketSnapping) == 0x178, "UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor.m_HoverSocketSnapping");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor, m_SocketSnappingRadius) == 0x17c, "UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor.m_SocketSnappingRadius");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor, m_SocketScaleMode) == 0x180, "UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor.m_SocketScaleMode");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor, m_FixedScale) == 0x184, "UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor.m_FixedScale");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor, m_TargetBoundsSize) == 0x190, "UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor.m_TargetBoundsSize");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor, _unsortedValidTargets_k__BackingField) == 0x1a0, "UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor._unsortedValidTargets_k__BackingField");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor, m_StayedColliders) == 0x1a8, "UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor.m_StayedColliders");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor, m_TriggerContactMonitor) == 0x1b0, "UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor.m_TriggerContactMonitor");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor, m_MeshFilterCache) == 0x1b8, "UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor.m_MeshFilterCache");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor, m_UpdateCollidersAfterTriggerStay) == 0x1c0, "UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor.m_UpdateCollidersAfterTriggerStay");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor, m_SocketGrabTransformer) == 0x1c8, "UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor.m_SocketGrabTransformer");
+
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor, m_InteractablesWithSocketTransformer) == 0x1d0, "UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor.m_InteractablesWithSocketTransformer");
+
+static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor) == 0x1d8, "sizeof(UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor)");
 
 struct VRSocket : ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRSocketInteractor {
     bool onlyPlaceGrabbedObjects;  // 0x1d8
@@ -95787,6 +96517,13 @@ struct VRSocket : ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRSocketIntera
     }
     bool CanGrab(::pha::game::VRGrabbable* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("CanGrab", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool CanHover(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CanHover", {"UnityEngine.XR.Interaction.Toolkit.IXRHoverInteractable"});
         if (!method) {
             return {};
         }
@@ -97080,9 +97817,9 @@ struct alignas(8) CullingSystem_Zones_Modules_LightModule : ::pha::il2cpp::Il2Cp
 };
 
 struct alignas(8) CullingSystem_Zones_Modules_RendererModule : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::UnityEngine_Renderer*>* _propRenderers;  // 0x10
-    Il2CppArray<::pha::game::UnityEngine_Renderer*>* _structureRenderers;  // 0x18
-    Il2CppArray<::pha::game::UnityEngine_Renderer*>* _dynamicRenderers;  // 0x20
+    Il2CppArray<::pha::unity::Renderer*>* _propRenderers;  // 0x10
+    Il2CppArray<::pha::unity::Renderer*>* _structureRenderers;  // 0x18
+    Il2CppArray<::pha::unity::Renderer*>* _dynamicRenderers;  // 0x20
     ::pha::game::System_Collections_Generic_HashSet_Renderer_* _hashedPropRenderers;  // 0x28
     ::pha::game::System_Collections_Generic_HashSet_Renderer_* _hashedStructureRenderers;  // 0x30
     ::pha::game::System_Collections_Generic_HashSet_Renderer_* _hashedDynamicRenderers;  // 0x38
@@ -97159,9 +97896,9 @@ struct alignas(8) CullingSystem_Modifiers_RendererCulling : ::pha::unity::MonoBe
     ::pha::game::Unity_Collections_NativeArray_float3_ _rCurrentDynamicTransform;  // 0xd0
     ::pha::game::Unity_Collections_NativeArray_int_ _rCurrentDynamicState;  // 0xe0
     ::pha::game::Unity_Collections_NativeList_int_ _rDynamicMoved;  // 0xf0
-    Il2CppArray<::pha::game::UnityEngine_Renderer*>* _allRenderers;  // 0xf8
-    Il2CppArray<::pha::game::UnityEngine_Renderer*>* _allStaticRenderers;  // 0x100
-    Il2CppArray<::pha::game::UnityEngine_Renderer*>* _allDynamicRenderers;  // 0x108
+    Il2CppArray<::pha::unity::Renderer*>* _allRenderers;  // 0xf8
+    Il2CppArray<::pha::unity::Renderer*>* _allStaticRenderers;  // 0x100
+    Il2CppArray<::pha::unity::Renderer*>* _allDynamicRenderers;  // 0x108
     Il2CppArray<::pha::game::CullingSystem_Zones_RendererClassification*>* _allDynamicClassification;  // 0x110
     Il2CppArray<::pha::unity::Transform*>* _allDynamicTransform;  // 0x118
     bool _isGathered;  // 0x120
@@ -97697,7 +98434,7 @@ struct alignas(8) UnityStandardAssets_Utility_FollowTarget_MoveType : ::pha::il2
 
 struct alignas(8) UnityStandardAssets_Utility_FollowTarget : ::pha::unity::MonoBehaviour {
     ::pha::unity::Transform* target;  // 0x20
-    ::pha::game::UnityEngine_Rigidbody* rigid;  // 0x28
+    ::pha::unity::Rigidbody* rigid;  // 0x28
     int32_t moveType;  // 0x30
     ::pha::unity::Vector3 offset;  // 0x34
     float speed;  // 0x40
@@ -97743,7 +98480,7 @@ struct alignas(8) UnityStandardAssets_Utility_ObjectResetter : ::pha::unity::Mon
     ::pha::unity::Quaternion originalRotation;  // 0x2c
     uint8_t _pad_0x3c[0x4];
     ::pha::game::System_Collections_Generic_List_Transform_* originalStructure;  // 0x40
-    ::pha::game::UnityEngine_Rigidbody* Rigidbody;  // 0x48
+    ::pha::unity::Rigidbody* Rigidbody;  // 0x48
 };
 
 struct alignas(8) UnityStandardAssets_Utility_ParticleSystemDestroyer__Start_d__4 : ::pha::il2cpp::Il2CppObject {
@@ -97900,7 +98637,7 @@ struct alignas(8) UnityStandardAssets_Effects_AfterburnerPhysicsForce : ::pha::u
     float effectWidth;  // 0x24
     float effectDistance;  // 0x28
     float force;  // 0x2c
-    Il2CppArray<::pha::game::UnityEngine_Collider*>* m_Cols;  // 0x30
+    Il2CppArray<::pha::unity::Collider*>* m_Cols;  // 0x30
     ::pha::game::UnityEngine_SphereCollider* m_Sphere;  // 0x38
 };
 
@@ -97971,7 +98708,7 @@ struct alignas(8) UnityStandardAssets_Effects_Hose : ::pha::unity::MonoBehaviour
     float changeSpeed;  // 0x28
     uint8_t _pad_0x2c[0x4];
     Il2CppArray<::pha::game::UnityEngine_ParticleSystem*>* hoseWaterSystems;  // 0x30
-    ::pha::game::UnityEngine_Renderer* systemRenderer;  // 0x38
+    ::pha::unity::Renderer* systemRenderer;  // 0x38
     float m_Power;  // 0x40
     uint8_t _tail_0x44[0x4];
 };
@@ -99174,7 +99911,7 @@ struct alignas(8) UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPerso
     ::pha::game::UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController_MovementSettings* movementSettings;  // 0x28
     ::pha::game::MouseLook* mouseLook;  // 0x30
     ::pha::game::UnityStandardAssets_Characters_FirstPerson_RigidbodyFirstPersonController_AdvancedSettings* advancedSettings;  // 0x38
-    ::pha::game::UnityEngine_Rigidbody* m_RigidBody;  // 0x40
+    ::pha::unity::Rigidbody* m_RigidBody;  // 0x40
     ::pha::game::UnityEngine_CapsuleCollider* m_Capsule;  // 0x48
     float m_YRotation;  // 0x50
     ::pha::unity::Vector3 m_GroundContactNormal;  // 0x54
@@ -100699,7 +101436,7 @@ struct alignas(8) TFHC_ForceShield_Shader_Sample_ForceShieldImpactDetection : ::
 };
 
 struct alignas(8) TFHC_ForceShield_Shader_Sample_ForceShieldShootBall : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Rigidbody* bullet;  // 0x20
+    ::pha::unity::Rigidbody* bullet;  // 0x20
     ::pha::unity::Transform* origshoot;  // 0x28
     float speed;  // 0x30
     float distance;  // 0x34
@@ -102014,9 +102751,9 @@ struct alignas(8) UnityEngine_AzureSky_AzureCameraOrbit : ::pha::unity::MonoBeha
 
 struct alignas(8) UnityEngine_AzureSky_AzureEffectsController : ::pha::unity::MonoBehaviour {
     ::pha::game::UnityEngine_WindZone* windZone;  // 0x20
-    ::pha::game::UnityEngine_AudioSource* lightRainAudioSource;  // 0x28
-    ::pha::game::UnityEngine_AudioSource* heavyRainAudioSource;  // 0x30
-    ::pha::game::UnityEngine_AudioSource* heavyWindAudioSource;  // 0x38
+    ::pha::unity::AudioSource* lightRainAudioSource;  // 0x28
+    ::pha::unity::AudioSource* heavyRainAudioSource;  // 0x30
+    ::pha::unity::AudioSource* heavyWindAudioSource;  // 0x38
     ::pha::game::UnityEngine_VFX_VisualEffect* lightRainParticle;  // 0x40
     ::pha::game::UnityEngine_VFX_VisualEffect* heavyRainParticle;  // 0x48
     ::pha::game::UnityEngine_VFX_VisualEffect* bloodRainParticle;  // 0x50
@@ -102144,7 +102881,7 @@ struct alignas(8) UnityEngine_AzureSky_AzureThunderEffect : ::pha::unity::MonoBe
     ::pha::game::UnityEngine_AnimationCurve* lightFrequency;  // 0x28
     float audioDelay;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::UnityEngine_AudioSource* m_audioSource;  // 0x38
+    ::pha::unity::AudioSource* m_audioSource;  // 0x38
     ::pha::game::UnityEngine_Light* m_thunderLight;  // 0x40
     float m_time;  // 0x48
     bool m_canPlayAudioClip;  // 0x4c
@@ -102371,7 +103108,7 @@ struct alignas(8) UnityEngine_AzureSky_AzureWeatherZone : ::pha::unity::MonoBeha
     float blendDistance;  // 0x20
     uint8_t _pad_0x24[0x4];
     ::pha::game::UnityEngine_AzureSky_AzureWeatherProfile* profile;  // 0x28
-    ::pha::game::UnityEngine_Collider* m_tempCollider;  // 0x30
+    ::pha::unity::Collider* m_tempCollider;  // 0x30
     ::pha::unity::Color m_gizmosColor1;  // 0x38
 };
 
@@ -138634,7 +139371,7 @@ struct alignas(8) RadiantGI_Universal_RadiantVirtualEmitter : ::pha::unity::Mono
     ::pha::unity::Color color;  // 0x20
     bool addMaterialEmission;  // 0x30
     uint8_t _pad_0x31[0x7];
-    ::pha::game::UnityEngine_Renderer* targetRenderer;  // 0x38
+    ::pha::unity::Renderer* targetRenderer;  // 0x38
     ::pha::game::UnityEngine_Material* material;  // 0x40
     ::pha::game::System_String* emissionPropertyName;  // 0x48
     int32_t materialIndex;  // 0x50
@@ -138646,7 +139383,7 @@ struct alignas(8) RadiantGI_Universal_RadiantVirtualEmitter : ::pha::unity::Mono
     uint8_t _pad_0x75[0x3];
     int32_t emissionNameId;  // 0x78
     uint8_t _pad_0x7c[0x4];
-    ::pha::game::UnityEngine_Renderer* thisRenderer;  // 0x80
+    ::pha::unity::Renderer* thisRenderer;  // 0x80
 };
 
 struct alignas(8) _PrivateImplementationDetails____StaticArrayInitTypeSize_12_4 : ::pha::il2cpp::Il2CppObject {
@@ -138853,7 +139590,7 @@ struct alignas(8) UnityEngine_XR_Interaction_Toolkit_IXRFilterList_T_ : ::pha::i
 struct alignas(8) UnityEngine_XR_Interaction_Toolkit_DistanceInfo : ::pha::il2cpp::Il2CppObject {
     ::pha::unity::Vector3 _point_k__BackingField;  // 0x10
     float _distanceSqr_k__BackingField;  // 0x1c
-    ::pha::game::UnityEngine_Collider* _collider_k__BackingField;  // 0x20
+    ::pha::unity::Collider* _collider_k__BackingField;  // 0x20
 };
 
 struct alignas(8) UnityEngine_XR_Interaction_Toolkit_IXRActivateInteractable : ::pha::il2cpp::Il2CppObject {
@@ -138950,10 +139687,10 @@ struct alignas(8) UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable_StepSmoo
 struct alignas(8) UnityEngine_XR_Interaction_Toolkit_XRInteractableSnapVolume : ::pha::unity::MonoBehaviour {
     ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRInteractionManager* m_InteractionManager;  // 0x20
     ::pha::unity::Object* m_InteractableObject;  // 0x28
-    ::pha::game::UnityEngine_Collider* m_SnapCollider;  // 0x30
+    ::pha::unity::Collider* m_SnapCollider;  // 0x30
     bool m_DisableSnapColliderWhenSelected;  // 0x38
     uint8_t _pad_0x39[0x7];
-    ::pha::game::UnityEngine_Collider* m_SnapToCollider;  // 0x40
+    ::pha::unity::Collider* m_SnapToCollider;  // 0x40
     ::pha::game::UnityEngine_XR_Interaction_Toolkit_IXRInteractable* m_Interactable;  // 0x48
     ::pha::game::UnityEngine_XR_Interaction_Toolkit_IXRInteractable* m_BoundInteractable;  // 0x50
     ::pha::game::UnityEngine_XR_Interaction_Toolkit_IXRSelectInteractable* m_BoundSelectInteractable;  // 0x58
@@ -139117,7 +139854,7 @@ struct alignas(8) UnityEngine_XR_Interaction_Toolkit_XRInteractorLineVisual : ::
     uint8_t _pad_0x1a6[0x2];
     float m_LastValidHitTime;  // 0x1a8
     float m_LastValidLineLength;  // 0x1ac
-    ::pha::game::UnityEngine_Collider* m_PreviousCollider;  // 0x1b0
+    ::pha::unity::Collider* m_PreviousCollider;  // 0x1b0
     ::pha::game::Unity_XR_CoreUtils_XROrigin* m_XROrigin;  // 0x1b8
     bool m_HasRayInteractor;  // 0x1c0
     bool m_HasBaseInteractor;  // 0x1c1
@@ -139223,7 +139960,7 @@ struct alignas(8) UnityEngine_XR_Interaction_Toolkit_XRBaseControllerInteractor 
     bool m_ToggleSelectDeactivatedThisFrame;  // 0x221
     bool m_WaitingForSelectDeactivate;  // 0x222
     uint8_t _pad_0x223[0x5];
-    ::pha::game::UnityEngine_AudioSource* m_EffectsAudioSource;  // 0x228
+    ::pha::unity::AudioSource* m_EffectsAudioSource;  // 0x228
     ::pha::game::System_Collections_Generic_List_XRBaseInteractable_* _validTargets_k__BackingField;  // 0x230
 };
 
@@ -139249,7 +139986,7 @@ struct alignas(8) UnityEngine_XR_Interaction_Toolkit_XRDirectInteractor : ::pha:
     ::pha::game::UnityEngine_SphereCollider* m_SphereCollider;  // 0x270
     ::pha::game::UnityEngine_PhysicsScene m_LocalPhysicsScene;  // 0x278
     ::pha::unity::Vector3 m_LastSphereCastOrigin;  // 0x27c
-    Il2CppArray<::pha::game::UnityEngine_Collider*>* m_OverlapSphereHits;  // 0x288
+    Il2CppArray<::pha::unity::Collider*>* m_OverlapSphereHits;  // 0x288
     Il2CppArray<::pha::unity::RaycastHit*>* m_SphereCastHits;  // 0x290
     bool m_FirstFrame;  // 0x298
     bool m_ContactsSortedThisFrame;  // 0x299
@@ -139431,7 +140168,7 @@ struct alignas(8) UnityEngine_XR_Interaction_Toolkit_XRPokeInteractor : ::pha::g
     ::pha::game::UnityEngine_XR_Interaction_Toolkit_IXRSelectInteractable* m_CurrentPokeTarget;  // 0x1b0
     ::pha::game::UnityEngine_XR_Interaction_Toolkit_Filtering_IXRPokeFilter* m_CurrentPokeFilter;  // 0x1b8
     Il2CppArray<::pha::unity::RaycastHit*>* m_SphereCastHits;  // 0x1c0
-    Il2CppArray<::pha::game::UnityEngine_Collider*>* m_OverlapSphereHits;  // 0x1c8
+    Il2CppArray<::pha::unity::Collider*>* m_OverlapSphereHits;  // 0x1c8
     ::pha::game::System_Collections_Generic_List_XRPokeInteractor_PokeCollision_* m_PokeTargets;  // 0x1d0
     ::pha::game::System_Collections_Generic_List_IXRSelectFilter_* m_InteractableSelectFilters;  // 0x1d8
     ::pha::game::System_Collections_Generic_List_IXRInteractable_* m_ValidTargets;  // 0x1e0
@@ -139803,13 +140540,13 @@ struct alignas(8) UnityEngine_XR_Interaction_Toolkit_CharacterControllerDriver :
 };
 
 struct alignas(8) UnityEngine_XR_Interaction_Toolkit_ClimbInteractable : ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable {
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_ClimbProvider* m_ClimbProvider;  // 0x1d8
-    ::pha::unity::Transform* m_ClimbTransform;  // 0x1e0
-    bool m_FilterInteractionByDistance;  // 0x1e8
-    uint8_t _pad_0x1e9[0x3];
-    float m_MaxInteractionDistance;  // 0x1ec
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportationMultiAnchorVolume* m_ClimbAssistanceTeleportVolume;  // 0x1f0
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_ClimbSettingsDatumProperty* m_ClimbSettingsOverride;  // 0x1f8
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_ClimbProvider* m_ClimbProvider;  // 0x1d0
+    ::pha::unity::Transform* m_ClimbTransform;  // 0x1d8
+    bool m_FilterInteractionByDistance;  // 0x1e0
+    uint8_t _pad_0x1e1[0x3];
+    float m_MaxInteractionDistance;  // 0x1e4
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportationMultiAnchorVolume* m_ClimbAssistanceTeleportVolume;  // 0x1e8
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_ClimbSettingsDatumProperty* m_ClimbSettingsOverride;  // 0x1f0
 };
 
 struct alignas(8) UnityEngine_XR_Interaction_Toolkit_ClimbProvider : ::pha::game::UnityEngine_XR_Interaction_Toolkit_LocomotionProvider {
@@ -140016,22 +140753,22 @@ struct alignas(8) UnityEngine_XR_Interaction_Toolkit_BaseTeleportationInteractab
 };
 
 struct alignas(8) UnityEngine_XR_Interaction_Toolkit_BaseTeleportationInteractable : ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable {
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_TeleportationProvider* m_TeleportationProvider;  // 0x1d8
-    int32_t m_MatchOrientation;  // 0x1e0
-    bool m_MatchDirectionalInput;  // 0x1e4
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_TeleportationProvider* m_TeleportationProvider;  // 0x1d0
+    int32_t m_MatchOrientation;  // 0x1d8
+    bool m_MatchDirectionalInput;  // 0x1dc
+    uint8_t _pad_0x1dd[0x3];
+    int32_t m_TeleportTrigger;  // 0x1e0
+    bool m_FilterSelectionByHitNormal;  // 0x1e4
     uint8_t _pad_0x1e5[0x3];
-    int32_t m_TeleportTrigger;  // 0x1e8
-    bool m_FilterSelectionByHitNormal;  // 0x1ec
-    uint8_t _pad_0x1ed[0x3];
-    float m_UpNormalToleranceDegrees;  // 0x1f0
-    uint8_t _pad_0x1f4[0x4];
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_TeleportingEvent* m_Teleporting;  // 0x1f8
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_TeleportingEventArgs_* m_TeleportingEventArgs;  // 0x200
-    ::pha::game::System_Collections_Generic_Dictionary_IXRInteractor__Vector3_* m_TeleportForwardPerInteractor;  // 0x208
+    float m_UpNormalToleranceDegrees;  // 0x1e8
+    uint8_t _pad_0x1ec[0x4];
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_TeleportingEvent* m_Teleporting;  // 0x1f0
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_Pooling_LinkedPool_TeleportingEventArgs_* m_TeleportingEventArgs;  // 0x1f8
+    ::pha::game::System_Collections_Generic_Dictionary_IXRInteractor__Vector3_* m_TeleportForwardPerInteractor;  // 0x200
 };
 
 struct alignas(8) UnityEngine_XR_Interaction_Toolkit_TeleportationAnchor : ::pha::game::UnityEngine_XR_Interaction_Toolkit_BaseTeleportationInteractable {
-    ::pha::unity::Transform* m_TeleportAnchorTransform;  // 0x210
+    ::pha::unity::Transform* m_TeleportAnchorTransform;  // 0x208
 };
 
 struct alignas(8) UnityEngine_XR_Interaction_Toolkit_TeleportationArea : ::pha::game::UnityEngine_XR_Interaction_Toolkit_BaseTeleportationInteractable {
@@ -141012,18 +141749,18 @@ struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_Te
 };
 
 struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportationMultiAnchorVolume : ::pha::game::UnityEngine_XR_Interaction_Toolkit_BaseTeleportationInteractable {
-    ::pha::game::System_Collections_Generic_List_Transform_* m_AnchorTransforms;  // 0x210
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportVolumeDestinationSettingsDatumProperty* m_DestinationEvaluationSettings;  // 0x218
-    float _destinationEvaluationProgress_k__BackingField;  // 0x220
-    uint8_t _pad_0x224[0x4];
-    ::pha::unity::Transform* _destinationAnchor_k__BackingField;  // 0x228
-    ::pha::game::System_Action_TeleportationMultiAnchorVolume_* destinationAnchorChanged;  // 0x230
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_ITeleportationVolumeAnchorFilter* m_DefaultAnchorFilterCache;  // 0x238
-    bool m_WaitingToEvaluateDestination;  // 0x240
-    uint8_t _pad_0x241[0x3];
-    float m_WaitStartTime;  // 0x244
-    float m_LastDestinationQueryTime;  // 0x248
-    uint8_t _tail_0x24c[0x4];
+    ::pha::game::System_Collections_Generic_List_Transform_* m_AnchorTransforms;  // 0x208
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportVolumeDestinationSettingsDatumProperty* m_DestinationEvaluationSettings;  // 0x210
+    float _destinationEvaluationProgress_k__BackingField;  // 0x218
+    uint8_t _pad_0x21c[0x4];
+    ::pha::unity::Transform* _destinationAnchor_k__BackingField;  // 0x220
+    ::pha::game::System_Action_TeleportationMultiAnchorVolume_* destinationAnchorChanged;  // 0x228
+    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_ITeleportationVolumeAnchorFilter* m_DefaultAnchorFilterCache;  // 0x230
+    bool m_WaitingToEvaluateDestination;  // 0x238
+    uint8_t _pad_0x239[0x3];
+    float m_WaitStartTime;  // 0x23c
+    float m_LastDestinationQueryTime;  // 0x240
+    uint8_t _tail_0x244[0x4];
 };
 
 struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportVolumeDestinationSettings : ::pha::il2cpp::Il2CppObject {
@@ -141186,7 +141923,7 @@ struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabT
 };
 
 struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Transformers_XRLegacyGrabTransformer : ::pha::game::UnityEngine_XR_Interaction_Toolkit_Transformers_XRBaseGrabTransformer {
-    ::pha::game::UnityEngine_Rigidbody* m_Rigidbody;  // 0x20
+    ::pha::unity::Rigidbody* m_Rigidbody;  // 0x20
     ::pha::game::UnityEngine_Pose m_OffsetPose;  // 0x28
     uint8_t _tail_0x44[0x4];
 };
@@ -141304,7 +142041,7 @@ struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Filtering_PokeThresholdDatu
 
 struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeFilter : ::pha::unity::MonoBehaviour {
     ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRBaseInteractable* m_Interactable;  // 0x20
-    ::pha::game::UnityEngine_Collider* m_PokeCollider;  // 0x28
+    ::pha::unity::Collider* m_PokeCollider;  // 0x28
     ::pha::game::UnityEngine_XR_Interaction_Toolkit_Filtering_PokeThresholdDatumProperty* m_PokeConfiguration;  // 0x30
     ::pha::game::UnityEngine_XR_Interaction_Toolkit_Filtering_XRPokeLogic* m_PokeLogic;  // 0x38
     ::pha::game::Unity_XR_CoreUtils_Bindings_BindingsGroup* m_BindingsGroup;  // 0x40
@@ -142191,7 +142928,7 @@ struct alignas(8) UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_IPok
 };
 
 struct alignas(8) UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Rendering_MaterialHelperBase : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Renderer* m_Renderer;  // 0x20
+    ::pha::unity::Renderer* m_Renderer;  // 0x20
     int32_t m_MaterialIndex;  // 0x28
     bool _isInitialized_k__BackingField;  // 0x2c
     uint8_t _tail_0x2d[0x3];
@@ -142398,7 +143135,7 @@ struct alignas(8) UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_P
 struct alignas(8) UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Receiver_Audio_AudioAffordanceReceiver : ::pha::unity::MonoBehaviour {
     ::pha::game::UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_State_BaseAffordanceStateProvider* m_AffordanceStateProvider;  // 0x20
     ::pha::game::UnityEngine_XR_Interaction_Toolkit_AffordanceSystem_Theme_Audio_AudioAffordanceThemeDatumProperty* m_AffordanceThemeDatum;  // 0x28
-    ::pha::game::UnityEngine_AudioSource* m_AudioSource;  // 0x30
+    ::pha::unity::AudioSource* m_AudioSource;  // 0x30
     ::pha::game::Unity_XR_CoreUtils_Bindings_BindingsGroup* m_BindingsGroup;  // 0x38
     uint8_t m_LastAffordanceStateIndex;  // 0x40
     uint8_t _tail_0x41[0x7];
@@ -145128,13 +145865,10 @@ struct alignas(8) UnityEngine_ImageEffectAllowedInSceneView : ::pha::game::Syste
 struct alignas(8) UnityEngine_ImageEffectOpaque : ::pha::game::System_Attribute {
 };
 
-struct alignas(8) UnityEngine_Renderer : ::pha::unity::Component {
+struct alignas(8) UnityEngine_TrailRenderer : ::pha::unity::Renderer {
 };
 
-struct alignas(8) UnityEngine_TrailRenderer : ::pha::game::UnityEngine_Renderer {
-};
-
-struct alignas(8) UnityEngine_LineRenderer : ::pha::game::UnityEngine_Renderer {
+struct alignas(8) UnityEngine_LineRenderer : ::pha::unity::Renderer {
 };
 
 struct alignas(8) UnityEngine_MaterialPropertyBlock : ::pha::il2cpp::Il2CppObject {
@@ -145386,10 +146120,10 @@ struct alignas(8) UnityEngine_MotionVectorGenerationMode : ::pha::il2cpp::Il2Cpp
     uint8_t _tail_0x14[0x4];
 };
 
-struct alignas(8) UnityEngine_SkinnedMeshRenderer : ::pha::game::UnityEngine_Renderer {
+struct alignas(8) UnityEngine_SkinnedMeshRenderer : ::pha::unity::Renderer {
 };
 
-struct alignas(8) UnityEngine_MeshRenderer : ::pha::game::UnityEngine_Renderer {
+struct alignas(8) UnityEngine_MeshRenderer : ::pha::unity::Renderer {
 };
 
 struct alignas(8) UnityEngine_LightProbeGroup : ::pha::unity::Behaviour {
@@ -145403,7 +146137,7 @@ struct alignas(8) UnityEngine_LODFadeMode : ::pha::il2cpp::Il2CppObject {
 struct alignas(8) UnityEngine_LOD : ::pha::il2cpp::Il2CppObject {
     float screenRelativeTransitionHeight;  // 0x10
     float fadeTransitionWidth;  // 0x14
-    Il2CppArray<::pha::game::UnityEngine_Renderer*>* renderers;  // 0x18
+    Il2CppArray<::pha::unity::Renderer*>* renderers;  // 0x18
 };
 
 struct alignas(8) UnityEngine_LODGroup : ::pha::unity::Component {
@@ -146013,7 +146747,7 @@ struct alignas(8) UnityEngine_Transform_Enumerator : ::pha::il2cpp::Il2CppObject
     uint8_t _tail_0x1c[0x4];
 };
 
-struct alignas(8) UnityEngine_SpriteRenderer : ::pha::game::UnityEngine_Renderer {
+struct alignas(8) UnityEngine_SpriteRenderer : ::pha::unity::Renderer {
     ::pha::game::UnityEngine_Events_UnityEvent_SpriteRenderer_* m_SpriteChangeEvent;  // 0x18
 };
 
@@ -148534,7 +149268,7 @@ struct alignas(8) Doozy_Runtime_UIManager_Modules_AnimatorModule : ::pha::game::
 };
 
 struct alignas(8) Doozy_Runtime_UIManager_Modules_AudioSourceModule : ::pha::game::Doozy_Runtime_Mody_ModyModule {
-    ::pha::game::UnityEngine_AudioSource* Source;  // 0x38
+    ::pha::unity::AudioSource* Source;  // 0x38
     ::pha::game::Doozy_Runtime_Mody_Actions_SimpleModyAction* Play;  // 0x40
     ::pha::game::Doozy_Runtime_Mody_Actions_SimpleModyAction* Stop;  // 0x48
     ::pha::game::Doozy_Runtime_Mody_Actions_SimpleModyAction* Mute;  // 0x50
@@ -149100,18 +149834,18 @@ struct alignas(8) Doozy_Runtime_UIManager_Components_Internal_UISelectableCompon
 
 struct alignas(8) Doozy_Runtime_UIManager_Audio_SignalToAudioSource : ::pha::game::Doozy_Runtime_Signals_BaseStreamListener {
     ::pha::game::Doozy_Runtime_Signals_StreamId* StreamId;  // 0x30
-    ::pha::game::UnityEngine_AudioSource* AudioSource;  // 0x38
+    ::pha::unity::AudioSource* AudioSource;  // 0x38
     ::pha::game::Doozy_Runtime_Signals_SignalStream* _stream_k__BackingField;  // 0x40
 };
 
 struct alignas(8) Doozy_Runtime_UIManager_Audio_UIContainerAudio : ::pha::game::Doozy_Runtime_UIManager_Animators_BaseUIContainerAnimator {
-    ::pha::game::UnityEngine_AudioSource* AudioSource;  // 0x50
+    ::pha::unity::AudioSource* AudioSource;  // 0x50
     ::pha::game::UnityEngine_AudioClip* ShowAudioClip;  // 0x58
     ::pha::game::UnityEngine_AudioClip* HideAudioClip;  // 0x60
 };
 
 struct alignas(8) Doozy_Runtime_UIManager_Audio_UISelectableAudio : ::pha::game::Doozy_Runtime_UIManager_Animators_BaseUISelectableAnimator {
-    ::pha::game::UnityEngine_AudioSource* AudioSource;  // 0x50
+    ::pha::unity::AudioSource* AudioSource;  // 0x50
     ::pha::game::UnityEngine_AudioClip* NormalAudioClip;  // 0x58
     ::pha::game::UnityEngine_AudioClip* HighlightedAudioClip;  // 0x60
     ::pha::game::UnityEngine_AudioClip* PressedAudioClip;  // 0x68
@@ -152505,7 +153239,7 @@ struct alignas(8) RootMotion_FinalIK_GrounderIK : ::pha::game::RootMotion_FinalI
     uint8_t _pad_0xa5[0x3];
     float lastWeight;  // 0xa8
     uint8_t _pad_0xac[0x4];
-    ::pha::game::UnityEngine_Rigidbody* characterRootRigidbody;  // 0xb0
+    ::pha::unity::Rigidbody* characterRootRigidbody;  // 0xb0
 };
 
 struct alignas(8) RootMotion_FinalIK_GrounderQuadruped_Foot : ::pha::il2cpp::Il2CppObject {
@@ -152549,7 +153283,7 @@ struct alignas(8) RootMotion_FinalIK_GrounderQuadruped : ::pha::game::RootMotion
     ::pha::unity::Quaternion headRotation;  // 0x130
     float lastWeight;  // 0x140
     uint8_t _pad_0x144[0x4];
-    ::pha::game::UnityEngine_Rigidbody* characterRootRigidbody;  // 0x148
+    ::pha::unity::Rigidbody* characterRootRigidbody;  // 0x148
 };
 
 struct alignas(8) RootMotion_FinalIK_Grounding_Quality : ::pha::il2cpp::Il2CppObject {
@@ -153695,7 +154429,7 @@ struct alignas(8) RootMotion_FinalIK_InteractionSystem : ::pha::unity::MonoBehav
     float speed;  // 0x2c
     float resetToDefaultsSpeed;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::UnityEngine_Collider* characterCollider;  // 0x38
+    ::pha::unity::Collider* characterCollider;  // 0x38
     ::pha::unity::Transform* FPSCamera;  // 0x40
     ::pha::unity::LayerMask camRaycastLayers;  // 0x48
     float camRaycastDistance;  // 0x4c
@@ -153715,8 +154449,8 @@ struct alignas(8) RootMotion_FinalIK_InteractionSystem : ::pha::unity::MonoBehav
     Il2CppArray<::pha::game::RootMotion_FinalIK_InteractionEffector*>* interactionEffectors;  // 0xd8
     bool _initiated_k__BackingField;  // 0xe0
     uint8_t _pad_0xe1[0x7];
-    ::pha::game::UnityEngine_Collider* lastCollider;  // 0xe8
-    ::pha::game::UnityEngine_Collider* c;  // 0xf0
+    ::pha::unity::Collider* lastCollider;  // 0xe8
+    ::pha::unity::Collider* c;  // 0xf0
     float lastTime;  // 0xf8
     uint8_t _tail_0xfc[0x4];
 };
@@ -153762,7 +154496,7 @@ struct alignas(8) RootMotion_FinalIK_InteractionTrigger_CharacterPosition : ::ph
 };
 
 struct alignas(8) RootMotion_FinalIK_InteractionTrigger_CameraPosition : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Collider* lookAtTarget;  // 0x10
+    ::pha::unity::Collider* lookAtTarget;  // 0x10
     ::pha::unity::Vector3 direction;  // 0x18
     float maxDistance;  // 0x24
     float maxAngle;  // 0x28
@@ -153818,11 +154552,11 @@ struct alignas(8) RootMotion_FinalIK_HandPoser : ::pha::game::RootMotion_FinalIK
 };
 
 struct alignas(8) RootMotion_FinalIK_RagdollUtility_Rigidbone : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Rigidbody* r;  // 0x10
+    ::pha::unity::Rigidbody* r;  // 0x10
     ::pha::unity::Transform* t;  // 0x18
-    ::pha::game::UnityEngine_Collider* collider;  // 0x20
+    ::pha::unity::Collider* collider;  // 0x20
     ::pha::game::UnityEngine_Joint* joint;  // 0x28
-    ::pha::game::UnityEngine_Rigidbody* c;  // 0x30
+    ::pha::unity::Rigidbody* c;  // 0x30
     bool updateAnchor;  // 0x38
     uint8_t _pad_0x39[0x3];
     ::pha::unity::Vector3 deltaPosition;  // 0x3c
@@ -154042,7 +154776,7 @@ struct alignas(8) RootMotion_FinalIK_EditorIKPose : ::pha::game::UnityEngine_Scr
 
 struct alignas(8) RootMotion_FinalIK_HitReaction_HitPoint : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_String* name;  // 0x10
-    ::pha::game::UnityEngine_Collider* collider;  // 0x18
+    ::pha::unity::Collider* collider;  // 0x18
     float crossFadeTime;  // 0x20
     float _crossFader_k__BackingField;  // 0x24
     float _timer_k__BackingField;  // 0x28
@@ -154077,7 +154811,7 @@ struct alignas(8) RootMotion_FinalIK_HitReaction_HitPointBone_BoneLink : ::pha::
 struct alignas(8) RootMotion_FinalIK_HitReaction_HitPointBone : ::pha::game::RootMotion_FinalIK_HitReaction_HitPoint {
     ::pha::game::UnityEngine_AnimationCurve* aroundCenterOfMass;  // 0x48
     Il2CppArray<::pha::game::RootMotion_FinalIK_HitReaction_HitPointBone_BoneLink*>* boneLinks;  // 0x50
-    ::pha::game::UnityEngine_Rigidbody* rigidbody;  // 0x58
+    ::pha::unity::Rigidbody* rigidbody;  // 0x58
     ::pha::unity::Vector3 comAxis;  // 0x60
     uint8_t _tail_0x6c[0x4];
 };
@@ -154089,7 +154823,7 @@ struct alignas(8) RootMotion_FinalIK_HitReaction : ::pha::game::RootMotion_Final
 
 struct alignas(8) RootMotion_FinalIK_HitReactionVRIK_Offset : ::pha::il2cpp::Il2CppObject {
     ::pha::game::System_String* name;  // 0x10
-    ::pha::game::UnityEngine_Collider* collider;  // 0x18
+    ::pha::unity::Collider* collider;  // 0x18
     float crossFadeTime;  // 0x20
     float _crossFader_k__BackingField;  // 0x24
     float _timer_k__BackingField;  // 0x28
@@ -154124,7 +154858,7 @@ struct alignas(8) RootMotion_FinalIK_HitReactionVRIK_RotationOffset : ::pha::gam
     int32_t curveIndex;  // 0x48
     uint8_t _pad_0x4c[0x4];
     Il2CppArray<::pha::game::RootMotion_FinalIK_HitReactionVRIK_RotationOffset_RotationOffsetLink*>* offsetLinks;  // 0x50
-    ::pha::game::UnityEngine_Rigidbody* rigidbody;  // 0x58
+    ::pha::unity::Rigidbody* rigidbody;  // 0x58
     ::pha::unity::Vector3 comAxis;  // 0x60
     uint8_t _tail_0x6c[0x4];
 };
@@ -154362,7 +155096,7 @@ struct alignas(8) RootMotion_FinalIK_VRIKCalibrator : ::pha::il2cpp::Il2CppObjec
 };
 
 struct alignas(8) RootMotion_FinalIK_VRIKLODController : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Renderer* LODRenderer;  // 0x20
+    ::pha::unity::Renderer* LODRenderer;  // 0x20
     float LODDistance;  // 0x28
     bool allowCulled;  // 0x2c
     uint8_t _pad_0x2d[0x3];
@@ -154643,7 +155377,7 @@ struct alignas(8) RootMotion_Demos_ExplosionDemo : ::pha::unity::MonoBehaviour {
     ::pha::game::UnityEngine_AnimationCurve* scale;  // 0x48
     float weight;  // 0x50
     ::pha::unity::Vector3 defaultScale;  // 0x54
-    ::pha::game::UnityEngine_Rigidbody* r;  // 0x60
+    ::pha::unity::Rigidbody* r;  // 0x60
     ::pha::game::RootMotion_FinalIK_FullBodyBipedIK* ik;  // 0x68
 };
 
@@ -154822,7 +155556,7 @@ struct alignas(8) RootMotion_Demos_MotionAbsorbCharacter : ::pha::unity::MonoBeh
     uint8_t _pad_0x54[0x4];
     ::pha::game::UnityEngine_AnimatorStateInfo info;  // 0x58
     uint8_t _pad_0x7c[0x4];
-    ::pha::game::UnityEngine_Rigidbody* cubeRigidbody;  // 0x80
+    ::pha::unity::Rigidbody* cubeRigidbody;  // 0x80
 };
 
 struct alignas(8) RootMotion_Demos_OffsetEffector_EffectorLink : ::pha::il2cpp::Il2CppObject {
@@ -154885,7 +155619,7 @@ struct alignas(8) RootMotion_Demos_PickUpSphere : ::pha::game::RootMotion_Demos_
 struct alignas(8) RootMotion_Demos_RagdollUtilityDemo : ::pha::unity::MonoBehaviour {
     ::pha::game::RootMotion_FinalIK_RagdollUtility* ragdollUtility;  // 0x20
     ::pha::unity::Transform* root;  // 0x28
-    ::pha::game::UnityEngine_Rigidbody* pelvis;  // 0x30
+    ::pha::unity::Rigidbody* pelvis;  // 0x30
 };
 
 struct alignas(8) RootMotion_Demos_RecoilTest : ::pha::unity::MonoBehaviour {
@@ -154908,7 +155642,7 @@ struct alignas(8) RootMotion_Demos_ResetInteractionObject : ::pha::unity::MonoBe
     ::pha::unity::Vector3 defaultPosition;  // 0x24
     ::pha::unity::Quaternion defaultRotation;  // 0x30
     ::pha::unity::Transform* defaultParent;  // 0x40
-    ::pha::game::UnityEngine_Rigidbody* r;  // 0x48
+    ::pha::unity::Rigidbody* r;  // 0x48
 };
 
 struct alignas(8) RootMotion_Demos_SoccerDemo__ResetDelayed_d__4 : ::pha::il2cpp::Il2CppObject {
@@ -155018,7 +155752,7 @@ struct alignas(8) RootMotion_Demos_PlatformRotator : ::pha::unity::MonoBehaviour
     ::pha::unity::Vector3 targetPosition;  // 0x64
     ::pha::unity::Vector3 velocity;  // 0x70
     uint8_t _pad_0x7c[0x4];
-    ::pha::game::UnityEngine_Rigidbody* r;  // 0x80
+    ::pha::unity::Rigidbody* r;  // 0x80
 };
 
 struct alignas(8) RootMotion_Demos_BendGoal : ::pha::unity::MonoBehaviour {
@@ -155133,7 +155867,7 @@ struct alignas(8) RootMotion_Demos_CharacterBase : ::pha::unity::MonoBehaviour {
     ::pha::unity::LayerMask groundLayers;  // 0x3c
     ::pha::game::UnityEngine_PhysicMaterial* zeroFrictionMaterial;  // 0x40
     ::pha::game::UnityEngine_PhysicMaterial* highFrictionMaterial;  // 0x48
-    ::pha::game::UnityEngine_Rigidbody* r;  // 0x50
+    ::pha::unity::Rigidbody* r;  // 0x50
     float originalHeight;  // 0x58
     ::pha::unity::Vector3 originalCenter;  // 0x5c
     ::pha::game::UnityEngine_CapsuleCollider* capsule;  // 0x68
@@ -155293,11 +156027,11 @@ struct alignas(8) RootMotion_Demos_Navigator : ::pha::il2cpp::Il2CppObject {
 };
 
 struct alignas(8) DG_Tweening_DOTweenModuleAudio___c__DisplayClass0_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_AudioSource* target;  // 0x10
+    ::pha::unity::AudioSource* target;  // 0x10
 };
 
 struct alignas(8) DG_Tweening_DOTweenModuleAudio___c__DisplayClass1_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_AudioSource* target;  // 0x10
+    ::pha::unity::AudioSource* target;  // 0x10
 };
 
 struct alignas(8) DG_Tweening_DOTweenModuleAudio___c__DisplayClass2_0 : ::pha::il2cpp::Il2CppObject {
@@ -155309,36 +156043,36 @@ struct alignas(8) DG_Tweening_DOTweenModuleAudio : ::pha::il2cpp::Il2CppObject {
 };
 
 struct alignas(8) DG_Tweening_DOTweenModulePhysics___c__DisplayClass0_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Rigidbody* target;  // 0x10
+    ::pha::unity::Rigidbody* target;  // 0x10
 };
 
 struct alignas(8) DG_Tweening_DOTweenModulePhysics___c__DisplayClass10_0 : ::pha::il2cpp::Il2CppObject {
     ::pha::unity::Transform* trans;  // 0x10
-    ::pha::game::UnityEngine_Rigidbody* target;  // 0x18
+    ::pha::unity::Rigidbody* target;  // 0x18
 };
 
 struct alignas(8) DG_Tweening_DOTweenModulePhysics___c__DisplayClass1_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Rigidbody* target;  // 0x10
+    ::pha::unity::Rigidbody* target;  // 0x10
 };
 
 struct alignas(8) DG_Tweening_DOTweenModulePhysics___c__DisplayClass2_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Rigidbody* target;  // 0x10
+    ::pha::unity::Rigidbody* target;  // 0x10
 };
 
 struct alignas(8) DG_Tweening_DOTweenModulePhysics___c__DisplayClass3_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Rigidbody* target;  // 0x10
+    ::pha::unity::Rigidbody* target;  // 0x10
 };
 
 struct alignas(8) DG_Tweening_DOTweenModulePhysics___c__DisplayClass4_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Rigidbody* target;  // 0x10
+    ::pha::unity::Rigidbody* target;  // 0x10
 };
 
 struct alignas(8) DG_Tweening_DOTweenModulePhysics___c__DisplayClass5_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Rigidbody* target;  // 0x10
+    ::pha::unity::Rigidbody* target;  // 0x10
 };
 
 struct alignas(8) DG_Tweening_DOTweenModulePhysics___c__DisplayClass6_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Rigidbody* target;  // 0x10
+    ::pha::unity::Rigidbody* target;  // 0x10
     float startPosY;  // 0x18
     bool offsetYSet;  // 0x1c
     uint8_t _pad_0x1d[0x3];
@@ -155351,16 +156085,16 @@ struct alignas(8) DG_Tweening_DOTweenModulePhysics___c__DisplayClass6_0 : ::pha:
 };
 
 struct alignas(8) DG_Tweening_DOTweenModulePhysics___c__DisplayClass7_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Rigidbody* target;  // 0x10
+    ::pha::unity::Rigidbody* target;  // 0x10
 };
 
 struct alignas(8) DG_Tweening_DOTweenModulePhysics___c__DisplayClass8_0 : ::pha::il2cpp::Il2CppObject {
     ::pha::unity::Transform* trans;  // 0x10
-    ::pha::game::UnityEngine_Rigidbody* target;  // 0x18
+    ::pha::unity::Rigidbody* target;  // 0x18
 };
 
 struct alignas(8) DG_Tweening_DOTweenModulePhysics___c__DisplayClass9_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Rigidbody* target;  // 0x10
+    ::pha::unity::Rigidbody* target;  // 0x10
 };
 
 struct alignas(8) DG_Tweening_DOTweenModulePhysics : ::pha::il2cpp::Il2CppObject {
@@ -155750,7 +156484,7 @@ struct alignas(8) DG_Tweening_DOTweenProShortcuts___c__DisplayClass1_0 : ::pha::
 };
 
 struct alignas(8) DG_Tweening_DOTweenProShortcuts___c__DisplayClass2_0 : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Rigidbody* target;  // 0x10
+    ::pha::unity::Rigidbody* target;  // 0x10
 };
 
 struct alignas(8) DG_Tweening_DOTweenProShortcuts : ::pha::il2cpp::Il2CppObject {
@@ -163890,7 +164624,7 @@ struct alignas(8) TMPro_TextMeshPro : ::pha::game::TMPro_TMP_Text {
     bool m_hasFontAssetChanged;  // 0x711
     uint8_t _pad_0x712[0x2];
     float m_previousLossyScaleY;  // 0x714
-    ::pha::game::UnityEngine_Renderer* m_renderer;  // 0x718
+    ::pha::unity::Renderer* m_renderer;  // 0x718
     ::pha::game::UnityEngine_MeshFilter* m_meshFilter;  // 0x720
     bool m_isFirstAllocation;  // 0x728
     uint8_t _pad_0x729[0x3];
@@ -164787,7 +165521,7 @@ struct alignas(8) TMPro_TMP_SubMesh : ::pha::unity::MonoBehaviour {
     bool m_isDefaultMaterial;  // 0x50
     uint8_t _pad_0x51[0x3];
     float m_padding;  // 0x54
-    ::pha::game::UnityEngine_Renderer* m_renderer;  // 0x58
+    ::pha::unity::Renderer* m_renderer;  // 0x58
     ::pha::game::UnityEngine_MeshFilter* m_meshFilter;  // 0x60
     ::pha::game::UnityEngine_Mesh* m_mesh;  // 0x68
     ::pha::game::TMPro_TextMeshPro* m_TextComponent;  // 0x70
@@ -167171,7 +167905,7 @@ struct alignas(8) Unity_Services_Vivox_VivoxParticipant : ::pha::il2cpp::Il2CppO
     ::pha::game::Unity_Services_Vivox_IVivoxServiceInternal* m_VivoxService;  // 0x10
     ::pha::game::Unity_Services_Vivox_IParticipant* m_ParentParticipant;  // 0x18
     ::pha::unity::GameObject* m_ParticipantTapGameObject;  // 0x20
-    ::pha::game::UnityEngine_AudioSource* _ParticipantTapAudioSource_k__BackingField;  // 0x28
+    ::pha::unity::AudioSource* _ParticipantTapAudioSource_k__BackingField;  // 0x28
     ::pha::game::System_Action* ParticipantMuteStateChanged;  // 0x30
     ::pha::game::System_Action* ParticipantSpeechDetected;  // 0x38
     ::pha::game::System_Action* ParticipantAudioEnergyChanged;  // 0x40
@@ -168963,7 +169697,7 @@ struct alignas(8) Unity_Services_Vivox_AudioTaps_VivoxAudioProcessor : ::pha::il
     uint8_t _pad_0x1c[0x4];
     ::pha::game::UnityEngine_AudioConfiguration m_cachedAudioConfig;  // 0x20
     uint8_t _pad_0x34[0x4];
-    ::pha::game::UnityEngine_AudioSource* m_audioSource;  // 0x38
+    ::pha::unity::AudioSource* m_audioSource;  // 0x38
     ::pha::game::UnityEngine_AudioClip* m_streamClip;  // 0x40
     int32_t m_internalAudioPeriodFrames;  // 0x48
     int32_t m_streamClipTotalFramesSize;  // 0x4c
@@ -172738,7 +173472,7 @@ struct alignas(8) Micosmo_SensorToolkit_SteeringSensor : ::pha::game::Micosmo_Se
     ::pha::game::Micosmo_SensorToolkit_PulseRoutine* pulseRoutine;  // 0x70
     int32_t LocomotionMode;  // 0x78
     uint8_t _pad_0x7c[0x4];
-    ::pha::game::UnityEngine_Rigidbody* RigidBody;  // 0x80
+    ::pha::unity::Rigidbody* RigidBody;  // 0x80
     ::pha::game::UnityEngine_CharacterController* CharacterController;  // 0x88
     ::pha::game::Micosmo_SensorToolkit_LocomotionSystem* locomotion;  // 0x90
     ::pha::game::System_Action* OnPulsed;  // 0x98
@@ -172859,7 +173593,7 @@ struct alignas(8) Micosmo_SensorToolkit_Extras_NavMeshPathfinder : ::pha::unity:
     ::pha::unity::Vector3 targetPosition;  // 0x44
     int32_t mode;  // 0x50
     uint8_t _pad_0x54[0x4];
-    ::pha::game::UnityEngine_AI_NavMeshAgent* agent;  // 0x58
+    ::pha::unity::NavMeshAgent* agent;  // 0x58
     Il2CppArray<::pha::unity::Vector3*>* corners;  // 0x60
     ::pha::game::UnityEngine_Coroutine* calculatePathRoutineInstance;  // 0x68
     int32_t pathLength;  // 0x70
@@ -181720,7 +182454,7 @@ struct alignas(8) Photon_Pun_PhotonRigidbody2DView : ::pha::game::Photon_Pun_Mon
 struct alignas(8) Photon_Pun_PhotonRigidbodyView : ::pha::game::Photon_Pun_MonoBehaviourPun {
     float m_Distance;  // 0x28
     float m_Angle;  // 0x2c
-    ::pha::game::UnityEngine_Rigidbody* m_Body;  // 0x30
+    ::pha::unity::Rigidbody* m_Body;  // 0x30
     ::pha::unity::Vector3 m_NetworkPosition;  // 0x38
     ::pha::unity::Quaternion m_NetworkRotation;  // 0x44
     bool m_SynchronizeVelocity;  // 0x54
@@ -182954,7 +183688,7 @@ struct alignas(8) UnityEngine_VFX_Utility_VFXAudioSpectrumBinder : ::pha::game::
     uint32_t Samples;  // 0x3c
     int32_t Mode;  // 0x40
     uint8_t _pad_0x44[0x4];
-    ::pha::game::UnityEngine_AudioSource* AudioSource;  // 0x48
+    ::pha::unity::AudioSource* AudioSource;  // 0x48
     ::pha::game::UnityEngine_Texture2D* m_Texture;  // 0x50
     Il2CppArray<float>* m_AudioCache;  // 0x58
     Il2CppArray<::pha::unity::Color*>* m_ColorCache;  // 0x60
@@ -185525,7 +186259,7 @@ struct alignas(8) UnityEngine_ParticleSystemTrailTextureMode : ::pha::il2cpp::Il
     uint8_t _tail_0x14[0x4];
 };
 
-struct alignas(8) UnityEngine_ParticleSystemRenderer : ::pha::game::UnityEngine_Renderer {
+struct alignas(8) UnityEngine_ParticleSystemRenderer : ::pha::unity::Renderer {
 };
 
 struct alignas(8) UnityEngine_ParticleCollisionEvent : ::pha::il2cpp::Il2CppObject {
@@ -187624,7 +188358,7 @@ struct alignas(8) Photon_Pun_UtilityScripts_MoveByKeys : ::pha::game::Photon_Pun
     uint8_t _pad_0x35[0x3];
     float jumpingTime;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    ::pha::game::UnityEngine_Rigidbody* body;  // 0x40
+    ::pha::unity::Rigidbody* body;  // 0x40
     ::pha::game::UnityEngine_Rigidbody2D* body2d;  // 0x48
 };
 
@@ -188905,7 +189639,7 @@ struct alignas(8) UnityEngine_RigidbodyInterpolation : ::pha::il2cpp::Il2CppObje
 
 struct alignas(8) UnityEngine_ControllerColliderHit : ::pha::il2cpp::Il2CppObject {
     ::pha::game::UnityEngine_CharacterController* m_Controller;  // 0x10
-    ::pha::game::UnityEngine_Collider* m_Collider;  // 0x18
+    ::pha::unity::Collider* m_Collider;  // 0x18
     ::pha::unity::Vector3 m_Point;  // 0x20
     ::pha::unity::Vector3 m_Normal;  // 0x2c
     ::pha::unity::Vector3 m_MoveDirection;  // 0x38
@@ -188965,25 +189699,19 @@ struct alignas(8) UnityEngine_ModifiableContactPair : ::pha::il2cpp::Il2CppObjec
 struct alignas(8) UnityEngine_PhysicMaterial : ::pha::unity::Object {
 };
 
-struct alignas(8) UnityEngine_Rigidbody : ::pha::unity::Component {
+struct alignas(8) UnityEngine_CharacterController : ::pha::unity::Collider {
 };
 
-struct alignas(8) UnityEngine_Collider : ::pha::unity::Component {
+struct alignas(8) UnityEngine_MeshCollider : ::pha::unity::Collider {
 };
 
-struct alignas(8) UnityEngine_CharacterController : ::pha::game::UnityEngine_Collider {
+struct alignas(8) UnityEngine_CapsuleCollider : ::pha::unity::Collider {
 };
 
-struct alignas(8) UnityEngine_MeshCollider : ::pha::game::UnityEngine_Collider {
+struct alignas(8) UnityEngine_BoxCollider : ::pha::unity::Collider {
 };
 
-struct alignas(8) UnityEngine_CapsuleCollider : ::pha::game::UnityEngine_Collider {
-};
-
-struct alignas(8) UnityEngine_BoxCollider : ::pha::game::UnityEngine_Collider {
-};
-
-struct alignas(8) UnityEngine_SphereCollider : ::pha::game::UnityEngine_Collider {
+struct alignas(8) UnityEngine_SphereCollider : ::pha::unity::Collider {
 };
 
 struct alignas(8) UnityEngine_Joint : ::pha::unity::Component {
@@ -192582,13 +193310,7 @@ struct alignas(8) UnityEngine_AudioClip : ::pha::unity::Object {
     ::pha::game::UnityEngine_AudioClip_PCMSetPositionCallback* m_PCMSetPositionCallback;  // 0x20
 };
 
-struct alignas(8) UnityEngine_AudioBehaviour : ::pha::unity::Behaviour {
-};
-
-struct alignas(8) UnityEngine_AudioListener : ::pha::game::UnityEngine_AudioBehaviour {
-};
-
-struct alignas(8) UnityEngine_AudioSource : ::pha::game::UnityEngine_AudioBehaviour {
+struct alignas(8) UnityEngine_AudioListener : ::pha::unity::AudioBehaviour {
 };
 
 struct alignas(8) UnityEngine_AudioReverbZone : ::pha::unity::Behaviour {
@@ -192635,9 +193357,6 @@ struct alignas(8) UnityEngine_AI_NavMeshBuilder : ::pha::il2cpp::Il2CppObject {
 struct alignas(8) UnityEngine_AI_ObstacleAvoidanceType : ::pha::il2cpp::Il2CppObject {
     int32_t value__;  // 0x10
     uint8_t _tail_0x14[0x4];
-};
-
-struct alignas(8) UnityEngine_AI_NavMeshAgent : ::pha::unity::Behaviour {
 };
 
 struct alignas(8) UnityEngine_AI_NavMeshObstacleShape : ::pha::il2cpp::Il2CppObject {
@@ -192945,7 +193664,7 @@ struct alignas(8) UnityEngine_VFX_VisualEffect : ::pha::unity::Behaviour {
     ::pha::game::System_Action_VFXOutputEventArgs_* outputEventReceived;  // 0x20
 };
 
-struct alignas(8) UnityEngine_VFX_VFXRenderer : ::pha::game::UnityEngine_Renderer {
+struct alignas(8) UnityEngine_VFX_VFXRenderer : ::pha::unity::Renderer {
 };
 
 struct alignas(8) _Module__72 : ::pha::il2cpp::Il2CppObject {
@@ -193439,7 +194158,7 @@ struct alignas(8) UnityEngine_Tilemaps_TileAnimationFlags : ::pha::il2cpp::Il2Cp
     uint8_t _tail_0x14[0x4];
 };
 
-struct alignas(8) UnityEngine_Tilemaps_TilemapRenderer : ::pha::game::UnityEngine_Renderer {
+struct alignas(8) UnityEngine_Tilemaps_TilemapRenderer : ::pha::unity::Renderer {
 };
 
 struct alignas(8) UnityEngine_Tilemaps_TileDataNative : ::pha::il2cpp::Il2CppObject {
@@ -194124,7 +194843,7 @@ struct alignas(8) Smear_1 : ::pha::unity::MonoBehaviour {
     ::pha::game::System_Collections_Generic_Queue_Vector3_* m_recentPositions;  // 0x20
     int32_t FramesBufferSize;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::UnityEngine_Renderer* Renderer;  // 0x30
+    ::pha::unity::Renderer* Renderer;  // 0x30
     ::pha::game::UnityEngine_Material* m_instancedMaterial;  // 0x38
 };
 
@@ -194165,7 +194884,7 @@ struct alignas(8) TFHC_ForceShield_Shader_Sample_ForceShieldImpactDetection_1 : 
 };
 
 struct alignas(8) TFHC_ForceShield_Shader_Sample_ForceShieldShootBall_1 : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Rigidbody* bullet;  // 0x20
+    ::pha::unity::Rigidbody* bullet;  // 0x20
     ::pha::unity::Transform* origshoot;  // 0x28
     float speed;  // 0x30
     float distance;  // 0x34
@@ -194951,25 +195670,25 @@ struct alignas(8) UnityEngine_Experimental_XR_Interaction_BasePoseProvider : ::p
 struct alignas(8) _Module__108 : ::pha::il2cpp::Il2CppObject {
 };
 
-struct alignas(8) UnityEngine_SpriteMask : ::pha::game::UnityEngine_Renderer {
+struct alignas(8) UnityEngine_SpriteMask : ::pha::unity::Renderer {
 };
 
 struct alignas(8) _Module__109 : ::pha::il2cpp::Il2CppObject {
 };
 
-struct alignas(8) UnityEngine_U2D_SpriteShapeRenderer : ::pha::game::UnityEngine_Renderer {
+struct alignas(8) UnityEngine_U2D_SpriteShapeRenderer : ::pha::unity::Renderer {
 };
 
 struct alignas(8) _Module__110 : ::pha::il2cpp::Il2CppObject {
 };
 
-struct alignas(8) UnityEngine_TerrainCollider : ::pha::game::UnityEngine_Collider {
+struct alignas(8) UnityEngine_TerrainCollider : ::pha::unity::Collider {
 };
 
 struct alignas(8) _Module__111 : ::pha::il2cpp::Il2CppObject {
 };
 
-struct alignas(8) UnityEngine_WheelCollider : ::pha::game::UnityEngine_Collider {
+struct alignas(8) UnityEngine_WheelCollider : ::pha::unity::Collider {
 };
 
 struct alignas(8) _Module__112 : ::pha::il2cpp::Il2CppObject {
@@ -195746,7 +196465,7 @@ struct alignas(8) System_Collections_Generic_List_Player_ : ::pha::il2cpp::Il2Cp
 };
 
 struct alignas(8) System_Collections_Generic_List_AudioSource_ : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::UnityEngine_AudioSource*>* _items;  // 0x10
+    Il2CppArray<::pha::unity::AudioSource*>* _items;  // 0x10
     int32_t _size;  // 0x18
     int32_t _version;  // 0x1c
     Il2CppObject* _syncRoot;  // 0x20
@@ -196209,7 +196928,7 @@ struct alignas(8) System_Collections_Generic_List_LightSwitch_ : ::pha::il2cpp::
 };
 
 struct alignas(8) System_Collections_Generic_List_Renderer_ : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::UnityEngine_Renderer*>* _items;  // 0x10
+    Il2CppArray<::pha::unity::Renderer*>* _items;  // 0x10
     int32_t _size;  // 0x18
     int32_t _version;  // 0x1c
     Il2CppObject* _syncRoot;  // 0x20
@@ -196355,7 +197074,7 @@ struct alignas(8) System_Collections_Generic_Dictionary_Player__bool_ : ::pha::i
 };
 
 struct alignas(8) System_Collections_Generic_List_Collider_ : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::UnityEngine_Collider*>* _items;  // 0x10
+    Il2CppArray<::pha::unity::Collider*>* _items;  // 0x10
     int32_t _size;  // 0x18
     int32_t _version;  // 0x1c
     Il2CppObject* _syncRoot;  // 0x20
@@ -212718,7 +213437,7 @@ struct alignas(8) Micosmo_SensorToolkit_ObjectCache_LOSTest2D_ : ::pha::il2cpp::
 };
 
 struct alignas(8) Micosmo_SensorToolkit_PhysicsNonAlloc_Collider_ : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::UnityEngine_Collider*>* _Buffer_k__BackingField;  // 0x10
+    Il2CppArray<::pha::unity::Collider*>* _Buffer_k__BackingField;  // 0x10
     int32_t _Count_k__BackingField;  // 0x18
     uint8_t _tail_0x1c[0x4];
 };
@@ -217715,7 +218434,7 @@ struct alignas(8) System_Collections_Generic_List_RendererClassification_ : ::ph
 };
 
 struct alignas(8) System_Collections_Generic_List_Rigidbody_ : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::UnityEngine_Rigidbody*>* _items;  // 0x10
+    Il2CppArray<::pha::unity::Rigidbody*>* _items;  // 0x10
     int32_t _size;  // 0x18
     int32_t _version;  // 0x1c
     Il2CppObject* _syncRoot;  // 0x20
@@ -218435,7 +219154,7 @@ struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Utilities_ComponentLocatorU
 
 struct alignas(8) System_ValueTuple_MeshFilter__Renderer_ : ::pha::il2cpp::Il2CppObject {
     ::pha::game::UnityEngine_MeshFilter* Item1;  // 0x10
-    ::pha::game::UnityEngine_Renderer* Item2;  // 0x18
+    ::pha::unity::Renderer* Item2;  // 0x18
 };
 
 struct alignas(8) System_Collections_Generic_Dictionary_Contract__int_ : ::pha::il2cpp::Il2CppObject {
@@ -219406,6 +220125,25 @@ struct alignas(8) System_ValueTuple_RTHandle__int_ : ::pha::il2cpp::Il2CppObject
     ::pha::game::UnityEngine_Rendering_RTHandle* Item1;  // 0x10
     int32_t Item2;  // 0x18
     uint8_t _tail_0x1c[0x4];
+};
+
+struct alignas(8) MonoBehaviourSingleton : ::pha::unity::MonoBehaviour {
+    bool destroyGameObjectIfDuplicate;  // 0x20
+    uint8_t _tail_0x21[0x7];
+};
+
+struct alignas(8) PriorityQueue : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::System_Collections_ObjectModel_ReadOnlyCollection_ValueTuple_TElement__TPriority__* _UnorderedItemsCollection_k__BackingField;  // 0x10
+    ::pha::game::System_Collections_Generic_List_ValueTuple_TElement__TPriority__* _nodes;  // 0x18
+    ::pha::game::System_Collections_Generic_IComparer_TPriority_* _comparer;  // 0x20
+};
+
+struct alignas(8) SerializableDictionary : ::pha::game::System_Collections_Generic_Dictionary_TKey__TValue_ {
+    ::pha::game::System_Collections_Generic_List_TKey_* keys;  // 0x50
+    ::pha::game::System_Collections_Generic_List_TValue_* values;  // 0x58
+};
+
+struct alignas(8) Singleton : ::pha::unity::MonoBehaviour {
 };
 
 }  // namespace pha::game

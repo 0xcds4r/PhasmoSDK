@@ -7,6 +7,7 @@
 
 #include "Sdk.h"
 #include "game/Game.h"
+#include "unity/Components.h"
 #include "unity/Physics.h"
 #include "unity/Time.h"
 
@@ -65,6 +66,26 @@ int main() {
         if (player->ghostRaycastMask.m_Mask != 0) {
             std::printf("ghost mask: %d\n", player->ghostRaycastMask.m_Mask);
         }
+    }
+
+    // Native-backed Unity components reached through the hand-written wrappers.
+    if (auto* renderer = player->GetComponent<unity::Renderer>()) {
+        renderer->SetEnabled(true);
+        const unity::Bounds bounds = renderer->bounds();
+        std::printf("renderer bounds: %.2f\n", bounds.extents.x);
+    }
+    if (auto* body = player->GetComponent<unity::Rigidbody>()) {
+        body->SetUseGravity(false);
+        body->SetVelocity({0.0f, 0.0f, 0.0f});
+    }
+    if (auto* agent = player->GetComponent<unity::NavMeshAgent>()) {
+        agent->SetSpeed(1.5f);
+        agent->SetDestination({0.0f, 0.0f, 0.0f});
+        std::printf("agent remaining: %.2f\n", agent->remainingDistance());
+    }
+    if (auto* source = player->GetComponent<unity::AudioSource>()) {
+        source->SetVolume(0.5f);
+        source->Play();
     }
 
     // Generated enum and static property wrappers.
