@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/TimeSpan.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,84 +28,539 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-struct System_Action_MessageEventArgs_;
-struct System_Collections_Generic_Queue_MessageEventArgs_;
-struct System_EventHandler;
-struct System_EventHandler_CloseEventArgs_;
-struct System_EventHandler_ErrorEventArgs_;
-struct System_EventHandler_MessageEventArgs_;
-struct System_IO_MemoryStream;
-struct System_IO_Stream;
-struct System_Net_Sockets_TcpClient;
-struct System_Threading_ManualResetEvent;
-struct System_Uri;
-struct UnityWebSocketSharp_Logger;
-struct UnityWebSocketSharp_Net_AuthenticationChallenge;
-struct UnityWebSocketSharp_Net_ClientSslConfiguration;
-struct UnityWebSocketSharp_Net_CookieCollection;
-struct UnityWebSocketSharp_Net_NetworkCredential;
-struct UnityWebSocketSharp_Net_WebSockets_WebSocketContext;
+struct Stream;
 
-struct alignas(8) UnityWebSocketSharp_WebSocket : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityWebSocketSharp_Net_AuthenticationChallenge* _authChallenge;  // 0x10
-    ::pha::il2cpp::Il2CppString* _base64Key;  // 0x18
+#pragma pack(push, 1)
+struct UnityWebSocketSharp_WebSocket : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _authChallenge;  // 0x10
+    Il2CppString* _base64Key;  // 0x18
     bool _client;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::System_Action* _closeContext;  // 0x28
-    uint8_t _compression;  // 0x30
-    uint8_t _pad_0x31[0x7];
-    ::pha::game::UnityWebSocketSharp_Net_WebSockets_WebSocketContext* _context;  // 0x38
-    ::pha::game::UnityWebSocketSharp_Net_CookieCollection* _cookies;  // 0x40
-    ::pha::game::UnityWebSocketSharp_Net_NetworkCredential* _credentials;  // 0x48
+    Il2CppObject* _closeContext;  // 0x28
+    Il2CppObject* _compression;  // 0x30
+    Il2CppObject* _context;  // 0x38
+    Il2CppObject* _cookies;  // 0x40
+    Il2CppObject* _credentials;  // 0x48
     bool _emitOnPing;  // 0x50
     bool _enableRedirection;  // 0x51
     uint8_t _pad_0x52[0x6];
-    ::pha::il2cpp::Il2CppString* _extensions;  // 0x58
+    Il2CppString* _extensions;  // 0x58
     bool _extensionsRequested;  // 0x60
     uint8_t _pad_0x61[0x7];
     Il2CppObject* _forMessageEventQueue;  // 0x68
     Il2CppObject* _forPing;  // 0x70
     Il2CppObject* _forSend;  // 0x78
     Il2CppObject* _forState;  // 0x80
-    ::pha::game::System_IO_MemoryStream* _fragmentsBuffer;  // 0x88
+    Il2CppObject* _fragmentsBuffer;  // 0x88
     bool _fragmentsCompressed;  // 0x90
-    uint8_t _fragmentsOpcode;  // 0x91
-    bool _inContinuation;  // 0x92
-    bool _inMessage;  // 0x93
-    uint8_t _pad_0x94[0x4];
-    ::pha::game::UnityWebSocketSharp_Logger* _log;  // 0x98
-    ::pha::game::System_Action_MessageEventArgs_* _message;  // 0xa0
-    ::pha::game::System_Collections_Generic_Queue_MessageEventArgs_* _messageEventQueue;  // 0xa8
+    Il2CppObject* _fragmentsOpcode;  // 0x91
+    bool _inContinuation() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x92, sizeof(value)); return value; }
+    bool _inMessage() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x93, sizeof(value)); return value; }
+    Il2CppObject* _log() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x98, sizeof(value)); return value; }
+    uint8_t _pad_0x99[0x7];
+    Il2CppObject* _message;  // 0xa0
+    Il2CppObject* _messageEventQueue;  // 0xa8
     uint32_t _nonceCount;  // 0xb0
     uint8_t _pad_0xb4[0x4];
-    ::pha::il2cpp::Il2CppString* _origin;  // 0xb8
-    ::pha::game::System_Threading_ManualResetEvent* _pongReceived;  // 0xc0
+    Il2CppString* _origin;  // 0xb8
+    Il2CppObject* _pongReceived;  // 0xc0
     bool _preAuth;  // 0xc8
     uint8_t _pad_0xc9[0x7];
-    ::pha::il2cpp::Il2CppString* _protocol;  // 0xd0
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* _protocols;  // 0xd8
+    Il2CppString* _protocol;  // 0xd0
+    Il2CppString* _protocols;  // 0xd8
     bool _protocolsRequested;  // 0xe0
     uint8_t _pad_0xe1[0x7];
-    ::pha::game::UnityWebSocketSharp_Net_NetworkCredential* _proxyCredentials;  // 0xe8
-    ::pha::game::System_Uri* _proxyUri;  // 0xf0
-    uint16_t _readyState;  // 0xf8
-    uint8_t _pad_0xfa[0x6];
-    ::pha::game::System_Threading_ManualResetEvent* _receivingExited;  // 0x100
+    Il2CppObject* _proxyCredentials;  // 0xe8
+    Il2CppObject* _proxyUri;  // 0xf0
+    Il2CppObject* _readyState;  // 0xf8
+    Il2CppObject* _receivingExited;  // 0x100
     int32_t _retryCountForConnect;  // 0x108
     bool _secure;  // 0x10c
     uint8_t _pad_0x10d[0x3];
-    ::pha::game::UnityWebSocketSharp_Net_ClientSslConfiguration* _sslConfig;  // 0x110
-    ::pha::game::System_IO_Stream* _stream;  // 0x118
-    ::pha::game::System_Net_Sockets_TcpClient* _tcpClient;  // 0x120
-    ::pha::game::System_Uri* _uri;  // 0x128
-    ::pha::game::System_TimeSpan _waitTime;  // 0x130
-    ::pha::game::System_EventHandler_CloseEventArgs_* OnClose;  // 0x138
-    ::pha::game::System_EventHandler_ErrorEventArgs_* OnError;  // 0x140
-    ::pha::game::System_EventHandler_MessageEventArgs_* OnMessage;  // 0x148
-    ::pha::game::System_EventHandler* OnOpen;  // 0x150
+    Il2CppObject* _sslConfig;  // 0x110
+    ::pha::game::Stream* _stream;  // 0x118
+    Il2CppObject* _uri;  // 0x120
+    Il2CppObject* _waitTime;  // 0x128
+    uint8_t _pad_0x130[0x8];
+    Il2CppObject* OnClose;  // 0x138
+    Il2CppObject* OnError;  // 0x140
+    Il2CppObject* OnMessage;  // 0x148
+    Il2CppObject* OnOpen;  // 0x150
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityWebSocketSharp.WebSocket");
+        return klass;
+    }
+    Il2CppObject* get_GetNetworkStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GetNetworkStream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_GetNetworkStream(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_GetNetworkStream", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsSecure() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSecure", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_ReadyState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReadyState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_SslConfiguration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SslConfiguration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void add_OnClose(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnClose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_OnClose(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnClose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_OnError(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnError", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_OnError(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnError", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_OnMessage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnMessage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_OnMessage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnMessage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_OnOpen(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnOpen", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_OnOpen(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnOpen", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void abort(uint16_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("abort", {"System.UInt16", "System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool checkHandshakeResponse(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("checkHandshakeResponse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    static bool checkProtocols(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("checkProtocols", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    bool checkProxyConnectResponse(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("checkProxyConnectResponse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool checkReceivedFrame(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("checkReceivedFrame", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void close(uint16_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("close", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void close(Il2CppObject* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("close", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void closeAsync(uint16_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("closeAsync", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void closeAsync(Il2CppObject* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("closeAsync", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool closeHandshake(Il2CppObject* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("closeHandshake", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool connect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("connect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* createAuthenticationResponse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("createAuthenticationResponse", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* createExtensions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("createExtensions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* createHandshakeRequest() {
+        static const il2cpp::Method method = StaticClass().GetMethod("createHandshakeRequest", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool doHandshake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("doHandshake", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void enqueueToMessageEventQueue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("enqueueToMessageEventQueue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void error(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("error", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* getSslConfiguration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("getSslConfiguration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void init() {
+        static const il2cpp::Method method = StaticClass().GetMethod("init", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void message() {
+        static const il2cpp::Method method = StaticClass().GetMethod("message", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void messagec(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("messagec", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void open() {
+        static const il2cpp::Method method = StaticClass().GetMethod("open", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool processCloseFrame(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("processCloseFrame", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool processDataFrame(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("processDataFrame", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool processFragmentFrame(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("processFragmentFrame", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool processPingFrame(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("processPingFrame", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool processPongFrame(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("processPongFrame", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool processReceivedFrame(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("processReceivedFrame", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool processUnsupportedFrame(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("processUnsupportedFrame", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void releaseClientResources() {
+        static const il2cpp::Method method = StaticClass().GetMethod("releaseClientResources", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void releaseCommonResources() {
+        static const il2cpp::Method method = StaticClass().GetMethod("releaseCommonResources", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void releaseResources() {
+        static const il2cpp::Method method = StaticClass().GetMethod("releaseResources", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void releaseServerResources() {
+        static const il2cpp::Method method = StaticClass().GetMethod("releaseServerResources", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool send(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("send", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool send(Il2CppObject* a0, ::pha::game::Stream* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("send", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool send(Il2CppObject* a0, ::pha::game::Stream* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("send", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool send(Il2CppObject* a0, Il2CppObject* a1, uint8_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("send", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    bool sendBytes(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("sendBytes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* sendHandshakeRequest() {
+        static const il2cpp::Method method = StaticClass().GetMethod("sendHandshakeRequest", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* sendProxyConnectRequest() {
+        static const il2cpp::Method method = StaticClass().GetMethod("sendProxyConnectRequest", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void setClientStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("setClientStream", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void startReceiving() {
+        static const il2cpp::Method method = StaticClass().GetMethod("startReceiving", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool validateSecWebSocketExtensionsServerHeader(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("validateSecWebSocketExtensionsServerHeader", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static Il2CppString* CreateBase64Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateBase64Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
+    static Il2CppString* CreateResponseKey(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateResponseKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    void CloseAsync(uint16_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloseAsync", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ConnectAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConnectAsync", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Send(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Send", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityWebSocketSharp_WebSocket) == 0x158, "sizeof(UnityWebSocketSharp_WebSocket)");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _authChallenge) == 0x10, "UnityWebSocketSharp_WebSocket._authChallenge");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _base64Key) == 0x18, "UnityWebSocketSharp_WebSocket._base64Key");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _client) == 0x20, "UnityWebSocketSharp_WebSocket._client");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _closeContext) == 0x28, "UnityWebSocketSharp_WebSocket._closeContext");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _compression) == 0x30, "UnityWebSocketSharp_WebSocket._compression");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _context) == 0x38, "UnityWebSocketSharp_WebSocket._context");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _cookies) == 0x40, "UnityWebSocketSharp_WebSocket._cookies");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _credentials) == 0x48, "UnityWebSocketSharp_WebSocket._credentials");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _emitOnPing) == 0x50, "UnityWebSocketSharp_WebSocket._emitOnPing");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _enableRedirection) == 0x51, "UnityWebSocketSharp_WebSocket._enableRedirection");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _extensions) == 0x58, "UnityWebSocketSharp_WebSocket._extensions");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _extensionsRequested) == 0x60, "UnityWebSocketSharp_WebSocket._extensionsRequested");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _forMessageEventQueue) == 0x68, "UnityWebSocketSharp_WebSocket._forMessageEventQueue");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _forPing) == 0x70, "UnityWebSocketSharp_WebSocket._forPing");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _forSend) == 0x78, "UnityWebSocketSharp_WebSocket._forSend");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _forState) == 0x80, "UnityWebSocketSharp_WebSocket._forState");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _fragmentsBuffer) == 0x88, "UnityWebSocketSharp_WebSocket._fragmentsBuffer");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _fragmentsCompressed) == 0x90, "UnityWebSocketSharp_WebSocket._fragmentsCompressed");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _fragmentsOpcode) == 0x91, "UnityWebSocketSharp_WebSocket._fragmentsOpcode");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _message) == 0xa0, "UnityWebSocketSharp_WebSocket._message");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _messageEventQueue) == 0xa8, "UnityWebSocketSharp_WebSocket._messageEventQueue");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _nonceCount) == 0xb0, "UnityWebSocketSharp_WebSocket._nonceCount");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _origin) == 0xb8, "UnityWebSocketSharp_WebSocket._origin");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _pongReceived) == 0xc0, "UnityWebSocketSharp_WebSocket._pongReceived");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _preAuth) == 0xc8, "UnityWebSocketSharp_WebSocket._preAuth");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _protocol) == 0xd0, "UnityWebSocketSharp_WebSocket._protocol");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _protocols) == 0xd8, "UnityWebSocketSharp_WebSocket._protocols");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _protocolsRequested) == 0xe0, "UnityWebSocketSharp_WebSocket._protocolsRequested");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _proxyCredentials) == 0xe8, "UnityWebSocketSharp_WebSocket._proxyCredentials");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _proxyUri) == 0xf0, "UnityWebSocketSharp_WebSocket._proxyUri");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _readyState) == 0xf8, "UnityWebSocketSharp_WebSocket._readyState");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _receivingExited) == 0x100, "UnityWebSocketSharp_WebSocket._receivingExited");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _retryCountForConnect) == 0x108, "UnityWebSocketSharp_WebSocket._retryCountForConnect");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _secure) == 0x10c, "UnityWebSocketSharp_WebSocket._secure");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _sslConfig) == 0x110, "UnityWebSocketSharp_WebSocket._sslConfig");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _stream) == 0x118, "UnityWebSocketSharp_WebSocket._stream");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _uri) == 0x120, "UnityWebSocketSharp_WebSocket._uri");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, _waitTime) == 0x128, "UnityWebSocketSharp_WebSocket._waitTime");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, OnClose) == 0x138, "UnityWebSocketSharp_WebSocket.OnClose");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, OnError) == 0x140, "UnityWebSocketSharp_WebSocket.OnError");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, OnMessage) == 0x148, "UnityWebSocketSharp_WebSocket.OnMessage");
+static_assert(offsetof(UnityWebSocketSharp_WebSocket, OnOpen) == 0x150, "UnityWebSocketSharp_WebSocket.OnOpen");
 
 }  // namespace pha::game

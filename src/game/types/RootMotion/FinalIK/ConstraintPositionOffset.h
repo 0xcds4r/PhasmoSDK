@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,40 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_FinalIK_ConstraintPositionOffset : ::pha::game::RootMotion_FinalIK_Constraint {
-    ::pha::unity::Vector3 offset;  // 0x20
-    ::pha::unity::Vector3 defaultLocalPosition;  // 0x2c
-    ::pha::unity::Vector3 lastLocalPosition;  // 0x38
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_ConstraintPositionOffset : ::pha::game::RootMotion_FinalIK_Constraint {
+    Il2CppObject* offset;  // 0x20
+    uint8_t _pad_0x28[0x4];
+    Il2CppObject* defaultLocalPosition;  // 0x2c
+    uint8_t _pad_0x34[0x4];
+    Il2CppObject* lastLocalPosition;  // 0x38
+    uint8_t _pad_0x40[0x4];
     bool initiated;  // 0x44
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.ConstraintPositionOffset");
+        return klass;
+    }
+    void UpdateConstraint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateConstraint", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_positionChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_positionChanged", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
     uint8_t _tail_0x45[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_ConstraintPositionOffset) == 0x48, "sizeof(RootMotion_FinalIK_ConstraintPositionOffset)");
+static_assert(offsetof(RootMotion_FinalIK_ConstraintPositionOffset, offset) == 0x20, "RootMotion_FinalIK_ConstraintPositionOffset.offset");
+static_assert(offsetof(RootMotion_FinalIK_ConstraintPositionOffset, defaultLocalPosition) == 0x2c, "RootMotion_FinalIK_ConstraintPositionOffset.defaultLocalPosition");
+static_assert(offsetof(RootMotion_FinalIK_ConstraintPositionOffset, lastLocalPosition) == 0x38, "RootMotion_FinalIK_ConstraintPositionOffset.lastLocalPosition");
+static_assert(offsetof(RootMotion_FinalIK_ConstraintPositionOffset, initiated) == 0x44, "RootMotion_FinalIK_ConstraintPositionOffset.initiated");
 
 }  // namespace pha::game

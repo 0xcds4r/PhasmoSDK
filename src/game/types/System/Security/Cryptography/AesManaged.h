@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,149 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Cryptography_RijndaelManaged;
-
-struct alignas(8) System_Security_Cryptography_AesManaged : ::pha::game::System_Security_Cryptography_Aes {
-    ::pha::game::System_Security_Cryptography_RijndaelManaged* m_rijndael;  // 0x48
+#pragma pack(push, 1)
+struct System_Security_Cryptography_AesManaged : ::pha::game::System_Security_Cryptography_Aes {
+    Il2CppObject* m_rijndael;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.AesManaged");
+        return klass;
+    }
+    int32_t get_FeedbackSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FeedbackSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_FeedbackSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_FeedbackSize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t get_IV() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IV", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void set_IV(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IV", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t get_Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void set_Key(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Key", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_KeySize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeySize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_KeySize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_KeySize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Mode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Mode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Mode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Mode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Padding() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Padding", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Padding(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Padding", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CreateDecryptor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDecryptor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CreateDecryptor(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDecryptor", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CreateEncryptor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateEncryptor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CreateEncryptor(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateEncryptor", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GenerateIV() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateIV", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GenerateKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateKey", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_AesManaged) == 0x50, "sizeof(System_Security_Cryptography_AesManaged)");
+static_assert(offsetof(System_Security_Cryptography_AesManaged, m_rijndael) == 0x48, "System_Security_Cryptography_AesManaged.m_rijndael");
 
 }  // namespace pha::game

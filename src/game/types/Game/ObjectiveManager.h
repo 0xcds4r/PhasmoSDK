@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Objective;
-struct ObjectivePhoto;
+struct Audio;
+struct ObjectiveMedia;
 struct ObjectiveString;
 struct ObjectiveValues;
 struct Photo;
-struct System_Collections_Generic_List_ObjectiveValues_;
-struct System_Collections_Generic_List_Objective_;
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_UI_Image;
+struct Video;
 
+#pragma pack(push, 1)
 struct ObjectiveManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::ObjectiveValues* smallMap;  // 0x28
     ::pha::game::ObjectiveValues* mediumMap;  // 0x30
@@ -46,101 +45,83 @@ struct ObjectiveManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::ObjectiveValues* smallMapBone;  // 0x40
     ::pha::game::ObjectiveValues* mediumMapBone;  // 0x48
     ::pha::game::ObjectiveValues* largeMapBone;  // 0x50
-    ::pha::game::System_Collections_Generic_List_ObjectiveValues_* allSideObjectiveValues;  // 0x58
-    ::pha::game::ObjectiveValues* selectedMainObjectiveValue;  // 0x60
-    ::pha::game::ObjectiveValues* selectedBoneObjectiveValue;  // 0x68
-    ::pha::game::System_Collections_Generic_List_Objective_* availableSideObjectives;  // 0x70
-    ::pha::game::TMPro_TextMeshProUGUI* titleText;  // 0x78
-    ::pha::game::TMPro_TextMeshProUGUI* respondsToText;  // 0x80
-    ::pha::game::UnityEngine_UI_Image* mapImage;  // 0x88
-    Il2CppArray<::pha::game::TMPro_TextMeshProUGUI*>* allObjectiveTexts;  // 0x90
-    Il2CppArray<::pha::game::UnityEngine_UI_Image*>* allObjectiveImages;  // 0x98
-    Il2CppArray<::pha::game::ObjectivePhoto*>* allObjectivePhotos;  // 0xa0
-    Il2CppArray<::pha::game::ObjectiveString*>* allObjectiveString;  // 0xa8
-    bool hasCreatedObjectives;  // 0xb0
-    uint8_t _pad_0xb1[0x3];
-    int32_t missionIndex;  // 0xb4
-    uint8_t _pad_0xb8[0x4];
-    int32_t interactionVariation;  // 0xbc
-    int32_t deadVariation;  // 0xc0
-    int32_t crucifixVariation;  // 0xc4
-    Il2CppArray<int32_t>* missionsToSet;  // 0xc8
+    Il2CppObject* allSideObjectiveValues;  // 0x58
+    ::pha::game::ObjectiveValues* field_60;  // 0x60
+    ::pha::game::ObjectiveValues* field_68;  // 0x68
+    Il2CppObject* field_70;  // 0x70
+    Il2CppObject* titleText;  // 0x78
+    Il2CppObject* genderImage;  // 0x80
+    Il2CppObject* maleGenderImage;  // 0x88
+    Il2CppObject* femaleGenderImage;  // 0x90
+    Il2CppObject* respondsToText;  // 0x98
+    Il2CppObject* allObjectiveTexts;  // 0xa0
+    Il2CppObject* allObjectiveImages;  // 0xa8
+    Il2CppObject* allObjectiveFailImages;  // 0xb0
+    ::pha::game::ObjectiveMedia* allObjectivePhotos;  // 0xb8
+    ::pha::game::ObjectiveMedia* allObjectiveVideos;  // 0xc0
+    ::pha::game::ObjectiveMedia* allObjectiveSounds;  // 0xc8
+    ::pha::game::ObjectiveString* allObjectiveString;  // 0xd0
+    bool field_d8;  // 0xd8
+    uint8_t _pad_0xd9[0x3];
+    int32_t field_dc;  // 0xdc
+    bool field_e0;  // 0xe0
+    uint8_t _pad_0xe1[0x3];
+    int32_t field_e4;  // 0xe4
+    int32_t field_e8;  // 0xe8
+    int32_t field_ec;  // 0xec
+    int32_t missionsToSet;  // 0xf0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ObjectiveManager");
         return klass;
     }
-    static ::pha::game::ObjectiveManager* GetStatic_instance() {
-        return StaticClass().GetStaticField<::pha::game::ObjectiveManager*>("instance");
-    }
-    int32_t photosAmount() {
-        static const il2cpp::Method method = StaticClass().GetMethod("photosAmount", 0);
+    int32_t get_PhotosCapturedCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PhotosCapturedCount", 0);
         if (!method) {
             return {};
         }
         return method.Invoke<int32_t>(this);
     }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+    int32_t get_SoundsCapturedCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SoundsCapturedCount", 0);
         if (!method) {
-            return;
+            return {};
         }
-        method.Invoke<void>(this);
+        return method.Invoke<int32_t>(this);
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    Il2CppObject* get_SoundSlots() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SoundSlots", 0);
         if (!method) {
-            return;
+            return {};
         }
-        method.Invoke<void>(this);
+        return method.Invoke<Il2CppObject*>(this);
     }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnPhotoRemoved(::pha::game::Photo* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPhotoRemoved", 1);
+    void CompleteObjective(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteObjective", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void InitAllObjectives() {
-        static const il2cpp::Method method = StaticClass().GetMethod("InitAllObjectives", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    ::pha::game::ObjectiveValues* GetMainObjective() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetMainObjective", 0);
+    bool get_IsUnderTimeLimit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsUnderTimeLimit", 0);
         if (!method) {
             return {};
         }
-        return method.Invoke<::pha::game::ObjectiveValues*>(this);
+        return method.Invoke<bool>(this);
     }
-    ::pha::game::ObjectiveValues* GetBoneObjective() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetBoneObjective", 0);
+    void FailObjectiveRPC(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FailObjectiveRPC", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_VideoSlots() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_VideoSlots", 0);
         if (!method) {
             return {};
         }
-        return method.Invoke<::pha::game::ObjectiveValues*>(this);
-    }
-    void SetObjectives() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetObjectives", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetupDescription() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetupDescription", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
+        return method.Invoke<Il2CppObject*>(this);
     }
     void SetDescriptionNetworked(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("SetDescriptionNetworked", 1);
@@ -149,64 +130,15 @@ struct ObjectiveManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this, a0);
     }
-    void SetupObjectives() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetupObjectives", 0);
+    void SetObjectives() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetObjectives", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void SetObjective(int32_t a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetObjective", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void AddSideObjective(::pha::game::Objective* a0, int32_t a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddSideObjective", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void CompleteObjective(::pha::game::ObjectiveType a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CompleteObjective", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void CompleteObjectiveSynced(::pha::game::ObjectiveType a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CompleteObjectiveSynced", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void CompleteObjectiveRPC(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CompleteObjectiveRPC", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void AddPhoto(::pha::game::Photo* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddPhoto", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void CheckStrings() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckStrings", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    int32_t GetCompletedObjectivesAmount() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetCompletedObjectivesAmount", 0);
+    int32_t get_VideosCapturedCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_VideosCapturedCount", 0);
         if (!method) {
             return {};
         }
@@ -219,7 +151,135 @@ struct ObjectiveManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         return method.Invoke<bool>(this);
     }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t GetCapturedCountForMedia(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCapturedCountForMedia", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void FailObjective(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FailObjective", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_PhotoSlots() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PhotoSlots", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetObjective(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetObjective", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void FailObjectiveSynced(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FailObjectiveSynced", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddSound(::pha::game::Audio* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddSound", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CompleteObjectiveRPC(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteObjectiveRPC", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t GetCompletedObjectivesAmount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCompletedObjectivesAmount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void AddPhoto(::pha::game::Photo* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPhoto", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddVideo(::pha::game::Video* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddVideo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnLanguageChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLanguageChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CompleteObjectiveSynced(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteObjectiveSynced", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetSlotsForMedia(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSlotsForMedia", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    uint8_t _tail_0xf4[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ObjectiveManager, smallMap) == 0x28, "ObjectiveManager.smallMap");
 static_assert(offsetof(ObjectiveManager, mediumMap) == 0x30, "ObjectiveManager.mediumMap");
@@ -228,22 +288,27 @@ static_assert(offsetof(ObjectiveManager, smallMapBone) == 0x40, "ObjectiveManage
 static_assert(offsetof(ObjectiveManager, mediumMapBone) == 0x48, "ObjectiveManager.mediumMapBone");
 static_assert(offsetof(ObjectiveManager, largeMapBone) == 0x50, "ObjectiveManager.largeMapBone");
 static_assert(offsetof(ObjectiveManager, allSideObjectiveValues) == 0x58, "ObjectiveManager.allSideObjectiveValues");
-static_assert(offsetof(ObjectiveManager, selectedMainObjectiveValue) == 0x60, "ObjectiveManager.selectedMainObjectiveValue");
-static_assert(offsetof(ObjectiveManager, selectedBoneObjectiveValue) == 0x68, "ObjectiveManager.selectedBoneObjectiveValue");
-static_assert(offsetof(ObjectiveManager, availableSideObjectives) == 0x70, "ObjectiveManager.availableSideObjectives");
+static_assert(offsetof(ObjectiveManager, field_60) == 0x60, "ObjectiveManager.field_60");
+static_assert(offsetof(ObjectiveManager, field_68) == 0x68, "ObjectiveManager.field_68");
+static_assert(offsetof(ObjectiveManager, field_70) == 0x70, "ObjectiveManager.field_70");
 static_assert(offsetof(ObjectiveManager, titleText) == 0x78, "ObjectiveManager.titleText");
-static_assert(offsetof(ObjectiveManager, respondsToText) == 0x80, "ObjectiveManager.respondsToText");
-static_assert(offsetof(ObjectiveManager, mapImage) == 0x88, "ObjectiveManager.mapImage");
-static_assert(offsetof(ObjectiveManager, allObjectiveTexts) == 0x90, "ObjectiveManager.allObjectiveTexts");
-static_assert(offsetof(ObjectiveManager, allObjectiveImages) == 0x98, "ObjectiveManager.allObjectiveImages");
-static_assert(offsetof(ObjectiveManager, allObjectivePhotos) == 0xa0, "ObjectiveManager.allObjectivePhotos");
-static_assert(offsetof(ObjectiveManager, allObjectiveString) == 0xa8, "ObjectiveManager.allObjectiveString");
-static_assert(offsetof(ObjectiveManager, hasCreatedObjectives) == 0xb0, "ObjectiveManager.hasCreatedObjectives");
-static_assert(offsetof(ObjectiveManager, missionIndex) == 0xb4, "ObjectiveManager.missionIndex");
-static_assert(offsetof(ObjectiveManager, interactionVariation) == 0xbc, "ObjectiveManager.interactionVariation");
-static_assert(offsetof(ObjectiveManager, deadVariation) == 0xc0, "ObjectiveManager.deadVariation");
-static_assert(offsetof(ObjectiveManager, crucifixVariation) == 0xc4, "ObjectiveManager.crucifixVariation");
-static_assert(offsetof(ObjectiveManager, missionsToSet) == 0xc8, "ObjectiveManager.missionsToSet");
-static_assert(sizeof(ObjectiveManager) == 0xd0, "sizeof(ObjectiveManager)");
+static_assert(offsetof(ObjectiveManager, genderImage) == 0x80, "ObjectiveManager.genderImage");
+static_assert(offsetof(ObjectiveManager, maleGenderImage) == 0x88, "ObjectiveManager.maleGenderImage");
+static_assert(offsetof(ObjectiveManager, femaleGenderImage) == 0x90, "ObjectiveManager.femaleGenderImage");
+static_assert(offsetof(ObjectiveManager, respondsToText) == 0x98, "ObjectiveManager.respondsToText");
+static_assert(offsetof(ObjectiveManager, allObjectiveTexts) == 0xa0, "ObjectiveManager.allObjectiveTexts");
+static_assert(offsetof(ObjectiveManager, allObjectiveImages) == 0xa8, "ObjectiveManager.allObjectiveImages");
+static_assert(offsetof(ObjectiveManager, allObjectiveFailImages) == 0xb0, "ObjectiveManager.allObjectiveFailImages");
+static_assert(offsetof(ObjectiveManager, allObjectivePhotos) == 0xb8, "ObjectiveManager.allObjectivePhotos");
+static_assert(offsetof(ObjectiveManager, allObjectiveVideos) == 0xc0, "ObjectiveManager.allObjectiveVideos");
+static_assert(offsetof(ObjectiveManager, allObjectiveSounds) == 0xc8, "ObjectiveManager.allObjectiveSounds");
+static_assert(offsetof(ObjectiveManager, allObjectiveString) == 0xd0, "ObjectiveManager.allObjectiveString");
+static_assert(offsetof(ObjectiveManager, field_d8) == 0xd8, "ObjectiveManager.field_d8");
+static_assert(offsetof(ObjectiveManager, field_dc) == 0xdc, "ObjectiveManager.field_dc");
+static_assert(offsetof(ObjectiveManager, field_e0) == 0xe0, "ObjectiveManager.field_e0");
+static_assert(offsetof(ObjectiveManager, field_e4) == 0xe4, "ObjectiveManager.field_e4");
+static_assert(offsetof(ObjectiveManager, field_e8) == 0xe8, "ObjectiveManager.field_e8");
+static_assert(offsetof(ObjectiveManager, field_ec) == 0xec, "ObjectiveManager.field_ec");
+static_assert(offsetof(ObjectiveManager, missionsToSet) == 0xf0, "ObjectiveManager.missionsToSet");
 
 }  // namespace pha::game

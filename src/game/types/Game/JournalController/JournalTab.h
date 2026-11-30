@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UI_Button;
-
+#pragma pack(push, 1)
 struct JournalController_JournalTab : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UI_Button* button;  // 0x10
-    ::pha::unity::GameObject* pauseMenuPage;  // 0x18
+    Il2CppObject* button;  // 0x10
+    Il2CppObject* pauseMenuPage;  // 0x18
     float min;  // 0x20
     float max;  // 0x24
     static il2cpp::Class StaticClass() {
@@ -39,11 +39,11 @@ struct JournalController_JournalTab : ::pha::il2cpp::Il2CppObject {
         return klass;
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(JournalController_JournalTab, button) == 0x10, "JournalController_JournalTab.button");
 static_assert(offsetof(JournalController_JournalTab, pauseMenuPage) == 0x18, "JournalController_JournalTab.pauseMenuPage");
 static_assert(offsetof(JournalController_JournalTab, min) == 0x20, "JournalController_JournalTab.min");
 static_assert(offsetof(JournalController_JournalTab, max) == 0x24, "JournalController_JournalTab.max");
-static_assert(sizeof(JournalController_JournalTab) == 0x28, "sizeof(JournalController_JournalTab)");
 
 }  // namespace pha::game

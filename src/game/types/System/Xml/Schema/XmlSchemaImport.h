@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_XmlSchemaAnnotation;
-
-struct alignas(8) System_Xml_Schema_XmlSchemaImport : ::pha::game::System_Xml_Schema_XmlSchemaExternal {
-    ::pha::il2cpp::Il2CppString* ns;  // 0x68
-    ::pha::game::System_Xml_Schema_XmlSchemaAnnotation* annotation;  // 0x70
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlSchemaImport : ::pha::game::System_Xml_Schema_XmlSchemaExternal {
+    Il2CppString* ns;  // 0x68
+    Il2CppObject* annotation;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlSchemaImport");
+        return klass;
+    }
+    Il2CppString* get_Namespace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Namespace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Namespace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Namespace", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddAnnotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddAnnotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlSchemaImport) == 0x78, "sizeof(System_Xml_Schema_XmlSchemaImport)");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaImport, ns) == 0x68, "System_Xml_Schema_XmlSchemaImport.ns");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaImport, annotation) == 0x70, "System_Xml_Schema_XmlSchemaImport.annotation");
 
 }  // namespace pha::game

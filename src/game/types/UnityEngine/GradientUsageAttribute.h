@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_GradientUsageAttribute : ::pha::game::UnityEngine_PropertyAttribute {
-    bool hdr;  // 0x10
-    uint8_t _pad_0x11[0x3];
-    int32_t colorSpace;  // 0x14
+#pragma pack(push, 1)
+struct UnityEngine_GradientUsageAttribute : ::pha::game::UnityEngine_PropertyAttribute {
+    bool hdr;  // 0x18
+    uint8_t _pad_0x19[0x3];
+    Il2CppObject* colorSpace;  // 0x1c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.GradientUsageAttribute");
+        return klass;
+    }
+    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_GradientUsageAttribute) == 0x18, "sizeof(UnityEngine_GradientUsageAttribute)");
+static_assert(offsetof(UnityEngine_GradientUsageAttribute, hdr) == 0x18, "UnityEngine_GradientUsageAttribute.hdr");
+static_assert(offsetof(UnityEngine_GradientUsageAttribute, colorSpace) == 0x1c, "UnityEngine_GradientUsageAttribute.colorSpace");
 
 }  // namespace pha::game

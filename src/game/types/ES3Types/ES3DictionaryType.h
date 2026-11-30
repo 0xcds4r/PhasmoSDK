@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,52 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ES3Internal_ES3Reflection_ES3ReflectedMethod;
+struct ES3Reflection_ES3ReflectedMethod;
 
-struct alignas(8) ES3Types_ES3DictionaryType : ::pha::game::ES3Types_ES3Type {
-    ::pha::game::ES3Types_ES3Type* keyType;  // 0x30
-    ::pha::game::ES3Types_ES3Type* valueType;  // 0x38
-    ::pha::game::ES3Internal_ES3Reflection_ES3ReflectedMethod* readMethod;  // 0x40
-    ::pha::game::ES3Internal_ES3Reflection_ES3ReflectedMethod* readIntoMethod;  // 0x48
+#pragma pack(push, 1)
+struct ES3Types_ES3DictionaryType : ::pha::game::ES3Types_ES3Type {
+    Il2CppObject* keyType;  // 0x30
+    Il2CppObject* valueType;  // 0x38
+    ::pha::game::ES3Reflection_ES3ReflectedMethod* readMethod;  // 0x40
+    ::pha::game::ES3Reflection_ES3ReflectedMethod* readIntoMethod;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ES3Types.ES3DictionaryType");
+        return klass;
+    }
+    void Write(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Write(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* Read(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void ReadInto(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadInto", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ES3Types_ES3DictionaryType) == 0x50, "sizeof(ES3Types_ES3DictionaryType)");
+static_assert(offsetof(ES3Types_ES3DictionaryType, keyType) == 0x30, "ES3Types_ES3DictionaryType.keyType");
+static_assert(offsetof(ES3Types_ES3DictionaryType, valueType) == 0x38, "ES3Types_ES3DictionaryType.valueType");
+static_assert(offsetof(ES3Types_ES3DictionaryType, readMethod) == 0x40, "ES3Types_ES3DictionaryType.readMethod");
+static_assert(offsetof(ES3Types_ES3DictionaryType, readIntoMethod) == 0x48, "ES3Types_ES3DictionaryType.readIntoMethod");
 
 }  // namespace pha::game

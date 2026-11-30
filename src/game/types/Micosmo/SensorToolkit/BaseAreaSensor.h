@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,22 +30,68 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Micosmo_SensorToolkit_SignalFilter;
-struct System_Collections_Generic_Dictionary_GameObject__List_Collider2D__;
-struct System_Collections_Generic_List_Collider2D_;
-struct System_Collections_Generic_List_GameObject_;
-struct System_Collections_Generic_List_Signal_;
-
-struct alignas(8) Micosmo_SensorToolkit_BaseAreaSensor : ::pha::game::Micosmo_SensorToolkit_Sensor {
-    ::pha::game::Micosmo_SensorToolkit_SignalFilter* signalFilter;  // 0xc0
-    int32_t DetectionMode;  // 0xc8
-    uint8_t _pad_0xcc[0x4];
-    ::pha::game::System_Collections_Generic_List_Collider2D_* colliderList;  // 0xd0
-    ::pha::game::System_Collections_Generic_Dictionary_GameObject__List_Collider2D__* gameObjectColliders;  // 0xd8
-    ::pha::game::System_Collections_Generic_List_GameObject_* gameObjectList;  // 0xe0
-    ::pha::game::System_Collections_Generic_List_Signal_* workList;  // 0xe8
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_BaseAreaSensor : ::pha::game::Micosmo_SensorToolkit_Sensor {
+    Il2CppObject* signalFilter;  // 0xc0
+    Il2CppObject* field_c8;  // 0xc8
+    Il2CppObject* field_d0;  // 0xd0
+    Il2CppObject* field_d8;  // 0xd8
+    Il2CppObject* field_e0;  // 0xe0
+    Il2CppObject* field_e8;  // 0xe8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.BaseAreaSensor");
+        return klass;
+    }
+    Il2CppObject* get_IgnoreList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IgnoreList", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_EnableTagFilter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EnableTagFilter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_EnableTagFilter(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EnableTagFilter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_AllowedTags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AllowedTags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_AllowedTags(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AllowedTags", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_BaseAreaSensor) == 0xf0, "sizeof(Micosmo_SensorToolkit_BaseAreaSensor)");
+static_assert(offsetof(Micosmo_SensorToolkit_BaseAreaSensor, signalFilter) == 0xc0, "Micosmo_SensorToolkit_BaseAreaSensor.signalFilter");
+static_assert(offsetof(Micosmo_SensorToolkit_BaseAreaSensor, field_c8) == 0xc8, "Micosmo_SensorToolkit_BaseAreaSensor.field_c8");
+static_assert(offsetof(Micosmo_SensorToolkit_BaseAreaSensor, field_d0) == 0xd0, "Micosmo_SensorToolkit_BaseAreaSensor.field_d0");
+static_assert(offsetof(Micosmo_SensorToolkit_BaseAreaSensor, field_d8) == 0xd8, "Micosmo_SensorToolkit_BaseAreaSensor.field_d8");
+static_assert(offsetof(Micosmo_SensorToolkit_BaseAreaSensor, field_e0) == 0xe0, "Micosmo_SensorToolkit_BaseAreaSensor.field_e0");
+static_assert(offsetof(Micosmo_SensorToolkit_BaseAreaSensor, field_e8) == 0xe8, "Micosmo_SensorToolkit_BaseAreaSensor.field_e8");
 
 }  // namespace pha::game

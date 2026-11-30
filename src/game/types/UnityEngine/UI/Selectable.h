@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,11 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/EventSystems/UIBehaviour.h"
-#include "game/types/UnityEngine/UI/ColorBlock.h"
-#include "game/types/UnityEngine/UI/Navigation.h"
-#include "game/types/UnityEngine/UI/SpriteState.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -32,32 +28,471 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_CanvasGroup_;
-struct UnityEngine_UI_AnimationTriggers;
-struct UnityEngine_UI_Graphic;
-
-struct alignas(8) UnityEngine_UI_Selectable : ::pha::game::UnityEngine_EventSystems_UIBehaviour {
+#pragma pack(push, 1)
+struct UnityEngine_UI_Selectable : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
     bool m_EnableCalled;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::UnityEngine_UI_Navigation m_Navigation;  // 0x28
-    int32_t m_Transition;  // 0x50
-    uint8_t _pad_0x54[0x4];
-    ::pha::game::UnityEngine_UI_ColorBlock m_Colors;  // 0x58
-    ::pha::game::UnityEngine_UI_SpriteState m_SpriteState;  // 0xb0
-    ::pha::game::UnityEngine_UI_AnimationTriggers* m_AnimationTriggers;  // 0xd0
+    Il2CppObject* m_Navigation;  // 0x28
+    uint8_t _pad_0x30[0x20];
+    ::pha::game::Selectable_Transition m_Transition;  // 0x50
+    Il2CppObject* m_Colors;  // 0x54
+    uint8_t _pad_0x5c[0x54];
+    Il2CppObject* m_SpriteState;  // 0xb0
+    uint8_t _pad_0xb8[0x18];
+    Il2CppObject* m_AnimationTriggers;  // 0xd0
     bool m_Interactable;  // 0xd8
     uint8_t _pad_0xd9[0x7];
-    ::pha::game::UnityEngine_UI_Graphic* m_TargetGraphic;  // 0xe0
+    Il2CppObject* m_TargetGraphic;  // 0xe0
     bool m_GroupsAllowInteraction;  // 0xe8
     uint8_t _pad_0xe9[0x3];
     int32_t m_CurrentIndex;  // 0xec
-    bool _isPointerInside_k__BackingField;  // 0xf0
-    bool _isPointerDown_k__BackingField;  // 0xf1
-    bool _hasSelection_k__BackingField;  // 0xf2
-    uint8_t _pad_0xf3[0x5];
-    ::pha::game::System_Collections_Generic_List_CanvasGroup_* m_CanvasGroupCache;  // 0xf8
+    uint8_t _pad_0xf0[0x8];
+    Il2CppObject* m_CanvasGroupCache;  // 0xf8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UI.Selectable");
+        return klass;
+    }
+    static Il2CppObject* get_allSelectablesArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_allSelectablesArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static int32_t get_allSelectableCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_allSelectableCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppObject* get_allSelectables() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_allSelectables", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static int32_t AllSelectablesNoAlloc(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllSelectablesNoAlloc", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    Il2CppObject* get_navigation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_navigation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_navigation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_navigation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::Selectable_Transition get_transition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_transition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Selectable_Transition>(this);
+    }
+    void set_transition(::pha::game::Selectable_Transition a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_transition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_colors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_colors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_colors(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_colors", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_spriteState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_spriteState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_spriteState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_spriteState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_animationTriggers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_animationTriggers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_animationTriggers(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_animationTriggers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_targetGraphic() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_targetGraphic", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_targetGraphic(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_targetGraphic", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_interactable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_interactable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_interactable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_interactable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isPointerInside() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isPointerInside", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isPointerInside(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isPointerInside", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isPointerDown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isPointerDown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isPointerDown(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isPointerDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_hasSelection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasSelection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_hasSelection(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hasSelection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_image() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_image", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_image(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_image", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_animator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_animator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnCanvasGroupChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCanvasGroupChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool ParentGroupAllowsInteraction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParentGroupAllowsInteraction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsInteractable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsInteractable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnDidApplyAnimationProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDidApplyAnimationProperties", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnTransformParentChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnTransformParentChanged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnSetProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSetProperty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnApplicationFocus(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnApplicationFocus", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::Selectable_SelectionState get_currentSelectionState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentSelectionState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Selectable_SelectionState>(this);
+    }
+    void InstantClearState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InstantClearState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DoStateTransition(::pha::game::Selectable_SelectionState a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoStateTransition", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* FindSelectable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindSelectable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* GetPointOnRectEdge(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPointOnRectEdge", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    void Navigate(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Navigate", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* FindSelectableOnLeft() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindSelectableOnLeft", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* FindSelectableOnRight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindSelectableOnRight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* FindSelectableOnUp() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindSelectableOnUp", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* FindSelectableOnDown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindSelectableOnDown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnMove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnMove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StartColorTween(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartColorTween", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DoSpriteSwap(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoSpriteSwap", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void TriggerAnimation(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TriggerAnimation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsHighlighted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsHighlighted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsPressed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPressed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void EvaluateAndTransitionToSelectionState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvaluateAndTransitionToSelectionState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPointerDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerExit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerExit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSelect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSelect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDeselect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeselect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Select() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Select", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UI_Selectable) == 0x100, "sizeof(UnityEngine_UI_Selectable)");
+static_assert(offsetof(UnityEngine_UI_Selectable, m_EnableCalled) == 0x20, "UnityEngine_UI_Selectable.m_EnableCalled");
+static_assert(offsetof(UnityEngine_UI_Selectable, m_Navigation) == 0x28, "UnityEngine_UI_Selectable.m_Navigation");
+static_assert(offsetof(UnityEngine_UI_Selectable, m_Transition) == 0x50, "UnityEngine_UI_Selectable.m_Transition");
+static_assert(offsetof(UnityEngine_UI_Selectable, m_Colors) == 0x54, "UnityEngine_UI_Selectable.m_Colors");
+static_assert(offsetof(UnityEngine_UI_Selectable, m_SpriteState) == 0xb0, "UnityEngine_UI_Selectable.m_SpriteState");
+static_assert(offsetof(UnityEngine_UI_Selectable, m_AnimationTriggers) == 0xd0, "UnityEngine_UI_Selectable.m_AnimationTriggers");
+static_assert(offsetof(UnityEngine_UI_Selectable, m_Interactable) == 0xd8, "UnityEngine_UI_Selectable.m_Interactable");
+static_assert(offsetof(UnityEngine_UI_Selectable, m_TargetGraphic) == 0xe0, "UnityEngine_UI_Selectable.m_TargetGraphic");
+static_assert(offsetof(UnityEngine_UI_Selectable, m_GroupsAllowInteraction) == 0xe8, "UnityEngine_UI_Selectable.m_GroupsAllowInteraction");
+static_assert(offsetof(UnityEngine_UI_Selectable, m_CurrentIndex) == 0xec, "UnityEngine_UI_Selectable.m_CurrentIndex");
+static_assert(offsetof(UnityEngine_UI_Selectable, m_CanvasGroupCache) == 0xf8, "UnityEngine_UI_Selectable.m_CanvasGroupCache");
 
 }  // namespace pha::game

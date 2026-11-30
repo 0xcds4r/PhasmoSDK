@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,19 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AzureSky_AzureWeatherProfile;
-
-struct alignas(8) UnityEngine_AzureSky_AzureGlobalWeather : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_AzureSky_AzureWeatherProfile* profile;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_AzureSky_AzureGlobalWeather : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* profile;  // 0x10
     float transitionLength;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AzureSky.AzureGlobalWeather");
+        return klass;
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AzureSky_AzureGlobalWeather) == 0x20, "sizeof(UnityEngine_AzureSky_AzureGlobalWeather)");
+static_assert(offsetof(UnityEngine_AzureSky_AzureGlobalWeather, profile) == 0x10, "UnityEngine_AzureSky_AzureGlobalWeather.profile");
+static_assert(offsetof(UnityEngine_AzureSky_AzureGlobalWeather, transitionLength) == 0x18, "UnityEngine_AzureSky_AzureGlobalWeather.transitionLength");
 
 }  // namespace pha::game

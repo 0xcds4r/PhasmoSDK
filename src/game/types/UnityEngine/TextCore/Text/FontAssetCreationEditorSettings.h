@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_TextCore_Text_FontAssetCreationEditorSettings {
-    ::pha::il2cpp::Il2CppString* sourceFontFileGUID;  // 0x0
+    Il2CppString* sourceFontFileGUID;  // 0x0
     int32_t faceIndex;  // 0x8
     int32_t pointSizeSamplingMode;  // 0xc
-    int32_t pointSize;  // 0x10
+    float pointSize;  // 0x10
     int32_t padding;  // 0x14
     int32_t paddingMode;  // 0x18
     int32_t packingMode;  // 0x1c
@@ -39,16 +41,37 @@ struct UnityEngine_TextCore_Text_FontAssetCreationEditorSettings {
     int32_t atlasHeight;  // 0x24
     int32_t characterSetSelectionMode;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::il2cpp::Il2CppString* characterSequence;  // 0x30
-    ::pha::il2cpp::Il2CppString* referencedFontAssetGUID;  // 0x38
-    ::pha::il2cpp::Il2CppString* referencedTextAssetGUID;  // 0x40
+    Il2CppString* characterSequence;  // 0x30
+    Il2CppString* referencedFontAssetGUID;  // 0x38
+    Il2CppString* referencedTextAssetGUID;  // 0x40
     int32_t fontStyle;  // 0x48
     float fontStyleModifier;  // 0x4c
     int32_t renderMode;  // 0x50
     bool includeFontFeatures;  // 0x54
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.Text.FontAssetCreationEditorSettings");
+        return klass;
+    }
     uint8_t _tail_0x55[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Text_FontAssetCreationEditorSettings) == 0x58, "sizeof(UnityEngine_TextCore_Text_FontAssetCreationEditorSettings)");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAssetCreationEditorSettings, sourceFontFileGUID) == 0x0, "UnityEngine_TextCore_Text_FontAssetCreationEditorSettings.sourceFontFileGUID");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAssetCreationEditorSettings, faceIndex) == 0x8, "UnityEngine_TextCore_Text_FontAssetCreationEditorSettings.faceIndex");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAssetCreationEditorSettings, pointSizeSamplingMode) == 0xc, "UnityEngine_TextCore_Text_FontAssetCreationEditorSettings.pointSizeSamplingMode");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAssetCreationEditorSettings, pointSize) == 0x10, "UnityEngine_TextCore_Text_FontAssetCreationEditorSettings.pointSize");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAssetCreationEditorSettings, padding) == 0x14, "UnityEngine_TextCore_Text_FontAssetCreationEditorSettings.padding");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAssetCreationEditorSettings, paddingMode) == 0x18, "UnityEngine_TextCore_Text_FontAssetCreationEditorSettings.paddingMode");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAssetCreationEditorSettings, packingMode) == 0x1c, "UnityEngine_TextCore_Text_FontAssetCreationEditorSettings.packingMode");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAssetCreationEditorSettings, atlasWidth) == 0x20, "UnityEngine_TextCore_Text_FontAssetCreationEditorSettings.atlasWidth");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAssetCreationEditorSettings, atlasHeight) == 0x24, "UnityEngine_TextCore_Text_FontAssetCreationEditorSettings.atlasHeight");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAssetCreationEditorSettings, characterSetSelectionMode) == 0x28, "UnityEngine_TextCore_Text_FontAssetCreationEditorSettings.characterSetSelectionMode");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAssetCreationEditorSettings, characterSequence) == 0x30, "UnityEngine_TextCore_Text_FontAssetCreationEditorSettings.characterSequence");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAssetCreationEditorSettings, referencedFontAssetGUID) == 0x38, "UnityEngine_TextCore_Text_FontAssetCreationEditorSettings.referencedFontAssetGUID");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAssetCreationEditorSettings, referencedTextAssetGUID) == 0x40, "UnityEngine_TextCore_Text_FontAssetCreationEditorSettings.referencedTextAssetGUID");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAssetCreationEditorSettings, fontStyle) == 0x48, "UnityEngine_TextCore_Text_FontAssetCreationEditorSettings.fontStyle");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAssetCreationEditorSettings, fontStyleModifier) == 0x4c, "UnityEngine_TextCore_Text_FontAssetCreationEditorSettings.fontStyleModifier");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAssetCreationEditorSettings, renderMode) == 0x50, "UnityEngine_TextCore_Text_FontAssetCreationEditorSettings.renderMode");
+static_assert(offsetof(UnityEngine_TextCore_Text_FontAssetCreationEditorSettings, includeFontFeatures) == 0x54, "UnityEngine_TextCore_Text_FontAssetCreationEditorSettings.includeFontFeatures");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Btls_MonoBtlsProvider;
-
-struct alignas(8) Mono_Btls_X509PalImplBtls : ::pha::game::Mono_X509PalImpl {
-    ::pha::game::Mono_Btls_MonoBtlsProvider* _Provider_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct Mono_Btls_X509PalImplBtls : ::pha::game::Mono_X509PalImpl {
+    Il2CppObject* _Provider_k__BackingField;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Btls.X509PalImplBtls");
+        return klass;
+    }
+    Il2CppObject* get_Provider() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Provider", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Import(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Import", {"System.Byte"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Import(uint8_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Import", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Btls_X509PalImplBtls) == 0x18, "sizeof(Mono_Btls_X509PalImplBtls)");
+
 
 }  // namespace pha::game

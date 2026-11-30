@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,110 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Reflection_MethodBase;
-
-struct alignas(8) System_Diagnostics_StackFrame : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Diagnostics_StackFrame : ::pha::il2cpp::Il2CppObject {
     int32_t ilOffset;  // 0x10
     int32_t nativeOffset;  // 0x14
     int64_t methodAddress;  // 0x18
     uint32_t methodIndex;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_Reflection_MethodBase* methodBase;  // 0x28
-    ::pha::il2cpp::Il2CppString* fileName;  // 0x30
+    Il2CppObject* methodBase;  // 0x28
+    Il2CppString* fileName;  // 0x30
     int32_t lineNumber;  // 0x38
     int32_t columnNumber;  // 0x3c
-    ::pha::il2cpp::Il2CppString* internalMethodName;  // 0x40
+    Il2CppString* internalMethodName;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Diagnostics.StackFrame");
+        return klass;
+    }
+    static bool get_frame_info(int32_t a0, bool a1, Il2CppObject* a2, int32_t a3, int32_t a4, Il2CppString* a5, int32_t a6, int32_t a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_frame_info", 8);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    int32_t GetFileLineNumber() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFileLineNumber", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* GetFileName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetFileName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* GetSecureFileName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSecureFileName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t GetILOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetILOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* GetMethod() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMethod", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t GetNativeOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNativeOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int64_t GetMethodAddress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMethodAddress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    uint32_t GetMethodIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMethodIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    Il2CppString* GetInternalMethodName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInternalMethodName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Diagnostics_StackFrame) == 0x48, "sizeof(System_Diagnostics_StackFrame)");
+static_assert(offsetof(System_Diagnostics_StackFrame, ilOffset) == 0x10, "System_Diagnostics_StackFrame.ilOffset");
+static_assert(offsetof(System_Diagnostics_StackFrame, nativeOffset) == 0x14, "System_Diagnostics_StackFrame.nativeOffset");
+static_assert(offsetof(System_Diagnostics_StackFrame, methodAddress) == 0x18, "System_Diagnostics_StackFrame.methodAddress");
+static_assert(offsetof(System_Diagnostics_StackFrame, methodIndex) == 0x20, "System_Diagnostics_StackFrame.methodIndex");
+static_assert(offsetof(System_Diagnostics_StackFrame, methodBase) == 0x28, "System_Diagnostics_StackFrame.methodBase");
+static_assert(offsetof(System_Diagnostics_StackFrame, fileName) == 0x30, "System_Diagnostics_StackFrame.fileName");
+static_assert(offsetof(System_Diagnostics_StackFrame, lineNumber) == 0x38, "System_Diagnostics_StackFrame.lineNumber");
+static_assert(offsetof(System_Diagnostics_StackFrame, columnNumber) == 0x3c, "System_Diagnostics_StackFrame.columnNumber");
+static_assert(offsetof(System_Diagnostics_StackFrame, internalMethodName) == 0x40, "System_Diagnostics_StackFrame.internalMethodName");
 
 }  // namespace pha::game

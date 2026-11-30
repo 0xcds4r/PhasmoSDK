@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,122 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Btls_MonoBtlsX509VerifyParam : ::pha::game::Mono_Btls_MonoBtlsObject {
-};
+struct MonoBtlsX509VerifyParam_BoringX509VerifyParamHandle;
 
-static_assert(sizeof(Mono_Btls_MonoBtlsX509VerifyParam) == 0x20, "sizeof(Mono_Btls_MonoBtlsX509VerifyParam)");
+#pragma pack(push, 1)
+struct Mono_Btls_MonoBtlsX509VerifyParam : ::pha::game::Mono_Btls_MonoBtlsObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Btls.MonoBtlsX509VerifyParam");
+        return klass;
+    }
+    ::pha::game::MonoBtlsX509VerifyParam_BoringX509VerifyParamHandle* get_Handle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Handle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::MonoBtlsX509VerifyParam_BoringX509VerifyParamHandle*>(this);
+    }
+    static Il2CppObject* mono_btls_x509_verify_param_copy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_verify_param_copy", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* mono_btls_x509_verify_param_lookup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_verify_param_lookup", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static int32_t mono_btls_x509_verify_param_can_modify(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_verify_param_can_modify", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static int32_t mono_btls_x509_verify_param_set_host(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_verify_param_set_host", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    static int32_t mono_btls_x509_verify_param_set_time(Il2CppObject* a0, int64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_verify_param_set_time", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static void mono_btls_x509_verify_param_free(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_x509_verify_param_free", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    Il2CppObject* Copy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Copy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* GetSslClient() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSslClient", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetSslServer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSslServer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* Lookup(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Lookup", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    bool get_CanModify() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanModify", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void WantToModify() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WantToModify", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetHost(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetHost", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetTime(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,33 +28,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_ZipGenericExtraField_;
-
-struct alignas(8) System_IO_Compression_ZipCentralDirectoryFileHeader : ::pha::il2cpp::Il2CppObject {
-    uint8_t VersionMadeByCompatibility;  // 0x10
-    uint8_t VersionMadeBySpecification;  // 0x11
-    uint16_t VersionNeededToExtract;  // 0x12
-    uint16_t GeneralPurposeBitFlag;  // 0x14
-    uint16_t CompressionMethod;  // 0x16
-    uint32_t LastModified;  // 0x18
-    uint32_t Crc32;  // 0x1c
-    int64_t CompressedSize;  // 0x20
-    int64_t UncompressedSize;  // 0x28
-    uint16_t FilenameLength;  // 0x30
-    uint16_t ExtraFieldLength;  // 0x32
-    uint16_t FileCommentLength;  // 0x34
-    uint8_t _pad_0x36[0x2];
-    int32_t DiskNumberStart;  // 0x38
-    uint16_t InternalFileAttributes;  // 0x3c
-    uint8_t _pad_0x3e[0x2];
-    uint32_t ExternalFileAttributes;  // 0x40
-    uint8_t _pad_0x44[0x4];
-    int64_t RelativeOffsetOfLocalHeader;  // 0x48
-    Il2CppArray<uint8_t>* Filename;  // 0x50
-    Il2CppArray<uint8_t>* FileComment;  // 0x58
-    ::pha::game::System_Collections_Generic_List_ZipGenericExtraField_* ExtraFields;  // 0x60
+#pragma pack(push, 1)
+struct System_IO_Compression_ZipCentralDirectoryFileHeader {
+    uint8_t VersionMadeByCompatibility;  // 0x0
+    uint8_t VersionMadeBySpecification;  // 0x1
+    uint16_t VersionNeededToExtract;  // 0x2
+    uint16_t GeneralPurposeBitFlag;  // 0x4
+    uint16_t CompressionMethod;  // 0x6
+    uint32_t LastModified;  // 0x8
+    uint32_t Crc32;  // 0xc
+    int64_t CompressedSize;  // 0x10
+    int64_t UncompressedSize;  // 0x18
+    uint16_t FilenameLength;  // 0x20
+    uint16_t ExtraFieldLength;  // 0x22
+    uint16_t FileCommentLength;  // 0x24
+    uint8_t _pad_0x26[0x2];
+    int32_t DiskNumberStart;  // 0x28
+    uint16_t InternalFileAttributes;  // 0x2c
+    uint8_t _pad_0x2e[0x2];
+    uint32_t ExternalFileAttributes;  // 0x30
+    uint8_t _pad_0x34[0x4];
+    int64_t RelativeOffsetOfLocalHeader;  // 0x38
+    uint8_t Filename;  // 0x40
+    uint8_t _pad_0x41[0x7];
+    uint8_t FileComment;  // 0x48
+    uint8_t _pad_0x49[0x7];
+    Il2CppObject* ExtraFields;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.Compression.ZipCentralDirectoryFileHeader");
+        return klass;
+    }
+    static bool TryReadBlock(Il2CppObject* a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryReadBlock", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_Compression_ZipCentralDirectoryFileHeader) == 0x68, "sizeof(System_IO_Compression_ZipCentralDirectoryFileHeader)");
+static_assert(offsetof(System_IO_Compression_ZipCentralDirectoryFileHeader, VersionMadeByCompatibility) == 0x0, "System_IO_Compression_ZipCentralDirectoryFileHeader.VersionMadeByCompatibility");
+static_assert(offsetof(System_IO_Compression_ZipCentralDirectoryFileHeader, VersionMadeBySpecification) == 0x1, "System_IO_Compression_ZipCentralDirectoryFileHeader.VersionMadeBySpecification");
+static_assert(offsetof(System_IO_Compression_ZipCentralDirectoryFileHeader, VersionNeededToExtract) == 0x2, "System_IO_Compression_ZipCentralDirectoryFileHeader.VersionNeededToExtract");
+static_assert(offsetof(System_IO_Compression_ZipCentralDirectoryFileHeader, GeneralPurposeBitFlag) == 0x4, "System_IO_Compression_ZipCentralDirectoryFileHeader.GeneralPurposeBitFlag");
+static_assert(offsetof(System_IO_Compression_ZipCentralDirectoryFileHeader, CompressionMethod) == 0x6, "System_IO_Compression_ZipCentralDirectoryFileHeader.CompressionMethod");
+static_assert(offsetof(System_IO_Compression_ZipCentralDirectoryFileHeader, LastModified) == 0x8, "System_IO_Compression_ZipCentralDirectoryFileHeader.LastModified");
+static_assert(offsetof(System_IO_Compression_ZipCentralDirectoryFileHeader, Crc32) == 0xc, "System_IO_Compression_ZipCentralDirectoryFileHeader.Crc32");
+static_assert(offsetof(System_IO_Compression_ZipCentralDirectoryFileHeader, CompressedSize) == 0x10, "System_IO_Compression_ZipCentralDirectoryFileHeader.CompressedSize");
+static_assert(offsetof(System_IO_Compression_ZipCentralDirectoryFileHeader, UncompressedSize) == 0x18, "System_IO_Compression_ZipCentralDirectoryFileHeader.UncompressedSize");
+static_assert(offsetof(System_IO_Compression_ZipCentralDirectoryFileHeader, FilenameLength) == 0x20, "System_IO_Compression_ZipCentralDirectoryFileHeader.FilenameLength");
+static_assert(offsetof(System_IO_Compression_ZipCentralDirectoryFileHeader, ExtraFieldLength) == 0x22, "System_IO_Compression_ZipCentralDirectoryFileHeader.ExtraFieldLength");
+static_assert(offsetof(System_IO_Compression_ZipCentralDirectoryFileHeader, FileCommentLength) == 0x24, "System_IO_Compression_ZipCentralDirectoryFileHeader.FileCommentLength");
+static_assert(offsetof(System_IO_Compression_ZipCentralDirectoryFileHeader, DiskNumberStart) == 0x28, "System_IO_Compression_ZipCentralDirectoryFileHeader.DiskNumberStart");
+static_assert(offsetof(System_IO_Compression_ZipCentralDirectoryFileHeader, InternalFileAttributes) == 0x2c, "System_IO_Compression_ZipCentralDirectoryFileHeader.InternalFileAttributes");
+static_assert(offsetof(System_IO_Compression_ZipCentralDirectoryFileHeader, ExternalFileAttributes) == 0x30, "System_IO_Compression_ZipCentralDirectoryFileHeader.ExternalFileAttributes");
+static_assert(offsetof(System_IO_Compression_ZipCentralDirectoryFileHeader, RelativeOffsetOfLocalHeader) == 0x38, "System_IO_Compression_ZipCentralDirectoryFileHeader.RelativeOffsetOfLocalHeader");
+static_assert(offsetof(System_IO_Compression_ZipCentralDirectoryFileHeader, Filename) == 0x40, "System_IO_Compression_ZipCentralDirectoryFileHeader.Filename");
+static_assert(offsetof(System_IO_Compression_ZipCentralDirectoryFileHeader, FileComment) == 0x48, "System_IO_Compression_ZipCentralDirectoryFileHeader.FileComment");
+static_assert(offsetof(System_IO_Compression_ZipCentralDirectoryFileHeader, ExtraFields) == 0x50, "System_IO_Compression_ZipCentralDirectoryFileHeader.ExtraFields");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,27 +28,138 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Collections_Generic_Dictionary_HttpConnection__HttpConnection_;
-struct System_Collections_Hashtable;
-struct System_Net_HttpListener;
-struct System_Net_IPEndPoint;
-struct System_Net_Sockets_Socket;
-struct System_Security_Cryptography_X509Certificates_X509Certificate;
-
-struct alignas(8) System_Net_EndPointListener : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Net_HttpListener* listener;  // 0x10
-    ::pha::game::System_Net_IPEndPoint* endpoint;  // 0x18
-    ::pha::game::System_Net_Sockets_Socket* sock;  // 0x20
-    ::pha::game::System_Collections_Hashtable* prefixes;  // 0x28
-    ::pha::game::System_Collections_ArrayList* unhandled;  // 0x30
-    ::pha::game::System_Collections_ArrayList* all;  // 0x38
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509Certificate* cert;  // 0x40
+#pragma pack(push, 1)
+struct System_Net_EndPointListener : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* listener;  // 0x10
+    Il2CppObject* endpoint;  // 0x18
+    Il2CppObject* sock;  // 0x20
+    Il2CppObject* prefixes;  // 0x28
+    Il2CppObject* unhandled;  // 0x30
+    Il2CppObject* all;  // 0x38
+    Il2CppObject* cert;  // 0x40
     bool secure;  // 0x48
     uint8_t _pad_0x49[0x7];
-    ::pha::game::System_Collections_Generic_Dictionary_HttpConnection__HttpConnection_* unregistered;  // 0x50
+    Il2CppObject* unregistered;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.EndPointListener");
+        return klass;
+    }
+    Il2CppObject* get_Listener() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Listener", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static void Accept(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Accept", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void ProcessAccept(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessAccept", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void OnAccept(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnAccept", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void RemoveConnection(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveConnection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool BindContext(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindContext", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void UnbindContext(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnbindContext", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* SearchListener(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SearchListener", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* MatchFromList(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchFromList", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    void AddSpecial(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddSpecial", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool RemoveSpecial(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveSpecial", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void CheckIfRemove() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckIfRemove", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AddPrefix(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPrefix", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RemovePrefix(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemovePrefix", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_EndPointListener) == 0x58, "sizeof(System_Net_EndPointListener)");
+static_assert(offsetof(System_Net_EndPointListener, listener) == 0x10, "System_Net_EndPointListener.listener");
+static_assert(offsetof(System_Net_EndPointListener, endpoint) == 0x18, "System_Net_EndPointListener.endpoint");
+static_assert(offsetof(System_Net_EndPointListener, sock) == 0x20, "System_Net_EndPointListener.sock");
+static_assert(offsetof(System_Net_EndPointListener, prefixes) == 0x28, "System_Net_EndPointListener.prefixes");
+static_assert(offsetof(System_Net_EndPointListener, unhandled) == 0x30, "System_Net_EndPointListener.unhandled");
+static_assert(offsetof(System_Net_EndPointListener, all) == 0x38, "System_Net_EndPointListener.all");
+static_assert(offsetof(System_Net_EndPointListener, cert) == 0x40, "System_Net_EndPointListener.cert");
+static_assert(offsetof(System_Net_EndPointListener, secure) == 0x48, "System_Net_EndPointListener.secure");
+static_assert(offsetof(System_Net_EndPointListener, unregistered) == 0x50, "System_Net_EndPointListener.unregistered");
 
 }  // namespace pha::game

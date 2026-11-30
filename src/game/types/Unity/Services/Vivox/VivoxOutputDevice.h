@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_Vivox_IAudioDevice;
-
-struct alignas(8) Unity_Services_Vivox_VivoxOutputDevice : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Vivox_IAudioDevice* m_parentDevice;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_VivoxOutputDevice : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_ParentVivoxServiceInstance;  // 0x10
+    Il2CppObject* m_parentDevice;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.VivoxOutputDevice");
+        return klass;
+    }
+    Il2CppString* get_DeviceName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DeviceName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_VivoxOutputDevice) == 0x18, "sizeof(Unity_Services_Vivox_VivoxOutputDevice)");
+static_assert(offsetof(Unity_Services_Vivox_VivoxOutputDevice, m_ParentVivoxServiceInstance) == 0x10, "Unity_Services_Vivox_VivoxOutputDevice.m_ParentVivoxServiceInstance");
+static_assert(offsetof(Unity_Services_Vivox_VivoxOutputDevice, m_parentDevice) == 0x18, "Unity_Services_Vivox_VivoxOutputDevice.m_parentDevice");
 
 }  // namespace pha::game

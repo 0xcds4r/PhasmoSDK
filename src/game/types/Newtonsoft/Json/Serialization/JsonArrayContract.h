@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,30 +30,135 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_Serialization_ObjectConstructor_object_;
-struct System_Func_object_;
-struct System_Reflection_ConstructorInfo;
-struct System_Type;
-
-struct alignas(8) Newtonsoft_Json_Serialization_JsonArrayContract : ::pha::game::Newtonsoft_Json_Serialization_JsonContainerContract {
-    ::pha::game::System_Type* _CollectionItemType_k__BackingField;  // 0xc0
-    bool _IsMultidimensionalArray_k__BackingField;  // 0xc8
-    uint8_t _pad_0xc9[0x7];
-    ::pha::game::System_Type* _genericCollectionDefinitionType;  // 0xd0
-    ::pha::game::System_Type* _genericWrapperType;  // 0xd8
-    ::pha::game::Newtonsoft_Json_Serialization_ObjectConstructor_object_* _genericWrapperCreator;  // 0xe0
-    ::pha::game::System_Func_object_* _genericTemporaryCollectionCreator;  // 0xe8
-    bool _IsArray_k__BackingField;  // 0xf0
-    bool _ShouldCreateWrapper_k__BackingField;  // 0xf1
-    bool _CanDeserialize_k__BackingField;  // 0xf2
-    uint8_t _pad_0xf3[0x5];
-    ::pha::game::System_Reflection_ConstructorInfo* _parameterizedConstructor;  // 0xf8
-    ::pha::game::Newtonsoft_Json_Serialization_ObjectConstructor_object_* _parameterizedCreator;  // 0x100
-    ::pha::game::Newtonsoft_Json_Serialization_ObjectConstructor_object_* _overrideCreator;  // 0x108
-    bool _HasParameterizedCreator_k__BackingField;  // 0x110
-    uint8_t _tail_0x111[0x7];
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Serialization_JsonArrayContract : ::pha::game::Newtonsoft_Json_Serialization_JsonContainerContract {
+    uint8_t _pad_0xa0[0x30];
+    Il2CppObject* _genericCollectionDefinitionType;  // 0xd0
+    Il2CppObject* _genericWrapperType;  // 0xd8
+    Il2CppObject* _genericWrapperCreator;  // 0xe0
+    Il2CppObject* _genericTemporaryCollectionCreator;  // 0xe8
+    uint8_t _pad_0xf0[0x8];
+    Il2CppObject* _parameterizedConstructor;  // 0xf8
+    Il2CppObject* _parameterizedCreator;  // 0x100
+    Il2CppObject* _overrideCreator;  // 0x108
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Serialization.JsonArrayContract");
+        return klass;
+    }
+    Il2CppObject* get_CollectionItemType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CollectionItemType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsMultidimensionalArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsMultidimensionalArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_ShouldCreateWrapper() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ShouldCreateWrapper", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_CanDeserialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CanDeserialize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_CanDeserialize(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CanDeserialize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ParameterizedCreator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ParameterizedCreator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_OverrideCreator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_OverrideCreator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_OverrideCreator(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_OverrideCreator", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_HasParameterizedCreator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasParameterizedCreator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_HasParameterizedCreator(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_HasParameterizedCreator", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_HasParameterizedCreatorInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasParameterizedCreatorInternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* CreateWrapper(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateWrapper", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateTemporaryCollection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateTemporaryCollection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void StoreFSharpListCreatorIfNecessary(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StoreFSharpListCreatorIfNecessary", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Serialization_JsonArrayContract) == 0x118, "sizeof(Newtonsoft_Json_Serialization_JsonArrayContract)");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonArrayContract, _genericCollectionDefinitionType) == 0xd0, "Newtonsoft_Json_Serialization_JsonArrayContract._genericCollectionDefinitionType");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonArrayContract, _genericWrapperType) == 0xd8, "Newtonsoft_Json_Serialization_JsonArrayContract._genericWrapperType");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonArrayContract, _genericWrapperCreator) == 0xe0, "Newtonsoft_Json_Serialization_JsonArrayContract._genericWrapperCreator");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonArrayContract, _genericTemporaryCollectionCreator) == 0xe8, "Newtonsoft_Json_Serialization_JsonArrayContract._genericTemporaryCollectionCreator");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonArrayContract, _parameterizedConstructor) == 0xf8, "Newtonsoft_Json_Serialization_JsonArrayContract._parameterizedConstructor");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonArrayContract, _parameterizedCreator) == 0x100, "Newtonsoft_Json_Serialization_JsonArrayContract._parameterizedCreator");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonArrayContract, _overrideCreator) == 0x108, "Newtonsoft_Json_Serialization_JsonArrayContract._overrideCreator");
 
 }  // namespace pha::game

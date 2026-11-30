@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) TMPro_RichTextTagAttribute : ::pha::il2cpp::Il2CppObject {
-    int32_t nameHashCode;  // 0x10
-    int32_t valueHashCode;  // 0x14
-    int32_t valueType;  // 0x18
-    int32_t valueStartIndex;  // 0x1c
-    int32_t valueLength;  // 0x20
-    int32_t unitType;  // 0x24
+#pragma pack(push, 1)
+struct TMPro_RichTextTagAttribute {
+    int32_t nameHashCode;  // 0x0
+    int32_t valueHashCode;  // 0x4
+    Il2CppObject* valueType;  // 0x8
+    int32_t valueStartIndex() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc, sizeof(value)); return value; }
+    int32_t valueLength;  // 0x10
+    Il2CppObject* unitType;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.RichTextTagAttribute");
+        return klass;
+    }
+    static Il2CppObject* get_Default() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Default", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_RichTextTagAttribute) == 0x28, "sizeof(TMPro_RichTextTagAttribute)");
+static_assert(offsetof(TMPro_RichTextTagAttribute, nameHashCode) == 0x0, "TMPro_RichTextTagAttribute.nameHashCode");
+static_assert(offsetof(TMPro_RichTextTagAttribute, valueHashCode) == 0x4, "TMPro_RichTextTagAttribute.valueHashCode");
+static_assert(offsetof(TMPro_RichTextTagAttribute, valueType) == 0x8, "TMPro_RichTextTagAttribute.valueType");
+static_assert(offsetof(TMPro_RichTextTagAttribute, valueLength) == 0x10, "TMPro_RichTextTagAttribute.valueLength");
+static_assert(offsetof(TMPro_RichTextTagAttribute, unitType) == 0x14, "TMPro_RichTextTagAttribute.unitType");
 
 }  // namespace pha::game

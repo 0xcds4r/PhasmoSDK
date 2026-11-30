@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/System/Data/AutoIncrementValue.h"
-#include "game/types/System/Numerics/BigInteger.h"
 
 namespace pha::game {
 
@@ -30,12 +30,98 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Data_AutoIncrementBigInteger : ::pha::game::System_Data_AutoIncrementValue {
-    ::pha::game::System_Numerics_BigInteger _current;  // 0x18
+#pragma pack(push, 1)
+struct System_Data_AutoIncrementBigInteger : ::pha::game::System_Data_AutoIncrementValue {
+    Il2CppObject* _current;  // 0x18
+    uint8_t _pad_0x20[0x8];
     int64_t _seed;  // 0x28
-    ::pha::game::System_Numerics_BigInteger _step;  // 0x30
+    Il2CppObject* _step;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.AutoIncrementBigInteger");
+        return klass;
+    }
+    Il2CppObject* get_Current() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Current", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Current(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Current", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_DataType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DataType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int64_t get_Seed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Seed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void set_Seed(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Seed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int64_t get_Step() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Step", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void set_Step(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Step", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MoveAfter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveAfter", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetCurrent(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCurrent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetCurrentAndIncrement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCurrentAndIncrement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool BoundaryCheck(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BoundaryCheck", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_AutoIncrementBigInteger) == 0x40, "sizeof(System_Data_AutoIncrementBigInteger)");
+static_assert(offsetof(System_Data_AutoIncrementBigInteger, _current) == 0x18, "System_Data_AutoIncrementBigInteger._current");
+static_assert(offsetof(System_Data_AutoIncrementBigInteger, _seed) == 0x28, "System_Data_AutoIncrementBigInteger._seed");
+static_assert(offsetof(System_Data_AutoIncrementBigInteger, _step) == 0x30, "System_Data_AutoIncrementBigInteger._step");
 
 }  // namespace pha::game

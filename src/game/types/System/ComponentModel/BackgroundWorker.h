@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,26 +30,203 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_ComponentModel_AsyncOperation;
-struct System_ComponentModel_DoWorkEventHandler;
-struct System_ComponentModel_ProgressChangedEventHandler;
-struct System_ComponentModel_RunWorkerCompletedEventHandler;
-struct System_Threading_SendOrPostCallback;
-
-struct alignas(8) System_ComponentModel_BackgroundWorker : ::pha::game::System_ComponentModel_Component {
+#pragma pack(push, 1)
+struct System_ComponentModel_BackgroundWorker : ::pha::game::System_ComponentModel_Component {
     bool _canCancelWorker;  // 0x28
     bool _workerReportsProgress;  // 0x29
     bool _cancellationPending;  // 0x2a
     bool _isRunning;  // 0x2b
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::System_ComponentModel_AsyncOperation* _asyncOperation;  // 0x30
-    ::pha::game::System_Threading_SendOrPostCallback* _operationCompleted;  // 0x38
-    ::pha::game::System_Threading_SendOrPostCallback* _progressReporter;  // 0x40
-    ::pha::game::System_ComponentModel_DoWorkEventHandler* DoWork;  // 0x48
-    ::pha::game::System_ComponentModel_ProgressChangedEventHandler* ProgressChanged;  // 0x50
-    ::pha::game::System_ComponentModel_RunWorkerCompletedEventHandler* RunWorkerCompleted;  // 0x58
+    Il2CppObject* _asyncOperation;  // 0x30
+    Il2CppObject* _operationCompleted;  // 0x38
+    Il2CppObject* _progressReporter;  // 0x40
+    Il2CppObject* DoWork;  // 0x48
+    Il2CppObject* ProgressChanged;  // 0x50
+    Il2CppObject* RunWorkerCompleted;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.ComponentModel.BackgroundWorker");
+        return klass;
+    }
+    void AsyncOperationCompleted(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AsyncOperationCompleted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_CancellationPending() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CancellationPending", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void CancelAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CancelAsync", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void add_DoWork(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_DoWork", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_DoWork(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_DoWork", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsBusy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsBusy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnDoWork(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDoWork", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnRunWorkerCompleted(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRunWorkerCompleted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnProgressChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnProgressChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_ProgressChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_ProgressChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_ProgressChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_ProgressChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ProgressReporter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProgressReporter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReportProgress(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReportProgress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReportProgress(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReportProgress", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RunWorkerAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RunWorkerAsync", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RunWorkerAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RunWorkerAsync", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_RunWorkerCompleted(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_RunWorkerCompleted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_RunWorkerCompleted(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_RunWorkerCompleted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_WorkerReportsProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WorkerReportsProgress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_WorkerReportsProgress(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_WorkerReportsProgress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_WorkerSupportsCancellation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WorkerSupportsCancellation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_WorkerSupportsCancellation(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_WorkerSupportsCancellation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WorkerThreadStart(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WorkerThreadStart", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_ComponentModel_BackgroundWorker) == 0x60, "sizeof(System_ComponentModel_BackgroundWorker)");
+static_assert(offsetof(System_ComponentModel_BackgroundWorker, _canCancelWorker) == 0x28, "System_ComponentModel_BackgroundWorker._canCancelWorker");
+static_assert(offsetof(System_ComponentModel_BackgroundWorker, _workerReportsProgress) == 0x29, "System_ComponentModel_BackgroundWorker._workerReportsProgress");
+static_assert(offsetof(System_ComponentModel_BackgroundWorker, _cancellationPending) == 0x2a, "System_ComponentModel_BackgroundWorker._cancellationPending");
+static_assert(offsetof(System_ComponentModel_BackgroundWorker, _isRunning) == 0x2b, "System_ComponentModel_BackgroundWorker._isRunning");
+static_assert(offsetof(System_ComponentModel_BackgroundWorker, _asyncOperation) == 0x30, "System_ComponentModel_BackgroundWorker._asyncOperation");
+static_assert(offsetof(System_ComponentModel_BackgroundWorker, _operationCompleted) == 0x38, "System_ComponentModel_BackgroundWorker._operationCompleted");
+static_assert(offsetof(System_ComponentModel_BackgroundWorker, _progressReporter) == 0x40, "System_ComponentModel_BackgroundWorker._progressReporter");
+static_assert(offsetof(System_ComponentModel_BackgroundWorker, DoWork) == 0x48, "System_ComponentModel_BackgroundWorker.DoWork");
+static_assert(offsetof(System_ComponentModel_BackgroundWorker, ProgressChanged) == 0x50, "System_ComponentModel_BackgroundWorker.ProgressChanged");
+static_assert(offsetof(System_ComponentModel_BackgroundWorker, RunWorkerCompleted) == 0x58, "System_ComponentModel_BackgroundWorker.RunWorkerCompleted");
 
 }  // namespace pha::game

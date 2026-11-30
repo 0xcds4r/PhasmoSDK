@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/CrossAppDomainSink/ProcessMessageRes.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,11 +30,59 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Remoting_Channels_CrossAppDomainSink : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Channels_CrossAppDomainSink : ::pha::il2cpp::Il2CppObject {
     int32_t _domainID;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Channels.CrossAppDomainSink");
+        return klass;
+    }
+    static Il2CppObject* GetSink(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSink", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    int32_t get_TargetDomainId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TargetDomainId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static ::pha::game::CrossAppDomainSink_ProcessMessageRes ProcessMessageInDomain(uint8_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessMessageInDomain", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::CrossAppDomainSink_ProcessMessageRes>(a0, a1);
+    }
+    Il2CppObject* SyncProcessMessage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SyncProcessMessage", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* AsyncProcessMessage(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AsyncProcessMessage", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void SendAsyncMessage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendAsyncMessage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Channels_CrossAppDomainSink) == 0x18, "sizeof(System_Runtime_Remoting_Channels_CrossAppDomainSink)");
+static_assert(offsetof(System_Runtime_Remoting_Channels_CrossAppDomainSink, _domainID) == 0x10, "System_Runtime_Remoting_Channels_CrossAppDomainSink._domainID");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,33 +28,286 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Nody_FlowNode;
-struct System_Collections_Generic_List_string_;
-struct System_Type;
-struct UnityEngine_Events_UnityAction;
-struct UnityEngine_Events_UnityAction_FlowDirection_;
-struct UnityEngine_Events_UnityAction_FlowPort_;
-
-struct alignas(8) Doozy_Runtime_Nody_FlowPort : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* NodeId;  // 0x10
-    ::pha::il2cpp::Il2CppString* PortId;  // 0x18
-    int32_t Direction;  // 0x20
-    int32_t Capacity;  // 0x24
-    ::pha::game::System_Collections_Generic_List_string_* Connections;  // 0x28
-    ::pha::il2cpp::Il2CppString* Value;  // 0x30
-    ::pha::game::System_Type* m_ValueType;  // 0x38
-    ::pha::il2cpp::Il2CppString* ValueTypeQualifiedName;  // 0x40
+#pragma pack(push, 1)
+struct Doozy_Runtime_Nody_FlowPort : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* NodeId;  // 0x10
+    Il2CppString* PortId;  // 0x18
+    Il2CppObject* Direction;  // 0x20
+    Il2CppObject* Capacity() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
+    Il2CppObject* Connections;  // 0x28
+    Il2CppString* Value;  // 0x30
+    Il2CppObject* m_ValueType;  // 0x38
+    Il2CppString* ValueTypeQualifiedName;  // 0x40
     bool CanBeDeleted;  // 0x48
     bool CanBeReordered;  // 0x49
-    uint8_t _pad_0x4a[0x6];
-    ::pha::game::UnityEngine_Events_UnityAction_FlowDirection_* _ping_k__BackingField;  // 0x50
-    ::pha::game::UnityEngine_Events_UnityAction* _refreshPortEditor_k__BackingField;  // 0x58
-    ::pha::game::UnityEngine_Events_UnityAction* _refreshPortView_k__BackingField;  // 0x60
-    ::pha::game::UnityEngine_Events_UnityAction_FlowPort_* _onConnected_k__BackingField;  // 0x68
-    ::pha::game::UnityEngine_Events_UnityAction_FlowPort_* _onDisconnected_k__BackingField;  // 0x70
-    ::pha::game::Doozy_Runtime_Nody_FlowNode* _node_k__BackingField;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Nody.FlowPort");
+        return klass;
+    }
+    Il2CppObject* get_refreshPortEditor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_refreshPortEditor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_refreshPortView() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_refreshPortView", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_isInput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isInput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_ping(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ping", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_onConnected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onConnected", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_onConnected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onConnected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_canBeReordered(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_canBeReordered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ping() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ping", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::u__d38__d35__d1d__d39__d2f__d27__d32__d38__d25_ get_capacity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_capacity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d38__d35__d1d__d39__d2f__d27__d32__d38__d25_>(this);
+    }
+    void set_valueTypeQualifiedName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_valueTypeQualifiedName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_firstConnection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_firstConnection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_canBeReordered() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canBeReordered", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    ::pha::game::u__d25__d23__d35__d37__d37__d2b__d32__d30__d2d_ get_direction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_direction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d25__d23__d35__d37__d37__d2b__d32__d30__d2d_>(this);
+    }
+    bool get_isOutput() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isOutput", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_nodeId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_nodeId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_portId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_portId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_valueTypeQualifiedName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_valueTypeQualifiedName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_isConnected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isConnected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_onDisconnected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onDisconnected", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_direction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_direction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_refreshPortEditor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_refreshPortEditor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_acceptsOnlyOneConnection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_acceptsOnlyOneConnection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_refreshPortView(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_refreshPortView", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_valueType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_valueType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_nodeId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_nodeId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_node(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_node", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_onDisconnected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onDisconnected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_capacity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_capacity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_acceptsMultipleConnections() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_acceptsMultipleConnections", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_connections() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_connections", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_canBeDeleted(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_canBeDeleted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_node() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_node", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_value(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_value", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_canBeDeleted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canBeDeleted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_valueType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_valueType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x4a[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Nody_FlowPort) == 0x80, "sizeof(Doozy_Runtime_Nody_FlowPort)");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowPort, NodeId) == 0x10, "Doozy_Runtime_Nody_FlowPort.NodeId");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowPort, PortId) == 0x18, "Doozy_Runtime_Nody_FlowPort.PortId");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowPort, Direction) == 0x20, "Doozy_Runtime_Nody_FlowPort.Direction");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowPort, Connections) == 0x28, "Doozy_Runtime_Nody_FlowPort.Connections");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowPort, Value) == 0x30, "Doozy_Runtime_Nody_FlowPort.Value");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowPort, m_ValueType) == 0x38, "Doozy_Runtime_Nody_FlowPort.m_ValueType");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowPort, ValueTypeQualifiedName) == 0x40, "Doozy_Runtime_Nody_FlowPort.ValueTypeQualifiedName");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowPort, CanBeDeleted) == 0x48, "Doozy_Runtime_Nody_FlowPort.CanBeDeleted");
+static_assert(offsetof(Doozy_Runtime_Nody_FlowPort, CanBeReordered) == 0x49, "Doozy_Runtime_Nody_FlowPort.CanBeReordered");
 
 }  // namespace pha::game

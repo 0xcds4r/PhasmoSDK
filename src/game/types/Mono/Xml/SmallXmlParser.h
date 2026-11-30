@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,29 +28,198 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Xml_SmallXmlParser_AttrListImpl;
-struct Mono_Xml_SmallXmlParser_IContentHandler;
-struct System_Collections_Stack;
-struct System_IO_TextReader;
-struct System_Text_StringBuilder;
+struct SmallXmlParser_AttrListImpl;
+struct SmallXmlParser_IContentHandler;
 
-struct alignas(8) Mono_Xml_SmallXmlParser : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Mono_Xml_SmallXmlParser_IContentHandler* handler;  // 0x10
-    ::pha::game::System_IO_TextReader* reader;  // 0x18
-    ::pha::game::System_Collections_Stack* elementNames;  // 0x20
-    ::pha::game::System_Collections_Stack* xmlSpaces;  // 0x28
-    ::pha::il2cpp::Il2CppString* xmlSpace;  // 0x30
-    ::pha::game::System_Text_StringBuilder* buffer;  // 0x38
-    Il2CppArray<char16_t>* nameBuffer;  // 0x40
+#pragma pack(push, 1)
+struct Mono_Xml_SmallXmlParser : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::SmallXmlParser_IContentHandler* handler;  // 0x10
+    Il2CppObject* reader;  // 0x18
+    Il2CppObject* elementNames;  // 0x20
+    Il2CppObject* xmlSpaces;  // 0x28
+    Il2CppString* xmlSpace;  // 0x30
+    Il2CppObject* buffer;  // 0x38
+    char16_t nameBuffer;  // 0x40
+    uint8_t _pad_0x42[0x6];
     bool isWhitespace;  // 0x48
     uint8_t _pad_0x49[0x7];
-    ::pha::game::Mono_Xml_SmallXmlParser_AttrListImpl* attributes;  // 0x50
+    ::pha::game::SmallXmlParser_AttrListImpl* attributes;  // 0x50
     int32_t line;  // 0x58
     int32_t column;  // 0x5c
     bool resetColumn;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Xml.SmallXmlParser");
+        return klass;
+    }
+    Il2CppObject* Error(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Error", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* UnexpectedEndError() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnexpectedEndError", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool IsNameChar(char16_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNameChar", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool IsWhitespace(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsWhitespace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void SkipWhitespaces() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SkipWhitespaces", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HandleWhitespaces() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleWhitespaces", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SkipWhitespaces(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SkipWhitespaces", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t Peek() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Peek", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t Read() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Read", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void Expect(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Expect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ReadUntil(char16_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadUntil", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    Il2CppString* ReadName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void Parse(Il2CppObject* a0, ::pha::game::SmallXmlParser_IContentHandler* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Cleanup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Cleanup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReadContent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadContent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HandleBufferedContent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleBufferedContent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReadCharacters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadCharacters", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReadReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadReference", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t ReadCharacterReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadCharacterReference", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void ReadAttribute(::pha::game::SmallXmlParser_AttrListImpl* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReadCDATASection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadCDATASection", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReadComment() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadComment", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x61[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Xml_SmallXmlParser) == 0x68, "sizeof(Mono_Xml_SmallXmlParser)");
+static_assert(offsetof(Mono_Xml_SmallXmlParser, handler) == 0x10, "Mono_Xml_SmallXmlParser.handler");
+static_assert(offsetof(Mono_Xml_SmallXmlParser, reader) == 0x18, "Mono_Xml_SmallXmlParser.reader");
+static_assert(offsetof(Mono_Xml_SmallXmlParser, elementNames) == 0x20, "Mono_Xml_SmallXmlParser.elementNames");
+static_assert(offsetof(Mono_Xml_SmallXmlParser, xmlSpaces) == 0x28, "Mono_Xml_SmallXmlParser.xmlSpaces");
+static_assert(offsetof(Mono_Xml_SmallXmlParser, xmlSpace) == 0x30, "Mono_Xml_SmallXmlParser.xmlSpace");
+static_assert(offsetof(Mono_Xml_SmallXmlParser, buffer) == 0x38, "Mono_Xml_SmallXmlParser.buffer");
+static_assert(offsetof(Mono_Xml_SmallXmlParser, nameBuffer) == 0x40, "Mono_Xml_SmallXmlParser.nameBuffer");
+static_assert(offsetof(Mono_Xml_SmallXmlParser, isWhitespace) == 0x48, "Mono_Xml_SmallXmlParser.isWhitespace");
+static_assert(offsetof(Mono_Xml_SmallXmlParser, attributes) == 0x50, "Mono_Xml_SmallXmlParser.attributes");
+static_assert(offsetof(Mono_Xml_SmallXmlParser, line) == 0x58, "Mono_Xml_SmallXmlParser.line");
+static_assert(offsetof(Mono_Xml_SmallXmlParser, column) == 0x5c, "Mono_Xml_SmallXmlParser.column");
+static_assert(offsetof(Mono_Xml_SmallXmlParser, resetColumn) == 0x60, "Mono_Xml_SmallXmlParser.resetColumn");
 
 }  // namespace pha::game

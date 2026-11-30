@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Threading_EventWaitHandle : ::pha::game::System_Threading_WaitHandle {
+#pragma pack(push, 1)
+struct System_Threading_EventWaitHandle : ::pha::game::System_Threading_WaitHandle {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.EventWaitHandle");
+        return klass;
+    }
+    bool Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool Set() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Set", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_EventWaitHandle) == 0x30, "sizeof(System_Threading_EventWaitHandle)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_Universal_TransparentSettingsPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
-    bool m_shouldReceiveShadows;  // 0xe0
-    uint8_t _tail_0xe1[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_TransparentSettingsPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
+    uint8_t _pad_0xb0[0x8];
+    bool m_shouldReceiveShadows;  // 0xb8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.TransparentSettingsPass");
+        return klass;
+    }
+    bool Setup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Setup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Execute(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void ExecutePass(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecutePass", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    uint8_t _tail_0xb9[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_TransparentSettingsPass) == 0xe8, "sizeof(UnityEngine_Rendering_Universal_TransparentSettingsPass)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_TransparentSettingsPass, m_shouldReceiveShadows) == 0xb8, "UnityEngine_Rendering_Universal_TransparentSettingsPass.m_shouldReceiveShadows");
 
 }  // namespace pha::game

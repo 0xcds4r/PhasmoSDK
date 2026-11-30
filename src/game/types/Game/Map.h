@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,48 +30,47 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Sprite;
-
+#pragma pack(push, 1)
 struct Map : ::pha::game::UnityEngine_ScriptableObject {
-    int32_t levelType;  // 0x18
-    int32_t levelSize;  // 0x1c
-    ::pha::il2cpp::Il2CppString* mapName;  // 0x20
-    ::pha::il2cpp::Il2CppString* descriptionLoacaliseID;  // 0x28
-    int32_t totalRooms;  // 0x30
-    int32_t totalFloors;  // 0x34
-    ::pha::game::UnityEngine_Sprite* mapSelectSprite;  // 0x38
-    ::pha::game::UnityEngine_Sprite* loadingSpriteLarge;  // 0x40
-    ::pha::game::UnityEngine_Sprite* loadingSpriteSmall;  // 0x48
-    ::pha::il2cpp::Il2CppString* sceneName;  // 0x50
-    ::pha::il2cpp::Il2CppString* easterSceneName;  // 0x58
-    ::pha::il2cpp::Il2CppString* halloweenSceneName;  // 0x60
-    ::pha::il2cpp::Il2CppString* holidaySceneName;  // 0x68
-    int32_t uniqueMapID;  // 0x70
-    int32_t activityID;  // 0x74
-    int32_t unlockAtLevel;  // 0x78
+    Il2CppObject* levelType;  // 0x18
+    Il2CppObject* levelSize() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c, sizeof(value)); return value; }
+    bool isRestricted;  // 0x20
+    uint8_t _pad_0x21[0x7];
+    Il2CppString* mapName;  // 0x28
+    Il2CppString* descriptionLoacaliseID;  // 0x30
+    int32_t totalRooms;  // 0x38
+    int32_t totalFloors;  // 0x3c
+    Il2CppObject* mapSelectSprite;  // 0x40
+    Il2CppObject* loadingSpriteLarge;  // 0x48
+    Il2CppObject* loadingSpriteSmall;  // 0x50
+    Il2CppString* sceneName;  // 0x58
+    Il2CppObject* eventOverrides;  // 0x60
+    int32_t uniqueMapID;  // 0x68
+    int32_t activityID;  // 0x6c
+    int32_t unlockAtLevel;  // 0x70
+    Il2CppObject* mapFlags;  // 0x74
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Map");
         return klass;
     }
     uint8_t _tail_0x7c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(Map, levelType) == 0x18, "Map.levelType");
-static_assert(offsetof(Map, levelSize) == 0x1c, "Map.levelSize");
-static_assert(offsetof(Map, mapName) == 0x20, "Map.mapName");
-static_assert(offsetof(Map, descriptionLoacaliseID) == 0x28, "Map.descriptionLoacaliseID");
-static_assert(offsetof(Map, totalRooms) == 0x30, "Map.totalRooms");
-static_assert(offsetof(Map, totalFloors) == 0x34, "Map.totalFloors");
-static_assert(offsetof(Map, mapSelectSprite) == 0x38, "Map.mapSelectSprite");
-static_assert(offsetof(Map, loadingSpriteLarge) == 0x40, "Map.loadingSpriteLarge");
-static_assert(offsetof(Map, loadingSpriteSmall) == 0x48, "Map.loadingSpriteSmall");
-static_assert(offsetof(Map, sceneName) == 0x50, "Map.sceneName");
-static_assert(offsetof(Map, easterSceneName) == 0x58, "Map.easterSceneName");
-static_assert(offsetof(Map, halloweenSceneName) == 0x60, "Map.halloweenSceneName");
-static_assert(offsetof(Map, holidaySceneName) == 0x68, "Map.holidaySceneName");
-static_assert(offsetof(Map, uniqueMapID) == 0x70, "Map.uniqueMapID");
-static_assert(offsetof(Map, activityID) == 0x74, "Map.activityID");
-static_assert(offsetof(Map, unlockAtLevel) == 0x78, "Map.unlockAtLevel");
-static_assert(sizeof(Map) == 0x80, "sizeof(Map)");
+static_assert(offsetof(Map, isRestricted) == 0x20, "Map.isRestricted");
+static_assert(offsetof(Map, mapName) == 0x28, "Map.mapName");
+static_assert(offsetof(Map, descriptionLoacaliseID) == 0x30, "Map.descriptionLoacaliseID");
+static_assert(offsetof(Map, totalRooms) == 0x38, "Map.totalRooms");
+static_assert(offsetof(Map, totalFloors) == 0x3c, "Map.totalFloors");
+static_assert(offsetof(Map, mapSelectSprite) == 0x40, "Map.mapSelectSprite");
+static_assert(offsetof(Map, loadingSpriteLarge) == 0x48, "Map.loadingSpriteLarge");
+static_assert(offsetof(Map, loadingSpriteSmall) == 0x50, "Map.loadingSpriteSmall");
+static_assert(offsetof(Map, sceneName) == 0x58, "Map.sceneName");
+static_assert(offsetof(Map, eventOverrides) == 0x60, "Map.eventOverrides");
+static_assert(offsetof(Map, uniqueMapID) == 0x68, "Map.uniqueMapID");
+static_assert(offsetof(Map, activityID) == 0x6c, "Map.activityID");
+static_assert(offsetof(Map, unlockAtLevel) == 0x70, "Map.unlockAtLevel");
+static_assert(offsetof(Map, mapFlags) == 0x74, "Map.mapFlags");
 
 }  // namespace pha::game

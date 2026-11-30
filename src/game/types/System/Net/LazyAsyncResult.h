@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,166 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_AsyncCallback;
+struct LazyAsyncResult_ThreadContext;
 
-struct alignas(8) System_Net_LazyAsyncResult : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Net_LazyAsyncResult : ::pha::il2cpp::Il2CppObject {
     Il2CppObject* m_AsyncObject;  // 0x10
     Il2CppObject* m_AsyncState;  // 0x18
-    ::pha::game::System_AsyncCallback* m_AsyncCallback;  // 0x20
+    Il2CppObject* m_AsyncCallback;  // 0x20
     Il2CppObject* m_Result;  // 0x28
     int32_t m_IntCompleted;  // 0x30
     bool m_EndCalled;  // 0x34
     bool m_UserEvent;  // 0x35
     uint8_t _pad_0x36[0x2];
     Il2CppObject* m_Event;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.LazyAsyncResult");
+        return klass;
+    }
+    static ::pha::game::LazyAsyncResult_ThreadContext* get_CurrentThreadContext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentThreadContext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::LazyAsyncResult_ThreadContext*>();
+    }
+    Il2CppObject* get_AsyncObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AsyncObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AsyncState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AsyncState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AsyncCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AsyncCallback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AsyncWaitHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AsyncWaitHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool LazilyCreateEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LazilyCreateEvent", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool get_CompletedSynchronously() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CompletedSynchronously", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsCompleted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCompleted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_InternalPeekCompleted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InternalPeekCompleted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_EndCalled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EndCalled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_EndCalled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EndCalled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ProtectedInvokeCallback(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProtectedInvokeCallback", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void InvokeCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InvokeCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokeCallback", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Complete(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Complete", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WorkerThreadComplete(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WorkerThreadComplete", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Cleanup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Cleanup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* InternalWaitForCompletion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalWaitForCompletion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* WaitForCompletion(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitForCompletion", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_LazyAsyncResult) == 0x40, "sizeof(System_Net_LazyAsyncResult)");
+static_assert(offsetof(System_Net_LazyAsyncResult, m_AsyncObject) == 0x10, "System_Net_LazyAsyncResult.m_AsyncObject");
+static_assert(offsetof(System_Net_LazyAsyncResult, m_AsyncState) == 0x18, "System_Net_LazyAsyncResult.m_AsyncState");
+static_assert(offsetof(System_Net_LazyAsyncResult, m_AsyncCallback) == 0x20, "System_Net_LazyAsyncResult.m_AsyncCallback");
+static_assert(offsetof(System_Net_LazyAsyncResult, m_Result) == 0x28, "System_Net_LazyAsyncResult.m_Result");
+static_assert(offsetof(System_Net_LazyAsyncResult, m_IntCompleted) == 0x30, "System_Net_LazyAsyncResult.m_IntCompleted");
+static_assert(offsetof(System_Net_LazyAsyncResult, m_EndCalled) == 0x34, "System_Net_LazyAsyncResult.m_EndCalled");
+static_assert(offsetof(System_Net_LazyAsyncResult, m_UserEvent) == 0x35, "System_Net_LazyAsyncResult.m_UserEvent");
+static_assert(offsetof(System_Net_LazyAsyncResult, m_Event) == 0x38, "System_Net_LazyAsyncResult.m_Event");
 
 }  // namespace pha::game

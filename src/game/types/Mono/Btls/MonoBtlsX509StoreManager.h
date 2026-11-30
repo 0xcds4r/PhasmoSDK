@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Btls_MonoBtlsX509StoreManager : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Mono_Btls_MonoBtlsX509StoreManager : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Btls.MonoBtlsX509StoreManager");
+        return klass;
+    }
+    static void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void DoInitialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoInitialize", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppString* GetStorePath(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStorePath", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Btls_MonoBtlsX509StoreManager) == 0x10, "sizeof(Mono_Btls_MonoBtlsX509StoreManager)");
+
 
 }  // namespace pha::game

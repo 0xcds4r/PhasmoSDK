@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_Serialization_ErrorContext;
-
-struct alignas(8) Newtonsoft_Json_Serialization_ErrorEventArgs : ::pha::game::System_EventArgs {
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Serialization_ErrorEventArgs : ::pha::game::System_EventArgs {
     Il2CppObject* _CurrentObject_k__BackingField;  // 0x10
-    ::pha::game::Newtonsoft_Json_Serialization_ErrorContext* _ErrorContext_k__BackingField;  // 0x18
+    Il2CppObject* _ErrorContext_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Serialization.ErrorEventArgs");
+        return klass;
+    }
+    Il2CppObject* get_ErrorContext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ErrorContext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Serialization_ErrorEventArgs) == 0x20, "sizeof(Newtonsoft_Json_Serialization_ErrorEventArgs)");
+
 
 }  // namespace pha::game

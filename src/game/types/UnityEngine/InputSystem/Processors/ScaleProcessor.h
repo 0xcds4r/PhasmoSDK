@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/InputSystem/InputProcessor_float_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,11 +28,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_InputSystem_Processors_ScaleProcessor : ::pha::game::UnityEngine_InputSystem_InputProcessor_float_ {
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_Processors_ScaleProcessor : ::pha::il2cpp::Il2CppObject {
     float factor;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Processors.ScaleProcessor");
+        return klass;
+    }
+    float Process(float a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Process", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
     uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Processors_ScaleProcessor) == 0x18, "sizeof(UnityEngine_InputSystem_Processors_ScaleProcessor)");
+static_assert(offsetof(UnityEngine_InputSystem_Processors_ScaleProcessor, factor) == 0x10, "UnityEngine_InputSystem_Processors_ScaleProcessor.factor");
 
 }  // namespace pha::game

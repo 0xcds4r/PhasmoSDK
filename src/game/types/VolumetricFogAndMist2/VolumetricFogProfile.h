@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,92 +30,260 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Gradient;
-struct UnityEngine_Texture2D;
-struct UnityEngine_Texture3D;
-struct VolumetricFogAndMist2_OnSettingsChanged;
-
-struct alignas(8) VolumetricFogAndMist2_VolumetricFogProfile : ::pha::game::UnityEngine_ScriptableObject {
+#pragma pack(push, 1)
+struct VolumetricFogAndMist2_VolumetricFogProfile : ::pha::game::UnityEngine_ScriptableObject {
     int32_t raymarchQuality;  // 0x18
-    float raymarchMinStep;  // 0x1c
-    float jittering;  // 0x20
-    float dithering;  // 0x24
-    int32_t renderQueue;  // 0x28
-    int32_t sortingLayerID;  // 0x2c
-    int32_t sortingOrder;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    ::pha::game::UnityEngine_Texture2D* noiseTexture;  // 0x38
-    float noiseStrength;  // 0x40
-    float noiseScale;  // 0x44
-    float noiseFinalMultiplier;  // 0x48
-    bool useDetailNoise;  // 0x4c
-    uint8_t _pad_0x4d[0x3];
-    ::pha::game::UnityEngine_Texture3D* detailTexture;  // 0x50
-    float detailScale;  // 0x58
-    float detailStrength;  // 0x5c
-    float detailOffset;  // 0x60
-    float density;  // 0x64
-    int32_t shape;  // 0x68
-    float border;  // 0x6c
-    float verticalOffset;  // 0x70
-    float distance;  // 0x74
-    float distanceFallOff;  // 0x78
-    float maxDistance;  // 0x7c
-    float maxDistanceFallOff;  // 0x80
-    bool terrainFit;  // 0x84
+    float raymarchNearStepping;  // 0x1c
+    float raymarchMinStep;  // 0x20
+    float jittering;  // 0x24
+    float dithering;  // 0x28
+    int32_t renderQueue;  // 0x2c
+    int32_t sortingLayerID;  // 0x30
+    int32_t sortingOrder;  // 0x34
+    bool constantDensity;  // 0x38
+    uint8_t _pad_0x39[0x7];
+    Il2CppObject* noiseTexture;  // 0x40
+    Il2CppObject* noiseTextureOptimizedSize;  // 0x48
+    float noiseStrength() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4c, sizeof(value)); return value; }
+    float noiseScale;  // 0x50
+    float noiseFinalMultiplier;  // 0x54
+    bool useDetailNoise;  // 0x58
+    uint8_t _pad_0x59[0x7];
+    Il2CppObject* detailTexture;  // 0x60
+    float detailScale;  // 0x68
+    float detailStrength;  // 0x6c
+    float detailOffset;  // 0x70
+    float density;  // 0x74
+    Il2CppObject* shape;  // 0x78
+    float scaleNoiseWithHeight() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x7c, sizeof(value)); return value; }
+    float border;  // 0x80
+    bool customHeight;  // 0x84
     uint8_t _pad_0x85[0x3];
-    int32_t terrainFitResolution;  // 0x88
-    ::pha::unity::LayerMask terrainLayerMask;  // 0x8c
-    float terrainFogHeight;  // 0x90
-    float terrainFogMinAltitude;  // 0x94
-    float terrainFogMaxAltitude;  // 0x98
-    ::pha::unity::Color albedo;  // 0x9c
-    bool enableDepthGradient;  // 0xac
-    uint8_t _pad_0xad[0x3];
-    ::pha::game::UnityEngine_Gradient* depthGradient;  // 0xb0
-    float depthGradientMaxDistance;  // 0xb8
-    bool enableHeightGradient;  // 0xbc
-    uint8_t _pad_0xbd[0x3];
-    ::pha::game::UnityEngine_Gradient* heightGradient;  // 0xc0
-    float brightness;  // 0xc8
-    float deepObscurance;  // 0xcc
-    ::pha::unity::Color specularColor;  // 0xd0
-    float specularThreshold;  // 0xe0
-    float specularIntensity;  // 0xe4
-    float turbulence;  // 0xe8
-    ::pha::unity::Vector3 windDirection;  // 0xec
-    bool useCustomDetailNoiseWindDirection;  // 0xf8
-    uint8_t _pad_0xf9[0x3];
-    ::pha::unity::Vector3 detailNoiseWindDirection;  // 0xfc
-    bool dayNightCycle;  // 0x108
-    uint8_t _pad_0x109[0x3];
-    ::pha::unity::Vector3 sunDirection;  // 0x10c
-    ::pha::unity::Color sunColor;  // 0x118
-    float sunIntensity;  // 0x128
-    float ambientLightMultiplier;  // 0x12c
-    float lightDiffusionPower;  // 0x130
-    float lightDiffusionIntensity;  // 0x134
-    bool receiveShadows;  // 0x138
-    uint8_t _pad_0x139[0x3];
-    float shadowIntensity;  // 0x13c
-    float shadowCancellation;  // 0x140
-    float shadowMaxDistance;  // 0x144
-    bool cookie;  // 0x148
-    bool distantFog;  // 0x149
-    uint8_t _pad_0x14a[0x2];
-    float distantFogStartDistance;  // 0x14c
-    float distantFogDistanceDensity;  // 0x150
-    float distantFogMaxHeight;  // 0x154
-    float distantFogHeightDensity;  // 0x158
-    ::pha::unity::Color distantFogColor;  // 0x15c
-    float distantFogDiffusionIntensity;  // 0x16c
-    ::pha::game::VolumetricFogAndMist2_OnSettingsChanged* onSettingsChanged;  // 0x170
-    ::pha::game::UnityEngine_Texture2D* depthGradientTex;  // 0x178
-    ::pha::game::UnityEngine_Texture2D* heightGradientTex;  // 0x180
-    Il2CppArray<::pha::unity::Color*>* depthGradientColors;  // 0x188
-    Il2CppArray<::pha::unity::Color*>* heightGradientColors;  // 0x190
+    float height;  // 0x88
+    float verticalOffset;  // 0x8c
+    float distance;  // 0x90
+    float distanceFallOff;  // 0x94
+    float maxDistance;  // 0x98
+    float maxDistanceFallOff;  // 0x9c
+    bool terrainFit;  // 0xa0
+    uint8_t _pad_0xa1[0x3];
+    ::pha::game::VolumetricFog_HeightmapCaptureResolution terrainFitResolution;  // 0xa4
+    Il2CppObject* terrainLayerMask;  // 0xa8
+    float terrainFogHeight() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xac, sizeof(value)); return value; }
+    float terrainFogMinAltitude;  // 0xb0
+    float terrainFogMaxAltitude;  // 0xb4
+    Il2CppObject* albedo;  // 0xb8
+    uint8_t _pad_0xc0[0x8];
+    bool enableDepthGradient;  // 0xc8
+    uint8_t _pad_0xc9[0x7];
+    Il2CppObject* depthGradient;  // 0xd0
+    float depthGradientMaxDistance;  // 0xd8
+    bool enableHeightGradient;  // 0xdc
+    uint8_t _pad_0xdd[0x3];
+    Il2CppObject* heightGradient;  // 0xe0
+    float brightness;  // 0xe8
+    float deepObscurance;  // 0xec
+    Il2CppObject* specularColor;  // 0xf0
+    uint8_t _pad_0xf8[0x8];
+    float specularThreshold;  // 0x100
+    float specularIntensity;  // 0x104
+    float turbulence;  // 0x108
+    Il2CppObject* windDirection;  // 0x10c
+    uint8_t _pad_0x114[0x4];
+    bool useCustomDetailNoiseWindDirection;  // 0x118
+    uint8_t _pad_0x119[0x3];
+    Il2CppObject* detailNoiseWindDirection;  // 0x11c
+    uint8_t _pad_0x124[0x4];
+    bool dayNightCycle;  // 0x128
+    uint8_t _pad_0x129[0x3];
+    Il2CppObject* sunDirection;  // 0x12c
+    uint8_t _pad_0x134[0x4];
+    Il2CppObject* sunColor;  // 0x138
+    uint8_t _pad_0x140[0x8];
+    float sunIntensity;  // 0x148
+    float ambientLightMultiplier;  // 0x14c
+    Il2CppObject* lightDiffusionModel;  // 0x150
+    float lightDiffusionPower() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x154, sizeof(value)); return value; }
+    float lightDiffusionIntensity;  // 0x158
+    float lightDiffusionNearDepthAtten;  // 0x15c
+    float lightDiffusionBackScatter;  // 0x160
+    float diffusionFloor;  // 0x164
+    bool receiveShadows;  // 0x168
+    uint8_t _pad_0x169[0x3];
+    float shadowIntensity;  // 0x16c
+    float shadowCancellation;  // 0x170
+    float shadowMaxDistance;  // 0x174
+    bool cookie;  // 0x178
+    bool distantFog;  // 0x179
+    bool distantFogShowInEditMode;  // 0x17a
+    uint8_t _pad_0x17b[0x1];
+    float distantFogStartDistance;  // 0x17c
+    float distantFogDistanceDensity;  // 0x180
+    float distantFogMaxHeight;  // 0x184
+    float distantFogHeightDensity;  // 0x188
+    Il2CppObject* distantFogColor;  // 0x18c
+    uint8_t _pad_0x194[0x8];
+    float distantFogDiffusionIntensity;  // 0x19c
+    int32_t distantFogRenderQueue;  // 0x1a0
+    float distantFogBaseAltitude;  // 0x1a4
+    bool distantFogSymmetrical;  // 0x1a8
+    bool distantFogTransparencySupport;  // 0x1a9
+    bool distantFogNoise;  // 0x1aa
+    uint8_t _pad_0x1ab[0x5];
+    Il2CppObject* distantFogNoiseTexture;  // 0x1b0
+    float distantFogDistanceNoiseScale;  // 0x1b8
+    float distantFogDistanceNoiseStrength;  // 0x1bc
+    float distantFogDistanceNoiseMaxDistance;  // 0x1c0
+    Il2CppObject* distantFogNoiseWindDirection;  // 0x1c4
+    uint8_t _pad_0x1cc[0x4];
+    Il2CppObject* customMesh;  // 0x1d0
+    Il2CppObject* onSettingsChanged;  // 0x1d8
+    Il2CppObject* depthGradientTex;  // 0x1e0
+    Il2CppObject* heightGradientTex;  // 0x1e8
+    Il2CppObject* depthGradientColors;  // 0x1f0
+    Il2CppObject* heightGradientColors;  // 0x1f8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VolumetricFogAndMist2.VolumetricFogProfile");
+        return klass;
+    }
+    void add_onSettingsChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onSettingsChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_onSettingsChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onSettingsChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ValidateSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateSettings", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Lerp(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Lerp", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void LerpGradient(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LerpGradient", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VolumetricFogAndMist2_VolumetricFogProfile) == 0x198, "sizeof(VolumetricFogAndMist2_VolumetricFogProfile)");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, raymarchQuality) == 0x18, "VolumetricFogAndMist2_VolumetricFogProfile.raymarchQuality");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, raymarchNearStepping) == 0x1c, "VolumetricFogAndMist2_VolumetricFogProfile.raymarchNearStepping");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, raymarchMinStep) == 0x20, "VolumetricFogAndMist2_VolumetricFogProfile.raymarchMinStep");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, jittering) == 0x24, "VolumetricFogAndMist2_VolumetricFogProfile.jittering");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, dithering) == 0x28, "VolumetricFogAndMist2_VolumetricFogProfile.dithering");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, renderQueue) == 0x2c, "VolumetricFogAndMist2_VolumetricFogProfile.renderQueue");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, sortingLayerID) == 0x30, "VolumetricFogAndMist2_VolumetricFogProfile.sortingLayerID");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, sortingOrder) == 0x34, "VolumetricFogAndMist2_VolumetricFogProfile.sortingOrder");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, constantDensity) == 0x38, "VolumetricFogAndMist2_VolumetricFogProfile.constantDensity");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, noiseTexture) == 0x40, "VolumetricFogAndMist2_VolumetricFogProfile.noiseTexture");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, noiseTextureOptimizedSize) == 0x48, "VolumetricFogAndMist2_VolumetricFogProfile.noiseTextureOptimizedSize");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, noiseScale) == 0x50, "VolumetricFogAndMist2_VolumetricFogProfile.noiseScale");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, noiseFinalMultiplier) == 0x54, "VolumetricFogAndMist2_VolumetricFogProfile.noiseFinalMultiplier");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, useDetailNoise) == 0x58, "VolumetricFogAndMist2_VolumetricFogProfile.useDetailNoise");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, detailTexture) == 0x60, "VolumetricFogAndMist2_VolumetricFogProfile.detailTexture");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, detailScale) == 0x68, "VolumetricFogAndMist2_VolumetricFogProfile.detailScale");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, detailStrength) == 0x6c, "VolumetricFogAndMist2_VolumetricFogProfile.detailStrength");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, detailOffset) == 0x70, "VolumetricFogAndMist2_VolumetricFogProfile.detailOffset");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, density) == 0x74, "VolumetricFogAndMist2_VolumetricFogProfile.density");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, shape) == 0x78, "VolumetricFogAndMist2_VolumetricFogProfile.shape");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, border) == 0x80, "VolumetricFogAndMist2_VolumetricFogProfile.border");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, customHeight) == 0x84, "VolumetricFogAndMist2_VolumetricFogProfile.customHeight");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, height) == 0x88, "VolumetricFogAndMist2_VolumetricFogProfile.height");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, verticalOffset) == 0x8c, "VolumetricFogAndMist2_VolumetricFogProfile.verticalOffset");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, distance) == 0x90, "VolumetricFogAndMist2_VolumetricFogProfile.distance");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, distanceFallOff) == 0x94, "VolumetricFogAndMist2_VolumetricFogProfile.distanceFallOff");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, maxDistance) == 0x98, "VolumetricFogAndMist2_VolumetricFogProfile.maxDistance");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, maxDistanceFallOff) == 0x9c, "VolumetricFogAndMist2_VolumetricFogProfile.maxDistanceFallOff");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, terrainFit) == 0xa0, "VolumetricFogAndMist2_VolumetricFogProfile.terrainFit");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, terrainFitResolution) == 0xa4, "VolumetricFogAndMist2_VolumetricFogProfile.terrainFitResolution");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, terrainLayerMask) == 0xa8, "VolumetricFogAndMist2_VolumetricFogProfile.terrainLayerMask");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, terrainFogMinAltitude) == 0xb0, "VolumetricFogAndMist2_VolumetricFogProfile.terrainFogMinAltitude");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, terrainFogMaxAltitude) == 0xb4, "VolumetricFogAndMist2_VolumetricFogProfile.terrainFogMaxAltitude");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, albedo) == 0xb8, "VolumetricFogAndMist2_VolumetricFogProfile.albedo");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, enableDepthGradient) == 0xc8, "VolumetricFogAndMist2_VolumetricFogProfile.enableDepthGradient");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, depthGradient) == 0xd0, "VolumetricFogAndMist2_VolumetricFogProfile.depthGradient");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, depthGradientMaxDistance) == 0xd8, "VolumetricFogAndMist2_VolumetricFogProfile.depthGradientMaxDistance");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, enableHeightGradient) == 0xdc, "VolumetricFogAndMist2_VolumetricFogProfile.enableHeightGradient");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, heightGradient) == 0xe0, "VolumetricFogAndMist2_VolumetricFogProfile.heightGradient");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, brightness) == 0xe8, "VolumetricFogAndMist2_VolumetricFogProfile.brightness");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, deepObscurance) == 0xec, "VolumetricFogAndMist2_VolumetricFogProfile.deepObscurance");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, specularColor) == 0xf0, "VolumetricFogAndMist2_VolumetricFogProfile.specularColor");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, specularThreshold) == 0x100, "VolumetricFogAndMist2_VolumetricFogProfile.specularThreshold");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, specularIntensity) == 0x104, "VolumetricFogAndMist2_VolumetricFogProfile.specularIntensity");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, turbulence) == 0x108, "VolumetricFogAndMist2_VolumetricFogProfile.turbulence");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, windDirection) == 0x10c, "VolumetricFogAndMist2_VolumetricFogProfile.windDirection");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, useCustomDetailNoiseWindDirection) == 0x118, "VolumetricFogAndMist2_VolumetricFogProfile.useCustomDetailNoiseWindDirection");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, detailNoiseWindDirection) == 0x11c, "VolumetricFogAndMist2_VolumetricFogProfile.detailNoiseWindDirection");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, dayNightCycle) == 0x128, "VolumetricFogAndMist2_VolumetricFogProfile.dayNightCycle");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, sunDirection) == 0x12c, "VolumetricFogAndMist2_VolumetricFogProfile.sunDirection");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, sunColor) == 0x138, "VolumetricFogAndMist2_VolumetricFogProfile.sunColor");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, sunIntensity) == 0x148, "VolumetricFogAndMist2_VolumetricFogProfile.sunIntensity");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, ambientLightMultiplier) == 0x14c, "VolumetricFogAndMist2_VolumetricFogProfile.ambientLightMultiplier");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, lightDiffusionModel) == 0x150, "VolumetricFogAndMist2_VolumetricFogProfile.lightDiffusionModel");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, lightDiffusionIntensity) == 0x158, "VolumetricFogAndMist2_VolumetricFogProfile.lightDiffusionIntensity");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, lightDiffusionNearDepthAtten) == 0x15c, "VolumetricFogAndMist2_VolumetricFogProfile.lightDiffusionNearDepthAtten");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, lightDiffusionBackScatter) == 0x160, "VolumetricFogAndMist2_VolumetricFogProfile.lightDiffusionBackScatter");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, diffusionFloor) == 0x164, "VolumetricFogAndMist2_VolumetricFogProfile.diffusionFloor");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, receiveShadows) == 0x168, "VolumetricFogAndMist2_VolumetricFogProfile.receiveShadows");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, shadowIntensity) == 0x16c, "VolumetricFogAndMist2_VolumetricFogProfile.shadowIntensity");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, shadowCancellation) == 0x170, "VolumetricFogAndMist2_VolumetricFogProfile.shadowCancellation");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, shadowMaxDistance) == 0x174, "VolumetricFogAndMist2_VolumetricFogProfile.shadowMaxDistance");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, cookie) == 0x178, "VolumetricFogAndMist2_VolumetricFogProfile.cookie");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, distantFog) == 0x179, "VolumetricFogAndMist2_VolumetricFogProfile.distantFog");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, distantFogShowInEditMode) == 0x17a, "VolumetricFogAndMist2_VolumetricFogProfile.distantFogShowInEditMode");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, distantFogStartDistance) == 0x17c, "VolumetricFogAndMist2_VolumetricFogProfile.distantFogStartDistance");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, distantFogDistanceDensity) == 0x180, "VolumetricFogAndMist2_VolumetricFogProfile.distantFogDistanceDensity");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, distantFogMaxHeight) == 0x184, "VolumetricFogAndMist2_VolumetricFogProfile.distantFogMaxHeight");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, distantFogHeightDensity) == 0x188, "VolumetricFogAndMist2_VolumetricFogProfile.distantFogHeightDensity");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, distantFogColor) == 0x18c, "VolumetricFogAndMist2_VolumetricFogProfile.distantFogColor");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, distantFogDiffusionIntensity) == 0x19c, "VolumetricFogAndMist2_VolumetricFogProfile.distantFogDiffusionIntensity");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, distantFogRenderQueue) == 0x1a0, "VolumetricFogAndMist2_VolumetricFogProfile.distantFogRenderQueue");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, distantFogBaseAltitude) == 0x1a4, "VolumetricFogAndMist2_VolumetricFogProfile.distantFogBaseAltitude");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, distantFogSymmetrical) == 0x1a8, "VolumetricFogAndMist2_VolumetricFogProfile.distantFogSymmetrical");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, distantFogTransparencySupport) == 0x1a9, "VolumetricFogAndMist2_VolumetricFogProfile.distantFogTransparencySupport");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, distantFogNoise) == 0x1aa, "VolumetricFogAndMist2_VolumetricFogProfile.distantFogNoise");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, distantFogNoiseTexture) == 0x1b0, "VolumetricFogAndMist2_VolumetricFogProfile.distantFogNoiseTexture");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, distantFogDistanceNoiseScale) == 0x1b8, "VolumetricFogAndMist2_VolumetricFogProfile.distantFogDistanceNoiseScale");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, distantFogDistanceNoiseStrength) == 0x1bc, "VolumetricFogAndMist2_VolumetricFogProfile.distantFogDistanceNoiseStrength");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, distantFogDistanceNoiseMaxDistance) == 0x1c0, "VolumetricFogAndMist2_VolumetricFogProfile.distantFogDistanceNoiseMaxDistance");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, distantFogNoiseWindDirection) == 0x1c4, "VolumetricFogAndMist2_VolumetricFogProfile.distantFogNoiseWindDirection");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, customMesh) == 0x1d0, "VolumetricFogAndMist2_VolumetricFogProfile.customMesh");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, onSettingsChanged) == 0x1d8, "VolumetricFogAndMist2_VolumetricFogProfile.onSettingsChanged");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, depthGradientTex) == 0x1e0, "VolumetricFogAndMist2_VolumetricFogProfile.depthGradientTex");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, heightGradientTex) == 0x1e8, "VolumetricFogAndMist2_VolumetricFogProfile.heightGradientTex");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, depthGradientColors) == 0x1f0, "VolumetricFogAndMist2_VolumetricFogProfile.depthGradientColors");
+static_assert(offsetof(VolumetricFogAndMist2_VolumetricFogProfile, heightGradientColors) == 0x1f8, "VolumetricFogAndMist2_VolumetricFogProfile.heightGradientColors");
 
 }  // namespace pha::game

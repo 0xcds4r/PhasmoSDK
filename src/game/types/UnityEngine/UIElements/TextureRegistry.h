@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,69 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Dictionary_Texture__TextureId_;
-struct System_Collections_Generic_List_TextureRegistry_TextureInfo_;
-struct System_Collections_Generic_Stack_TextureId_;
-
-struct alignas(8) UnityEngine_UIElements_TextureRegistry : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_TextureRegistry_TextureInfo_* m_Textures;  // 0x10
-    ::pha::game::System_Collections_Generic_Dictionary_Texture__TextureId_* m_TextureToId;  // 0x18
-    ::pha::game::System_Collections_Generic_Stack_TextureId_* m_FreeIds;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_TextureRegistry : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Textures;  // 0x10
+    Il2CppObject* m_TextureToId;  // 0x18
+    Il2CppObject* m_FreeIds;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.TextureRegistry");
+        return klass;
+    }
+    static Il2CppObject* get_instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* GetTexture(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTexture", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* AllocAndAcquireDynamic() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocAndAcquireDynamic", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void UpdateDynamic(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateDynamic", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* AllocAndAcquire(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocAndAcquire", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* Acquire(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Acquire", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Release(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Release", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_TextureRegistry) == 0x28, "sizeof(UnityEngine_UIElements_TextureRegistry)");
+static_assert(offsetof(UnityEngine_UIElements_TextureRegistry, m_Textures) == 0x10, "UnityEngine_UIElements_TextureRegistry.m_Textures");
+static_assert(offsetof(UnityEngine_UIElements_TextureRegistry, m_TextureToId) == 0x18, "UnityEngine_UIElements_TextureRegistry.m_TextureToId");
+static_assert(offsetof(UnityEngine_UIElements_TextureRegistry, m_FreeIds) == 0x20, "UnityEngine_UIElements_TextureRegistry.m_FreeIds");
 
 }  // namespace pha::game

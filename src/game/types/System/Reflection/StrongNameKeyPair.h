@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Reflection_StrongNameKeyPair : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<uint8_t>* _publicKey;  // 0x10
-    ::pha::il2cpp::Il2CppString* _keyPairContainer;  // 0x18
+#pragma pack(push, 1)
+struct System_Reflection_StrongNameKeyPair : ::pha::il2cpp::Il2CppObject {
+    uint8_t _publicKey;  // 0x10
+    uint8_t _pad_0x11[0x7];
+    Il2CppString* _keyPairContainer;  // 0x18
     bool _keyPairExported;  // 0x20
     uint8_t _pad_0x21[0x7];
-    Il2CppArray<uint8_t>* _keyPairArray;  // 0x28
+    uint8_t _keyPairArray;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Reflection.StrongNameKeyPair");
+        return klass;
+    }
+    uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Reflection_StrongNameKeyPair) == 0x30, "sizeof(System_Reflection_StrongNameKeyPair)");
+static_assert(offsetof(System_Reflection_StrongNameKeyPair, _publicKey) == 0x10, "System_Reflection_StrongNameKeyPair._publicKey");
+static_assert(offsetof(System_Reflection_StrongNameKeyPair, _keyPairContainer) == 0x18, "System_Reflection_StrongNameKeyPair._keyPairContainer");
+static_assert(offsetof(System_Reflection_StrongNameKeyPair, _keyPairExported) == 0x20, "System_Reflection_StrongNameKeyPair._keyPairExported");
+static_assert(offsetof(System_Reflection_StrongNameKeyPair, _keyPairArray) == 0x28, "System_Reflection_StrongNameKeyPair._keyPairArray");
 
 }  // namespace pha::game

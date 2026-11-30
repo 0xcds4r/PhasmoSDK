@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) UnityEngine_ResourceRequest : ::pha::game::UnityEngine_AsyncOperation {
-    ::pha::il2cpp::Il2CppString* m_Path;  // 0x20
-    ::pha::game::System_Type* m_Type;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_ResourceRequest : ::pha::game::UnityEngine_AsyncOperation {
+    Il2CppString* m_Path;  // 0x20
+    Il2CppObject* m_Type;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.ResourceRequest");
+        return klass;
+    }
+    Il2CppObject* GetResult() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResult", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_asset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_asset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_ResourceRequest) == 0x30, "sizeof(UnityEngine_ResourceRequest)");
+static_assert(offsetof(UnityEngine_ResourceRequest, m_Path) == 0x20, "UnityEngine_ResourceRequest.m_Path");
+static_assert(offsetof(UnityEngine_ResourceRequest, m_Type) == 0x28, "UnityEngine_ResourceRequest.m_Type");
 
 }  // namespace pha::game

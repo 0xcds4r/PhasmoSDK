@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,10 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Memory_byte_.h"
-#include "game/types/System/Net/WebSockets/ManagedWebSocket/MessageHeader.h"
+#include "game/types/ManagedWebSocket/MessageHeader.h"
 #include "game/types/System/Net/WebSockets/WebSocket.h"
-#include "game/types/System/Nullable/WebSocketCloseStatus_.h"
 
 namespace pha::game {
 
@@ -32,41 +31,334 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_IO_Stream;
-struct System_Net_WebSockets_ManagedWebSocket_Utf8MessageState;
-struct System_Threading_CancellationTokenSource;
-struct System_Threading_SemaphoreSlim;
-struct System_Threading_Tasks_Task;
-struct System_Threading_Timer;
+struct ManagedWebSocket_Utf8MessageState;
+struct Stream;
 
-struct alignas(8) System_Net_WebSockets_ManagedWebSocket : ::pha::game::System_Net_WebSockets_WebSocket {
-    ::pha::game::System_IO_Stream* _stream;  // 0x10
+#pragma pack(push, 1)
+struct System_Net_WebSockets_ManagedWebSocket : ::pha::game::System_Net_WebSockets_WebSocket {
+    ::pha::game::Stream* _stream;  // 0x10
     bool _isServer;  // 0x18
     uint8_t _pad_0x19[0x7];
-    ::pha::il2cpp::Il2CppString* _subprotocol;  // 0x20
-    ::pha::game::System_Threading_Timer* _keepAliveTimer;  // 0x28
-    ::pha::game::System_Threading_CancellationTokenSource* _abortSource;  // 0x30
-    ::pha::game::System_Memory_byte_ _receiveBuffer;  // 0x38
-    ::pha::game::System_Net_WebSockets_ManagedWebSocket_Utf8MessageState* _utf8TextState;  // 0x48
-    ::pha::game::System_Threading_SemaphoreSlim* _sendFrameAsyncLock;  // 0x50
-    int32_t _state;  // 0x58
-    bool _disposed;  // 0x5c
-    bool _sentCloseFrame;  // 0x5d
-    bool _receivedCloseFrame;  // 0x5e
-    uint8_t _pad_0x5f[0x1];
-    ::pha::game::System_Nullable_WebSocketCloseStatus_ _closeStatus;  // 0x60
-    ::pha::il2cpp::Il2CppString* _closeStatusDescription;  // 0x68
-    ::pha::game::System_Net_WebSockets_ManagedWebSocket_MessageHeader _lastReceiveHeader;  // 0x70
+    Il2CppString* _subprotocol;  // 0x20
+    Il2CppObject* _keepAliveTimer;  // 0x28
+    Il2CppObject* _abortSource;  // 0x30
+    Il2CppObject* _receiveBuffer;  // 0x38
+    uint8_t _pad_0x40[0x8];
+    ::pha::game::ManagedWebSocket_Utf8MessageState* _utf8TextState;  // 0x48
+    Il2CppObject* _sendFrameAsyncLock;  // 0x50
+    Il2CppObject* _state;  // 0x58
+    bool _disposed() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x5c, sizeof(value)); return value; }
+    bool _sentCloseFrame() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x5d, sizeof(value)); return value; }
+    bool _receivedCloseFrame() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x5e, sizeof(value)); return value; }
+    Il2CppObject* _closeStatus;  // 0x60
+    Il2CppString* _closeStatusDescription;  // 0x68
+    ::pha::game::ManagedWebSocket_MessageHeader _lastReceiveHeader;  // 0x70
     int32_t _receiveBufferOffset;  // 0x88
     int32_t _receiveBufferCount;  // 0x8c
     int32_t _receivedMaskOffsetOffset;  // 0x90
     uint8_t _pad_0x94[0x4];
-    Il2CppArray<uint8_t>* _sendBuffer;  // 0x98
+    uint8_t _sendBuffer;  // 0x98
+    uint8_t _pad_0x99[0x7];
     bool _lastSendWasFragment;  // 0xa0
     uint8_t _pad_0xa1[0x7];
-    ::pha::game::System_Threading_Tasks_Task* _lastReceiveAsync;  // 0xa8
+    Il2CppObject* _lastReceiveAsync;  // 0xa8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.WebSockets.ManagedWebSocket");
+        return klass;
+    }
+    static Il2CppObject* CreateFromConnectedStream(::pha::game::Stream* a0, bool a1, Il2CppString* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFromConnectedStream", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    Il2CppObject* get_StateUpdateLock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_StateUpdateLock", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ReceiveAsyncLock() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReceiveAsyncLock", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DisposeCore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisposeCore", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* get_CloseStatusDescription() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CloseStatusDescription", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_State() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_State", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* SendAsync(Il2CppObject* a0, Il2CppObject* a1, bool a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendAsync", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* SendPrivateAsync(Il2CppObject* a0, Il2CppObject* a1, bool a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendPrivateAsync", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* ReceiveAsync(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReceiveAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CloseOutputAsync(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloseOutputAsync", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void Abort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Abort", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* SendFrameAsync(::pha::game::ManagedWebSocket_MessageOpcode a0, bool a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendFrameAsync", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* SendFrameLockAcquiredNonCancelableAsync(::pha::game::ManagedWebSocket_MessageOpcode a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendFrameLockAcquiredNonCancelableAsync", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* WaitForWriteTaskAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitForWriteTaskAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* SendFrameFallbackAsync(::pha::game::ManagedWebSocket_MessageOpcode a0, bool a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendFrameFallbackAsync", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    int32_t WriteFrameToSendBuffer(::pha::game::ManagedWebSocket_MessageOpcode a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteFrameToSendBuffer", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    void SendKeepAliveFrameAsync() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendKeepAliveFrameAsync", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static int32_t WriteHeader(::pha::game::ManagedWebSocket_MessageOpcode a0, uint8_t a1, Il2CppObject* a2, bool a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteHeader", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4);
+    }
+    static void WriteRandomMask(uint8_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteRandomMask", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    Il2CppObject* HandleReceivedCloseAsync(::pha::game::ManagedWebSocket_MessageHeader* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleReceivedCloseAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* WaitForServerToCloseConnectionAsync(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitForServerToCloseConnectionAsync", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* HandleReceivedPingPongAsync(::pha::game::ManagedWebSocket_MessageHeader* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleReceivedPingPongAsync", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    static bool IsValidCloseStatus(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidCloseStatus", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    Il2CppObject* CloseWithReceiveErrorAndThrowAsync(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloseWithReceiveErrorAndThrowAsync", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    bool TryParseMessageHeaderFromReceiveBuffer(::pha::game::ManagedWebSocket_MessageHeader* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryParseMessageHeaderFromReceiveBuffer", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* SendCloseFrameAsync(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendCloseFrameAsync", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void ConsumeFromBuffer(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConsumeFromBuffer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* EnsureBufferContainsAsync(int32_t a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureBufferContainsAsync", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void ThrowIfEOFUnexpected(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowIfEOFUnexpected", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AllocateSendBuffer(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocateSendBuffer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReleaseSendBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseSendBuffer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static int32_t CombineMaskBytes(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CombineMaskBytes", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static int32_t ApplyMask(Il2CppObject* a0, uint8_t a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyMask", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    static int32_t ApplyMask(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyMask", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2);
+    }
+    void ThrowIfOperationInProgress(bool a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowIfOperationInProgress", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ThrowOperationInProgress(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowOperationInProgress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* CreateOperationCanceledException(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateOperationCanceledException", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static bool TryValidateUtf8(Il2CppObject* a0, bool a1, ::pha::game::ManagedWebSocket_Utf8MessageState* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryValidateUtf8", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_WebSockets_ManagedWebSocket) == 0xb0, "sizeof(System_Net_WebSockets_ManagedWebSocket)");
+static_assert(offsetof(System_Net_WebSockets_ManagedWebSocket, _stream) == 0x10, "System_Net_WebSockets_ManagedWebSocket._stream");
+static_assert(offsetof(System_Net_WebSockets_ManagedWebSocket, _isServer) == 0x18, "System_Net_WebSockets_ManagedWebSocket._isServer");
+static_assert(offsetof(System_Net_WebSockets_ManagedWebSocket, _subprotocol) == 0x20, "System_Net_WebSockets_ManagedWebSocket._subprotocol");
+static_assert(offsetof(System_Net_WebSockets_ManagedWebSocket, _keepAliveTimer) == 0x28, "System_Net_WebSockets_ManagedWebSocket._keepAliveTimer");
+static_assert(offsetof(System_Net_WebSockets_ManagedWebSocket, _abortSource) == 0x30, "System_Net_WebSockets_ManagedWebSocket._abortSource");
+static_assert(offsetof(System_Net_WebSockets_ManagedWebSocket, _receiveBuffer) == 0x38, "System_Net_WebSockets_ManagedWebSocket._receiveBuffer");
+static_assert(offsetof(System_Net_WebSockets_ManagedWebSocket, _utf8TextState) == 0x48, "System_Net_WebSockets_ManagedWebSocket._utf8TextState");
+static_assert(offsetof(System_Net_WebSockets_ManagedWebSocket, _sendFrameAsyncLock) == 0x50, "System_Net_WebSockets_ManagedWebSocket._sendFrameAsyncLock");
+static_assert(offsetof(System_Net_WebSockets_ManagedWebSocket, _state) == 0x58, "System_Net_WebSockets_ManagedWebSocket._state");
+static_assert(offsetof(System_Net_WebSockets_ManagedWebSocket, _closeStatus) == 0x60, "System_Net_WebSockets_ManagedWebSocket._closeStatus");
+static_assert(offsetof(System_Net_WebSockets_ManagedWebSocket, _closeStatusDescription) == 0x68, "System_Net_WebSockets_ManagedWebSocket._closeStatusDescription");
+static_assert(offsetof(System_Net_WebSockets_ManagedWebSocket, _lastReceiveHeader) == 0x70, "System_Net_WebSockets_ManagedWebSocket._lastReceiveHeader");
+static_assert(offsetof(System_Net_WebSockets_ManagedWebSocket, _receiveBufferOffset) == 0x88, "System_Net_WebSockets_ManagedWebSocket._receiveBufferOffset");
+static_assert(offsetof(System_Net_WebSockets_ManagedWebSocket, _receiveBufferCount) == 0x8c, "System_Net_WebSockets_ManagedWebSocket._receiveBufferCount");
+static_assert(offsetof(System_Net_WebSockets_ManagedWebSocket, _receivedMaskOffsetOffset) == 0x90, "System_Net_WebSockets_ManagedWebSocket._receivedMaskOffsetOffset");
+static_assert(offsetof(System_Net_WebSockets_ManagedWebSocket, _sendBuffer) == 0x98, "System_Net_WebSockets_ManagedWebSocket._sendBuffer");
+static_assert(offsetof(System_Net_WebSockets_ManagedWebSocket, _lastSendWasFragment) == 0xa0, "System_Net_WebSockets_ManagedWebSocket._lastSendWasFragment");
+static_assert(offsetof(System_Net_WebSockets_ManagedWebSocket, _lastReceiveAsync) == 0xa8, "System_Net_WebSockets_ManagedWebSocket._lastReceiveAsync");
 
 }  // namespace pha::game

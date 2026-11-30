@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_RTHandle;
-
-struct alignas(8) UnityEngine_Rendering_Universal_Internal_DrawObjectsWithRenderingLayersPass : ::pha::game::UnityEngine_Rendering_Universal_Internal_DrawObjectsPass {
-    Il2CppArray<::pha::game::UnityEngine_Rendering_RTHandle*>* m_ColorTargetIndentifiers;  // 0x1a8
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_DepthTargetIndentifiers;  // 0x1b0
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_Internal_DrawObjectsWithRenderingLayersPass : ::pha::game::UnityEngine_Rendering_Universal_Internal_DrawObjectsPass {
+    Il2CppObject* m_ColorTargetIndentifiers;  // 0x160
+    Il2CppObject* m_DepthTargetIndentifiers;  // 0x168
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.Internal.DrawObjectsWithRenderingLayersPass");
+        return klass;
+    }
+    void Setup(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Setup", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Configure(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Configure", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Execute(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Render(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6, ::pha::game::RenderingLayerUtils_MaskSize a7, uint32_t a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Render", 9);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_Internal_DrawObjectsWithRenderingLayersPass) == 0x1b8, "sizeof(UnityEngine_Rendering_Universal_Internal_DrawObjectsWithRenderingLayersPass)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_DrawObjectsWithRenderingLayersPass, m_ColorTargetIndentifiers) == 0x160, "UnityEngine_Rendering_Universal_Internal_DrawObjectsWithRenderingLayersPass.m_ColorTargetIndentifiers");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_DrawObjectsWithRenderingLayersPass, m_DepthTargetIndentifiers) == 0x168, "UnityEngine_Rendering_Universal_Internal_DrawObjectsWithRenderingLayersPass.m_DepthTargetIndentifiers");
 
 }  // namespace pha::game

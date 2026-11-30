@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Text_DecoderFallbackException : ::pha::game::System_ArgumentException {
-    Il2CppArray<uint8_t>* _bytesUnknown;  // 0x98
+#pragma pack(push, 1)
+struct System_Text_DecoderFallbackException : ::pha::game::System_ArgumentException {
+    uint8_t _bytesUnknown;  // 0x98
+    uint8_t _pad_0x99[0x7];
     int32_t _index;  // 0xa0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.DecoderFallbackException");
+        return klass;
+    }
     uint8_t _tail_0xa4[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_DecoderFallbackException) == 0xa8, "sizeof(System_Text_DecoderFallbackException)");
+static_assert(offsetof(System_Text_DecoderFallbackException, _bytesUnknown) == 0x98, "System_Text_DecoderFallbackException._bytesUnknown");
+static_assert(offsetof(System_Text_DecoderFallbackException, _index) == 0xa0, "System_Text_DecoderFallbackException._index");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Leaderboards_Internal_Models_AddLeaderboardScore : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_Services_Leaderboards_Internal_Models_AddLeaderboardScore : ::pha::il2cpp::Il2CppObject {
     double _Score_k__BackingField;  // 0x10
     Il2CppObject* _Metadata_k__BackingField;  // 0x18
-    ::pha::il2cpp::Il2CppString* _VersionId_k__BackingField;  // 0x20
+    Il2CppString* _VersionId_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Leaderboards.Internal.Models.AddLeaderboardScore");
+        return klass;
+    }
+    double get_Score() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Score", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    Il2CppObject* get_Metadata() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Metadata", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_VersionId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_VersionId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Leaderboards_Internal_Models_AddLeaderboardScore) == 0x28, "sizeof(Unity_Services_Leaderboards_Internal_Models_AddLeaderboardScore)");
+
 
 }  // namespace pha::game

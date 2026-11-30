@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Photon_Pun_UtilityScripts_OnClickInstantiate : ::pha::unity::MonoBehaviour {
-    int32_t Button;  // 0x20
-    int32_t ModifierKey;  // 0x24
-    ::pha::unity::GameObject* Prefab;  // 0x28
-    int32_t InstantiateType;  // 0x30
+#pragma pack(push, 1)
+struct Photon_Pun_UtilityScripts_OnClickInstantiate : ::pha::unity::MonoBehaviour {
+    ::pha::game::PointerEventData_InputButton Button;  // 0x20
+    Il2CppObject* ModifierKey;  // 0x24
+    Il2CppObject* Prefab() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x28, sizeof(value)); return value; }
+    uint8_t _pad_0x2c[0x4];
+    ::pha::game::OnClickInstantiate_InstantiateOption InstantiateType;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.UtilityScripts.OnClickInstantiate");
+        return klass;
+    }
     uint8_t _tail_0x34[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_UtilityScripts_OnClickInstantiate) == 0x38, "sizeof(Photon_Pun_UtilityScripts_OnClickInstantiate)");
+static_assert(offsetof(Photon_Pun_UtilityScripts_OnClickInstantiate, Button) == 0x20, "Photon_Pun_UtilityScripts_OnClickInstantiate.Button");
+static_assert(offsetof(Photon_Pun_UtilityScripts_OnClickInstantiate, ModifierKey) == 0x24, "Photon_Pun_UtilityScripts_OnClickInstantiate.ModifierKey");
+static_assert(offsetof(Photon_Pun_UtilityScripts_OnClickInstantiate, InstantiateType) == 0x30, "Photon_Pun_UtilityScripts_OnClickInstantiate.InstantiateType");
 
 }  // namespace pha::game

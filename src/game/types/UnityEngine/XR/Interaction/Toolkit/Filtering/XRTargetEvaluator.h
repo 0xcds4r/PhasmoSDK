@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,182 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AnimationCurve;
-struct UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetFilter;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetEvaluator : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetFilter* m_Filter;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetEvaluator : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Filter;  // 0x10
     bool m_Enabled;  // 0x18
     uint8_t _pad_0x19[0x7];
-    ::pha::game::UnityEngine_AnimationCurve* m_Weight;  // 0x20
+    Il2CppObject* m_Weight;  // 0x20
     bool m_IsAwake;  // 0x28
     bool m_IsEnabled;  // 0x29
     bool m_IsRegistered;  // 0x2a
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Filtering.XRTargetEvaluator");
+        return klass;
+    }
+    static bool IsInstanceType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsInstanceType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* CreateInstance(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateInstance", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    Il2CppObject* get_filter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_filter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_enabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_enabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_weight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_weight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_weight(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_weight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_disposed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_disposed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void RegisterHandlers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterHandlers", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnregisterHandlers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterHandlers", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AwakeInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AwakeInternal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DisposeInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisposeInternal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EnableInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableInternal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DisableInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableInternal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    float GetWeightedScore(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetWeightedScore", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
+    float CalculateNormalizedScore(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateNormalizedScore", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x2b[0x5];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetEvaluator) == 0x30, "sizeof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetEvaluator)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetEvaluator, m_Filter) == 0x10, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetEvaluator.m_Filter");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetEvaluator, m_Enabled) == 0x18, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetEvaluator.m_Enabled");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetEvaluator, m_Weight) == 0x20, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetEvaluator.m_Weight");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetEvaluator, m_IsAwake) == 0x28, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetEvaluator.m_IsAwake");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetEvaluator, m_IsEnabled) == 0x29, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetEvaluator.m_IsEnabled");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetEvaluator, m_IsRegistered) == 0x2a, "UnityEngine_XR_Interaction_Toolkit_Filtering_XRTargetEvaluator.m_IsRegistered");
 
 }  // namespace pha::game

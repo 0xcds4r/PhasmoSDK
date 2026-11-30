@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,79 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Services_CloudCode_Internal_ErrorMitigation_IRetryPolicyProvider;
-
-struct alignas(8) Unity_Services_CloudCode_Internal_Http_HttpClient : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_CloudCode_Internal_ErrorMitigation_IRetryPolicyProvider* _retryPolicy;  // 0x10
+#pragma pack(push, 1)
+struct Unity_Services_CloudCode_Internal_Http_HttpClient : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _retryPolicy;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.CloudCode.Internal.Http.HttpClient");
+        return klass;
+    }
+    Il2CppObject* MakeRequestAsync(Il2CppString* a0, Il2CppString* a1, uint8_t a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeRequestAsync", 7);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    Il2CppObject* MakeRequestAsync(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppString* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeRequestAsync", 8);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    Il2CppObject* CreateWebRequestAsync(Il2CppString* a0, Il2CppString* a1, uint8_t a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateWebRequestAsync", 7);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5, a6);
+    }
+    Il2CppObject* CreateWebRequestFunction(Il2CppString* a0, Il2CppString* a1, uint8_t a2, Il2CppObject* a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateWebRequestFunction", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* CreateHttpClientResponse(Il2CppString* a0, Il2CppString* a1, uint8_t a2, Il2CppObject* a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateHttpClientResponse", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* ShouldRetry(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldRetry", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    Il2CppObject* CreateWebRequestAsync(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppString* a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateWebRequestAsync", 8);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static Il2CppObject* SetupMultipartRequest(Il2CppObject* a0, Il2CppObject* a1, uint8_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupMultipartRequest", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    Il2CppObject* SendWebRequest(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendWebRequest", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_CloudCode_Internal_Http_HttpClient) == 0x18, "sizeof(Unity_Services_CloudCode_Internal_Http_HttpClient)");
+static_assert(offsetof(Unity_Services_CloudCode_Internal_Http_HttpClient, _retryPolicy) == 0x10, "Unity_Services_CloudCode_Internal_Http_HttpClient._retryPolicy");
 
 }  // namespace pha::game

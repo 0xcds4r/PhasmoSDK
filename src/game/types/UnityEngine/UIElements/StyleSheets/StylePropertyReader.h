@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,29 +28,387 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_StylePropertyValue_;
-struct System_Collections_Generic_List_int_;
-struct UnityEngine_UIElements_StyleProperty;
-struct UnityEngine_UIElements_StyleSheet;
-struct UnityEngine_UIElements_StyleSheets_StylePropertyId;
-struct UnityEngine_UIElements_StyleVariableResolver;
-
-struct alignas(8) UnityEngine_UIElements_StyleSheets_StylePropertyReader : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_StylePropertyValue_* m_Values;  // 0x10
-    ::pha::game::System_Collections_Generic_List_int_* m_ValueCount;  // 0x18
-    ::pha::game::UnityEngine_UIElements_StyleVariableResolver* m_Resolver;  // 0x20
-    ::pha::game::UnityEngine_UIElements_StyleSheet* m_Sheet;  // 0x28
-    Il2CppArray<::pha::game::UnityEngine_UIElements_StyleProperty*>* m_Properties;  // 0x30
-    Il2CppArray<::pha::game::UnityEngine_UIElements_StyleSheets_StylePropertyId*>* m_PropertyIds;  // 0x38
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_StyleSheets_StylePropertyReader : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Values;  // 0x10
+    Il2CppObject* m_ValueCount;  // 0x18
+    Il2CppObject* m_Resolver;  // 0x20
+    Il2CppObject* m_Sheet;  // 0x28
+    Il2CppObject* m_Properties;  // 0x30
+    Il2CppObject* m_PropertyIds;  // 0x38
     int32_t m_CurrentValueIndex;  // 0x40
     int32_t m_CurrentPropertyIndex;  // 0x44
-    ::pha::game::UnityEngine_UIElements_StyleProperty* _property_k__BackingField;  // 0x48
-    int32_t _propertyId_k__BackingField;  // 0x50
-    int32_t _valueCount_k__BackingField;  // 0x54
-    float _dpiScaling_k__BackingField;  // 0x58
-    uint8_t _tail_0x5c[0x4];
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StyleSheets.StylePropertyReader");
+        return klass;
+    }
+    Il2CppObject* get_property() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_property", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_property(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_property", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_propertyId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_propertyId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_propertyId(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_propertyId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_valueCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_valueCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_valueCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_valueCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_dpiScaling() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_dpiScaling", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_dpiScaling(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_dpiScaling", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetContext(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetContext", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void SetInlineContext(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetInlineContext", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* MoveNextProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveNextProperty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetValueType(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetValueType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool IsValueType(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValueType", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool IsKeyword(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsKeyword", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppString* ReadAsString(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAsString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppObject* ReadLength(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadLength", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadTimeValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadTimeValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadTranslate(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadTranslate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadTransformOrigin(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadTransformOrigin", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadRotate(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadRotate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadScale(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadScale", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    float ReadFloat(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadFloat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    int32_t ReadInt(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadInt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* ReadColor(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadColor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadFontDefinition(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadFontDefinition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadFont(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadFont", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadBackground(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBackground", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadCursor(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadCursor", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadTextShadow(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadTextShadow", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadBackgroundPositionX(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBackgroundPositionX", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadBackgroundPositionY(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBackgroundPositionY", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadBackgroundPosition(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBackgroundPosition", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* ReadBackgroundRepeat(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBackgroundRepeat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ReadBackgroundSize(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBackgroundSize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void ReadListEasingFunction(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadListEasingFunction", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ReadListTimeValue(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadListTimeValue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ReadListStylePropertyName(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadListStylePropertyName", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void LoadProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadProperties", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetCurrentProperty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCurrentProperty", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* ReadTransformOrigin(int32_t a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadTransformOrigin", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ReadTransformOriginEnum(Il2CppObject* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadTransformOriginEnum", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* ReadTranslate(int32_t a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadTranslate", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ReadScale(int32_t a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadScale", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ReadRotate(int32_t a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadRotate", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    static bool TryReadEnum(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryReadEnum", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static Il2CppObject* ReadAngle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadAngle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ReadBackgroundPosition(int32_t a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBackgroundPosition", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ReadBackgroundRepeat(int32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBackgroundRepeat", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* ReadBackgroundSize(int32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadBackgroundSize", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static bool TryGetImageSourceFromValue(Il2CppObject* a0, float a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetImageSourceFromValue", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_StyleSheets_StylePropertyReader) == 0x60, "sizeof(UnityEngine_UIElements_StyleSheets_StylePropertyReader)");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_StylePropertyReader, m_Values) == 0x10, "UnityEngine_UIElements_StyleSheets_StylePropertyReader.m_Values");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_StylePropertyReader, m_ValueCount) == 0x18, "UnityEngine_UIElements_StyleSheets_StylePropertyReader.m_ValueCount");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_StylePropertyReader, m_Resolver) == 0x20, "UnityEngine_UIElements_StyleSheets_StylePropertyReader.m_Resolver");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_StylePropertyReader, m_Sheet) == 0x28, "UnityEngine_UIElements_StyleSheets_StylePropertyReader.m_Sheet");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_StylePropertyReader, m_Properties) == 0x30, "UnityEngine_UIElements_StyleSheets_StylePropertyReader.m_Properties");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_StylePropertyReader, m_PropertyIds) == 0x38, "UnityEngine_UIElements_StyleSheets_StylePropertyReader.m_PropertyIds");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_StylePropertyReader, m_CurrentValueIndex) == 0x40, "UnityEngine_UIElements_StyleSheets_StylePropertyReader.m_CurrentValueIndex");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_StylePropertyReader, m_CurrentPropertyIndex) == 0x44, "UnityEngine_UIElements_StyleSheets_StylePropertyReader.m_CurrentPropertyIndex");
 
 }  // namespace pha::game

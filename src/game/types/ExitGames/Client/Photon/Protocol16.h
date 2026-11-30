@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,19 +30,427 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) ExitGames_Client_Photon_Protocol16 : ::pha::game::ExitGames_Client_Photon_IProtocol {
-    Il2CppArray<uint8_t>* versionBytes;  // 0x18
-    Il2CppArray<uint8_t>* memShort;  // 0x20
-    Il2CppArray<int64_t>* memLongBlock;  // 0x28
-    Il2CppArray<uint8_t>* memLongBlockBytes;  // 0x30
-    Il2CppArray<double>* memDoubleBlock;  // 0x38
-    Il2CppArray<uint8_t>* memDoubleBlockBytes;  // 0x40
-    Il2CppArray<uint8_t>* memInteger;  // 0x48
-    Il2CppArray<uint8_t>* memLong;  // 0x50
-    Il2CppArray<uint8_t>* memFloat;  // 0x58
-    Il2CppArray<uint8_t>* memDouble;  // 0x60
+#pragma pack(push, 1)
+struct ExitGames_Client_Photon_Protocol16 : ::pha::game::ExitGames_Client_Photon_IProtocol {
+    uint8_t versionBytes;  // 0x18
+    uint8_t _pad_0x19[0x7];
+    uint8_t memShort;  // 0x20
+    uint8_t _pad_0x21[0x7];
+    int64_t memLongBlock;  // 0x28
+    uint8_t memLongBlockBytes;  // 0x30
+    uint8_t _pad_0x31[0x7];
+    double memDoubleBlock;  // 0x38
+    uint8_t memDoubleBlockBytes;  // 0x40
+    uint8_t _pad_0x41[0x7];
+    uint8_t memInteger;  // 0x48
+    uint8_t _pad_0x49[0x7];
+    uint8_t memLong;  // 0x50
+    uint8_t _pad_0x51[0x7];
+    uint8_t memFloat;  // 0x58
+    uint8_t _pad_0x59[0x7];
+    uint8_t memDouble;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ExitGames.Client.Photon.Protocol16");
+        return klass;
+    }
+    Il2CppString* get_ProtocolType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProtocolType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t get_VersionBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_VersionBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    bool SerializeCustom(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeCustom", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* DeserializeCustom(Il2CppObject* a0, uint8_t a1, ::pha::game::IProtocol_DeserializationFlags a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeCustom", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetTypeOfCode(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTypeOfCode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    ::pha::game::Protocol16_GpType GetCodeOfType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCodeOfType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Protocol16_GpType>(this, a0);
+    }
+    Il2CppObject* CreateArrayByType(uint8_t a0, int16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateArrayByType", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void SerializeOperationRequest(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeOperationRequest", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* DeserializeOperationRequest(Il2CppObject* a0, ::pha::game::IProtocol_DeserializationFlags a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeOperationRequest", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void SerializeOperationResponse(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeOperationResponse", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* DeserializeDisconnectMessage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeDisconnectMessage", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* DeserializeOperationResponse(Il2CppObject* a0, ::pha::game::IProtocol_DeserializationFlags a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeOperationResponse", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void SerializeEventData(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeEventData", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* DeserializeEventData(Il2CppObject* a0, Il2CppObject* a1, ::pha::game::IProtocol_DeserializationFlags a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeEventData", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* DeserializeParameterTable(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeParameterTable", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* DeserializeParameterDictionary(Il2CppObject* a0, Il2CppObject* a1, ::pha::game::IProtocol_DeserializationFlags a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeParameterDictionary", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void Serialize(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Serialize", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SerializeByte(Il2CppObject* a0, uint8_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeByte", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SerializeBoolean(Il2CppObject* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeBoolean", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SerializeShort(Il2CppObject* a0, int16_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeShort", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SerializeLengthAsShort(Il2CppObject* a0, int32_t a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeLengthAsShort", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SerializeInteger(Il2CppObject* a0, int32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeInteger", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SerializeLong(Il2CppObject* a0, int64_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeLong", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SerializeFloat(Il2CppObject* a0, float a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeFloat", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SerializeDouble(Il2CppObject* a0, double a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeDouble", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SerializeString(Il2CppObject* a0, Il2CppString* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeString", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SerializeArray(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeArray", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SerializeByteArray(Il2CppObject* a0, uint8_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeByteArray", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SerializeByteArraySegment(Il2CppObject* a0, uint8_t a1, int32_t a2, int32_t a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeByteArraySegment", 5);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4);
+    }
+    void SerializeIntArrayOptimized(Il2CppObject* a0, int32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeIntArrayOptimized", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SerializeStringArray(Il2CppObject* a0, Il2CppString* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeStringArray", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SerializeObjectArray(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeObjectArray", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SerializeHashTable(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeHashTable", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SerializeDictionary(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeDictionary", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SerializeDictionaryHeader(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeDictionaryHeader", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SerializeDictionaryHeader(Il2CppObject* a0, Il2CppObject* a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeDictionaryHeader", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void SerializeDictionaryElements(Il2CppObject* a0, Il2CppObject* a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeDictionaryElements", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* Deserialize(Il2CppObject* a0, uint8_t a1, ::pha::game::IProtocol_DeserializationFlags a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Deserialize", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    uint8_t DeserializeByte(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeByte", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    bool DeserializeBoolean(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeBoolean", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int16_t DeserializeShort(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeShort", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int16_t>(this, a0);
+    }
+    int32_t DeserializeInteger(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeInteger", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int64_t DeserializeLong(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeLong", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0);
+    }
+    float DeserializeFloat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeFloat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    double DeserializeDouble(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeDouble", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this, a0);
+    }
+    Il2CppString* DeserializeString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppObject* DeserializeArray(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeArray", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    uint8_t DeserializeByteArray(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeByteArray", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1);
+    }
+    int32_t DeserializeIntArray(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeIntArray", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    Il2CppString* DeserializeStringArray(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeStringArray", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppObject* DeserializeObjectArray(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeObjectArray", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* DeserializeHashTable(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeHashTable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* DeserializeDictionary(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeDictionary", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool DeserializeDictionaryArray(Il2CppObject* a0, int16_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeDictionaryArray", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    Il2CppObject* DeserializeDictionaryType(Il2CppObject* a0, uint8_t a1, uint8_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeDictionaryType", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    uint8_t _tail_0x61[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ExitGames_Client_Photon_Protocol16) == 0x68, "sizeof(ExitGames_Client_Photon_Protocol16)");
+static_assert(offsetof(ExitGames_Client_Photon_Protocol16, versionBytes) == 0x18, "ExitGames_Client_Photon_Protocol16.versionBytes");
+static_assert(offsetof(ExitGames_Client_Photon_Protocol16, memShort) == 0x20, "ExitGames_Client_Photon_Protocol16.memShort");
+static_assert(offsetof(ExitGames_Client_Photon_Protocol16, memLongBlock) == 0x28, "ExitGames_Client_Photon_Protocol16.memLongBlock");
+static_assert(offsetof(ExitGames_Client_Photon_Protocol16, memLongBlockBytes) == 0x30, "ExitGames_Client_Photon_Protocol16.memLongBlockBytes");
+static_assert(offsetof(ExitGames_Client_Photon_Protocol16, memDoubleBlock) == 0x38, "ExitGames_Client_Photon_Protocol16.memDoubleBlock");
+static_assert(offsetof(ExitGames_Client_Photon_Protocol16, memDoubleBlockBytes) == 0x40, "ExitGames_Client_Photon_Protocol16.memDoubleBlockBytes");
+static_assert(offsetof(ExitGames_Client_Photon_Protocol16, memInteger) == 0x48, "ExitGames_Client_Photon_Protocol16.memInteger");
+static_assert(offsetof(ExitGames_Client_Photon_Protocol16, memLong) == 0x50, "ExitGames_Client_Photon_Protocol16.memLong");
+static_assert(offsetof(ExitGames_Client_Photon_Protocol16, memFloat) == 0x58, "ExitGames_Client_Photon_Protocol16.memFloat");
+static_assert(offsetof(ExitGames_Client_Photon_Protocol16, memDouble) == 0x60, "ExitGames_Client_Photon_Protocol16.memDouble");
 
 }  // namespace pha::game

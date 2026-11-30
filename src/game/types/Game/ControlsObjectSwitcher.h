@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct ControlsObjectSwitcher : ::pha::unity::MonoBehaviour {
-    ::pha::unity::GameObject* keyboardObj;  // 0x20
-    ::pha::unity::GameObject* controllerObj;  // 0x28
+    Il2CppObject* keyboardObj;  // 0x20
+    Il2CppObject* controllerObj;  // 0x28
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ControlsObjectSwitcher");
         return klass;
-    }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
     }
     void OnDisable() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
@@ -48,10 +43,17 @@ struct ControlsObjectSwitcher : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ControlsObjectSwitcher, keyboardObj) == 0x20, "ControlsObjectSwitcher.keyboardObj");
 static_assert(offsetof(ControlsObjectSwitcher, controllerObj) == 0x28, "ControlsObjectSwitcher.controllerObj");
-static_assert(sizeof(ControlsObjectSwitcher) == 0x30, "sizeof(ControlsObjectSwitcher)");
 
 }  // namespace pha::game

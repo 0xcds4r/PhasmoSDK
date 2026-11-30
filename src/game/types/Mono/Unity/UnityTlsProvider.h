@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,88 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Unity_UnityTlsProvider : ::pha::game::Mono_Net_Security_MobileTlsProvider {
-};
+struct Stream;
+struct UnityTls_unitytls_x509_ref;
 
-static_assert(sizeof(Mono_Unity_UnityTlsProvider) == 0x10, "sizeof(Mono_Unity_UnityTlsProvider)");
+#pragma pack(push, 1)
+struct Mono_Unity_UnityTlsProvider : ::pha::game::Mono_Net_Security_MobileTlsProvider {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Unity.UnityTlsProvider");
+        return klass;
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_ID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_SupportsSslStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SupportsSslStream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_SupportsMonoExtensions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SupportsMonoExtensions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_SupportsConnectionInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SupportsConnectionInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_SupportsCleanShutdown() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SupportsCleanShutdown", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_SupportedProtocols() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SupportedProtocols", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CreateSslStream(Il2CppObject* a0, ::pha::game::Stream* a1, bool a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateSslStream", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    static ::pha::game::UnityTls_unitytls_x509verify_result x509verify_callback(Il2CppObject* a0, ::pha::game::UnityTls_unitytls_x509_ref* a1, ::pha::game::UnityTls_unitytls_x509verify_result a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("x509verify_callback", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::UnityTls_unitytls_x509verify_result>(a0, a1, a2, a3);
+    }
+    bool ValidateCertificate(Il2CppObject* a0, Il2CppString* a1, bool a2, Il2CppObject* a3, bool a4, Il2CppObject* a5, Il2CppObject* a6, int32_t a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateCertificate", 8);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

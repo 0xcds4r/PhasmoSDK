@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Nullable/InputUpdateType_.h"
-#include "game/types/Unity/Collections/NativeArray_byte_.h"
+#include "game/types/InputStateHistory/Record.h"
 
 namespace pha::game {
 
@@ -30,28 +30,250 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_InputStateHistory_Record_;
-struct System_Func_InputControl__double__InputEventPtr__bool_;
-struct UnityEngine_InputSystem_InputControl;
-
-struct alignas(8) UnityEngine_InputSystem_LowLevel_InputStateHistory : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Action_InputStateHistory_Record_* _onRecordAdded_k__BackingField;  // 0x10
-    ::pha::game::System_Func_InputControl__double__InputEventPtr__bool_* _onShouldRecordStateChange_k__BackingField;  // 0x18
-    Il2CppArray<::pha::game::UnityEngine_InputSystem_InputControl*>* m_Controls;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_LowLevel_InputStateHistory : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
+    Il2CppObject* m_Controls;  // 0x20
     int32_t m_ControlCount;  // 0x28
     uint8_t _pad_0x2c[0x4];
-    ::pha::game::Unity_Collections_NativeArray_byte_ m_RecordBuffer;  // 0x30
+    Il2CppObject* m_RecordBuffer;  // 0x30
+    uint8_t _pad_0x38[0x8];
     int32_t m_StateSizeInBytes;  // 0x40
     int32_t m_RecordCount;  // 0x44
     int32_t m_HistoryDepth;  // 0x48
     int32_t m_ExtraMemoryPerRecord;  // 0x4c
     int32_t m_HeadIndex;  // 0x50
     uint32_t m_CurrentVersion;  // 0x54
-    ::pha::game::System_Nullable_InputUpdateType_ m_UpdateMask;  // 0x58
+    Il2CppObject* m_UpdateMask;  // 0x58
     bool m_AddNewControls;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.LowLevel.InputStateHistory");
+        return klass;
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    uint32_t get_version() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_version", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    int32_t get_historyDepth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_historyDepth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_historyDepth(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_historyDepth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_extraMemoryPerRecord() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_extraMemoryPerRecord", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_extraMemoryPerRecord(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_extraMemoryPerRecord", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_updateMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_updateMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_updateMask(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_updateMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_controls() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_controls", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::InputStateHistory_Record get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::InputStateHistory_Record>(this, a0);
+    }
+    void set_Item(int32_t a0, ::pha::game::InputStateHistory_Record* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Item", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_onRecordAdded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onRecordAdded", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_onRecordAdded(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onRecordAdded", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_onShouldRecordStateChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_onShouldRecordStateChange", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_onShouldRecordStateChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_onShouldRecordStateChange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::InputStateHistory_Record AddRecord(::pha::game::InputStateHistory_Record* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddRecord", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::InputStateHistory_Record>(this, a0);
+    }
+    void StartRecording() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartRecording", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopRecording() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopRecording", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::InputStateHistory_Record RecordStateChange(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecordStateChange", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::InputStateHistory_Record>(this, a0, a1);
+    }
+    ::pha::game::InputStateHistory_Record RecordStateChange(Il2CppObject* a0, Il2CppObject* a1, double a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecordStateChange", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::InputStateHistory_Record>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Destroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Destroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Allocate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Allocate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t RecordIndexToUserIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecordIndexToUserIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t UserIndexToRecordIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UserIndexToRecordIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* ReadValueAsObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadValueAsObject", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t get_bytesPerRecord() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bytesPerRecord", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
     uint8_t _tail_0x61[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_LowLevel_InputStateHistory) == 0x68, "sizeof(UnityEngine_InputSystem_LowLevel_InputStateHistory)");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputStateHistory, m_Controls) == 0x20, "UnityEngine_InputSystem_LowLevel_InputStateHistory.m_Controls");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputStateHistory, m_ControlCount) == 0x28, "UnityEngine_InputSystem_LowLevel_InputStateHistory.m_ControlCount");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputStateHistory, m_RecordBuffer) == 0x30, "UnityEngine_InputSystem_LowLevel_InputStateHistory.m_RecordBuffer");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputStateHistory, m_StateSizeInBytes) == 0x40, "UnityEngine_InputSystem_LowLevel_InputStateHistory.m_StateSizeInBytes");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputStateHistory, m_RecordCount) == 0x44, "UnityEngine_InputSystem_LowLevel_InputStateHistory.m_RecordCount");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputStateHistory, m_HistoryDepth) == 0x48, "UnityEngine_InputSystem_LowLevel_InputStateHistory.m_HistoryDepth");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputStateHistory, m_ExtraMemoryPerRecord) == 0x4c, "UnityEngine_InputSystem_LowLevel_InputStateHistory.m_ExtraMemoryPerRecord");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputStateHistory, m_HeadIndex) == 0x50, "UnityEngine_InputSystem_LowLevel_InputStateHistory.m_HeadIndex");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputStateHistory, m_CurrentVersion) == 0x54, "UnityEngine_InputSystem_LowLevel_InputStateHistory.m_CurrentVersion");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputStateHistory, m_UpdateMask) == 0x58, "UnityEngine_InputSystem_LowLevel_InputStateHistory.m_UpdateMask");
+static_assert(offsetof(UnityEngine_InputSystem_LowLevel_InputStateHistory, m_AddNewControls) == 0x60, "UnityEngine_InputSystem_LowLevel_InputStateHistory.m_AddNewControls");
 
 }  // namespace pha::game

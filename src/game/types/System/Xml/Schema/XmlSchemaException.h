@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,112 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_XmlSchemaObject;
-
-struct alignas(8) System_Xml_Schema_XmlSchemaException : ::pha::game::System_SystemException {
-    ::pha::il2cpp::Il2CppString* res;  // 0x90
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* args;  // 0x98
-    ::pha::il2cpp::Il2CppString* sourceUri;  // 0xa0
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlSchemaException : ::pha::game::System_SystemException {
+    Il2CppString* res;  // 0x90
+    Il2CppString* args;  // 0x98
+    Il2CppString* sourceUri;  // 0xa0
     int32_t lineNumber;  // 0xa8
     int32_t linePosition;  // 0xac
-    ::pha::game::System_Xml_Schema_XmlSchemaObject* sourceSchemaObject;  // 0xb0
-    ::pha::il2cpp::Il2CppString* message;  // 0xb8
+    Il2CppObject* sourceSchemaObject;  // 0xb0
+    Il2CppString* message;  // 0xb8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlSchemaException");
+        return klass;
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static Il2CppString* CreateMessage(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateMessage", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    Il2CppString* get_GetRes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GetRes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Args() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Args", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_SourceUri() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SourceUri", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_LineNumber() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LineNumber", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_LinePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LinePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_SourceSchemaObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SourceSchemaObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetSource(Il2CppString* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSource", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetSchemaObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSchemaObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetSource(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSource", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Message() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Message", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlSchemaException) == 0xc0, "sizeof(System_Xml_Schema_XmlSchemaException)");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaException, res) == 0x90, "System_Xml_Schema_XmlSchemaException.res");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaException, args) == 0x98, "System_Xml_Schema_XmlSchemaException.args");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaException, sourceUri) == 0xa0, "System_Xml_Schema_XmlSchemaException.sourceUri");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaException, lineNumber) == 0xa8, "System_Xml_Schema_XmlSchemaException.lineNumber");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaException, linePosition) == 0xac, "System_Xml_Schema_XmlSchemaException.linePosition");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaException, sourceSchemaObject) == 0xb0, "System_Xml_Schema_XmlSchemaException.sourceSchemaObject");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaException, message) == 0xb8, "System_Xml_Schema_XmlSchemaException.message");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,232 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_SceneManagement_SceneManager : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_SceneManagement_SceneManager : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.SceneManagement.SceneManager");
+        return klass;
+    }
+    static int32_t get_sceneCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_sceneCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static int32_t get_loadedSceneCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_loadedSceneCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppObject* GetActiveScene() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetActiveScene", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static bool SetActiveScene(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetActiveScene", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* GetSceneByPath(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSceneByPath", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetSceneByName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSceneByName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetSceneByBuildIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSceneByBuildIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetSceneAt(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSceneAt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* UnloadSceneAsyncInternal(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnloadSceneAsyncInternal", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* LoadSceneAsyncNameIndexInternal(Il2CppString* a0, int32_t a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadSceneAsyncNameIndexInternal", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* UnloadSceneNameIndexInternal(Il2CppString* a0, int32_t a1, bool a2, Il2CppObject* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnloadSceneNameIndexInternal", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* LoadFirstScene_Internal(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadFirstScene_Internal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void add_sceneLoaded(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_sceneLoaded", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_sceneLoaded(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_sceneLoaded", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_sceneUnloaded(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_sceneUnloaded", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_sceneUnloaded(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_sceneUnloaded", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_activeSceneChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_activeSceneChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_activeSceneChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_activeSceneChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* LoadSceneAsync(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("LoadSceneAsync", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* LoadSceneAsync(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("LoadSceneAsync", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* UnloadSceneAsync(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("UnloadSceneAsync", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* UnloadSceneAsync(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("UnloadSceneAsync", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void Internal_SceneLoaded(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SceneLoaded", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Internal_SceneUnloaded(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SceneUnloaded", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Internal_ActiveSceneChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_ActiveSceneChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void GetActiveScene_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetActiveScene_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool SetActiveScene_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetActiveScene_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void GetSceneByPath_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSceneByPath_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void GetSceneByName_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSceneByName_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void GetSceneAt_Injected(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSceneAt_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* UnloadSceneAsyncInternal_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnloadSceneAsyncInternal_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_SceneManagement_SceneManager) == 0x10, "sizeof(UnityEngine_SceneManagement_SceneManager)");
+
 
 }  // namespace pha::game

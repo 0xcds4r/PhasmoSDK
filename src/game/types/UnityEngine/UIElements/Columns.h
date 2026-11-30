@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,34 +28,384 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_Column_;
-struct System_Action_Column__ColumnDataType_;
-struct System_Action_Column__int_;
-struct System_Action_Column__int__int_;
-struct System_Action_ColumnsDataType_;
-struct System_Collections_Generic_IList_Column_;
-struct System_Collections_Generic_List_Column_;
-
-struct alignas(8) UnityEngine_UIElements_Columns : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_IList_Column_* m_Columns;  // 0x10
-    ::pha::game::System_Collections_Generic_List_Column_* m_DisplayColumns;  // 0x18
-    ::pha::game::System_Collections_Generic_List_Column_* m_VisibleColumns;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_Columns : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Columns;  // 0x10
+    Il2CppObject* m_DisplayColumns;  // 0x18
+    Il2CppObject* m_VisibleColumns;  // 0x20
     bool m_VisibleColumnsDirty;  // 0x28
     uint8_t _pad_0x29[0x3];
-    int32_t m_StretchMode;  // 0x2c
+    ::pha::game::Columns_StretchMode m_StretchMode;  // 0x2c
     bool m_Reorderable;  // 0x30
     bool m_Resizable;  // 0x31
     bool m_ResizePreview;  // 0x32
     uint8_t _pad_0x33[0x5];
-    ::pha::il2cpp::Il2CppString* m_PrimaryColumnName;  // 0x38
-    ::pha::game::System_Action_ColumnsDataType_* changed;  // 0x40
-    ::pha::game::System_Action_Column__int_* columnAdded;  // 0x48
-    ::pha::game::System_Action_Column_* columnRemoved;  // 0x50
-    ::pha::game::System_Action_Column__ColumnDataType_* columnChanged;  // 0x58
-    ::pha::game::System_Action_Column_* columnResized;  // 0x60
-    ::pha::game::System_Action_Column__int__int_* columnReordered;  // 0x68
+    Il2CppString* m_PrimaryColumnName;  // 0x38
+    Il2CppObject* propertyChanged;  // 0x40
+    Il2CppObject* changed;  // 0x48
+    Il2CppObject* columnAdded;  // 0x50
+    Il2CppObject* columnRemoved;  // 0x58
+    Il2CppObject* columnChanged;  // 0x60
+    Il2CppObject* columnResized;  // 0x68
+    Il2CppObject* columnReordered;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.Columns");
+        return klass;
+    }
+    void add_propertyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_propertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_propertyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_propertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_primaryColumnName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_primaryColumnName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_primaryColumnName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_primaryColumnName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_reorderable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_reorderable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_reorderable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_reorderable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_resizable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_resizable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_resizable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_resizable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_resizePreview() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_resizePreview", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_resizePreview(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_resizePreview", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_displayList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_displayList", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_visibleList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_visibleList", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void add_changed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_changed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_changed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_changed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::Columns_StretchMode get_stretchMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stretchMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Columns_StretchMode>(this);
+    }
+    void set_stretchMode(::pha::game::Columns_StretchMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stretchMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_columnAdded(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_columnAdded", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_columnAdded(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_columnAdded", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_columnRemoved(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_columnRemoved", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_columnRemoved(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_columnRemoved", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_columnChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_columnChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_columnChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_columnChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_columnResized(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_columnResized", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_columnResized(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_columnResized", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_columnReordered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_columnReordered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_columnReordered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_columnReordered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsPrimary(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPrimary", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* GetEnumerator() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEnumerator", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Add(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Contains(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Contains", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void CopyTo(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTo", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool Remove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void OnColumnsPropertyChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnColumnsPropertyChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnColumnChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnColumnChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnColumnResized(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnColumnResized", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_IsReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t IndexOf(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexOf", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void Insert(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Insert", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("get_Item", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_Item(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("get_Item", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void ReorderDisplay(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReorderDisplay", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void InitOrderColumns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitOrderColumns", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DirtyVisibleColumns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DirtyVisibleColumns", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateVisibleColumns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateVisibleColumns", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void NotifyChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotifyChange", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void NotifyPropertyChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotifyPropertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_Columns) == 0x70, "sizeof(UnityEngine_UIElements_Columns)");
+static_assert(offsetof(UnityEngine_UIElements_Columns, m_Columns) == 0x10, "UnityEngine_UIElements_Columns.m_Columns");
+static_assert(offsetof(UnityEngine_UIElements_Columns, m_DisplayColumns) == 0x18, "UnityEngine_UIElements_Columns.m_DisplayColumns");
+static_assert(offsetof(UnityEngine_UIElements_Columns, m_VisibleColumns) == 0x20, "UnityEngine_UIElements_Columns.m_VisibleColumns");
+static_assert(offsetof(UnityEngine_UIElements_Columns, m_VisibleColumnsDirty) == 0x28, "UnityEngine_UIElements_Columns.m_VisibleColumnsDirty");
+static_assert(offsetof(UnityEngine_UIElements_Columns, m_StretchMode) == 0x2c, "UnityEngine_UIElements_Columns.m_StretchMode");
+static_assert(offsetof(UnityEngine_UIElements_Columns, m_Reorderable) == 0x30, "UnityEngine_UIElements_Columns.m_Reorderable");
+static_assert(offsetof(UnityEngine_UIElements_Columns, m_Resizable) == 0x31, "UnityEngine_UIElements_Columns.m_Resizable");
+static_assert(offsetof(UnityEngine_UIElements_Columns, m_ResizePreview) == 0x32, "UnityEngine_UIElements_Columns.m_ResizePreview");
+static_assert(offsetof(UnityEngine_UIElements_Columns, m_PrimaryColumnName) == 0x38, "UnityEngine_UIElements_Columns.m_PrimaryColumnName");
+static_assert(offsetof(UnityEngine_UIElements_Columns, propertyChanged) == 0x40, "UnityEngine_UIElements_Columns.propertyChanged");
+static_assert(offsetof(UnityEngine_UIElements_Columns, changed) == 0x48, "UnityEngine_UIElements_Columns.changed");
+static_assert(offsetof(UnityEngine_UIElements_Columns, columnAdded) == 0x50, "UnityEngine_UIElements_Columns.columnAdded");
+static_assert(offsetof(UnityEngine_UIElements_Columns, columnRemoved) == 0x58, "UnityEngine_UIElements_Columns.columnRemoved");
+static_assert(offsetof(UnityEngine_UIElements_Columns, columnChanged) == 0x60, "UnityEngine_UIElements_Columns.columnChanged");
+static_assert(offsetof(UnityEngine_UIElements_Columns, columnResized) == 0x68, "UnityEngine_UIElements_Columns.columnResized");
+static_assert(offsetof(UnityEngine_UIElements_Columns, columnReordered) == 0x70, "UnityEngine_UIElements_Columns.columnReordered");
 
 }  // namespace pha::game

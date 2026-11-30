@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/Game/PlayerHideoutBase.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,50 +32,40 @@ using il2cpp::Il2CppString;
 
 struct Door;
 struct DynamicNavMeshObstacle;
-struct System_Collections_Generic_List_Player_;
 
-struct ClosetZone : ::pha::unity::MonoBehaviour {
-    int32_t doorOpenType;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    ::pha::game::Door* leftClosetDoor;  // 0x28
-    ::pha::game::Door* rightClosetDoor;  // 0x30
-    ::pha::game::DynamicNavMeshObstacle* internalAreaObstacle;  // 0x38
-    ::pha::unity::Transform* standOutsideEntrancePoint;  // 0x40
-    ::pha::unity::Transform* navSpot;  // 0x48
-    bool hasChecked;  // 0x50
-    uint8_t _pad_0x51[0x7];
-    ::pha::game::System_Collections_Generic_List_Player_* players;  // 0x58
+#pragma pack(push, 1)
+struct ClosetZone : ::pha::game::PlayerHideoutBase {
+    Il2CppObject* doorOpenType;  // 0x28
+    ::pha::game::Door* leftClosetDoor;  // 0x30
+    ::pha::game::Door* rightClosetDoor;  // 0x38
+    ::pha::game::DynamicNavMeshObstacle* internalAreaObstacle;  // 0x40
+    Il2CppObject* standOutsideEntrancePoint;  // 0x48
+    Il2CppObject* navSpot;  // 0x50
+    bool hasChecked;  // 0x58
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ClosetZone");
         return klass;
     }
-    void OnTriggerEnter(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerEnter", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnTriggerExit(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnTriggerExit", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    bool ArePlayersInside() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ArePlayersInside", 0);
+    Il2CppObject* get_StandOutsideEntrancePoint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_StandOutsideEntrancePoint", 0);
         if (!method) {
             return {};
         }
-        return method.Invoke<bool>(this);
+        return method.Invoke<Il2CppObject*>(this);
     }
-    void OpenCloseClosetDoors() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OpenCloseClosetDoors", 0);
+    Il2CppObject* get_NavSpot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NavSpot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetObstaclesActive(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetObstaclesActive", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
     void CheckCloset() {
         static const il2cpp::Method method = StaticClass().GetMethod("CheckCloset", 0);
@@ -88,30 +81,23 @@ struct ClosetZone : ::pha::unity::MonoBehaviour {
         }
         return method.Invoke<::pha::game::DynamicNavMeshObstacle*>(this);
     }
-    Il2CppObject* get_NavSpot() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_NavSpot", 0);
+    void OpenCloseClosetDoors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenCloseClosetDoors", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<Il2CppObject*>(this);
+        method.Invoke<void>(this);
     }
-    Il2CppObject* get_StandOutsideEntrancePoint() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_StandOutsideEntrancePoint", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
+    uint8_t _tail_0x59[0x7];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(ClosetZone, doorOpenType) == 0x20, "ClosetZone.doorOpenType");
-static_assert(offsetof(ClosetZone, leftClosetDoor) == 0x28, "ClosetZone.leftClosetDoor");
-static_assert(offsetof(ClosetZone, rightClosetDoor) == 0x30, "ClosetZone.rightClosetDoor");
-static_assert(offsetof(ClosetZone, internalAreaObstacle) == 0x38, "ClosetZone.internalAreaObstacle");
-static_assert(offsetof(ClosetZone, standOutsideEntrancePoint) == 0x40, "ClosetZone.standOutsideEntrancePoint");
-static_assert(offsetof(ClosetZone, navSpot) == 0x48, "ClosetZone.navSpot");
-static_assert(offsetof(ClosetZone, hasChecked) == 0x50, "ClosetZone.hasChecked");
-static_assert(offsetof(ClosetZone, players) == 0x58, "ClosetZone.players");
-static_assert(sizeof(ClosetZone) == 0x60, "sizeof(ClosetZone)");
+static_assert(offsetof(ClosetZone, doorOpenType) == 0x28, "ClosetZone.doorOpenType");
+static_assert(offsetof(ClosetZone, leftClosetDoor) == 0x30, "ClosetZone.leftClosetDoor");
+static_assert(offsetof(ClosetZone, rightClosetDoor) == 0x38, "ClosetZone.rightClosetDoor");
+static_assert(offsetof(ClosetZone, internalAreaObstacle) == 0x40, "ClosetZone.internalAreaObstacle");
+static_assert(offsetof(ClosetZone, standOutsideEntrancePoint) == 0x48, "ClosetZone.standOutsideEntrancePoint");
+static_assert(offsetof(ClosetZone, navSpot) == 0x50, "ClosetZone.navSpot");
+static_assert(offsetof(ClosetZone, hasChecked) == 0x58, "ClosetZone.hasChecked");
 
 }  // namespace pha::game

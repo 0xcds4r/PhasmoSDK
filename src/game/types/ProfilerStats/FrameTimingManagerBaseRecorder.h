@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_FrameTiming;
-
-struct alignas(8) ProfilerStats_FrameTimingManagerBaseRecorder : ::pha::game::ProfilerStats_BaseRecorder {
-    Il2CppArray<::pha::game::UnityEngine_FrameTiming*>* _frameTimings;  // 0x88
-    int32_t _stat;  // 0x90
-    uint8_t _tail_0x94[0x4];
+#pragma pack(push, 1)
+struct ProfilerStats_FrameTimingManagerBaseRecorder : ::pha::game::ProfilerStats_BaseRecorder {
+    uint8_t _pad_0x60[0x28];
+    Il2CppObject* _frameTimings;  // 0x88
+    Il2CppObject* _stat;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.FrameTimingManagerBaseRecorder");
+        return klass;
+    }
+    void Initialize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SampleValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SampleValues", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_FrameTimingManagerBaseRecorder) == 0x98, "sizeof(ProfilerStats_FrameTimingManagerBaseRecorder)");
+static_assert(offsetof(ProfilerStats_FrameTimingManagerBaseRecorder, _frameTimings) == 0x88, "ProfilerStats_FrameTimingManagerBaseRecorder._frameTimings");
+static_assert(offsetof(ProfilerStats_FrameTimingManagerBaseRecorder, _stat) == 0x90, "ProfilerStats_FrameTimingManagerBaseRecorder._stat");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,92 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-struct UnityEngine_Mesh;
-
+#pragma pack(push, 1)
 struct TMPro_TMP_MeshInfo {
-    ::pha::game::UnityEngine_Mesh* mesh;  // 0x0
+    Il2CppObject* mesh;  // 0x0
     int32_t vertexCount;  // 0x8
     uint8_t _pad_0xc[0x4];
-    Il2CppArray<::pha::unity::Vector3*>* vertices;  // 0x10
-    Il2CppArray<::pha::unity::Vector3*>* normals;  // 0x18
-    Il2CppArray<::pha::unity::Vector4*>* tangents;  // 0x20
-    Il2CppArray<::pha::unity::Vector2*>* uvs0;  // 0x28
-    Il2CppArray<::pha::unity::Vector2*>* uvs2;  // 0x30
-    Il2CppArray<::pha::unity::Color32*>* colors32;  // 0x38
-    Il2CppArray<int32_t>* triangles;  // 0x40
-    ::pha::game::UnityEngine_Material* material;  // 0x48
+    Il2CppObject* vertices;  // 0x10
+    Il2CppObject* normals;  // 0x18
+    Il2CppObject* tangents;  // 0x20
+    Il2CppObject* uvs0;  // 0x28
+    Il2CppObject* uvs2;  // 0x30
+    Il2CppObject* colors32;  // 0x38
+    int32_t triangles;  // 0x40
+    uint8_t _pad_0x44[0x4];
+    Il2CppObject* material;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_MeshInfo");
+        return klass;
+    }
+    void ResizeMeshInfo(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResizeMeshInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ResizeMeshInfo(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResizeMeshInfo", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Clear(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ClearUnusedVertices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearUnusedVertices", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearUnusedVertices(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearUnusedVertices", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ClearUnusedVertices(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearUnusedVertices", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SwapVertexData(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SwapVertexData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMP_MeshInfo) == 0x50, "sizeof(TMPro_TMP_MeshInfo)");
+static_assert(offsetof(TMPro_TMP_MeshInfo, mesh) == 0x0, "TMPro_TMP_MeshInfo.mesh");
+static_assert(offsetof(TMPro_TMP_MeshInfo, vertexCount) == 0x8, "TMPro_TMP_MeshInfo.vertexCount");
+static_assert(offsetof(TMPro_TMP_MeshInfo, vertices) == 0x10, "TMPro_TMP_MeshInfo.vertices");
+static_assert(offsetof(TMPro_TMP_MeshInfo, normals) == 0x18, "TMPro_TMP_MeshInfo.normals");
+static_assert(offsetof(TMPro_TMP_MeshInfo, tangents) == 0x20, "TMPro_TMP_MeshInfo.tangents");
+static_assert(offsetof(TMPro_TMP_MeshInfo, uvs0) == 0x28, "TMPro_TMP_MeshInfo.uvs0");
+static_assert(offsetof(TMPro_TMP_MeshInfo, uvs2) == 0x30, "TMPro_TMP_MeshInfo.uvs2");
+static_assert(offsetof(TMPro_TMP_MeshInfo, colors32) == 0x38, "TMPro_TMP_MeshInfo.colors32");
+static_assert(offsetof(TMPro_TMP_MeshInfo, triangles) == 0x40, "TMPro_TMP_MeshInfo.triangles");
+static_assert(offsetof(TMPro_TMP_MeshInfo, material) == 0x48, "TMPro_TMP_MeshInfo.material");
 
 }  // namespace pha::game

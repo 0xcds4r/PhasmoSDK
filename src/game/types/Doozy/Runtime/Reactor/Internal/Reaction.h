@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,56 +28,533 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Reactor_Internal_ReactionCallback;
-struct Doozy_Runtime_Reactor_ReactionSettings;
-struct Doozy_Runtime_Reactor_Ticker_Heartbeat;
+struct u__d26__d3b__d38__d30__d27__d1d__d2d__d37__d26_;
 
-struct alignas(8) Doozy_Runtime_Reactor_Internal_Reaction : ::pha::il2cpp::Il2CppObject {
-    int32_t _state_k__BackingField;  // 0x10
-    int32_t _stateBeforePause_k__BackingField;  // 0x14
-    ::pha::game::Doozy_Runtime_Reactor_ReactionSettings* Settings;  // 0x18
+#pragma pack(push, 1)
+struct Doozy_Runtime_Reactor_Internal_Reaction : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
+    Il2CppObject* Settings;  // 0x18
     float m_LastProgress;  // 0x20
-    int32_t _direction_k__BackingField;  // 0x24
-    ::pha::game::Doozy_Runtime_Reactor_Ticker_Heartbeat* _heartbeat_k__BackingField;  // 0x28
-    float _startDelay_k__BackingField;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    double _elapsedStartDelay_k__BackingField;  // 0x38
-    float _duration_k__BackingField;  // 0x40
-    uint8_t _pad_0x44[0x4];
-    double _elapsedDuration_k__BackingField;  // 0x48
-    float _startDuration_k__BackingField;  // 0x50
-    float _targetDuration_k__BackingField;  // 0x54
-    bool _customStartDuration_k__BackingField;  // 0x58
-    uint8_t _pad_0x59[0x3];
-    int32_t _loops_k__BackingField;  // 0x5c
-    int32_t _elapsedLoops_k__BackingField;  // 0x60
-    float _loopDelay_k__BackingField;  // 0x64
-    double _elapsedLoopDelay_k__BackingField;  // 0x68
-    ::pha::game::Doozy_Runtime_Reactor_Internal_ReactionCallback* OnPlayCallback;  // 0x70
-    ::pha::game::Doozy_Runtime_Reactor_Internal_ReactionCallback* OnStopCallback;  // 0x78
-    ::pha::game::Doozy_Runtime_Reactor_Internal_ReactionCallback* OnFinishCallback;  // 0x80
-    ::pha::game::Doozy_Runtime_Reactor_Internal_ReactionCallback* OnLoopCallback;  // 0x88
-    ::pha::game::Doozy_Runtime_Reactor_Internal_ReactionCallback* OnPauseCallback;  // 0x90
-    ::pha::game::Doozy_Runtime_Reactor_Internal_ReactionCallback* OnResumeCallback;  // 0x98
-    ::pha::game::Doozy_Runtime_Reactor_Internal_ReactionCallback* OnUpdateCallback;  // 0xa0
-    Il2CppArray<float>* _cycleDurations_k__BackingField;  // 0xa8
-    int32_t _numberOfCycles_k__BackingField;  // 0xb0
-    int32_t _previousCycleIndex_k__BackingField;  // 0xb4
-    int32_t _currentCycleIndex_k__BackingField;  // 0xb8
-    bool _hasObjectId_k__BackingField;  // 0xbc
-    uint8_t _pad_0xbd[0x3];
-    Il2CppObject* _objectId_k__BackingField;  // 0xc0
-    ::pha::il2cpp::Il2CppString* _stringId_k__BackingField;  // 0xc8
-    bool _hasStringId_k__BackingField;  // 0xd0
-    uint8_t _pad_0xd1[0x3];
-    int32_t _intId_k__BackingField;  // 0xd4
-    bool _hasIntId_k__BackingField;  // 0xd8
-    uint8_t _pad_0xd9[0x7];
-    Il2CppObject* _targetObject_k__BackingField;  // 0xe0
-    bool _hasTargetObject_k__BackingField;  // 0xe8
-    uint8_t _tail_0xe9[0x7];
+    uint8_t _pad_0x24[0x4c];
+    Il2CppObject* OnPlayCallback;  // 0x70
+    Il2CppObject* OnStopCallback;  // 0x78
+    Il2CppObject* OnFinishCallback;  // 0x80
+    Il2CppObject* OnLoopCallback;  // 0x88
+    Il2CppObject* OnPauseCallback;  // 0x90
+    Il2CppObject* OnResumeCallback;  // 0x98
+    Il2CppObject* OnUpdateCallback;  // 0xa0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.Reactor.Internal.Reaction");
+        return klass;
+    }
+    ::pha::game::u__d29__d27__d32__d28__d2d__d2c__d30__d27__d1d_ get_state() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_state", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d29__d27__d32__d28__d2d__d2c__d30__d27__d1d_>(this);
+    }
+    void set_state(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_state", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::u__d29__d27__d32__d28__d2d__d2c__d30__d27__d1d_ get_stateBeforePause() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stateBeforePause", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d29__d27__d32__d28__d2d__d2c__d30__d27__d1d_>(this);
+    }
+    void set_stateBeforePause(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stateBeforePause", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_isPooled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isPooled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isIdle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isIdle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isPaused() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isPaused", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_isPlaying() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isPlaying", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_inStartDelay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inStartDelay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_inLoopDelay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inLoopDelay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_settings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_settings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_settings(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_settings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_progress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_progress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_easedProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_easedProgress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    ::pha::game::u__d39__d38__d1e__d38__d3b__d2f__d30__d35__d1e_ get_direction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_direction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d39__d38__d1e__d38__d3b__d2f__d30__d35__d1e_>(this);
+    }
+    void set_direction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_direction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::u__d26__d3b__d38__d30__d27__d1d__d2d__d37__d26_* get_heartbeat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_heartbeat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d26__d3b__d38__d30__d27__d1d__d2d__d37__d26_*>(this);
+    }
+    void set_heartbeat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_heartbeat", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_startDelay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startDelay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_startDelay(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startDelay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    double get_elapsedStartDelay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_elapsedStartDelay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    void set_elapsedStartDelay(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_elapsedStartDelay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_duration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_duration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_duration(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_duration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    double get_elapsedDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_elapsedDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    void set_elapsedDuration(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_elapsedDuration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_startDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_startDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_startDuration(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_startDuration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_targetDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_targetDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_targetDuration(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_targetDuration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_customStartDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_customStartDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_customStartDuration(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_customStartDuration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_loops() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_loops", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_loops(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_loops", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_elapsedLoops() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_elapsedLoops", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_elapsedLoops(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_elapsedLoops", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_loopDelay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_loopDelay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_loopDelay(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_loopDelay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    double get_elapsedLoopDelay() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_elapsedLoopDelay", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    void set_elapsedLoopDelay(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_elapsedLoopDelay", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_currentCycleEasedProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentCycleEasedProgress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_cycleDurations() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cycleDurations", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_cycleDurations(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cycleDurations", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_numberOfCycles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_numberOfCycles", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_numberOfCycles(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_numberOfCycles", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_previousCycleIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_previousCycleIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_previousCycleIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_previousCycleIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_currentCycleIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentCycleIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_currentCycleIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_currentCycleIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_currentCycleDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentCycleDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_currentCycleElapsedDuration() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentCycleElapsedDuration", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_currentCycleProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_currentCycleProgress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_hasObjectId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasObjectId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_hasObjectId(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hasObjectId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_objectId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_objectId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_objectId(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_objectId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_stringId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stringId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_stringId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_stringId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_hasStringId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasStringId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_hasStringId(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hasStringId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_intId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_intId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_intId(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_intId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_hasIntId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasIntId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_hasIntId(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hasIntId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_targetObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_targetObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_targetObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_targetObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_hasTargetObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasTargetObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_hasTargetObject(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hasTargetObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_Reactor_Internal_Reaction) == 0xf0, "sizeof(Doozy_Runtime_Reactor_Internal_Reaction)");
+static_assert(offsetof(Doozy_Runtime_Reactor_Internal_Reaction, Settings) == 0x18, "Doozy_Runtime_Reactor_Internal_Reaction.Settings");
+static_assert(offsetof(Doozy_Runtime_Reactor_Internal_Reaction, m_LastProgress) == 0x20, "Doozy_Runtime_Reactor_Internal_Reaction.m_LastProgress");
+static_assert(offsetof(Doozy_Runtime_Reactor_Internal_Reaction, OnPlayCallback) == 0x70, "Doozy_Runtime_Reactor_Internal_Reaction.OnPlayCallback");
+static_assert(offsetof(Doozy_Runtime_Reactor_Internal_Reaction, OnStopCallback) == 0x78, "Doozy_Runtime_Reactor_Internal_Reaction.OnStopCallback");
+static_assert(offsetof(Doozy_Runtime_Reactor_Internal_Reaction, OnFinishCallback) == 0x80, "Doozy_Runtime_Reactor_Internal_Reaction.OnFinishCallback");
+static_assert(offsetof(Doozy_Runtime_Reactor_Internal_Reaction, OnLoopCallback) == 0x88, "Doozy_Runtime_Reactor_Internal_Reaction.OnLoopCallback");
+static_assert(offsetof(Doozy_Runtime_Reactor_Internal_Reaction, OnPauseCallback) == 0x90, "Doozy_Runtime_Reactor_Internal_Reaction.OnPauseCallback");
+static_assert(offsetof(Doozy_Runtime_Reactor_Internal_Reaction, OnResumeCallback) == 0x98, "Doozy_Runtime_Reactor_Internal_Reaction.OnResumeCallback");
+static_assert(offsetof(Doozy_Runtime_Reactor_Internal_Reaction, OnUpdateCallback) == 0xa0, "Doozy_Runtime_Reactor_Internal_Reaction.OnUpdateCallback");
 
 }  // namespace pha::game

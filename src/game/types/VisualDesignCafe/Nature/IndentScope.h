@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct VisualDesignCafe_Nature_ILog;
-
-struct alignas(8) VisualDesignCafe_Nature_IndentScope : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::VisualDesignCafe_Nature_ILog* _log;  // 0x10
+#pragma pack(push, 1)
+struct VisualDesignCafe_Nature_IndentScope : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _log;  // 0x10
     bool _brackets;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VisualDesignCafe.Nature.IndentScope");
+        return klass;
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VisualDesignCafe_Nature_IndentScope) == 0x20, "sizeof(VisualDesignCafe_Nature_IndentScope)");
+static_assert(offsetof(VisualDesignCafe_Nature_IndentScope, _log) == 0x10, "VisualDesignCafe_Nature_IndentScope._log");
+static_assert(offsetof(VisualDesignCafe_Nature_IndentScope, _brackets) == 0x18, "VisualDesignCafe_Nature_IndentScope._brackets");
 
 }  // namespace pha::game

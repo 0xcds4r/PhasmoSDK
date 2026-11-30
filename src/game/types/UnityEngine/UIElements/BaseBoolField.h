@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/UIElements/BaseField_bool_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,17 +28,136 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_Clickable;
-struct UnityEngine_UIElements_Label;
-struct UnityEngine_UIElements_VisualElement;
-
-struct alignas(8) UnityEngine_UIElements_BaseBoolField : ::pha::game::UnityEngine_UIElements_BaseField_bool_ {
-    ::pha::game::UnityEngine_UIElements_Label* m_Label;  // 0x440
-    ::pha::game::UnityEngine_UIElements_VisualElement* m_CheckMark;  // 0x448
-    ::pha::game::UnityEngine_UIElements_Clickable* m_Clickable;  // 0x450
-    ::pha::il2cpp::Il2CppString* m_OriginalText;  // 0x458
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_BaseBoolField : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x528];
+    Il2CppObject* m_Label;  // 0x538
+    Il2CppObject* m_CheckMark;  // 0x540
+    Il2CppObject* m_Clickable;  // 0x548
+    uint8_t _pad_0x550[0x8];
+    Il2CppString* m_OriginalText;  // 0x558
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.BaseBoolField");
+        return klass;
+    }
+    void set_acceptClicksIfDisabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_acceptClicksIfDisabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_toggleOnLabelClick() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toggleOnLabelClick", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_toggleOnLabelClick(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_toggleOnLabelClick", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_toggleOnTextClick() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_toggleOnTextClick", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_toggleOnTextClick(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_toggleOnTextClick", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnNavigationSubmit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnNavigationSubmit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_text() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_text", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_text(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_text", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InitLabel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitLabel", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetValueWithoutNotify(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetValueWithoutNotify", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnClickEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnClickEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool ShouldIgnoreClick(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldIgnoreClick", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ToggleValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToggleValue", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateMixedValueContent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateMixedValueContent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RegisterEditingCallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterEditingCallbacks", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnregisterEditingCallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterEditingCallbacks", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_BaseBoolField) == 0x460, "sizeof(UnityEngine_UIElements_BaseBoolField)");
+static_assert(offsetof(UnityEngine_UIElements_BaseBoolField, m_Label) == 0x538, "UnityEngine_UIElements_BaseBoolField.m_Label");
+static_assert(offsetof(UnityEngine_UIElements_BaseBoolField, m_CheckMark) == 0x540, "UnityEngine_UIElements_BaseBoolField.m_CheckMark");
+static_assert(offsetof(UnityEngine_UIElements_BaseBoolField, m_Clickable) == 0x548, "UnityEngine_UIElements_BaseBoolField.m_Clickable");
+static_assert(offsetof(UnityEngine_UIElements_BaseBoolField, m_OriginalText) == 0x558, "UnityEngine_UIElements_BaseBoolField.m_OriginalText");
 
 }  // namespace pha::game

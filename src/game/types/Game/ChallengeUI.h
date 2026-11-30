@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,35 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Challenge;
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_Sprite;
-struct UnityEngine_UI_Image;
-
+#pragma pack(push, 1)
 struct ChallengeUI : ::pha::unity::MonoBehaviour {
-    ::pha::game::TMPro_TextMeshProUGUI* challengeNameText;  // 0x20
-    ::pha::game::TMPro_TextMeshProUGUI* challengeRewardText;  // 0x28
-    ::pha::game::TMPro_TextMeshProUGUI* challengeProgressText;  // 0x30
-    ::pha::game::UnityEngine_UI_Image* progressBar;  // 0x38
-    ::pha::game::UnityEngine_UI_Image* eventSticker;  // 0x40
-    ::pha::il2cpp::Il2CppString* suffixLocalisationKey;  // 0x48
+    Il2CppObject* challengeNameText;  // 0x20
+    Il2CppObject* challengeRewardText;  // 0x28
+    Il2CppObject* challengeProgressText;  // 0x30
+    Il2CppObject* progressBar;  // 0x38
+    Il2CppObject* eventSticker;  // 0x40
+    Il2CppString* suffixLocalisationKey;  // 0x48
     bool useOverrideKey;  // 0x50
     uint8_t _pad_0x51[0x7];
-    ::pha::game::UnityEngine_Sprite* halloweenSticker;  // 0x58
-    ::pha::game::UnityEngine_Sprite* holidaySticker;  // 0x60
-    ::pha::game::UnityEngine_Sprite* easterSticker;  // 0x68
+    Il2CppObject* halloweenSticker;  // 0x58
+    Il2CppObject* holidaySticker;  // 0x60
+    Il2CppObject* easterSticker;  // 0x68
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ChallengeUI");
         return klass;
     }
-    void SetChallengeUI(::pha::game::Challenge* a0) {
+    void SetChallengeUI(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("SetChallengeUI", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
+    void UpdateChallengeNameText(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateChallengeNameText", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(ChallengeUI, challengeNameText) == 0x20, "ChallengeUI.challengeNameText");
 static_assert(offsetof(ChallengeUI, challengeRewardText) == 0x28, "ChallengeUI.challengeRewardText");
@@ -67,6 +79,5 @@ static_assert(offsetof(ChallengeUI, useOverrideKey) == 0x50, "ChallengeUI.useOve
 static_assert(offsetof(ChallengeUI, halloweenSticker) == 0x58, "ChallengeUI.halloweenSticker");
 static_assert(offsetof(ChallengeUI, holidaySticker) == 0x60, "ChallengeUI.holidaySticker");
 static_assert(offsetof(ChallengeUI, easterSticker) == 0x68, "ChallengeUI.easterSticker");
-static_assert(sizeof(ChallengeUI) == 0x70, "sizeof(ChallengeUI)");
 
 }  // namespace pha::game

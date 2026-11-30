@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,21 +30,83 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_ComponentModel_ListChangedEventHandler;
-struct System_Data_DataSet;
-struct System_Data_DataViewManagerListItemTypeDescriptor;
-struct System_Data_DataViewSettingCollection;
-
-struct alignas(8) System_Data_DataViewManager : ::pha::game::System_ComponentModel_MarshalByValueComponent {
-    ::pha::game::System_Data_DataViewSettingCollection* _dataViewSettingsCollection;  // 0x20
-    ::pha::game::System_Data_DataSet* _dataSet;  // 0x28
-    ::pha::game::System_Data_DataViewManagerListItemTypeDescriptor* _item;  // 0x30
+#pragma pack(push, 1)
+struct System_Data_DataViewManager : ::pha::game::System_ComponentModel_MarshalByValueComponent {
+    Il2CppObject* _dataViewSettingsCollection;  // 0x20
+    Il2CppObject* _dataSet;  // 0x28
+    Il2CppObject* _item;  // 0x30
     bool _locked;  // 0x38
     uint8_t _pad_0x39[0x3];
     int32_t _nViews;  // 0x3c
-    ::pha::game::System_ComponentModel_ListChangedEventHandler* ListChanged;  // 0x40
+    Il2CppObject* ListChanged;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.DataViewManager");
+        return klass;
+    }
+    Il2CppObject* get_DataSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DataSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_DataViewSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DataViewSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void add_ListChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_ListChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_ListChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_ListChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CreateDataView(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDataView", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void OnListChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnListChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void TableCollectionChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TableCollectionChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RelationCollectionChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RelationCollectionChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_DataViewManager) == 0x48, "sizeof(System_Data_DataViewManager)");
+static_assert(offsetof(System_Data_DataViewManager, _dataViewSettingsCollection) == 0x20, "System_Data_DataViewManager._dataViewSettingsCollection");
+static_assert(offsetof(System_Data_DataViewManager, _dataSet) == 0x28, "System_Data_DataViewManager._dataSet");
+static_assert(offsetof(System_Data_DataViewManager, _item) == 0x30, "System_Data_DataViewManager._item");
+static_assert(offsetof(System_Data_DataViewManager, _locked) == 0x38, "System_Data_DataViewManager._locked");
+static_assert(offsetof(System_Data_DataViewManager, _nViews) == 0x3c, "System_Data_DataViewManager._nViews");
+static_assert(offsetof(System_Data_DataViewManager, ListChanged) == 0x40, "System_Data_DataViewManager.ListChanged");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,79 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Linq_XObject;
-
-struct alignas(8) Newtonsoft_Json_Converters_XObjectWrapper : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Xml_Linq_XObject* _xmlObject;  // 0x10
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Converters_XObjectWrapper : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _xmlObject;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Converters.XObjectWrapper");
+        return klass;
+    }
+    Il2CppObject* get_WrappedNode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WrappedNode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_NodeType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NodeType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_LocalName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LocalName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_ChildNodes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChildNodes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Attributes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Attributes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ParentNode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ParentNode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* AppendChild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AppendChild", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* get_NamespaceUri() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NamespaceUri", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Converters_XObjectWrapper) == 0x18, "sizeof(Newtonsoft_Json_Converters_XObjectWrapper)");
+static_assert(offsetof(Newtonsoft_Json_Converters_XObjectWrapper, _xmlObject) == 0x10, "Newtonsoft_Json_Converters_XObjectWrapper._xmlObject");
 
 }  // namespace pha::game

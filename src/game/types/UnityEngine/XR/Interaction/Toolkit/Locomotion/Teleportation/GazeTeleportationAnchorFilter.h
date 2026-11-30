@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,97 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AnimationCurve;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_GazeTeleportationAnchorFilter : ::pha::game::UnityEngine_ScriptableObject {
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_GazeTeleportationAnchorFilter : ::pha::game::UnityEngine_ScriptableObject {
     float m_MaxGazeAngle;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::UnityEngine_AnimationCurve* m_GazeAngleScoreCurve;  // 0x20
+    Il2CppObject* m_GazeAngleScoreCurve;  // 0x20
     bool m_EnableDistanceWeighting;  // 0x28
     uint8_t _pad_0x29[0x7];
-    ::pha::game::UnityEngine_AnimationCurve* m_DistanceWeightCurve;  // 0x30
-    Il2CppArray<float>* m_AnchorWeights;  // 0x38
+    Il2CppObject* m_DistanceWeightCurve;  // 0x30
+    float m_AnchorWeights;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Locomotion.Teleportation.GazeTeleportationAnchorFilter");
+        return klass;
+    }
+    float get_maxGazeAngle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxGazeAngle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_maxGazeAngle(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxGazeAngle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_gazeAngleScoreCurve() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_gazeAngleScoreCurve", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_gazeAngleScoreCurve(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_gazeAngleScoreCurve", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_enableDistanceWeighting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enableDistanceWeighting", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_enableDistanceWeighting(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enableDistanceWeighting", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_distanceWeightCurve() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_distanceWeightCurve", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_distanceWeightCurve(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_distanceWeightCurve", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t GetDestinationAnchorIndex(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDestinationAnchorIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    uint8_t _tail_0x3c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_GazeTeleportationAnchorFilter) == 0x40, "sizeof(UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_GazeTeleportationAnchorFilter)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_GazeTeleportationAnchorFilter, m_MaxGazeAngle) == 0x18, "UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_GazeTeleportationAnchorFilter.m_MaxGazeAngle");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_GazeTeleportationAnchorFilter, m_GazeAngleScoreCurve) == 0x20, "UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_GazeTeleportationAnchorFilter.m_GazeAngleScoreCurve");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_GazeTeleportationAnchorFilter, m_EnableDistanceWeighting) == 0x28, "UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_GazeTeleportationAnchorFilter.m_EnableDistanceWeighting");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_GazeTeleportationAnchorFilter, m_DistanceWeightCurve) == 0x30, "UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_GazeTeleportationAnchorFilter.m_DistanceWeightCurve");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_GazeTeleportationAnchorFilter, m_AnchorWeights) == 0x38, "UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_GazeTeleportationAnchorFilter.m_AnchorWeights");
 
 }  // namespace pha::game

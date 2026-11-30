@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,301 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_TextCore_Text_TextHandle;
-struct UnityEngine_TextSelectingUtilities;
-
-struct alignas(8) UnityEngine_TextEditingUtilities : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_TextSelectingUtilities* m_TextSelectingUtility;  // 0x10
-    ::pha::game::UnityEngine_TextCore_Text_TextHandle* m_TextHandle;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_TextEditingUtilities : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_TextSelectingUtility;  // 0x10
+    Il2CppObject* textHandle;  // 0x18
     int32_t m_CursorIndexSavedState;  // 0x20
     bool isCompositionActive;  // 0x24
     bool m_UpdateImeWindowPosition;  // 0x25
-    bool multiline;  // 0x26
-    uint8_t _pad_0x27[0x1];
-    ::pha::il2cpp::Il2CppString* m_Text;  // 0x28
+    uint8_t _pad_0x26[0x2];
+    Il2CppObject* OnTextChanged;  // 0x28
+    bool multiline;  // 0x30
+    uint8_t _pad_0x31[0x7];
+    Il2CppString* m_Text;  // 0x38
+    char16_t m_HighSurrogate;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextEditingUtilities");
+        return klass;
+    }
+    bool get_hasSelection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasSelection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_revealCursor(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_revealCursor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_stringCursorIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stringCursorIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_cursorIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cursorIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_cursorIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cursorIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_cursorIndexNoValidation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cursorIndexNoValidation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_cursorIndexNoValidation(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_cursorIndexNoValidation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_selectIndexNoValidation(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectIndexNoValidation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_stringSelectIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stringSelectIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_selectIndex() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectIndex", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_selectIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_selectIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_text() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_text", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_text(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_text", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetTextWithoutNotify(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTextWithoutNotify", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool UpdateImeState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateImeState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool ShouldUpdateImeWindowPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShouldUpdateImeWindowPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetImeWindowPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetImeWindowPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* GeneratePreviewString(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GeneratePreviewString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    void EnableCursorPreviewState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnableCursorPreviewState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RestoreCursorState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RestoreCursorState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool HandleKeyEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleKeyEvent", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void PerformOperation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerformOperation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void MapKey(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MapKey", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void InitKeyActions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitKeyActions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool DeleteLineBack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteLineBack", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool DeleteWordBack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteWordBack", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool DeleteWordForward() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteWordForward", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool Delete() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Delete", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool Backspace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Backspace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool DeleteSelection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteSelection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ReplaceSelection(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReplaceSelection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Insert(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Insert", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool CanPaste() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanPaste", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool Cut() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Cut", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool Paste() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Paste", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static Il2CppString* ReplaceNewlinesWithSpaces(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReplaceNewlinesWithSpaces", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    void OnBlur() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBlur", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool TouchScreenKeyboardShouldBeUsed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TouchScreenKeyboardShouldBeUsed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    uint8_t _tail_0x42[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextEditingUtilities) == 0x30, "sizeof(UnityEngine_TextEditingUtilities)");
+static_assert(offsetof(UnityEngine_TextEditingUtilities, m_TextSelectingUtility) == 0x10, "UnityEngine_TextEditingUtilities.m_TextSelectingUtility");
+static_assert(offsetof(UnityEngine_TextEditingUtilities, textHandle) == 0x18, "UnityEngine_TextEditingUtilities.textHandle");
+static_assert(offsetof(UnityEngine_TextEditingUtilities, m_CursorIndexSavedState) == 0x20, "UnityEngine_TextEditingUtilities.m_CursorIndexSavedState");
+static_assert(offsetof(UnityEngine_TextEditingUtilities, isCompositionActive) == 0x24, "UnityEngine_TextEditingUtilities.isCompositionActive");
+static_assert(offsetof(UnityEngine_TextEditingUtilities, m_UpdateImeWindowPosition) == 0x25, "UnityEngine_TextEditingUtilities.m_UpdateImeWindowPosition");
+static_assert(offsetof(UnityEngine_TextEditingUtilities, OnTextChanged) == 0x28, "UnityEngine_TextEditingUtilities.OnTextChanged");
+static_assert(offsetof(UnityEngine_TextEditingUtilities, multiline) == 0x30, "UnityEngine_TextEditingUtilities.multiline");
+static_assert(offsetof(UnityEngine_TextEditingUtilities, m_Text) == 0x38, "UnityEngine_TextEditingUtilities.m_Text");
+static_assert(offsetof(UnityEngine_TextEditingUtilities, m_HighSurrogate) == 0x40, "UnityEngine_TextEditingUtilities.m_HighSurrogate");
 
 }  // namespace pha::game

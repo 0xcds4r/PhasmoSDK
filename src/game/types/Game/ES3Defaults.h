@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -31,7 +32,8 @@ using il2cpp::Il2CppString;
 
 struct ES3SerializableSettings;
 
-struct alignas(8) ES3Defaults : ::pha::game::UnityEngine_ScriptableObject {
+#pragma pack(push, 1)
+struct ES3Defaults : ::pha::game::UnityEngine_ScriptableObject {
     ::pha::game::ES3SerializableSettings* settings;  // 0x18
     bool addMgrToSceneAutomatically;  // 0x20
     bool autoUpdateReferences;  // 0x21
@@ -43,13 +45,30 @@ struct alignas(8) ES3Defaults : ::pha::game::UnityEngine_ScriptableObject {
     bool updateReferencesWhenSceneIsSaved;  // 0x2d
     bool updateReferencesWhenSceneIsOpened;  // 0x2e
     uint8_t _pad_0x2f[0x1];
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* referenceFolders;  // 0x30
+    Il2CppString* referenceFolders;  // 0x30
     bool logDebugInfo;  // 0x38
     bool logWarnings;  // 0x39
     bool logErrors;  // 0x3a
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ES3Defaults");
+        return klass;
+    }
     uint8_t _tail_0x3b[0x5];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ES3Defaults) == 0x40, "sizeof(ES3Defaults)");
+static_assert(offsetof(ES3Defaults, settings) == 0x18, "ES3Defaults.settings");
+static_assert(offsetof(ES3Defaults, addMgrToSceneAutomatically) == 0x20, "ES3Defaults.addMgrToSceneAutomatically");
+static_assert(offsetof(ES3Defaults, autoUpdateReferences) == 0x21, "ES3Defaults.autoUpdateReferences");
+static_assert(offsetof(ES3Defaults, addAllPrefabsToManager) == 0x22, "ES3Defaults.addAllPrefabsToManager");
+static_assert(offsetof(ES3Defaults, collectDependenciesDepth) == 0x24, "ES3Defaults.collectDependenciesDepth");
+static_assert(offsetof(ES3Defaults, collectDependenciesTimeout) == 0x28, "ES3Defaults.collectDependenciesTimeout");
+static_assert(offsetof(ES3Defaults, updateReferencesWhenSceneChanges) == 0x2c, "ES3Defaults.updateReferencesWhenSceneChanges");
+static_assert(offsetof(ES3Defaults, updateReferencesWhenSceneIsSaved) == 0x2d, "ES3Defaults.updateReferencesWhenSceneIsSaved");
+static_assert(offsetof(ES3Defaults, updateReferencesWhenSceneIsOpened) == 0x2e, "ES3Defaults.updateReferencesWhenSceneIsOpened");
+static_assert(offsetof(ES3Defaults, referenceFolders) == 0x30, "ES3Defaults.referenceFolders");
+static_assert(offsetof(ES3Defaults, logDebugInfo) == 0x38, "ES3Defaults.logDebugInfo");
+static_assert(offsetof(ES3Defaults, logWarnings) == 0x39, "ES3Defaults.logWarnings");
+static_assert(offsetof(ES3Defaults, logErrors) == 0x3a, "ES3Defaults.logErrors");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Photon/Realtime/PhotonPortDefinition.h"
-#include "game/types/System/Nullable/ConnectionProtocol_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,91 +28,938 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ExitGames_Client_Photon_OperationResponse;
-struct Photon_Realtime_AuthenticationValues;
-struct Photon_Realtime_ConnectionCallbacksContainer;
-struct Photon_Realtime_EnterRoomParams;
-struct Photon_Realtime_ErrorInfoCallbacksContainer;
-struct Photon_Realtime_InRoomCallbacksContainer;
-struct Photon_Realtime_LoadBalancingPeer;
-struct Photon_Realtime_LobbyCallbacksContainer;
-struct Photon_Realtime_MatchMakingCallbacksContainer;
-struct Photon_Realtime_Player;
-struct Photon_Realtime_RegionHandler;
-struct Photon_Realtime_Room;
-struct Photon_Realtime_TypedLobby;
-struct Photon_Realtime_WebRpcCallbacksContainer;
-struct System_Action_ClientState__ClientState_;
-struct System_Action_EventData_;
-struct System_Action_OperationResponse_;
-struct System_Collections_Generic_HashSet_object_;
-struct System_Collections_Generic_List_TypedLobbyInfo_;
-struct System_Collections_Generic_Queue_LoadBalancingClient_CallbackTargetChange_;
+struct Player;
 
-struct alignas(8) Photon_Realtime_LoadBalancingClient : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Photon_Realtime_LoadBalancingPeer* _LoadBalancingPeer_k__BackingField;  // 0x10
-    ::pha::il2cpp::Il2CppString* _AppVersion_k__BackingField;  // 0x18
-    ::pha::il2cpp::Il2CppString* _AppId_k__BackingField;  // 0x20
-    int32_t _ClientType_k__BackingField;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::Photon_Realtime_AuthenticationValues* _AuthValues_k__BackingField;  // 0x30
-    int32_t AuthMode;  // 0x38
-    int32_t EncryptionMode;  // 0x3c
-    ::pha::game::System_Nullable_ConnectionProtocol_ _ExpectedProtocol_k__BackingField;  // 0x40
-    uint8_t _pad_0x42[0x6];
+#pragma pack(push, 1)
+struct Photon_Realtime_LoadBalancingClient : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x28];
+    Il2CppObject* AuthMode;  // 0x38
+    Il2CppObject* EncryptionMode() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x3c, sizeof(value)); return value; }
+    uint8_t _pad_0x40[0x8];
     Il2CppObject* tokenCache;  // 0x48
-    bool _IsUsingNameServer_k__BackingField;  // 0x50
-    uint8_t _pad_0x51[0x7];
-    ::pha::il2cpp::Il2CppString* NameServerHost;  // 0x58
-    bool _UseAlternativeUdpPorts_k__BackingField;  // 0x60
-    uint8_t _pad_0x61[0x7];
-    ::pha::game::Photon_Realtime_PhotonPortDefinition ServerPortOverrides;  // 0x68
-    bool _EnableProtocolFallback_k__BackingField;  // 0x6e
-    uint8_t _pad_0x6f[0x1];
-    ::pha::il2cpp::Il2CppString* _MasterServerAddress_k__BackingField;  // 0x70
-    ::pha::il2cpp::Il2CppString* _GameServerAddress_k__BackingField;  // 0x78
-    int32_t _Server_k__BackingField;  // 0x80
-    uint8_t _pad_0x84[0x4];
-    ::pha::il2cpp::Il2CppString* ProxyServerAddress;  // 0x88
-    int32_t state;  // 0x90
-    uint8_t _pad_0x94[0x4];
-    ::pha::game::System_Action_ClientState__ClientState_* StateChanged;  // 0x98
-    ::pha::game::System_Action_EventData_* EventReceived;  // 0xa0
-    ::pha::game::System_Action_OperationResponse_* OpResponseReceived;  // 0xa8
-    ::pha::game::Photon_Realtime_ConnectionCallbacksContainer* ConnectionCallbackTargets;  // 0xb0
-    ::pha::game::Photon_Realtime_MatchMakingCallbacksContainer* MatchMakingCallbackTargets;  // 0xb8
-    ::pha::game::Photon_Realtime_InRoomCallbacksContainer* InRoomCallbackTargets;  // 0xc0
-    ::pha::game::Photon_Realtime_LobbyCallbacksContainer* LobbyCallbackTargets;  // 0xc8
-    ::pha::game::Photon_Realtime_WebRpcCallbacksContainer* WebRpcCallbackTargets;  // 0xd0
-    ::pha::game::Photon_Realtime_ErrorInfoCallbacksContainer* ErrorInfoCallbackTargets;  // 0xd8
-    int32_t _DisconnectedCause_k__BackingField;  // 0xe0
-    uint8_t _pad_0xe4[0x4];
-    ::pha::game::Photon_Realtime_TypedLobby* _CurrentLobby_k__BackingField;  // 0xe8
+    uint8_t _pad_0x50[0x8];
+    Il2CppString* NameServerHost;  // 0x58
+    uint8_t _pad_0x60[0x2];
+    Il2CppObject* ServerPortOverrides;  // 0x62
+    uint8_t _pad_0x6a[0x1e];
+    Il2CppString* ProxyServerAddress;  // 0x88
+    Il2CppObject* state;  // 0x90
+    Il2CppObject* StateChanged;  // 0x98
+    Il2CppObject* EventReceived;  // 0xa0
+    Il2CppObject* OpResponseReceived;  // 0xa8
+    Il2CppObject* ConnectionCallbackTargets;  // 0xb0
+    Il2CppObject* MatchMakingCallbackTargets;  // 0xb8
+    Il2CppObject* InRoomCallbackTargets;  // 0xc0
+    Il2CppObject* LobbyCallbackTargets;  // 0xc8
+    Il2CppObject* WebRpcCallbackTargets;  // 0xd0
+    Il2CppObject* ErrorInfoCallbackTargets;  // 0xd8
+    uint8_t _pad_0xe0[0x10];
     bool EnableLobbyStatistics;  // 0xf0
     uint8_t _pad_0xf1[0x7];
-    ::pha::game::System_Collections_Generic_List_TypedLobbyInfo_* lobbyStatistics;  // 0xf8
-    ::pha::game::Photon_Realtime_Player* _LocalPlayer_k__BackingField;  // 0x100
-    ::pha::game::Photon_Realtime_Room* _CurrentRoom_k__BackingField;  // 0x108
-    int32_t _PlayersOnMasterCount_k__BackingField;  // 0x110
-    int32_t _PlayersInRoomsCount_k__BackingField;  // 0x114
-    int32_t _RoomsCount_k__BackingField;  // 0x118
-    int32_t lastJoinType;  // 0x11c
-    ::pha::game::Photon_Realtime_EnterRoomParams* enterRoomParamsCache;  // 0x120
-    ::pha::game::ExitGames_Client_Photon_OperationResponse* failedRoomEntryOperation;  // 0x128
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* friendListRequested;  // 0x130
-    ::pha::il2cpp::Il2CppString* _CloudRegion_k__BackingField;  // 0x138
-    ::pha::il2cpp::Il2CppString* _CurrentCluster_k__BackingField;  // 0x140
-    ::pha::game::Photon_Realtime_RegionHandler* RegionHandler;  // 0x148
-    ::pha::il2cpp::Il2CppString* bestRegionSummaryFromStorage;  // 0x150
-    ::pha::il2cpp::Il2CppString* SummaryToCache;  // 0x158
+    Il2CppObject* lobbyStatistics;  // 0xf8
+    uint8_t _pad_0x100[0x1c];
+    Il2CppObject* lastJoinType;  // 0x11c
+    Il2CppObject* enterRoomParamsCache() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x120, sizeof(value)); return value; }
+    uint8_t _pad_0x124[0x4];
+    Il2CppObject* failedRoomEntryOperation;  // 0x128
+    Il2CppString* friendListRequested;  // 0x130
+    uint8_t _pad_0x138[0x10];
+    Il2CppObject* RegionHandler;  // 0x148
+    Il2CppString* bestRegionSummaryFromStorage;  // 0x150
+    Il2CppString* SummaryToCache;  // 0x158
     bool connectToBestRegion;  // 0x160
     uint8_t _pad_0x161[0x7];
-    ::pha::game::System_Collections_Generic_Queue_LoadBalancingClient_CallbackTargetChange_* callbackTargetChanges;  // 0x168
-    ::pha::game::System_Collections_Generic_HashSet_object_* callbackTargets;  // 0x170
+    Il2CppObject* callbackTargetChanges;  // 0x168
+    Il2CppObject* callbackTargets;  // 0x170
     int32_t NameServerPortInAppSettings;  // 0x178
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Realtime.LoadBalancingClient");
+        return klass;
+    }
+    Il2CppObject* get_LoadBalancingPeer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LoadBalancingPeer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_LoadBalancingPeer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LoadBalancingPeer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_SerializationProtocol() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SerializationProtocol", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_SerializationProtocol(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SerializationProtocol", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_AppVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AppVersion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_AppVersion(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AppVersion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_AppId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AppId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_AppId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AppId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ClientType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ClientType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ClientType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ClientType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_AuthValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AuthValues", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_AuthValues(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AuthValues", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ExpectedProtocol() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ExpectedProtocol", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ExpectedProtocol(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ExpectedProtocol", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_TokenForInit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TokenForInit", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsUsingNameServer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsUsingNameServer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsUsingNameServer(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsUsingNameServer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_NameServerAddress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NameServerAddress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_UseAlternativeUdpPorts() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UseAlternativeUdpPorts", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_UseAlternativeUdpPorts(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UseAlternativeUdpPorts", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_EnableProtocolFallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EnableProtocolFallback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_EnableProtocolFallback(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EnableProtocolFallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_CurrentServerAddress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentServerAddress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_MasterServerAddress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MasterServerAddress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_MasterServerAddress(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MasterServerAddress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_GameServerAddress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GameServerAddress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_GameServerAddress(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_GameServerAddress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Server() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Server", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Server(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Server", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_State() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_State", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_State(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_State", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsConnected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsConnected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsConnectedAndReady() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsConnectedAndReady", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void add_StateChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_StateChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_StateChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_StateChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_EventReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_EventReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_EventReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_EventReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_OpResponseReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OpResponseReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_OpResponseReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OpResponseReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_DisconnectedCause() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DisconnectedCause", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DisconnectedCause(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DisconnectedCause", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_InLobby() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InLobby", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_CurrentLobby() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentLobby", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_CurrentLobby(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CurrentLobby", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::Player* get_LocalPlayer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LocalPlayer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Player*>(this);
+    }
+    void set_LocalPlayer(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LocalPlayer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_NickName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NickName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_NickName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_NickName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_UserId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UserId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_UserId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UserId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_CurrentRoom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentRoom", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_CurrentRoom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CurrentRoom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_InRoom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InRoom", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_PlayersOnMasterCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PlayersOnMasterCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_PlayersOnMasterCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PlayersOnMasterCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_PlayersInRoomsCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PlayersInRoomsCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_PlayersInRoomsCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PlayersInRoomsCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_RoomsCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RoomsCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_RoomsCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RoomsCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsFetchingFriendList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsFetchingFriendList", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_CloudRegion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CloudRegion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_CloudRegion(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CloudRegion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_CurrentCluster() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentCluster", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_CurrentCluster(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CurrentCluster", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* GetNameServerAddress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNameServerAddress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool ConnectUsingSettings(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConnectUsingSettings", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool Connect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Connect", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool ConnectToMasterServer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConnectToMasterServer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool ConnectToNameServer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConnectToNameServer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool ConnectToRegionMaster(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConnectToRegionMaster", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void CheckConnectSetupWebGl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckConnectSetupWebGl", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Connect(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Connect", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool ReconnectToMaster() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReconnectToMaster", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool ReconnectAndRejoin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReconnectAndRejoin", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Disconnect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Disconnect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DisconnectToReconnect() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisconnectToReconnect", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SimulateConnectionLoss(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SimulateConnectionLoss", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool CallAuthenticate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CallAuthenticate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Service() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Service", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool OpGetRegions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpGetRegions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool OpFindFriends(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpFindFriends", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool OpJoinLobby(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpJoinLobby", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool OpLeaveLobby() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpLeaveLobby", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool OpJoinRandomRoom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpJoinRandomRoom", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool OpJoinRandomOrCreateRoom(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpJoinRandomOrCreateRoom", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool OpCreateRoom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpCreateRoom", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool OpJoinOrCreateRoom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpJoinOrCreateRoom", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool OpJoinRoom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpJoinRoom", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool OpRejoinRoom(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpRejoinRoom", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool OpLeaveRoom(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpLeaveRoom", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool OpGetGameList(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpGetGameList", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool OpSetCustomPropertiesOfActor(int32_t a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpSetCustomPropertiesOfActor", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    bool OpSetPropertiesOfActor(int32_t a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpSetPropertiesOfActor", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    bool OpSetCustomPropertiesOfRoom(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpSetCustomPropertiesOfRoom", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool OpSetPropertyOfRoom(uint8_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpSetPropertyOfRoom", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool OpSetPropertiesOfRoom(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpSetPropertiesOfRoom", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool OpRaiseEvent(uint8_t a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpRaiseEvent", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    bool OpChangeGroups(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpChangeGroups", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void ReadoutProperties(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadoutProperties", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* ReadoutPropertiesForActorNr(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadoutPropertiesForActorNr", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void ChangeLocalID(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeLocalID", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void GameEnteredOnGameServer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GameEnteredOnGameServer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdatedActorList(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatedActorList", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::Player* CreatePlayer(Il2CppString* a0, int32_t a1, bool a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreatePlayer", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Player*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* CreateRoom(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateRoom", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool CheckIfOpAllowedOnServer(uint8_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckIfOpAllowedOnServer", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool CheckIfOpCanBeSent(uint8_t a0, Il2CppObject* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckIfOpCanBeSent", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool CheckIfClientIsReadyToCallOperation(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckIfClientIsReadyToCallOperation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void DebugReturn(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DebugReturn", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CallbackRoomEnterFailed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CallbackRoomEnterFailed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnOperationResponse(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnOperationResponse", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnStatusChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnStatusChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnMessage(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnMessage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDisconnectMessageReceived(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisconnectMessageReceived", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnRegionPingCompleted(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRegionPingCompleted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppString* ReplacePortWithAlternative(Il2CppString* a0, uint16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReplacePortWithAlternative", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    void SetupEncryption(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupEncryption", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool OpWebRpc(Il2CppString* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpWebRpc", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void AddCallbackTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddCallbackTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveCallbackTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveCallbackTarget", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateCallbackTargets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCallbackTargets", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x17c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Realtime_LoadBalancingClient) == 0x180, "sizeof(Photon_Realtime_LoadBalancingClient)");
+static_assert(offsetof(Photon_Realtime_LoadBalancingClient, AuthMode) == 0x38, "Photon_Realtime_LoadBalancingClient.AuthMode");
+static_assert(offsetof(Photon_Realtime_LoadBalancingClient, tokenCache) == 0x48, "Photon_Realtime_LoadBalancingClient.tokenCache");
+static_assert(offsetof(Photon_Realtime_LoadBalancingClient, NameServerHost) == 0x58, "Photon_Realtime_LoadBalancingClient.NameServerHost");
+static_assert(offsetof(Photon_Realtime_LoadBalancingClient, ServerPortOverrides) == 0x62, "Photon_Realtime_LoadBalancingClient.ServerPortOverrides");
+static_assert(offsetof(Photon_Realtime_LoadBalancingClient, ProxyServerAddress) == 0x88, "Photon_Realtime_LoadBalancingClient.ProxyServerAddress");
+static_assert(offsetof(Photon_Realtime_LoadBalancingClient, state) == 0x90, "Photon_Realtime_LoadBalancingClient.state");
+static_assert(offsetof(Photon_Realtime_LoadBalancingClient, StateChanged) == 0x98, "Photon_Realtime_LoadBalancingClient.StateChanged");
+static_assert(offsetof(Photon_Realtime_LoadBalancingClient, EventReceived) == 0xa0, "Photon_Realtime_LoadBalancingClient.EventReceived");
+static_assert(offsetof(Photon_Realtime_LoadBalancingClient, OpResponseReceived) == 0xa8, "Photon_Realtime_LoadBalancingClient.OpResponseReceived");
+static_assert(offsetof(Photon_Realtime_LoadBalancingClient, ConnectionCallbackTargets) == 0xb0, "Photon_Realtime_LoadBalancingClient.ConnectionCallbackTargets");
+static_assert(offsetof(Photon_Realtime_LoadBalancingClient, MatchMakingCallbackTargets) == 0xb8, "Photon_Realtime_LoadBalancingClient.MatchMakingCallbackTargets");
+static_assert(offsetof(Photon_Realtime_LoadBalancingClient, InRoomCallbackTargets) == 0xc0, "Photon_Realtime_LoadBalancingClient.InRoomCallbackTargets");
+static_assert(offsetof(Photon_Realtime_LoadBalancingClient, LobbyCallbackTargets) == 0xc8, "Photon_Realtime_LoadBalancingClient.LobbyCallbackTargets");
+static_assert(offsetof(Photon_Realtime_LoadBalancingClient, WebRpcCallbackTargets) == 0xd0, "Photon_Realtime_LoadBalancingClient.WebRpcCallbackTargets");
+static_assert(offsetof(Photon_Realtime_LoadBalancingClient, ErrorInfoCallbackTargets) == 0xd8, "Photon_Realtime_LoadBalancingClient.ErrorInfoCallbackTargets");
+static_assert(offsetof(Photon_Realtime_LoadBalancingClient, EnableLobbyStatistics) == 0xf0, "Photon_Realtime_LoadBalancingClient.EnableLobbyStatistics");
+static_assert(offsetof(Photon_Realtime_LoadBalancingClient, lobbyStatistics) == 0xf8, "Photon_Realtime_LoadBalancingClient.lobbyStatistics");
+static_assert(offsetof(Photon_Realtime_LoadBalancingClient, lastJoinType) == 0x11c, "Photon_Realtime_LoadBalancingClient.lastJoinType");
+static_assert(offsetof(Photon_Realtime_LoadBalancingClient, failedRoomEntryOperation) == 0x128, "Photon_Realtime_LoadBalancingClient.failedRoomEntryOperation");
+static_assert(offsetof(Photon_Realtime_LoadBalancingClient, friendListRequested) == 0x130, "Photon_Realtime_LoadBalancingClient.friendListRequested");
+static_assert(offsetof(Photon_Realtime_LoadBalancingClient, RegionHandler) == 0x148, "Photon_Realtime_LoadBalancingClient.RegionHandler");
+static_assert(offsetof(Photon_Realtime_LoadBalancingClient, bestRegionSummaryFromStorage) == 0x150, "Photon_Realtime_LoadBalancingClient.bestRegionSummaryFromStorage");
+static_assert(offsetof(Photon_Realtime_LoadBalancingClient, SummaryToCache) == 0x158, "Photon_Realtime_LoadBalancingClient.SummaryToCache");
+static_assert(offsetof(Photon_Realtime_LoadBalancingClient, connectToBestRegion) == 0x160, "Photon_Realtime_LoadBalancingClient.connectToBestRegion");
+static_assert(offsetof(Photon_Realtime_LoadBalancingClient, callbackTargetChanges) == 0x168, "Photon_Realtime_LoadBalancingClient.callbackTargetChanges");
+static_assert(offsetof(Photon_Realtime_LoadBalancingClient, callbackTargets) == 0x170, "Photon_Realtime_LoadBalancingClient.callbackTargets");
+static_assert(offsetof(Photon_Realtime_LoadBalancingClient, NameServerPortInAppSettings) == 0x178, "Photon_Realtime_LoadBalancingClient.NameServerPortInAppSettings");
 
 }  // namespace pha::game

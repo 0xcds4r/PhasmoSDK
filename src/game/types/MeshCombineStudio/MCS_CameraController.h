@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,49 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) MeshCombineStudio_MCS_CameraController : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct MeshCombineStudio_MCS_CameraController : ::pha::unity::MonoBehaviour {
     float speed;  // 0x20
     float mouseMoveSpeed;  // 0x24
     float shiftMulti;  // 0x28
     float controlMulti;  // 0x2c
-    ::pha::unity::Vector3 oldMousePosition;  // 0x30
-    uint8_t _pad_0x3c[0x4];
-    ::pha::unity::GameObject* cameraMountGO;  // 0x40
-    ::pha::unity::GameObject* cameraChildGO;  // 0x48
-    ::pha::unity::Transform* cameraMountT;  // 0x50
-    ::pha::unity::Transform* cameraChildT;  // 0x58
-    ::pha::unity::Transform* t;  // 0x60
+    Il2CppObject* oldMousePosition;  // 0x30
+    uint8_t _pad_0x38[0x8];
+    Il2CppObject* cameraMountGO;  // 0x40
+    Il2CppObject* cameraChildGO;  // 0x48
+    Il2CppObject* cameraMountT;  // 0x50
+    Il2CppObject* cameraChildT;  // 0x58
+    Il2CppObject* t;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.MCS_CameraController");
+        return klass;
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_MCS_CameraController) == 0x68, "sizeof(MeshCombineStudio_MCS_CameraController)");
+static_assert(offsetof(MeshCombineStudio_MCS_CameraController, speed) == 0x20, "MeshCombineStudio_MCS_CameraController.speed");
+static_assert(offsetof(MeshCombineStudio_MCS_CameraController, mouseMoveSpeed) == 0x24, "MeshCombineStudio_MCS_CameraController.mouseMoveSpeed");
+static_assert(offsetof(MeshCombineStudio_MCS_CameraController, shiftMulti) == 0x28, "MeshCombineStudio_MCS_CameraController.shiftMulti");
+static_assert(offsetof(MeshCombineStudio_MCS_CameraController, controlMulti) == 0x2c, "MeshCombineStudio_MCS_CameraController.controlMulti");
+static_assert(offsetof(MeshCombineStudio_MCS_CameraController, oldMousePosition) == 0x30, "MeshCombineStudio_MCS_CameraController.oldMousePosition");
+static_assert(offsetof(MeshCombineStudio_MCS_CameraController, cameraMountGO) == 0x40, "MeshCombineStudio_MCS_CameraController.cameraMountGO");
+static_assert(offsetof(MeshCombineStudio_MCS_CameraController, cameraChildGO) == 0x48, "MeshCombineStudio_MCS_CameraController.cameraChildGO");
+static_assert(offsetof(MeshCombineStudio_MCS_CameraController, cameraMountT) == 0x50, "MeshCombineStudio_MCS_CameraController.cameraMountT");
+static_assert(offsetof(MeshCombineStudio_MCS_CameraController, cameraChildT) == 0x58, "MeshCombineStudio_MCS_CameraController.cameraChildT");
+static_assert(offsetof(MeshCombineStudio_MCS_CameraController, t) == 0x60, "MeshCombineStudio_MCS_CameraController.t");
 
 }  // namespace pha::game

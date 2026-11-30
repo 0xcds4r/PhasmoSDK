@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,72 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_DESTransform : ::pha::game::Mono_Security_Cryptography_SymmetricTransform {
-    Il2CppArray<uint8_t>* keySchedule;  // 0x58
-    Il2CppArray<uint8_t>* byteBuff;  // 0x60
-    Il2CppArray<uint32_t>* dwordBuff;  // 0x68
+#pragma pack(push, 1)
+struct System_Security_Cryptography_DESTransform : ::pha::game::Mono_Security_Cryptography_SymmetricTransform {
+    uint8_t keySchedule;  // 0x58
+    uint8_t _pad_0x59[0x7];
+    uint8_t byteBuff;  // 0x60
+    uint8_t _pad_0x61[0x7];
+    uint32_t dwordBuff;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.DESTransform");
+        return klass;
+    }
+    uint32_t CipherFunct(uint32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CipherFunct", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this, a0, a1);
+    }
+    static void Permutation(uint8_t a0, uint8_t a1, uint32_t a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Permutation", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void BSwap(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BSwap", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void SetKey(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetKey", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ProcessBlock(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessBlock", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ECB(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ECB", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static uint8_t GetStrongKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStrongKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint8_t>();
+    }
+    uint8_t _tail_0x6c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_DESTransform) == 0x70, "sizeof(System_Security_Cryptography_DESTransform)");
+static_assert(offsetof(System_Security_Cryptography_DESTransform, keySchedule) == 0x58, "System_Security_Cryptography_DESTransform.keySchedule");
+static_assert(offsetof(System_Security_Cryptography_DESTransform, byteBuff) == 0x60, "System_Security_Cryptography_DESTransform.byteBuff");
+static_assert(offsetof(System_Security_Cryptography_DESTransform, dwordBuff) == 0x68, "System_Security_Cryptography_DESTransform.dwordBuff");
 
 }  // namespace pha::game

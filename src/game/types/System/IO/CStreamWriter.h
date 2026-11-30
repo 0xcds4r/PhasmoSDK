@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,65 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_TermInfoDriver;
-
-struct alignas(8) System_IO_CStreamWriter : ::pha::game::System_IO_StreamWriter {
-    ::pha::game::System_TermInfoDriver* driver;  // 0x70
+#pragma pack(push, 1)
+struct System_IO_CStreamWriter : ::pha::game::System_IO_StreamWriter {
+    Il2CppObject* driver;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.CStreamWriter");
+        return klass;
+    }
+    void Write(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Write(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Write", {"System.Char"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InternalWriteString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalWriteString", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InternalWriteChar(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalWriteChar", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InternalWriteChars(char16_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalWriteChars", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Write(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Write", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void WriteLine(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WriteLine", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_CStreamWriter) == 0x78, "sizeof(System_IO_CStreamWriter)");
+static_assert(offsetof(System_IO_CStreamWriter, driver) == 0x70, "System_IO_CStreamWriter.driver");
 
 }  // namespace pha::game

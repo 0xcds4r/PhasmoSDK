@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,48 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) System_Runtime_Remoting_WellKnownServiceTypeEntry : ::pha::game::System_Runtime_Remoting_TypeEntry {
-    ::pha::game::System_Type* obj_type;  // 0x20
-    ::pha::il2cpp::Il2CppString* obj_uri;  // 0x28
-    int32_t obj_mode;  // 0x30
-    uint8_t _tail_0x34[0x4];
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_WellKnownServiceTypeEntry : ::pha::game::System_Runtime_Remoting_TypeEntry {
+    Il2CppObject* obj_type;  // 0x20
+    Il2CppString* obj_uri;  // 0x28
+    Il2CppObject* obj_mode;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.WellKnownServiceTypeEntry");
+        return klass;
+    }
+    Il2CppObject* get_Mode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Mode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ObjectType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ObjectType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_ObjectUri() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ObjectUri", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_WellKnownServiceTypeEntry) == 0x38, "sizeof(System_Runtime_Remoting_WellKnownServiceTypeEntry)");
+static_assert(offsetof(System_Runtime_Remoting_WellKnownServiceTypeEntry, obj_type) == 0x20, "System_Runtime_Remoting_WellKnownServiceTypeEntry.obj_type");
+static_assert(offsetof(System_Runtime_Remoting_WellKnownServiceTypeEntry, obj_uri) == 0x28, "System_Runtime_Remoting_WellKnownServiceTypeEntry.obj_uri");
+static_assert(offsetof(System_Runtime_Remoting_WellKnownServiceTypeEntry, obj_mode) == 0x30, "System_Runtime_Remoting_WellKnownServiceTypeEntry.obj_mode");
 
 }  // namespace pha::game

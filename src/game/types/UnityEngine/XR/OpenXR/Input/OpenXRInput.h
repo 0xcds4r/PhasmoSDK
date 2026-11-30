@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,243 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_OpenXR_Input_OpenXRInput : ::pha::il2cpp::Il2CppObject {
-};
+struct OpenXRInput_SerializedBinding;
+struct OpenXRInput_SerializedGuid;
+struct OpenXRInteractionFeature_ActionMapConfig;
 
-static_assert(sizeof(UnityEngine_XR_OpenXR_Input_OpenXRInput) == 0x10, "sizeof(UnityEngine_XR_OpenXR_Input_OpenXRInput)");
+#pragma pack(push, 1)
+struct UnityEngine_XR_OpenXR_Input_OpenXRInput : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.OpenXR.Input.OpenXRInput");
+        return klass;
+    }
+    static void RegisterLayouts() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterLayouts", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static bool ValidateActionMapConfig(Il2CppObject* a0, ::pha::game::OpenXRInteractionFeature_ActionMapConfig* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateActionMapConfig", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void AttachActionSets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AttachActionSets", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static bool RegisterDevices(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterDevices", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool CreateActions(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateActions", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static void SetDpadBindingCustomValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDpadBindingCustomValues", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static char16_t SanitizeCharForOpenXRPath(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SanitizeCharForOpenXRPath", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>(a0);
+    }
+    static Il2CppString* SanitizeStringForOpenXRPath(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SanitizeStringForOpenXRPath", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* GetActionHandleName(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetActionHandleName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static void StopHapticImpulse(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopHapticImpulse", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool TryGetInputSourceName(Il2CppObject* a0, int32_t a1, Il2CppString* a2, ::pha::game::OpenXRInput_InputSourceNameFlags a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetInputSourceName", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static bool GetActionIsActive(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetActionIsActive", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool TrySetControllerLateLatchAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrySetControllerLateLatchAction", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppString* UserPathToDeviceName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UserPathToDeviceName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static void Internal_SetDpadBindingCustomValues(bool a0, float a1, float a2, float a3, float a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SetDpadBindingCustomValues", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void Internal_SendHapticImpulse(uint32_t a0, uint64_t a1, float a2, float a3, float a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SendHapticImpulse", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static void Internal_SendHapticImpulseNoISX(uint32_t a0, float a1, float a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SendHapticImpulseNoISX", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void Internal_StopHaptics(uint32_t a0, uint64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_StopHaptics", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void Internal_StopHapticsNoISX(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_StopHapticsNoISX", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static uint64_t Internal_GetActionId(uint32_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetActionId", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0, a1);
+    }
+    static uint64_t Internal_GetActionIdNoISX(uint32_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetActionIdNoISX", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0, a1);
+    }
+    static bool Internal_TryGetInputSourceNamePtr(uint32_t a0, uint64_t a1, uint32_t a2, uint32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_TryGetInputSourceNamePtr", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static bool Internal_TryGetInputSourceName(uint32_t a0, uint64_t a1, uint32_t a2, uint32_t a3, Il2CppString* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_TryGetInputSourceName", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static bool Internal_TrySetControllerLateLatchAction(uint32_t a0, uint64_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_TrySetControllerLateLatchAction", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool Internal_GetActionIsActive(uint32_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetActionIsActive", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool Internal_GetActionIsActiveNoISX(uint32_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetActionIsActiveNoISX", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static uint64_t Internal_RegisterDeviceDefinition(Il2CppString* a0, Il2CppString* a1, bool a2, uint32_t a3, Il2CppString* a4, Il2CppString* a5, Il2CppString* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_RegisterDeviceDefinition", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static uint64_t Internal_CreateActionSet(Il2CppString* a0, Il2CppString* a1, ::pha::game::OpenXRInput_SerializedGuid* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_CreateActionSet", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0, a1, a2);
+    }
+    static uint64_t Internal_CreateAction(uint64_t a0, Il2CppString* a1, Il2CppString* a2, uint32_t a3, ::pha::game::OpenXRInput_SerializedGuid* a4, Il2CppString* a5, uint32_t a6, bool a7, Il2CppString* a8, uint32_t a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_CreateAction", 10);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint64_t>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
+    static bool Internal_SuggestBindings(Il2CppString* a0, ::pha::game::OpenXRInput_SerializedBinding* a1, uint32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_SuggestBindings", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool Internal_AttachActionSets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_AttachActionSets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static uint32_t Internal_GetDeviceId(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Internal_GetDeviceId", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Animator;
-
-struct alignas(8) RootMotion_Demos_SoccerDemo : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Animator* animator;  // 0x20
-    ::pha::unity::Vector3 defaultPosition;  // 0x28
-    ::pha::unity::Quaternion defaultRotation;  // 0x34
-    uint8_t _tail_0x44[0x4];
+#pragma pack(push, 1)
+struct RootMotion_Demos_SoccerDemo : ::pha::unity::MonoBehaviour {
+    Il2CppObject* animator;  // 0x20
+    Il2CppObject* defaultPosition;  // 0x28
+    uint8_t _pad_0x30[0x4];
+    Il2CppObject* defaultRotation;  // 0x34
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.SoccerDemo");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ResetDelayed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetDelayed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t _tail_0x3c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_SoccerDemo) == 0x48, "sizeof(RootMotion_Demos_SoccerDemo)");
+static_assert(offsetof(RootMotion_Demos_SoccerDemo, animator) == 0x20, "RootMotion_Demos_SoccerDemo.animator");
+static_assert(offsetof(RootMotion_Demos_SoccerDemo, defaultPosition) == 0x28, "RootMotion_Demos_SoccerDemo.defaultPosition");
+static_assert(offsetof(RootMotion_Demos_SoccerDemo, defaultRotation) == 0x34, "RootMotion_Demos_SoccerDemo.defaultRotation");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/GlobalDynamicResolutionSettings.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,9 +28,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_WeakReference;
-
-struct alignas(8) UnityEngine_Rendering_DynamicResolutionHandler : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_DynamicResolutionHandler : ::pha::il2cpp::Il2CppObject {
     bool m_Enabled;  // 0x10
     bool m_UseMipBias;  // 0x11
     uint8_t _pad_0x12[0x2];
@@ -47,20 +45,298 @@ struct alignas(8) UnityEngine_Rendering_DynamicResolutionHandler : ::pha::il2cpp
     uint8_t _pad_0x2a[0x2];
     float m_PrevHWScaleWidth;  // 0x2c
     float m_PrevHWScaleHeight;  // 0x30
-    ::pha::unity::Vector2Int m_LastScaledSize;  // 0x34
-    ::pha::unity::Vector2Int cachedOriginalSize;  // 0x3c
-    uint8_t _filter_k__BackingField;  // 0x44
-    uint8_t _pad_0x45[0x3];
-    ::pha::unity::Vector2Int _finalViewport_k__BackingField;  // 0x48
-    uint8_t type;  // 0x50
-    uint8_t _pad_0x51[0x7];
-    ::pha::game::UnityEngine_Rendering_GlobalDynamicResolutionSettings m_CachedSettings;  // 0x58
-    uint8_t _pad_0x94[0x4];
-    ::pha::game::System_WeakReference* m_OwnerCameraWeakRef;  // 0x98
-    int32_t m_UpsamplerSchedule;  // 0xa0
-    uint8_t _tail_0xa4[0x4];
+    Il2CppObject* m_LastScaledSize;  // 0x34
+    Il2CppObject* cachedOriginalSize;  // 0x3c
+    uint8_t _pad_0x44[0xc];
+    Il2CppObject* type;  // 0x50
+    Il2CppObject* m_CachedSettings;  // 0x58
+    uint8_t _pad_0x60[0x68];
+    Il2CppObject* m_OwnerCameraWeakRef;  // 0xc8
+    ::pha::game::DynamicResolutionHandler_UpsamplerScheduleType m_UpsamplerSchedule;  // 0xd0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.DynamicResolutionHandler");
+        return klass;
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_filter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_filter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_filter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_filter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_finalViewport() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_finalViewport", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_finalViewport(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_finalViewport", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_runUpscalerFilterOnFullResolution(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_runUpscalerFilterOnFullResolution", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_runUpscalerFilterOnFullResolution() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_runUpscalerFilterOnFullResolution", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_forcingResolution() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_forcingResolution", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool FlushScalableBufferManagerState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlushScalableBufferManagerState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static Il2CppObject* GetOrCreateDrsInstanceHandler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOrCreateDrsInstanceHandler", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void set_upsamplerSchedule(::pha::game::DynamicResolutionHandler_UpsamplerScheduleType a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_upsamplerSchedule", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::DynamicResolutionHandler_UpsamplerScheduleType get_upsamplerSchedule() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_upsamplerSchedule", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DynamicResolutionHandler_UpsamplerScheduleType>(this);
+    }
+    static Il2CppObject* get_instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static float DefaultDynamicResMethod() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DefaultDynamicResMethod", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<float>();
+    }
+    void ProcessSettings(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessSettings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetResolvedScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResolvedScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float CalculateMipBias(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateMipBias", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1, a2);
+    }
+    static void SetDynamicResScaler(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDynamicResScaler", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetSystemDynamicResScaler(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSystemDynamicResScaler", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void SetActiveDynamicScalerSlot(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetActiveDynamicScalerSlot", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void ClearSelectedCamera() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearSelectedCamera", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void SetUpscaleFilter(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUpscaleFilter", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    void SetCurrentCameraRequest(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCurrentCameraRequest", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void UpdateAndUseCamera(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateAndUseCamera", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    void Update(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool SoftwareDynamicResIsEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SoftwareDynamicResIsEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool HardwareDynamicResIsEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HardwareDynamicResIsEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool RequestsHardwareDynamicResolution() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequestsHardwareDynamicResolution", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool DynamicResolutionEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DynamicResolutionEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ForceSoftwareFallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForceSoftwareFallback", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetScaledSize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetScaledSize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ApplyScalesOnSize(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyScalesOnSize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ApplyScalesOnSize(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyScalesOnSize", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    float GetCurrentScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    Il2CppObject* GetLastScaledSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLastScaledSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float GetLowResMultiplier(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLowResMultiplier", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float GetLowResMultiplier(float a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLowResMultiplier", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0, a1);
+    }
+    uint8_t _tail_0xd4[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_DynamicResolutionHandler) == 0xa8, "sizeof(UnityEngine_Rendering_DynamicResolutionHandler)");
+static_assert(offsetof(UnityEngine_Rendering_DynamicResolutionHandler, m_Enabled) == 0x10, "UnityEngine_Rendering_DynamicResolutionHandler.m_Enabled");
+static_assert(offsetof(UnityEngine_Rendering_DynamicResolutionHandler, m_UseMipBias) == 0x11, "UnityEngine_Rendering_DynamicResolutionHandler.m_UseMipBias");
+static_assert(offsetof(UnityEngine_Rendering_DynamicResolutionHandler, m_MinScreenFraction) == 0x14, "UnityEngine_Rendering_DynamicResolutionHandler.m_MinScreenFraction");
+static_assert(offsetof(UnityEngine_Rendering_DynamicResolutionHandler, m_MaxScreenFraction) == 0x18, "UnityEngine_Rendering_DynamicResolutionHandler.m_MaxScreenFraction");
+static_assert(offsetof(UnityEngine_Rendering_DynamicResolutionHandler, m_CurrentFraction) == 0x1c, "UnityEngine_Rendering_DynamicResolutionHandler.m_CurrentFraction");
+static_assert(offsetof(UnityEngine_Rendering_DynamicResolutionHandler, m_ForcingRes) == 0x20, "UnityEngine_Rendering_DynamicResolutionHandler.m_ForcingRes");
+static_assert(offsetof(UnityEngine_Rendering_DynamicResolutionHandler, m_CurrentCameraRequest) == 0x21, "UnityEngine_Rendering_DynamicResolutionHandler.m_CurrentCameraRequest");
+static_assert(offsetof(UnityEngine_Rendering_DynamicResolutionHandler, m_PrevFraction) == 0x24, "UnityEngine_Rendering_DynamicResolutionHandler.m_PrevFraction");
+static_assert(offsetof(UnityEngine_Rendering_DynamicResolutionHandler, m_ForceSoftwareFallback) == 0x28, "UnityEngine_Rendering_DynamicResolutionHandler.m_ForceSoftwareFallback");
+static_assert(offsetof(UnityEngine_Rendering_DynamicResolutionHandler, m_RunUpscalerFilterOnFullResolution) == 0x29, "UnityEngine_Rendering_DynamicResolutionHandler.m_RunUpscalerFilterOnFullResolution");
+static_assert(offsetof(UnityEngine_Rendering_DynamicResolutionHandler, m_PrevHWScaleWidth) == 0x2c, "UnityEngine_Rendering_DynamicResolutionHandler.m_PrevHWScaleWidth");
+static_assert(offsetof(UnityEngine_Rendering_DynamicResolutionHandler, m_PrevHWScaleHeight) == 0x30, "UnityEngine_Rendering_DynamicResolutionHandler.m_PrevHWScaleHeight");
+static_assert(offsetof(UnityEngine_Rendering_DynamicResolutionHandler, m_LastScaledSize) == 0x34, "UnityEngine_Rendering_DynamicResolutionHandler.m_LastScaledSize");
+static_assert(offsetof(UnityEngine_Rendering_DynamicResolutionHandler, cachedOriginalSize) == 0x3c, "UnityEngine_Rendering_DynamicResolutionHandler.cachedOriginalSize");
+static_assert(offsetof(UnityEngine_Rendering_DynamicResolutionHandler, type) == 0x50, "UnityEngine_Rendering_DynamicResolutionHandler.type");
+static_assert(offsetof(UnityEngine_Rendering_DynamicResolutionHandler, m_CachedSettings) == 0x58, "UnityEngine_Rendering_DynamicResolutionHandler.m_CachedSettings");
+static_assert(offsetof(UnityEngine_Rendering_DynamicResolutionHandler, m_OwnerCameraWeakRef) == 0xc8, "UnityEngine_Rendering_DynamicResolutionHandler.m_OwnerCameraWeakRef");
+static_assert(offsetof(UnityEngine_Rendering_DynamicResolutionHandler, m_UpsamplerSchedule) == 0xd0, "UnityEngine_Rendering_DynamicResolutionHandler.m_UpsamplerSchedule");
 
 }  // namespace pha::game

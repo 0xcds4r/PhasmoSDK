@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/Game/GameSettingsUI.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,266 +30,128 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_UI_Button;
-struct UnityEngine_UI_XRSlider;
+struct u__d2b__d23__d30__d25__d3b__d1e__d33__d25__d24__GraphicsSettings;
 
-struct GameGraphicsManager : ::pha::unity::MonoBehaviour {
-    int32_t resolutionValue;  // 0x20
-    int32_t fullscreenType;  // 0x24
-    int32_t aaType;  // 0x28
-    int32_t msaaValue;  // 0x2c
-    int32_t msaaAmount;  // 0x30
-    int32_t smaaQuality;  // 0x34
-    int32_t skyLightValue;  // 0x38
-    int32_t fogValue;  // 0x3c
-    int32_t shadowType;  // 0x40
-    int32_t shadowRes;  // 0x44
-    int32_t textureRes;  // 0x48
-    int32_t anisotropic;  // 0x4c
-    int32_t ambientOcclusion;  // 0x50
-    float brightnessValue;  // 0x54
-    int32_t bloom;  // 0x58
-    int32_t eyeAdaption;  // 0x5c
-    int32_t radiantGIValue;  // 0x60
-    int32_t fsrValue;  // 0x64
-    int32_t fsrSharpnessValue;  // 0x68
-    float fsrSharpnessAmount;  // 0x6c
-    int32_t qualityLevelConsole;  // 0x70
-    uint8_t _pad_0x74[0x4];
-    ::pha::game::TMPro_TextMeshProUGUI* resolutionValueText;  // 0x78
-    ::pha::game::TMPro_TextMeshProUGUI* shadowResValueText;  // 0x80
-    ::pha::game::TMPro_TextMeshProUGUI* textureResValueText;  // 0x88
-    ::pha::game::TMPro_TextMeshProUGUI* antialiasingValueText;  // 0x90
-    ::pha::game::TMPro_TextMeshProUGUI* smaaValueText;  // 0x98
-    ::pha::game::TMPro_TextMeshProUGUI* msaaValueText;  // 0xa0
-    ::pha::game::TMPro_TextMeshProUGUI* fogValueText;  // 0xa8
-    ::pha::game::TMPro_TextMeshProUGUI* radiantGIValueText;  // 0xb0
-    ::pha::unity::GameObject* smaaSetting;  // 0xb8
-    ::pha::unity::GameObject* msaaSetting;  // 0xc0
-    ::pha::unity::GameObject* msaaVrSetting;  // 0xc8
-    ::pha::game::UnityEngine_UI_XRSlider* brightnessSlider;  // 0xd0
-    ::pha::game::TMPro_TextMeshProUGUI* brightnessValueText;  // 0xd8
-    ::pha::game::UnityEngine_UI_Button* fullscreenOnButton;  // 0xe0
-    ::pha::game::UnityEngine_UI_Button* fullscreenOffButton;  // 0xe8
-    ::pha::game::UnityEngine_UI_Button* msaaOnButton;  // 0xf0
-    ::pha::game::UnityEngine_UI_Button* msaaOffButton;  // 0xf8
-    ::pha::game::UnityEngine_UI_Button* skyLightOnButton;  // 0x100
-    ::pha::game::UnityEngine_UI_Button* skyLightOffButton;  // 0x108
-    ::pha::game::UnityEngine_UI_Button* shadowSoftButton;  // 0x110
-    ::pha::game::UnityEngine_UI_Button* shadowHardButton;  // 0x118
-    ::pha::game::UnityEngine_UI_Button* anisotropicOnButton;  // 0x120
-    ::pha::game::UnityEngine_UI_Button* anisotropicOffButton;  // 0x128
-    ::pha::game::UnityEngine_UI_Button* ambientOcclusionOnButton;  // 0x130
-    ::pha::game::UnityEngine_UI_Button* ambientOcclusionOffButton;  // 0x138
-    ::pha::game::UnityEngine_UI_Button* bloomOnButton;  // 0x140
-    ::pha::game::UnityEngine_UI_Button* bloomOffButton;  // 0x148
-    ::pha::game::UnityEngine_UI_Button* eyeAdaptionOnButton;  // 0x150
-    ::pha::game::UnityEngine_UI_Button* eyeAdaptionOffButton;  // 0x158
-    ::pha::unity::GameObject* sharpnessOverride;  // 0x160
-    ::pha::unity::GameObject* sharpnessAmount;  // 0x168
-    ::pha::game::TMPro_TextMeshProUGUI* fsrText;  // 0x170
-    ::pha::game::UnityEngine_UI_Button* fsrSharpnessOnButton;  // 0x178
-    ::pha::game::UnityEngine_UI_Button* fsrSharpnessOffButton;  // 0x180
-    ::pha::game::UnityEngine_UI_XRSlider* sharpnessAmountSlider;  // 0x188
-    ::pha::game::TMPro_TextMeshProUGUI* sharpnessAmountText;  // 0x190
-    ::pha::unity::GameObject* graphicsConfirm;  // 0x198
-    ::pha::unity::GameObject* options;  // 0x1a0
-    ::pha::unity::GameObject* home;  // 0x1a8
-    ::pha::unity::GameObject* volume;  // 0x1b0
-    ::pha::game::TMPro_TextMeshProUGUI* confirmTimerText;  // 0x1b8
-    ::pha::game::UnityEngine_UI_XRSlider* brightnessSliderConsole;  // 0x1c0
-    ::pha::game::TMPro_TextMeshProUGUI* brightnessValueTextConsole;  // 0x1c8
-    ::pha::game::TMPro_TextMeshProUGUI* qualityTextConsole;  // 0x1d0
-    ::pha::unity::GameObject* qualityOptionsParent;  // 0x1d8
-    ::pha::unity::GameObject* pcVideoSettingsPanel;  // 0x1e0
-    ::pha::unity::GameObject* consolesVideoSettingsPanel;  // 0x1e8
-    ::pha::game::UnityEngine_UI_Button* videoSettingsHeaderButton;  // 0x1f0
-    int32_t oldResolutionValue;  // 0x1f8
-    int32_t newResolutionValue;  // 0x1fc
-    float confirmTimer;  // 0x200
-    bool confirmResolution;  // 0x204
+#pragma pack(push, 1)
+struct GameGraphicsManager : ::pha::game::GameSettingsUI {
+    int32_t field_38;  // 0x38
+    int32_t field_3c;  // 0x3c
+    int32_t field_40;  // 0x40
+    int32_t field_44;  // 0x44
+    int32_t field_48;  // 0x48
+    int32_t field_4c;  // 0x4c
+    int32_t field_50;  // 0x50
+    int32_t field_54;  // 0x54
+    int32_t field_58;  // 0x58
+    int32_t field_5c;  // 0x5c
+    int32_t field_60;  // 0x60
+    int32_t field_64;  // 0x64
+    int32_t field_68;  // 0x68
+    int32_t field_6c;  // 0x6c
+    int32_t field_70;  // 0x70
+    float field_74;  // 0x74
+    int32_t field_78;  // 0x78
+    int32_t field_7c;  // 0x7c
+    int32_t field_80;  // 0x80
+    int32_t field_84;  // 0x84
+    bool field_88;  // 0x88
+    bool field_89;  // 0x89
+    bool field_8a;  // 0x8a
+    bool field_8b;  // 0x8b
+    bool field_8c;  // 0x8c
+    uint8_t _pad_0x8d[0x3];
+    int32_t field_90;  // 0x90
+    int32_t field_94;  // 0x94
+    int32_t field_98;  // 0x98
+    int32_t field_9c;  // 0x9c
+    int32_t field_a0;  // 0xa0
+    float field_a4;  // 0xa4
+    int32_t field_a8;  // 0xa8
+    uint8_t _pad_0xac[0x4];
+    Il2CppObject* qualityPresetText;  // 0xb0
+    Il2CppObject* resolutionValueText;  // 0xb8
+    Il2CppObject* shadowResValueText;  // 0xc0
+    Il2CppObject* textureResValueText;  // 0xc8
+    Il2CppObject* antialiasingValueText;  // 0xd0
+    Il2CppObject* smaaValueText;  // 0xd8
+    Il2CppObject* msaaValueText;  // 0xe0
+    Il2CppObject* taaValueText;  // 0xe8
+    Il2CppObject* eyeAdaptionValueText;  // 0xf0
+    Il2CppObject* fogValueText;  // 0xf8
+    Il2CppObject* radiantGIValueText;  // 0x100
+    Il2CppObject* smaaSetting;  // 0x108
+    Il2CppObject* msaaSetting;  // 0x110
+    Il2CppObject* msaaVrSetting;  // 0x118
+    Il2CppObject* taaSetting;  // 0x120
+    Il2CppObject* aaSetting;  // 0x128
+    Il2CppObject* brightnessSlider;  // 0x130
+    Il2CppObject* brightnessValueText;  // 0x138
+    Il2CppObject* fullscreenOnButton;  // 0x140
+    Il2CppObject* fullscreenOffButton;  // 0x148
+    Il2CppObject* msaaOnButton;  // 0x150
+    Il2CppObject* msaaOffButton;  // 0x158
+    Il2CppObject* skyLightOnButton;  // 0x160
+    Il2CppObject* skyLightOffButton;  // 0x168
+    Il2CppObject* shadowSoftButton;  // 0x170
+    Il2CppObject* shadowHardButton;  // 0x178
+    Il2CppObject* anisotropicOnButton;  // 0x180
+    Il2CppObject* anisotropicOffButton;  // 0x188
+    Il2CppObject* ambientOcclusionOnButton;  // 0x190
+    Il2CppObject* ambientOcclusionOffButton;  // 0x198
+    Il2CppObject* bloomOnButton;  // 0x1a0
+    Il2CppObject* bloomOffButton;  // 0x1a8
+    Il2CppObject* vSyncOnButton;  // 0x1b0
+    Il2CppObject* vSyncOffButton;  // 0x1b8
+    Il2CppObject* grainOnButton;  // 0x1c0
+    Il2CppObject* grainOffButton;  // 0x1c8
+    Il2CppObject* liveFeedOnButton;  // 0x1d0
+    Il2CppObject* liveFeedOffButton;  // 0x1d8
+    Il2CppObject* chromaticOnButton;  // 0x1e0
+    Il2CppObject* chromaticOffButton;  // 0x1e8
+    Il2CppObject* ssrOnButton;  // 0x1f0
+    Il2CppObject* ssrOffButton;  // 0x1f8
+    Il2CppObject* colorBlindModeText;  // 0x200
+    Il2CppObject* upscalerText;  // 0x208
+    Il2CppObject* resolutionScaleSetting;  // 0x210
+    Il2CppObject* sharpnessOverride;  // 0x218
+    Il2CppObject* sharpnessAmount;  // 0x220
+    Il2CppObject* resolutionScaleText;  // 0x228
+    Il2CppObject* fsrSharpnessOnButton;  // 0x230
+    Il2CppObject* fsrSharpnessOffButton;  // 0x238
+    Il2CppObject* sharpnessAmountSlider;  // 0x240
+    Il2CppObject* sharpnessAmountText;  // 0x248
+    Il2CppObject* graphicsConfirm;  // 0x250
+    Il2CppObject* options;  // 0x258
+    Il2CppObject* home;  // 0x260
+    Il2CppObject* volume;  // 0x268
+    Il2CppObject* confirmTimerText;  // 0x270
+    Il2CppObject* brightnessSliderConsole;  // 0x278
+    Il2CppObject* brightnessValueTextConsole;  // 0x280
+    Il2CppObject* qualityTextConsole;  // 0x288
+    Il2CppObject* qualityOptionsParent;  // 0x290
+    Il2CppObject* pcVideoSettingsPanel;  // 0x298
+    Il2CppObject* consolesVideoSettingsPanel;  // 0x2a0
+    Il2CppObject* videoSettingsHeaderButton;  // 0x2a8
+    Il2CppObject* eyeAdaptionValueTextConsole;  // 0x2b0
+    float field_2b8;  // 0x2b8
+    uint8_t _pad_0x2bc[0x4];
+    Il2CppObject* grainOnButtonConsole;  // 0x2c0
+    Il2CppObject* liveFeedOnButtonConsole;  // 0x2c8
+    Il2CppObject* liveFeedOffButtonConsole;  // 0x2d0
+    Il2CppObject* grainOffButtonConsole;  // 0x2d8
+    Il2CppObject* chromaticOnButtonConsole;  // 0x2e0
+    Il2CppObject* chromaticOffButtonConsole;  // 0x2e8
+    Il2CppObject* colorBlindModeTextConsole;  // 0x2f0
+    bool field_2f8;  // 0x2f8
+    uint8_t _pad_0x2f9[0x3];
+    int32_t field_2fc;  // 0x2fc
+    ::pha::game::u__d2b__d23__d30__d25__d3b__d1e__d33__d25__d24__GraphicsSettings* field_300;  // 0x300
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GameGraphicsManager");
         return klass;
     }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void LoadValues() {
-        static const il2cpp::Method method = StaticClass().GetMethod("LoadValues", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SaveValues() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SaveValues", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetTextureStreamingBudget() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetTextureStreamingBudget", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void InitUI() {
-        static const il2cpp::Method method = StaticClass().GetMethod("InitUI", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnLanguageRefresh() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnLanguageRefresh", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetValues() {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetValues", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ApplyButton() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ApplyButton", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ConfirmButton() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ConfirmButton", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void RejectButton() {
-        static const il2cpp::Method method = StaticClass().GetMethod("RejectButton", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void UpdateUIValues() {
-        static const il2cpp::Method method = StaticClass().GetMethod("UpdateUIValues", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void ResolutionChangeValue(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResolutionChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void ConsoleQualityChangeValue(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ConsoleQualityChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void FullscreenTypeChangeValue(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("FullscreenTypeChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void AntialiasingChangeValue(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AntialiasingChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SMAAChangeValue(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SMAAChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void MSAAChangeValue(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("MSAAChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void MSAAChangeVRValue(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("MSAAChangeVRValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     void TAAChangeValue(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("TAAChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SkyLightChangeValue(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SkyLightChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void FogQualityChangeValue(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("FogQualityChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void ShadowTypeChangeValue(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ShadowTypeChangeValue", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void ShadowResolutionChangeValue(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ShadowResolutionChangeValue", 1);
         if (!method) {
             return;
         }
@@ -299,29 +164,141 @@ struct GameGraphicsManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void AnisotropicChangeValue(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AnisotropicChangeValue", 1);
+    void ResolutionScaleChangeValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolutionScaleChangeValue", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void AmbientOcclusionChangeValue(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AmbientOcclusionChangeValue", 1);
+    void SMAAChangeValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SMAAChangeValue", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void BloomChangeValue(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("BloomChangeValue", 1);
+    void ApplyButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyButton", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AntialiasingChangeValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AntialiasingChangeValue", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
+    }
+    void ConsoleQualityChangeValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConsoleQualityChangeValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ColorBlindModeChangeValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ColorBlindModeChangeValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpscalingFilterChangeValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpscalingFilterChangeValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static int32_t GetMaxEyeAdaptionValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMaxEyeAdaptionValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FogQualityChangeValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FogQualityChangeValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ApplySettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplySettings", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RejectButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RejectButton", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void EyeAdaptionChangeValue(int32_t a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("EyeAdaptionChangeValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ShadowResolutionChangeValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ShadowResolutionChangeValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SharpnessAmountChangeValue(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SharpnessAmountChangeValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MSAAChangeValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MSAAChangeValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ResolutionChangeValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolutionChangeValue", 1);
         if (!method) {
             return;
         }
@@ -334,6 +311,13 @@ struct GameGraphicsManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
+    void QualityPresetChangeValue(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QualityPresetChangeValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     void BrightnessChangeValue(float a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("BrightnessChangeValue", 1);
         if (!method) {
@@ -341,173 +325,137 @@ struct GameGraphicsManager : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this, a0);
     }
-    void FSRChangeValue(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("FSRChangeValue", 1);
+    void ConfirmButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConfirmButton", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
-    void SharpnessChangeValue(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SharpnessChangeValue", 1);
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
-    void SharpnessAmountChangeValue(float a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SharpnessAmountChangeValue", 1);
+    void UpdateUI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateUI", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
-    Il2CppString* GetResolutionText() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetResolutionText", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    Il2CppString* GetAntialiasingText() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetAntialiasingText", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    Il2CppString* GetConsoleQualityText() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetConsoleQualityText", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    Il2CppString* GetSMAAText() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetSMAAText", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    Il2CppString* GetMSAAText() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetMSAAText", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    Il2CppString* GetShadowResolutionText() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetShadowResolutionText", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    Il2CppString* GetTextureResolutionText() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetTextureResolutionText", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    Il2CppString* GetFogQualityText() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetFogQualityText", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    Il2CppString* GetFsrQualityText() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetFsrQualityText", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    Il2CppString* GetRadiantGIQualityText() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetRadiantGIQualityText", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    uint8_t _tail_0x205[0x3];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(GameGraphicsManager, resolutionValue) == 0x20, "GameGraphicsManager.resolutionValue");
-static_assert(offsetof(GameGraphicsManager, fullscreenType) == 0x24, "GameGraphicsManager.fullscreenType");
-static_assert(offsetof(GameGraphicsManager, aaType) == 0x28, "GameGraphicsManager.aaType");
-static_assert(offsetof(GameGraphicsManager, msaaValue) == 0x2c, "GameGraphicsManager.msaaValue");
-static_assert(offsetof(GameGraphicsManager, msaaAmount) == 0x30, "GameGraphicsManager.msaaAmount");
-static_assert(offsetof(GameGraphicsManager, smaaQuality) == 0x34, "GameGraphicsManager.smaaQuality");
-static_assert(offsetof(GameGraphicsManager, skyLightValue) == 0x38, "GameGraphicsManager.skyLightValue");
-static_assert(offsetof(GameGraphicsManager, fogValue) == 0x3c, "GameGraphicsManager.fogValue");
-static_assert(offsetof(GameGraphicsManager, shadowType) == 0x40, "GameGraphicsManager.shadowType");
-static_assert(offsetof(GameGraphicsManager, shadowRes) == 0x44, "GameGraphicsManager.shadowRes");
-static_assert(offsetof(GameGraphicsManager, textureRes) == 0x48, "GameGraphicsManager.textureRes");
-static_assert(offsetof(GameGraphicsManager, anisotropic) == 0x4c, "GameGraphicsManager.anisotropic");
-static_assert(offsetof(GameGraphicsManager, ambientOcclusion) == 0x50, "GameGraphicsManager.ambientOcclusion");
-static_assert(offsetof(GameGraphicsManager, brightnessValue) == 0x54, "GameGraphicsManager.brightnessValue");
-static_assert(offsetof(GameGraphicsManager, bloom) == 0x58, "GameGraphicsManager.bloom");
-static_assert(offsetof(GameGraphicsManager, eyeAdaption) == 0x5c, "GameGraphicsManager.eyeAdaption");
-static_assert(offsetof(GameGraphicsManager, radiantGIValue) == 0x60, "GameGraphicsManager.radiantGIValue");
-static_assert(offsetof(GameGraphicsManager, fsrValue) == 0x64, "GameGraphicsManager.fsrValue");
-static_assert(offsetof(GameGraphicsManager, fsrSharpnessValue) == 0x68, "GameGraphicsManager.fsrSharpnessValue");
-static_assert(offsetof(GameGraphicsManager, fsrSharpnessAmount) == 0x6c, "GameGraphicsManager.fsrSharpnessAmount");
-static_assert(offsetof(GameGraphicsManager, qualityLevelConsole) == 0x70, "GameGraphicsManager.qualityLevelConsole");
-static_assert(offsetof(GameGraphicsManager, resolutionValueText) == 0x78, "GameGraphicsManager.resolutionValueText");
-static_assert(offsetof(GameGraphicsManager, shadowResValueText) == 0x80, "GameGraphicsManager.shadowResValueText");
-static_assert(offsetof(GameGraphicsManager, textureResValueText) == 0x88, "GameGraphicsManager.textureResValueText");
-static_assert(offsetof(GameGraphicsManager, antialiasingValueText) == 0x90, "GameGraphicsManager.antialiasingValueText");
-static_assert(offsetof(GameGraphicsManager, smaaValueText) == 0x98, "GameGraphicsManager.smaaValueText");
-static_assert(offsetof(GameGraphicsManager, msaaValueText) == 0xa0, "GameGraphicsManager.msaaValueText");
-static_assert(offsetof(GameGraphicsManager, fogValueText) == 0xa8, "GameGraphicsManager.fogValueText");
-static_assert(offsetof(GameGraphicsManager, radiantGIValueText) == 0xb0, "GameGraphicsManager.radiantGIValueText");
-static_assert(offsetof(GameGraphicsManager, smaaSetting) == 0xb8, "GameGraphicsManager.smaaSetting");
-static_assert(offsetof(GameGraphicsManager, msaaSetting) == 0xc0, "GameGraphicsManager.msaaSetting");
-static_assert(offsetof(GameGraphicsManager, msaaVrSetting) == 0xc8, "GameGraphicsManager.msaaVrSetting");
-static_assert(offsetof(GameGraphicsManager, brightnessSlider) == 0xd0, "GameGraphicsManager.brightnessSlider");
-static_assert(offsetof(GameGraphicsManager, brightnessValueText) == 0xd8, "GameGraphicsManager.brightnessValueText");
-static_assert(offsetof(GameGraphicsManager, fullscreenOnButton) == 0xe0, "GameGraphicsManager.fullscreenOnButton");
-static_assert(offsetof(GameGraphicsManager, fullscreenOffButton) == 0xe8, "GameGraphicsManager.fullscreenOffButton");
-static_assert(offsetof(GameGraphicsManager, msaaOnButton) == 0xf0, "GameGraphicsManager.msaaOnButton");
-static_assert(offsetof(GameGraphicsManager, msaaOffButton) == 0xf8, "GameGraphicsManager.msaaOffButton");
-static_assert(offsetof(GameGraphicsManager, skyLightOnButton) == 0x100, "GameGraphicsManager.skyLightOnButton");
-static_assert(offsetof(GameGraphicsManager, skyLightOffButton) == 0x108, "GameGraphicsManager.skyLightOffButton");
-static_assert(offsetof(GameGraphicsManager, shadowSoftButton) == 0x110, "GameGraphicsManager.shadowSoftButton");
-static_assert(offsetof(GameGraphicsManager, shadowHardButton) == 0x118, "GameGraphicsManager.shadowHardButton");
-static_assert(offsetof(GameGraphicsManager, anisotropicOnButton) == 0x120, "GameGraphicsManager.anisotropicOnButton");
-static_assert(offsetof(GameGraphicsManager, anisotropicOffButton) == 0x128, "GameGraphicsManager.anisotropicOffButton");
-static_assert(offsetof(GameGraphicsManager, ambientOcclusionOnButton) == 0x130, "GameGraphicsManager.ambientOcclusionOnButton");
-static_assert(offsetof(GameGraphicsManager, ambientOcclusionOffButton) == 0x138, "GameGraphicsManager.ambientOcclusionOffButton");
-static_assert(offsetof(GameGraphicsManager, bloomOnButton) == 0x140, "GameGraphicsManager.bloomOnButton");
-static_assert(offsetof(GameGraphicsManager, bloomOffButton) == 0x148, "GameGraphicsManager.bloomOffButton");
-static_assert(offsetof(GameGraphicsManager, eyeAdaptionOnButton) == 0x150, "GameGraphicsManager.eyeAdaptionOnButton");
-static_assert(offsetof(GameGraphicsManager, eyeAdaptionOffButton) == 0x158, "GameGraphicsManager.eyeAdaptionOffButton");
-static_assert(offsetof(GameGraphicsManager, sharpnessOverride) == 0x160, "GameGraphicsManager.sharpnessOverride");
-static_assert(offsetof(GameGraphicsManager, sharpnessAmount) == 0x168, "GameGraphicsManager.sharpnessAmount");
-static_assert(offsetof(GameGraphicsManager, fsrText) == 0x170, "GameGraphicsManager.fsrText");
-static_assert(offsetof(GameGraphicsManager, fsrSharpnessOnButton) == 0x178, "GameGraphicsManager.fsrSharpnessOnButton");
-static_assert(offsetof(GameGraphicsManager, fsrSharpnessOffButton) == 0x180, "GameGraphicsManager.fsrSharpnessOffButton");
-static_assert(offsetof(GameGraphicsManager, sharpnessAmountSlider) == 0x188, "GameGraphicsManager.sharpnessAmountSlider");
-static_assert(offsetof(GameGraphicsManager, sharpnessAmountText) == 0x190, "GameGraphicsManager.sharpnessAmountText");
-static_assert(offsetof(GameGraphicsManager, graphicsConfirm) == 0x198, "GameGraphicsManager.graphicsConfirm");
-static_assert(offsetof(GameGraphicsManager, options) == 0x1a0, "GameGraphicsManager.options");
-static_assert(offsetof(GameGraphicsManager, home) == 0x1a8, "GameGraphicsManager.home");
-static_assert(offsetof(GameGraphicsManager, volume) == 0x1b0, "GameGraphicsManager.volume");
-static_assert(offsetof(GameGraphicsManager, confirmTimerText) == 0x1b8, "GameGraphicsManager.confirmTimerText");
-static_assert(offsetof(GameGraphicsManager, brightnessSliderConsole) == 0x1c0, "GameGraphicsManager.brightnessSliderConsole");
-static_assert(offsetof(GameGraphicsManager, brightnessValueTextConsole) == 0x1c8, "GameGraphicsManager.brightnessValueTextConsole");
-static_assert(offsetof(GameGraphicsManager, qualityTextConsole) == 0x1d0, "GameGraphicsManager.qualityTextConsole");
-static_assert(offsetof(GameGraphicsManager, qualityOptionsParent) == 0x1d8, "GameGraphicsManager.qualityOptionsParent");
-static_assert(offsetof(GameGraphicsManager, pcVideoSettingsPanel) == 0x1e0, "GameGraphicsManager.pcVideoSettingsPanel");
-static_assert(offsetof(GameGraphicsManager, consolesVideoSettingsPanel) == 0x1e8, "GameGraphicsManager.consolesVideoSettingsPanel");
-static_assert(offsetof(GameGraphicsManager, videoSettingsHeaderButton) == 0x1f0, "GameGraphicsManager.videoSettingsHeaderButton");
-static_assert(offsetof(GameGraphicsManager, oldResolutionValue) == 0x1f8, "GameGraphicsManager.oldResolutionValue");
-static_assert(offsetof(GameGraphicsManager, newResolutionValue) == 0x1fc, "GameGraphicsManager.newResolutionValue");
-static_assert(offsetof(GameGraphicsManager, confirmTimer) == 0x200, "GameGraphicsManager.confirmTimer");
-static_assert(offsetof(GameGraphicsManager, confirmResolution) == 0x204, "GameGraphicsManager.confirmResolution");
-static_assert(sizeof(GameGraphicsManager) == 0x208, "sizeof(GameGraphicsManager)");
+static_assert(offsetof(GameGraphicsManager, field_38) == 0x38, "GameGraphicsManager.field_38");
+static_assert(offsetof(GameGraphicsManager, field_3c) == 0x3c, "GameGraphicsManager.field_3c");
+static_assert(offsetof(GameGraphicsManager, field_40) == 0x40, "GameGraphicsManager.field_40");
+static_assert(offsetof(GameGraphicsManager, field_44) == 0x44, "GameGraphicsManager.field_44");
+static_assert(offsetof(GameGraphicsManager, field_48) == 0x48, "GameGraphicsManager.field_48");
+static_assert(offsetof(GameGraphicsManager, field_4c) == 0x4c, "GameGraphicsManager.field_4c");
+static_assert(offsetof(GameGraphicsManager, field_50) == 0x50, "GameGraphicsManager.field_50");
+static_assert(offsetof(GameGraphicsManager, field_54) == 0x54, "GameGraphicsManager.field_54");
+static_assert(offsetof(GameGraphicsManager, field_58) == 0x58, "GameGraphicsManager.field_58");
+static_assert(offsetof(GameGraphicsManager, field_5c) == 0x5c, "GameGraphicsManager.field_5c");
+static_assert(offsetof(GameGraphicsManager, field_60) == 0x60, "GameGraphicsManager.field_60");
+static_assert(offsetof(GameGraphicsManager, field_64) == 0x64, "GameGraphicsManager.field_64");
+static_assert(offsetof(GameGraphicsManager, field_68) == 0x68, "GameGraphicsManager.field_68");
+static_assert(offsetof(GameGraphicsManager, field_6c) == 0x6c, "GameGraphicsManager.field_6c");
+static_assert(offsetof(GameGraphicsManager, field_70) == 0x70, "GameGraphicsManager.field_70");
+static_assert(offsetof(GameGraphicsManager, field_74) == 0x74, "GameGraphicsManager.field_74");
+static_assert(offsetof(GameGraphicsManager, field_78) == 0x78, "GameGraphicsManager.field_78");
+static_assert(offsetof(GameGraphicsManager, field_7c) == 0x7c, "GameGraphicsManager.field_7c");
+static_assert(offsetof(GameGraphicsManager, field_80) == 0x80, "GameGraphicsManager.field_80");
+static_assert(offsetof(GameGraphicsManager, field_84) == 0x84, "GameGraphicsManager.field_84");
+static_assert(offsetof(GameGraphicsManager, field_88) == 0x88, "GameGraphicsManager.field_88");
+static_assert(offsetof(GameGraphicsManager, field_89) == 0x89, "GameGraphicsManager.field_89");
+static_assert(offsetof(GameGraphicsManager, field_8a) == 0x8a, "GameGraphicsManager.field_8a");
+static_assert(offsetof(GameGraphicsManager, field_8b) == 0x8b, "GameGraphicsManager.field_8b");
+static_assert(offsetof(GameGraphicsManager, field_8c) == 0x8c, "GameGraphicsManager.field_8c");
+static_assert(offsetof(GameGraphicsManager, field_90) == 0x90, "GameGraphicsManager.field_90");
+static_assert(offsetof(GameGraphicsManager, field_94) == 0x94, "GameGraphicsManager.field_94");
+static_assert(offsetof(GameGraphicsManager, field_98) == 0x98, "GameGraphicsManager.field_98");
+static_assert(offsetof(GameGraphicsManager, field_9c) == 0x9c, "GameGraphicsManager.field_9c");
+static_assert(offsetof(GameGraphicsManager, field_a0) == 0xa0, "GameGraphicsManager.field_a0");
+static_assert(offsetof(GameGraphicsManager, field_a4) == 0xa4, "GameGraphicsManager.field_a4");
+static_assert(offsetof(GameGraphicsManager, field_a8) == 0xa8, "GameGraphicsManager.field_a8");
+static_assert(offsetof(GameGraphicsManager, qualityPresetText) == 0xb0, "GameGraphicsManager.qualityPresetText");
+static_assert(offsetof(GameGraphicsManager, resolutionValueText) == 0xb8, "GameGraphicsManager.resolutionValueText");
+static_assert(offsetof(GameGraphicsManager, shadowResValueText) == 0xc0, "GameGraphicsManager.shadowResValueText");
+static_assert(offsetof(GameGraphicsManager, textureResValueText) == 0xc8, "GameGraphicsManager.textureResValueText");
+static_assert(offsetof(GameGraphicsManager, antialiasingValueText) == 0xd0, "GameGraphicsManager.antialiasingValueText");
+static_assert(offsetof(GameGraphicsManager, smaaValueText) == 0xd8, "GameGraphicsManager.smaaValueText");
+static_assert(offsetof(GameGraphicsManager, msaaValueText) == 0xe0, "GameGraphicsManager.msaaValueText");
+static_assert(offsetof(GameGraphicsManager, taaValueText) == 0xe8, "GameGraphicsManager.taaValueText");
+static_assert(offsetof(GameGraphicsManager, eyeAdaptionValueText) == 0xf0, "GameGraphicsManager.eyeAdaptionValueText");
+static_assert(offsetof(GameGraphicsManager, fogValueText) == 0xf8, "GameGraphicsManager.fogValueText");
+static_assert(offsetof(GameGraphicsManager, radiantGIValueText) == 0x100, "GameGraphicsManager.radiantGIValueText");
+static_assert(offsetof(GameGraphicsManager, smaaSetting) == 0x108, "GameGraphicsManager.smaaSetting");
+static_assert(offsetof(GameGraphicsManager, msaaSetting) == 0x110, "GameGraphicsManager.msaaSetting");
+static_assert(offsetof(GameGraphicsManager, msaaVrSetting) == 0x118, "GameGraphicsManager.msaaVrSetting");
+static_assert(offsetof(GameGraphicsManager, taaSetting) == 0x120, "GameGraphicsManager.taaSetting");
+static_assert(offsetof(GameGraphicsManager, aaSetting) == 0x128, "GameGraphicsManager.aaSetting");
+static_assert(offsetof(GameGraphicsManager, brightnessSlider) == 0x130, "GameGraphicsManager.brightnessSlider");
+static_assert(offsetof(GameGraphicsManager, brightnessValueText) == 0x138, "GameGraphicsManager.brightnessValueText");
+static_assert(offsetof(GameGraphicsManager, fullscreenOnButton) == 0x140, "GameGraphicsManager.fullscreenOnButton");
+static_assert(offsetof(GameGraphicsManager, fullscreenOffButton) == 0x148, "GameGraphicsManager.fullscreenOffButton");
+static_assert(offsetof(GameGraphicsManager, msaaOnButton) == 0x150, "GameGraphicsManager.msaaOnButton");
+static_assert(offsetof(GameGraphicsManager, msaaOffButton) == 0x158, "GameGraphicsManager.msaaOffButton");
+static_assert(offsetof(GameGraphicsManager, skyLightOnButton) == 0x160, "GameGraphicsManager.skyLightOnButton");
+static_assert(offsetof(GameGraphicsManager, skyLightOffButton) == 0x168, "GameGraphicsManager.skyLightOffButton");
+static_assert(offsetof(GameGraphicsManager, shadowSoftButton) == 0x170, "GameGraphicsManager.shadowSoftButton");
+static_assert(offsetof(GameGraphicsManager, shadowHardButton) == 0x178, "GameGraphicsManager.shadowHardButton");
+static_assert(offsetof(GameGraphicsManager, anisotropicOnButton) == 0x180, "GameGraphicsManager.anisotropicOnButton");
+static_assert(offsetof(GameGraphicsManager, anisotropicOffButton) == 0x188, "GameGraphicsManager.anisotropicOffButton");
+static_assert(offsetof(GameGraphicsManager, ambientOcclusionOnButton) == 0x190, "GameGraphicsManager.ambientOcclusionOnButton");
+static_assert(offsetof(GameGraphicsManager, ambientOcclusionOffButton) == 0x198, "GameGraphicsManager.ambientOcclusionOffButton");
+static_assert(offsetof(GameGraphicsManager, bloomOnButton) == 0x1a0, "GameGraphicsManager.bloomOnButton");
+static_assert(offsetof(GameGraphicsManager, bloomOffButton) == 0x1a8, "GameGraphicsManager.bloomOffButton");
+static_assert(offsetof(GameGraphicsManager, vSyncOnButton) == 0x1b0, "GameGraphicsManager.vSyncOnButton");
+static_assert(offsetof(GameGraphicsManager, vSyncOffButton) == 0x1b8, "GameGraphicsManager.vSyncOffButton");
+static_assert(offsetof(GameGraphicsManager, grainOnButton) == 0x1c0, "GameGraphicsManager.grainOnButton");
+static_assert(offsetof(GameGraphicsManager, grainOffButton) == 0x1c8, "GameGraphicsManager.grainOffButton");
+static_assert(offsetof(GameGraphicsManager, liveFeedOnButton) == 0x1d0, "GameGraphicsManager.liveFeedOnButton");
+static_assert(offsetof(GameGraphicsManager, liveFeedOffButton) == 0x1d8, "GameGraphicsManager.liveFeedOffButton");
+static_assert(offsetof(GameGraphicsManager, chromaticOnButton) == 0x1e0, "GameGraphicsManager.chromaticOnButton");
+static_assert(offsetof(GameGraphicsManager, chromaticOffButton) == 0x1e8, "GameGraphicsManager.chromaticOffButton");
+static_assert(offsetof(GameGraphicsManager, ssrOnButton) == 0x1f0, "GameGraphicsManager.ssrOnButton");
+static_assert(offsetof(GameGraphicsManager, ssrOffButton) == 0x1f8, "GameGraphicsManager.ssrOffButton");
+static_assert(offsetof(GameGraphicsManager, colorBlindModeText) == 0x200, "GameGraphicsManager.colorBlindModeText");
+static_assert(offsetof(GameGraphicsManager, upscalerText) == 0x208, "GameGraphicsManager.upscalerText");
+static_assert(offsetof(GameGraphicsManager, resolutionScaleSetting) == 0x210, "GameGraphicsManager.resolutionScaleSetting");
+static_assert(offsetof(GameGraphicsManager, sharpnessOverride) == 0x218, "GameGraphicsManager.sharpnessOverride");
+static_assert(offsetof(GameGraphicsManager, sharpnessAmount) == 0x220, "GameGraphicsManager.sharpnessAmount");
+static_assert(offsetof(GameGraphicsManager, resolutionScaleText) == 0x228, "GameGraphicsManager.resolutionScaleText");
+static_assert(offsetof(GameGraphicsManager, fsrSharpnessOnButton) == 0x230, "GameGraphicsManager.fsrSharpnessOnButton");
+static_assert(offsetof(GameGraphicsManager, fsrSharpnessOffButton) == 0x238, "GameGraphicsManager.fsrSharpnessOffButton");
+static_assert(offsetof(GameGraphicsManager, sharpnessAmountSlider) == 0x240, "GameGraphicsManager.sharpnessAmountSlider");
+static_assert(offsetof(GameGraphicsManager, sharpnessAmountText) == 0x248, "GameGraphicsManager.sharpnessAmountText");
+static_assert(offsetof(GameGraphicsManager, graphicsConfirm) == 0x250, "GameGraphicsManager.graphicsConfirm");
+static_assert(offsetof(GameGraphicsManager, options) == 0x258, "GameGraphicsManager.options");
+static_assert(offsetof(GameGraphicsManager, home) == 0x260, "GameGraphicsManager.home");
+static_assert(offsetof(GameGraphicsManager, volume) == 0x268, "GameGraphicsManager.volume");
+static_assert(offsetof(GameGraphicsManager, confirmTimerText) == 0x270, "GameGraphicsManager.confirmTimerText");
+static_assert(offsetof(GameGraphicsManager, brightnessSliderConsole) == 0x278, "GameGraphicsManager.brightnessSliderConsole");
+static_assert(offsetof(GameGraphicsManager, brightnessValueTextConsole) == 0x280, "GameGraphicsManager.brightnessValueTextConsole");
+static_assert(offsetof(GameGraphicsManager, qualityTextConsole) == 0x288, "GameGraphicsManager.qualityTextConsole");
+static_assert(offsetof(GameGraphicsManager, qualityOptionsParent) == 0x290, "GameGraphicsManager.qualityOptionsParent");
+static_assert(offsetof(GameGraphicsManager, pcVideoSettingsPanel) == 0x298, "GameGraphicsManager.pcVideoSettingsPanel");
+static_assert(offsetof(GameGraphicsManager, consolesVideoSettingsPanel) == 0x2a0, "GameGraphicsManager.consolesVideoSettingsPanel");
+static_assert(offsetof(GameGraphicsManager, videoSettingsHeaderButton) == 0x2a8, "GameGraphicsManager.videoSettingsHeaderButton");
+static_assert(offsetof(GameGraphicsManager, eyeAdaptionValueTextConsole) == 0x2b0, "GameGraphicsManager.eyeAdaptionValueTextConsole");
+static_assert(offsetof(GameGraphicsManager, field_2b8) == 0x2b8, "GameGraphicsManager.field_2b8");
+static_assert(offsetof(GameGraphicsManager, grainOnButtonConsole) == 0x2c0, "GameGraphicsManager.grainOnButtonConsole");
+static_assert(offsetof(GameGraphicsManager, liveFeedOnButtonConsole) == 0x2c8, "GameGraphicsManager.liveFeedOnButtonConsole");
+static_assert(offsetof(GameGraphicsManager, liveFeedOffButtonConsole) == 0x2d0, "GameGraphicsManager.liveFeedOffButtonConsole");
+static_assert(offsetof(GameGraphicsManager, grainOffButtonConsole) == 0x2d8, "GameGraphicsManager.grainOffButtonConsole");
+static_assert(offsetof(GameGraphicsManager, chromaticOnButtonConsole) == 0x2e0, "GameGraphicsManager.chromaticOnButtonConsole");
+static_assert(offsetof(GameGraphicsManager, chromaticOffButtonConsole) == 0x2e8, "GameGraphicsManager.chromaticOffButtonConsole");
+static_assert(offsetof(GameGraphicsManager, colorBlindModeTextConsole) == 0x2f0, "GameGraphicsManager.colorBlindModeTextConsole");
+static_assert(offsetof(GameGraphicsManager, field_2f8) == 0x2f8, "GameGraphicsManager.field_2f8");
+static_assert(offsetof(GameGraphicsManager, field_2fc) == 0x2fc, "GameGraphicsManager.field_2fc");
+static_assert(offsetof(GameGraphicsManager, field_300) == 0x300, "GameGraphicsManager.field_300");
 
 }  // namespace pha::game

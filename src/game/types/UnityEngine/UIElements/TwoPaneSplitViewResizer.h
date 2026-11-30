@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,17 +30,124 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UIElements_TwoPaneSplitView;
-
-struct alignas(8) UnityEngine_UIElements_TwoPaneSplitViewResizer : ::pha::game::UnityEngine_UIElements_PointerManipulator {
-    ::pha::unity::Vector3 m_Start;  // 0x38
-    bool m_Active;  // 0x44
-    uint8_t _pad_0x45[0x3];
-    ::pha::game::UnityEngine_UIElements_TwoPaneSplitView* m_SplitView;  // 0x48
-    int32_t m_Direction;  // 0x50
-    uint8_t _tail_0x54[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_TwoPaneSplitViewResizer : ::pha::game::UnityEngine_UIElements_PointerManipulator {
+    Il2CppObject* m_Start;  // 0x28
+    uint8_t _pad_0x30[0x4];
+    bool m_Active;  // 0x34
+    uint8_t _pad_0x35[0x3];
+    Il2CppObject* m_SplitView;  // 0x38
+    int32_t m_Direction;  // 0x40
+    float m_Delta;  // 0x44
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.TwoPaneSplitViewResizer");
+        return klass;
+    }
+    Il2CppObject* get_orientation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_orientation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_fixedPane() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fixedPane", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_flexedPane() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_flexedPane", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_fixedPaneMinDimension() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fixedPaneMinDimension", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_fixedPaneMargins() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_fixedPaneMargins", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_flexedPaneMinDimension() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_flexedPaneMinDimension", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_flexedPaneMargin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_flexedPaneMargin", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void RegisterCallbacksOnTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterCallbacksOnTarget", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnregisterCallbacksFromTarget() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterCallbacksFromTarget", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ApplyDelta(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyDelta", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerDown(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerDown", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerMove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerMove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPointerUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InterruptPointerMove(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InterruptPointerMove", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_TwoPaneSplitViewResizer) == 0x58, "sizeof(UnityEngine_UIElements_TwoPaneSplitViewResizer)");
+static_assert(offsetof(UnityEngine_UIElements_TwoPaneSplitViewResizer, m_Start) == 0x28, "UnityEngine_UIElements_TwoPaneSplitViewResizer.m_Start");
+static_assert(offsetof(UnityEngine_UIElements_TwoPaneSplitViewResizer, m_Active) == 0x34, "UnityEngine_UIElements_TwoPaneSplitViewResizer.m_Active");
+static_assert(offsetof(UnityEngine_UIElements_TwoPaneSplitViewResizer, m_SplitView) == 0x38, "UnityEngine_UIElements_TwoPaneSplitViewResizer.m_SplitView");
+static_assert(offsetof(UnityEngine_UIElements_TwoPaneSplitViewResizer, m_Direction) == 0x40, "UnityEngine_UIElements_TwoPaneSplitViewResizer.m_Direction");
+static_assert(offsetof(UnityEngine_UIElements_TwoPaneSplitViewResizer, m_Delta) == 0x44, "UnityEngine_UIElements_TwoPaneSplitViewResizer.m_Delta");
 
 }  // namespace pha::game

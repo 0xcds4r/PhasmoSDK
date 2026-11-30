@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,27 +30,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_Sequence;
 struct LevelRoom;
 struct Player;
-struct UnityEngine_Animator;
-struct UnityEngine_AudioClip;
 
+#pragma pack(push, 1)
 struct MusicBox : ::pha::game::CursedItem {
-    ::pha::unity::Transform* lid;  // 0x178
-    ::pha::unity::AudioSource* musicSource;  // 0x180
-    ::pha::game::UnityEngine_AudioClip* clashSound;  // 0x188
-    ::pha::game::UnityEngine_AudioClip* openSound;  // 0x190
-    ::pha::game::UnityEngine_AudioClip* closeSound;  // 0x198
-    ::pha::game::UnityEngine_Animator* anim;  // 0x1a0
-    ::pha::game::DG_Tweening_Sequence* boxSequence;  // 0x1a8
-    bool isOpen;  // 0x1b0
-    bool ghostAppeared;  // 0x1b1
-    uint8_t _pad_0x1b2[0x2];
-    float distConst;  // 0x1b4
-    float maxDistance;  // 0x1b8
-    float distanceFromPlayer;  // 0x1bc
-    float distanceFromGhost;  // 0x1c0
+    Il2CppObject* lid;  // 0x3e0
+    Il2CppObject* lidMesh;  // 0x3e8
+    Il2CppObject* musicSource;  // 0x3f0
+    Il2CppObject* clashSound;  // 0x3f8
+    Il2CppObject* openSound;  // 0x400
+    Il2CppObject* closeSound;  // 0x408
+    Il2CppObject* anim;  // 0x410
+    Il2CppObject* boxSequence;  // 0x418
+    bool isOpen;  // 0x420
+    bool ghostAppeared;  // 0x421
+    uint8_t _pad_0x422[0x2];
+    float distConst;  // 0x424
+    float maxDistance;  // 0x428
+    float distanceFromPlayer;  // 0x42c
+    float distanceFromGhost;  // 0x430
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("MusicBox");
         return klass;
@@ -61,22 +61,29 @@ struct MusicBox : ::pha::game::CursedItem {
         }
         method.Invoke<void>(this);
     }
-    void InitNetworked(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("InitNetworked", 1);
+    void RoomChanged(::pha::game::Player* a0, ::pha::game::LevelRoom* a1, ::pha::game::LevelRoom* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RoomChanged", 3);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this, a0, a1, a2);
     }
-    void OpenBox() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OpenBox", 0);
+    void UseAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UseAnimation", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void CloseBox() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CloseBox", 0);
+    void ChangeMixer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeMixer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Use() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
         if (!method) {
             return;
         }
@@ -89,19 +96,12 @@ struct MusicBox : ::pha::game::CursedItem {
         }
         method.Invoke<void>(this);
     }
-    bool CanUse() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CanUse", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    void Use() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
+    void BreakMusicBox(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BreakMusicBox", 1);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this);
+        method.Invoke<void>(this, a0);
     }
     void UseNetworked(bool a0, Il2CppObject* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("UseNetworked", 2);
@@ -109,6 +109,13 @@ struct MusicBox : ::pha::game::CursedItem {
             return;
         }
         method.Invoke<void>(this, a0, a1);
+    }
+    void InitNetworked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitNetworked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
     }
     void EnterMusicBoxState(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("EnterMusicBoxState", 1);
@@ -124,43 +131,23 @@ struct MusicBox : ::pha::game::CursedItem {
         }
         method.Invoke<void>(this, a0);
     }
-    void BreakMusicBox(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("BreakMusicBox", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void RoomChanged(::pha::game::Player* a0, ::pha::game::LevelRoom* a1, ::pha::game::LevelRoom* a2) {
-        static const il2cpp::Method method = StaticClass().GetMethod("RoomChanged", 3);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1, a2);
-    }
-    void ChangeMixer(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ChangeMixer", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    uint8_t _tail_0x1c4[0x4];
+    uint8_t _tail_0x434[0x4];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(MusicBox, lid) == 0x178, "MusicBox.lid");
-static_assert(offsetof(MusicBox, musicSource) == 0x180, "MusicBox.musicSource");
-static_assert(offsetof(MusicBox, clashSound) == 0x188, "MusicBox.clashSound");
-static_assert(offsetof(MusicBox, openSound) == 0x190, "MusicBox.openSound");
-static_assert(offsetof(MusicBox, closeSound) == 0x198, "MusicBox.closeSound");
-static_assert(offsetof(MusicBox, anim) == 0x1a0, "MusicBox.anim");
-static_assert(offsetof(MusicBox, boxSequence) == 0x1a8, "MusicBox.boxSequence");
-static_assert(offsetof(MusicBox, isOpen) == 0x1b0, "MusicBox.isOpen");
-static_assert(offsetof(MusicBox, ghostAppeared) == 0x1b1, "MusicBox.ghostAppeared");
-static_assert(offsetof(MusicBox, distConst) == 0x1b4, "MusicBox.distConst");
-static_assert(offsetof(MusicBox, maxDistance) == 0x1b8, "MusicBox.maxDistance");
-static_assert(offsetof(MusicBox, distanceFromPlayer) == 0x1bc, "MusicBox.distanceFromPlayer");
-static_assert(offsetof(MusicBox, distanceFromGhost) == 0x1c0, "MusicBox.distanceFromGhost");
-static_assert(sizeof(MusicBox) == 0x1c8, "sizeof(MusicBox)");
+static_assert(offsetof(MusicBox, lid) == 0x3e0, "MusicBox.lid");
+static_assert(offsetof(MusicBox, lidMesh) == 0x3e8, "MusicBox.lidMesh");
+static_assert(offsetof(MusicBox, musicSource) == 0x3f0, "MusicBox.musicSource");
+static_assert(offsetof(MusicBox, clashSound) == 0x3f8, "MusicBox.clashSound");
+static_assert(offsetof(MusicBox, openSound) == 0x400, "MusicBox.openSound");
+static_assert(offsetof(MusicBox, closeSound) == 0x408, "MusicBox.closeSound");
+static_assert(offsetof(MusicBox, anim) == 0x410, "MusicBox.anim");
+static_assert(offsetof(MusicBox, boxSequence) == 0x418, "MusicBox.boxSequence");
+static_assert(offsetof(MusicBox, isOpen) == 0x420, "MusicBox.isOpen");
+static_assert(offsetof(MusicBox, ghostAppeared) == 0x421, "MusicBox.ghostAppeared");
+static_assert(offsetof(MusicBox, distConst) == 0x424, "MusicBox.distConst");
+static_assert(offsetof(MusicBox, maxDistance) == 0x428, "MusicBox.maxDistance");
+static_assert(offsetof(MusicBox, distanceFromPlayer) == 0x42c, "MusicBox.distanceFromPlayer");
+static_assert(offsetof(MusicBox, distanceFromGhost) == 0x430, "MusicBox.distanceFromGhost");
 
 }  // namespace pha::game

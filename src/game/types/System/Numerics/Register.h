@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,75 +28,96 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct System_Numerics_Register {
     uint8_t byte_0;  // 0x0
+    int8_t sbyte_0() const { int8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x0, sizeof(value)); return value; }
+    uint16_t uint16_0() const { uint16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x0, sizeof(value)); return value; }
+    int16_t int16_0() const { int16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x0, sizeof(value)); return value; }
+    uint32_t uint32_0() const { uint32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x0, sizeof(value)); return value; }
+    int32_t int32_0() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x0, sizeof(value)); return value; }
+    uint64_t uint64_0() const { uint64_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x0, sizeof(value)); return value; }
+    int64_t int64_0() const { int64_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x0, sizeof(value)); return value; }
+    float single_0() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x0, sizeof(value)); return value; }
+    double double_0() const { double value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x0, sizeof(value)); return value; }
     uint8_t byte_1;  // 0x1
+    int8_t sbyte_1() const { int8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1, sizeof(value)); return value; }
     uint8_t byte_2;  // 0x2
+    int8_t sbyte_2() const { int8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2, sizeof(value)); return value; }
+    uint16_t uint16_1() const { uint16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2, sizeof(value)); return value; }
+    int16_t int16_1() const { int16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2, sizeof(value)); return value; }
     uint8_t byte_3;  // 0x3
+    int8_t sbyte_3() const { int8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x3, sizeof(value)); return value; }
     uint8_t byte_4;  // 0x4
+    int8_t sbyte_4() const { int8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    uint16_t uint16_2() const { uint16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    int16_t int16_2() const { int16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    uint32_t uint32_1() const { uint32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    int32_t int32_1() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    float single_1() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
     uint8_t byte_5;  // 0x5
+    int8_t sbyte_5() const { int8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x5, sizeof(value)); return value; }
     uint8_t byte_6;  // 0x6
+    int8_t sbyte_6() const { int8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x6, sizeof(value)); return value; }
+    uint16_t uint16_3() const { uint16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x6, sizeof(value)); return value; }
+    int16_t int16_3() const { int16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x6, sizeof(value)); return value; }
     uint8_t byte_7;  // 0x7
+    int8_t sbyte_7() const { int8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x7, sizeof(value)); return value; }
     uint8_t byte_8;  // 0x8
+    int8_t sbyte_8() const { int8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    uint16_t uint16_4() const { uint16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    int16_t int16_4() const { int16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    uint32_t uint32_2() const { uint32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    int32_t int32_2() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    uint64_t uint64_1() const { uint64_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    int64_t int64_1() const { int64_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    float single_2() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    double double_1() const { double value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
     uint8_t byte_9;  // 0x9
+    int8_t sbyte_9() const { int8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x9, sizeof(value)); return value; }
     uint8_t byte_10;  // 0xa
+    int8_t sbyte_10() const { int8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xa, sizeof(value)); return value; }
+    uint16_t uint16_5() const { uint16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xa, sizeof(value)); return value; }
+    int16_t int16_5() const { int16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xa, sizeof(value)); return value; }
     uint8_t byte_11;  // 0xb
+    int8_t sbyte_11() const { int8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xb, sizeof(value)); return value; }
     uint8_t byte_12;  // 0xc
+    int8_t sbyte_12() const { int8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc, sizeof(value)); return value; }
+    uint16_t uint16_6() const { uint16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc, sizeof(value)); return value; }
+    int16_t int16_6() const { int16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc, sizeof(value)); return value; }
+    uint32_t uint32_3() const { uint32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc, sizeof(value)); return value; }
+    int32_t int32_3() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc, sizeof(value)); return value; }
+    float single_3() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc, sizeof(value)); return value; }
     uint8_t byte_13;  // 0xd
+    int8_t sbyte_13() const { int8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xd, sizeof(value)); return value; }
     uint8_t byte_14;  // 0xe
+    int8_t sbyte_14() const { int8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xe, sizeof(value)); return value; }
+    uint16_t uint16_7() const { uint16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xe, sizeof(value)); return value; }
+    int16_t int16_7() const { int16_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xe, sizeof(value)); return value; }
     uint8_t byte_15;  // 0xf
-    int8_t sbyte_0;  // 0x10
-    int8_t sbyte_1;  // 0x11
-    int8_t sbyte_2;  // 0x12
-    int8_t sbyte_3;  // 0x13
-    int8_t sbyte_4;  // 0x14
-    int8_t sbyte_5;  // 0x15
-    int8_t sbyte_6;  // 0x16
-    int8_t sbyte_7;  // 0x17
-    int8_t sbyte_8;  // 0x18
-    int8_t sbyte_9;  // 0x19
-    int8_t sbyte_10;  // 0x1a
-    int8_t sbyte_11;  // 0x1b
-    int8_t sbyte_12;  // 0x1c
-    int8_t sbyte_13;  // 0x1d
-    int8_t sbyte_14;  // 0x1e
-    int8_t sbyte_15;  // 0x1f
-    uint16_t uint16_0;  // 0x20
-    uint16_t uint16_1;  // 0x22
-    uint16_t uint16_2;  // 0x24
-    uint16_t uint16_3;  // 0x26
-    uint16_t uint16_4;  // 0x28
-    uint16_t uint16_5;  // 0x2a
-    uint16_t uint16_6;  // 0x2c
-    uint16_t uint16_7;  // 0x2e
-    int16_t int16_0;  // 0x30
-    int16_t int16_1;  // 0x32
-    int16_t int16_2;  // 0x34
-    int16_t int16_3;  // 0x36
-    int16_t int16_4;  // 0x38
-    int16_t int16_5;  // 0x3a
-    int16_t int16_6;  // 0x3c
-    int16_t int16_7;  // 0x3e
-    uint32_t uint32_0;  // 0x40
-    uint32_t uint32_1;  // 0x44
-    uint32_t uint32_2;  // 0x48
-    uint32_t uint32_3;  // 0x4c
-    int32_t int32_0;  // 0x50
-    int32_t int32_1;  // 0x54
-    int32_t int32_2;  // 0x58
-    int32_t int32_3;  // 0x5c
-    uint64_t uint64_0;  // 0x60
-    uint64_t uint64_1;  // 0x68
-    int64_t int64_0;  // 0x70
-    int64_t int64_1;  // 0x78
-    float single_0;  // 0x80
-    float single_1;  // 0x84
-    float single_2;  // 0x88
-    float single_3;  // 0x8c
-    double double_0;  // 0x90
-    double double_1;  // 0x98
+    int8_t sbyte_15() const { int8_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xf, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Numerics.Register");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Numerics_Register) == 0xa0, "sizeof(System_Numerics_Register)");
+static_assert(offsetof(System_Numerics_Register, byte_0) == 0x0, "System_Numerics_Register.byte_0");
+static_assert(offsetof(System_Numerics_Register, byte_1) == 0x1, "System_Numerics_Register.byte_1");
+static_assert(offsetof(System_Numerics_Register, byte_2) == 0x2, "System_Numerics_Register.byte_2");
+static_assert(offsetof(System_Numerics_Register, byte_3) == 0x3, "System_Numerics_Register.byte_3");
+static_assert(offsetof(System_Numerics_Register, byte_4) == 0x4, "System_Numerics_Register.byte_4");
+static_assert(offsetof(System_Numerics_Register, byte_5) == 0x5, "System_Numerics_Register.byte_5");
+static_assert(offsetof(System_Numerics_Register, byte_6) == 0x6, "System_Numerics_Register.byte_6");
+static_assert(offsetof(System_Numerics_Register, byte_7) == 0x7, "System_Numerics_Register.byte_7");
+static_assert(offsetof(System_Numerics_Register, byte_8) == 0x8, "System_Numerics_Register.byte_8");
+static_assert(offsetof(System_Numerics_Register, byte_9) == 0x9, "System_Numerics_Register.byte_9");
+static_assert(offsetof(System_Numerics_Register, byte_10) == 0xa, "System_Numerics_Register.byte_10");
+static_assert(offsetof(System_Numerics_Register, byte_11) == 0xb, "System_Numerics_Register.byte_11");
+static_assert(offsetof(System_Numerics_Register, byte_12) == 0xc, "System_Numerics_Register.byte_12");
+static_assert(offsetof(System_Numerics_Register, byte_13) == 0xd, "System_Numerics_Register.byte_13");
+static_assert(offsetof(System_Numerics_Register, byte_14) == 0xe, "System_Numerics_Register.byte_14");
+static_assert(offsetof(System_Numerics_Register, byte_15) == 0xf, "System_Numerics_Register.byte_15");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,54 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct VIVE_OpenXR_Toolkits_RealisticHandInteraction_JointData;
-
-struct alignas(8) VIVE_OpenXR_Toolkits_RealisticHandInteraction_FingerData : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Vector3 direction;  // 0x10
-    uint8_t _pad_0x1c[0x4];
-    Il2CppArray<::pha::game::VIVE_OpenXR_Toolkits_RealisticHandInteraction_JointData*>* joints;  // 0x20
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Toolkits_RealisticHandInteraction_FingerData : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* direction;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    Il2CppObject* joints;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Toolkits.RealisticHandInteraction.FingerData");
+        return klass;
+    }
+    Il2CppObject* get_joint0() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_joint0", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_joint1() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_joint1", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_joint2() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_joint2", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_joint3() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_joint3", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_tip() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_tip", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_FingerData) == 0x28, "sizeof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_FingerData)");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_FingerData, direction) == 0x10, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_FingerData.direction");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_RealisticHandInteraction_FingerData, joints) == 0x20, "VIVE_OpenXR_Toolkits_RealisticHandInteraction_FingerData.joints");
 
 }  // namespace pha::game

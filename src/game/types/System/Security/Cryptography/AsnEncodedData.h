@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,117 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Cryptography_Oid;
-
-struct alignas(8) System_Security_Cryptography_AsnEncodedData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Security_Cryptography_Oid* _oid;  // 0x10
-    Il2CppArray<uint8_t>* _raw;  // 0x18
+#pragma pack(push, 1)
+struct System_Security_Cryptography_AsnEncodedData : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _oid;  // 0x10
+    uint8_t _raw;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.AsnEncodedData");
+        return klass;
+    }
+    Il2CppObject* get_Oid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Oid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Oid(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Oid", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t get_RawData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RawData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void set_RawData(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RawData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CopyFrom(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyFrom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* Format(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Format", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* ToString(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* Default(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Default", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* BasicConstraintsExtension(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BasicConstraintsExtension", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* EnhancedKeyUsageExtension(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnhancedKeyUsageExtension", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* KeyUsageExtension(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("KeyUsageExtension", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* SubjectKeyIdentifierExtension(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SubjectKeyIdentifierExtension", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* SubjectAltName(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SubjectAltName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* NetscapeCertType(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NetscapeCertType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_AsnEncodedData) == 0x20, "sizeof(System_Security_Cryptography_AsnEncodedData)");
+static_assert(offsetof(System_Security_Cryptography_AsnEncodedData, _oid) == 0x10, "System_Security_Cryptography_AsnEncodedData._oid");
+static_assert(offsetof(System_Security_Cryptography_AsnEncodedData, _raw) == 0x18, "System_Security_Cryptography_AsnEncodedData._raw");
 
 }  // namespace pha::game

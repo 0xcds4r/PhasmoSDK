@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_IEnumerable_string_;
-
-struct alignas(8) UnityEngine_Windows_Speech_KeywordRecognizer : ::pha::game::UnityEngine_Windows_Speech_PhraseRecognizer {
-    ::pha::game::System_Collections_Generic_IEnumerable_string_* _Keywords_k__BackingField;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_Windows_Speech_KeywordRecognizer : ::pha::game::UnityEngine_Windows_Speech_PhraseRecognizer {
+    Il2CppObject* _Keywords_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Windows.Speech.KeywordRecognizer");
+        return klass;
+    }
+    void set_Keywords(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Keywords", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Windows_Speech_KeywordRecognizer) == 0x28, "sizeof(UnityEngine_Windows_Speech_KeywordRecognizer)");
+
 
 }  // namespace pha::game

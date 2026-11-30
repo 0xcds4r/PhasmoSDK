@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,60 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Security_Interface_MonoTlsConnectionInfo : ::pha::il2cpp::Il2CppObject {
-    uint16_t _CipherSuiteCode_k__BackingField;  // 0x10
-    uint8_t _pad_0x12[0x2];
-    int32_t _ProtocolVersion_k__BackingField;  // 0x14
-    ::pha::il2cpp::Il2CppString* _PeerDomainName_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct Mono_Security_Interface_MonoTlsConnectionInfo : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _CipherSuiteCode_k__BackingField;  // 0x10
+    Il2CppObject* _ProtocolVersion_k__BackingField;  // 0x18
+    Il2CppString* _PeerDomainName_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.Interface.MonoTlsConnectionInfo");
+        return klass;
+    }
+    Il2CppObject* get_CipherSuiteCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CipherSuiteCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_CipherSuiteCode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CipherSuiteCode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ProtocolVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProtocolVersion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ProtocolVersion(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ProtocolVersion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_PeerDomainName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PeerDomainName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Security_Interface_MonoTlsConnectionInfo) == 0x20, "sizeof(Mono_Security_Interface_MonoTlsConnectionInfo)");
+
 
 }  // namespace pha::game

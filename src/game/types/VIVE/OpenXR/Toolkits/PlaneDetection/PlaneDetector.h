@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,53 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct VIVE_OpenXR_PlaneDetection_VivePlaneDetection;
-
-struct alignas(8) VIVE_OpenXR_Toolkits_PlaneDetection_PlaneDetector : ::pha::il2cpp::Il2CppObject {
-    intptr_t planeDetector;  // 0x10
-    ::pha::game::VIVE_OpenXR_PlaneDetection_VivePlaneDetection* feature;  // 0x18
+#pragma pack(push, 1)
+struct VIVE_OpenXR_Toolkits_PlaneDetection_PlaneDetector : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* planeDetector;  // 0x10
+    Il2CppObject* feature;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.Toolkits.PlaneDetection.PlaneDetector");
+        return klass;
+    }
+    Il2CppObject* GetDetectorRaw() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDetectorRaw", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* BeginPlaneDetection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginPlaneDetection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::VivePlaneDetection_XrPlaneDetectionStateEXT GetPlaneDetectionState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPlaneDetectionState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::VivePlaneDetection_XrPlaneDetectionStateEXT>(this);
+    }
+    Il2CppObject* GetPlaneDetections(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPlaneDetections", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetPlane(uint64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPlane", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_Toolkits_PlaneDetection_PlaneDetector) == 0x20, "sizeof(VIVE_OpenXR_Toolkits_PlaneDetection_PlaneDetector)");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_PlaneDetection_PlaneDetector, planeDetector) == 0x10, "VIVE_OpenXR_Toolkits_PlaneDetection_PlaneDetector.planeDetector");
+static_assert(offsetof(VIVE_OpenXR_Toolkits_PlaneDetection_PlaneDetector, feature) == 0x18, "VIVE_OpenXR_Toolkits_PlaneDetection_PlaneDetector.feature");
 
 }  // namespace pha::game

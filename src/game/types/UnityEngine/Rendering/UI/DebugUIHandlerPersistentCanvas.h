@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,45 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_DebugUIHandlerValue_;
-struct System_Collections_Generic_List_DebugUI_ValueTuple_;
-struct UnityEngine_RectTransform;
+struct DebugUI_Value;
 
-struct alignas(8) UnityEngine_Rendering_UI_DebugUIHandlerPersistentCanvas : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_RectTransform* panel;  // 0x20
-    ::pha::game::UnityEngine_RectTransform* valuePrefab;  // 0x28
-    ::pha::game::System_Collections_Generic_List_DebugUIHandlerValue_* m_Items;  // 0x30
-    ::pha::game::System_Collections_Generic_List_DebugUI_ValueTuple_* m_ValueTupleWidgets;  // 0x38
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_UI_DebugUIHandlerPersistentCanvas : ::pha::unity::MonoBehaviour {
+    Il2CppObject* panel;  // 0x20
+    Il2CppObject* valuePrefab;  // 0x28
+    Il2CppObject* m_Items;  // 0x30
+    Il2CppObject* m_ValueTupleWidgets;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.UI.DebugUIHandlerPersistentCanvas");
+        return klass;
+    }
+    void Toggle(::pha::game::DebugUI_Value* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Toggle", {"DebugUI.Value", "System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool IsEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_UI_DebugUIHandlerPersistentCanvas) == 0x40, "sizeof(UnityEngine_Rendering_UI_DebugUIHandlerPersistentCanvas)");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerPersistentCanvas, panel) == 0x20, "UnityEngine_Rendering_UI_DebugUIHandlerPersistentCanvas.panel");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerPersistentCanvas, valuePrefab) == 0x28, "UnityEngine_Rendering_UI_DebugUIHandlerPersistentCanvas.valuePrefab");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerPersistentCanvas, m_Items) == 0x30, "UnityEngine_Rendering_UI_DebugUIHandlerPersistentCanvas.m_Items");
+static_assert(offsetof(UnityEngine_Rendering_UI_DebugUIHandlerPersistentCanvas, m_ValueTupleWidgets) == 0x38, "UnityEngine_Rendering_UI_DebugUIHandlerPersistentCanvas.m_ValueTupleWidgets");
 
 }  // namespace pha::game

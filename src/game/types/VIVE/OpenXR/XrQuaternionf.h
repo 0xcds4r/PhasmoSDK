@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct VIVE_OpenXR_XrQuaternionf {
     float x;  // 0x0
     float y;  // 0x4
     float z;  // 0x8
     float w;  // 0xc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.XrQuaternionf");
+        return klass;
+    }
+    static Il2CppObject* get_Identity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Identity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_XrQuaternionf) == 0x10, "sizeof(VIVE_OpenXR_XrQuaternionf)");
+static_assert(offsetof(VIVE_OpenXR_XrQuaternionf, x) == 0x0, "VIVE_OpenXR_XrQuaternionf.x");
+static_assert(offsetof(VIVE_OpenXR_XrQuaternionf, y) == 0x4, "VIVE_OpenXR_XrQuaternionf.y");
+static_assert(offsetof(VIVE_OpenXR_XrQuaternionf, z) == 0x8, "VIVE_OpenXR_XrQuaternionf.z");
+static_assert(offsetof(VIVE_OpenXR_XrQuaternionf, w) == 0xc, "VIVE_OpenXR_XrQuaternionf.w");
 
 }  // namespace pha::game

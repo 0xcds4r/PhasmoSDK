@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_VRIK;
-
-struct alignas(8) RootMotion_Demos_VRIKPlatformController : ::pha::unity::MonoBehaviour {
-    ::pha::game::RootMotion_FinalIK_VRIK* ik;  // 0x20
-    ::pha::unity::Transform* trackingSpace;  // 0x28
-    ::pha::unity::Transform* platform;  // 0x30
+#pragma pack(push, 1)
+struct RootMotion_Demos_VRIKPlatformController : ::pha::unity::MonoBehaviour {
+    Il2CppObject* ik;  // 0x20
+    Il2CppObject* trackingSpace;  // 0x28
+    Il2CppObject* platform;  // 0x30
     bool moveToPlatform;  // 0x38
     uint8_t _pad_0x39[0x7];
-    ::pha::unity::Transform* lastPlatform;  // 0x40
-    ::pha::unity::Vector3 lastPosition;  // 0x48
-    ::pha::unity::Quaternion lastRotation;  // 0x54
-    uint8_t _tail_0x64[0x4];
+    Il2CppObject* lastPlatform;  // 0x40
+    Il2CppObject* lastPosition;  // 0x48
+    uint8_t _pad_0x50[0x4];
+    Il2CppObject* lastRotation;  // 0x54
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.VRIKPlatformController");
+        return klass;
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x5c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_VRIKPlatformController) == 0x68, "sizeof(RootMotion_Demos_VRIKPlatformController)");
+static_assert(offsetof(RootMotion_Demos_VRIKPlatformController, ik) == 0x20, "RootMotion_Demos_VRIKPlatformController.ik");
+static_assert(offsetof(RootMotion_Demos_VRIKPlatformController, trackingSpace) == 0x28, "RootMotion_Demos_VRIKPlatformController.trackingSpace");
+static_assert(offsetof(RootMotion_Demos_VRIKPlatformController, platform) == 0x30, "RootMotion_Demos_VRIKPlatformController.platform");
+static_assert(offsetof(RootMotion_Demos_VRIKPlatformController, moveToPlatform) == 0x38, "RootMotion_Demos_VRIKPlatformController.moveToPlatform");
+static_assert(offsetof(RootMotion_Demos_VRIKPlatformController, lastPlatform) == 0x40, "RootMotion_Demos_VRIKPlatformController.lastPlatform");
+static_assert(offsetof(RootMotion_Demos_VRIKPlatformController, lastPosition) == 0x48, "RootMotion_Demos_VRIKPlatformController.lastPosition");
+static_assert(offsetof(RootMotion_Demos_VRIKPlatformController, lastRotation) == 0x54, "RootMotion_Demos_VRIKPlatformController.lastRotation");
 
 }  // namespace pha::game

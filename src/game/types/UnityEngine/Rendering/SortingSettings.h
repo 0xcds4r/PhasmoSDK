@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,54 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_SortingSettings {
-    ::pha::unity::Matrix4x4 m_WorldToCameraMatrix;  // 0x0
-    ::pha::unity::Vector3 m_CameraPosition;  // 0x40
-    ::pha::unity::Vector3 m_CustomAxis;  // 0x4c
-    int32_t m_Criteria;  // 0x58
-    int32_t m_DistanceMetric;  // 0x5c
+    Il2CppObject* m_WorldToCameraMatrix;  // 0x0
+    uint8_t _pad_0x8[0x38];
+    Il2CppObject* m_CameraPosition;  // 0x40
+    uint8_t _pad_0x48[0x4];
+    Il2CppObject* m_CustomAxis;  // 0x4c
+    uint8_t _pad_0x54[0x4];
+    Il2CppObject* m_Criteria;  // 0x58
+    Il2CppObject* m_DistanceMetric() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x5c, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.SortingSettings");
+        return klass;
+    }
+    Il2CppObject* get_criteria() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_criteria", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_criteria(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_criteria", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_SortingSettings) == 0x60, "sizeof(UnityEngine_Rendering_SortingSettings)");
+static_assert(offsetof(UnityEngine_Rendering_SortingSettings, m_WorldToCameraMatrix) == 0x0, "UnityEngine_Rendering_SortingSettings.m_WorldToCameraMatrix");
+static_assert(offsetof(UnityEngine_Rendering_SortingSettings, m_CameraPosition) == 0x40, "UnityEngine_Rendering_SortingSettings.m_CameraPosition");
+static_assert(offsetof(UnityEngine_Rendering_SortingSettings, m_CustomAxis) == 0x4c, "UnityEngine_Rendering_SortingSettings.m_CustomAxis");
+static_assert(offsetof(UnityEngine_Rendering_SortingSettings, m_Criteria) == 0x58, "UnityEngine_Rendering_SortingSettings.m_Criteria");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,54 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_XR_CoreUtils_UndoBlock : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_XR_CoreUtils_UndoBlock : ::pha::il2cpp::Il2CppObject {
     int32_t m_UndoGroup;  // 0x10
     bool m_DisposedValue;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.XR.CoreUtils.UndoBlock");
+        return klass;
+    }
+    void RegisterCreatedObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterCreatedObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RecordObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecordObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetTransformParent(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTransformParent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x15[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_XR_CoreUtils_UndoBlock) == 0x18, "sizeof(Unity_XR_CoreUtils_UndoBlock)");
+static_assert(offsetof(Unity_XR_CoreUtils_UndoBlock, m_UndoGroup) == 0x10, "Unity_XR_CoreUtils_UndoBlock.m_UndoGroup");
+static_assert(offsetof(Unity_XR_CoreUtils_UndoBlock, m_DisposedValue) == 0x14, "Unity_XR_CoreUtils_UndoBlock.m_DisposedValue");
 
 }  // namespace pha::game

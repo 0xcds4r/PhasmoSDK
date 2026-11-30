@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,82 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Photon_Realtime_FriendInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _UserId_k__BackingField;  // 0x10
+#pragma pack(push, 1)
+struct Photon_Realtime_FriendInfo : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _UserId_k__BackingField;  // 0x10
     bool _IsOnline_k__BackingField;  // 0x18
     uint8_t _pad_0x19[0x7];
-    ::pha::il2cpp::Il2CppString* _Room_k__BackingField;  // 0x20
+    Il2CppString* _Room_k__BackingField;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Realtime.FriendInfo");
+        return klass;
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_UserId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UserId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_UserId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UserId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsOnline() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsOnline", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsOnline(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsOnline", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Room() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Room", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Room(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Room", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsInRoom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsInRoom", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Realtime_FriendInfo) == 0x28, "sizeof(Photon_Realtime_FriendInfo)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,114 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Realtime_LoadBalancingClient;
-struct System_Diagnostics_Stopwatch;
-
-struct alignas(8) Photon_Realtime_ConnectionHandler : ::pha::unity::MonoBehaviour {
-    ::pha::game::Photon_Realtime_LoadBalancingClient* _Client_k__BackingField;  // 0x20
+#pragma pack(push, 1)
+struct Photon_Realtime_ConnectionHandler : ::pha::unity::MonoBehaviour {
+    uint8_t _pad_0x20[0x8];
     bool DisconnectAfterKeepAlive;  // 0x28
     uint8_t _pad_0x29[0x3];
     int32_t KeepAliveInBackground;  // 0x2c
-    int32_t _CountSendAcksOnly_k__BackingField;  // 0x30
+    uint8_t _pad_0x30[0x4];
     bool ApplyDontDestroyOnLoad;  // 0x34
     uint8_t fallbackThreadId;  // 0x35
     bool didSendAcks;  // 0x36
     uint8_t _pad_0x37[0x1];
-    ::pha::game::System_Diagnostics_Stopwatch* backgroundStopwatch;  // 0x38
+    Il2CppObject* backgroundStopwatch;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Realtime.ConnectionHandler");
+        return klass;
+    }
+    Il2CppObject* get_Client() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Client", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Client(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Client", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_CountSendAcksOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CountSendAcksOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_CountSendAcksOnly(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CountSendAcksOnly", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_FallbackThreadRunning() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FallbackThreadRunning", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static void StaticReset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StaticReset", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    void OnApplicationQuit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnApplicationQuit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StartFallbackSendAckThread() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartFallbackSendAckThread", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopFallbackSendAckThread() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopFallbackSendAckThread", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool RealtimeFallbackThread() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RealtimeFallbackThread", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Realtime_ConnectionHandler) == 0x40, "sizeof(Photon_Realtime_ConnectionHandler)");
+static_assert(offsetof(Photon_Realtime_ConnectionHandler, DisconnectAfterKeepAlive) == 0x28, "Photon_Realtime_ConnectionHandler.DisconnectAfterKeepAlive");
+static_assert(offsetof(Photon_Realtime_ConnectionHandler, KeepAliveInBackground) == 0x2c, "Photon_Realtime_ConnectionHandler.KeepAliveInBackground");
+static_assert(offsetof(Photon_Realtime_ConnectionHandler, ApplyDontDestroyOnLoad) == 0x34, "Photon_Realtime_ConnectionHandler.ApplyDontDestroyOnLoad");
+static_assert(offsetof(Photon_Realtime_ConnectionHandler, fallbackThreadId) == 0x35, "Photon_Realtime_ConnectionHandler.fallbackThreadId");
+static_assert(offsetof(Photon_Realtime_ConnectionHandler, didSendAcks) == 0x36, "Photon_Realtime_ConnectionHandler.didSendAcks");
+static_assert(offsetof(Photon_Realtime_ConnectionHandler, backgroundStopwatch) == 0x38, "Photon_Realtime_ConnectionHandler.backgroundStopwatch");
 
 }  // namespace pha::game

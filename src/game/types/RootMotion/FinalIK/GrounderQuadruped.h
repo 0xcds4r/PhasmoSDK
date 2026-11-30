@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/GrounderQuadruped/Foot.h"
 #include "game/types/RootMotion/FinalIK/Grounder.h"
 
 namespace pha::game {
@@ -29,12 +31,10 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_GrounderQuadruped_Foot;
-struct RootMotion_FinalIK_Grounding;
-struct RootMotion_FinalIK_IK;
-
-struct alignas(8) RootMotion_FinalIK_GrounderQuadruped : ::pha::game::RootMotion_FinalIK_Grounder {
-    ::pha::game::RootMotion_FinalIK_Grounding* forelegSolver;  // 0x50
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_GrounderQuadruped : ::pha::game::RootMotion_FinalIK_Grounder {
+    uint8_t _pad_0x48[0x8];
+    Il2CppObject* forelegSolver;  // 0x50
     float rootRotationWeight;  // 0x58
     float minRootRotation;  // 0x5c
     float maxRootRotation;  // 0x60
@@ -43,33 +43,187 @@ struct alignas(8) RootMotion_FinalIK_GrounderQuadruped : ::pha::game::RootMotion
     float maxForeLegOffset;  // 0x6c
     float maintainHeadRotationWeight;  // 0x70
     uint8_t _pad_0x74[0x4];
-    ::pha::unity::Transform* characterRoot;  // 0x78
-    ::pha::unity::Transform* pelvis;  // 0x80
-    ::pha::unity::Transform* lastSpineBone;  // 0x88
-    ::pha::unity::Transform* head;  // 0x90
-    Il2CppArray<::pha::game::RootMotion_FinalIK_IK*>* legs;  // 0x98
-    Il2CppArray<::pha::game::RootMotion_FinalIK_IK*>* forelegs;  // 0xa0
-    ::pha::unity::Vector3 gravity;  // 0xa8
-    uint8_t _pad_0xb4[0x4];
-    Il2CppArray<::pha::game::RootMotion_FinalIK_GrounderQuadruped_Foot*>* feet;  // 0xb8
-    ::pha::unity::Vector3 animatedPelvisLocalPosition;  // 0xc0
-    ::pha::unity::Quaternion animatedPelvisLocalRotation;  // 0xcc
-    ::pha::unity::Quaternion animatedHeadLocalRotation;  // 0xdc
-    ::pha::unity::Vector3 solvedPelvisLocalPosition;  // 0xec
-    ::pha::unity::Quaternion solvedPelvisLocalRotation;  // 0xf8
-    ::pha::unity::Quaternion solvedHeadLocalRotation;  // 0x108
+    Il2CppObject* characterRoot;  // 0x78
+    Il2CppObject* pelvis;  // 0x80
+    Il2CppObject* lastSpineBone;  // 0x88
+    Il2CppObject* head;  // 0x90
+    Il2CppObject* legs;  // 0x98
+    Il2CppObject* forelegs;  // 0xa0
+    Il2CppObject* gravity;  // 0xa8
+    uint8_t _pad_0xb0[0x8];
+    ::pha::game::GrounderQuadruped_Foot feet;  // 0xb8
+    Il2CppObject* animatedPelvisLocalPosition() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc0, sizeof(value)); return value; }
+    Il2CppObject* animatedPelvisLocalRotation() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xcc, sizeof(value)); return value; }
+    Il2CppObject* animatedHeadLocalRotation() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xdc, sizeof(value)); return value; }
+    uint8_t _pad_0xe0[0xc];
+    Il2CppObject* solvedPelvisLocalPosition;  // 0xec
+    uint8_t _pad_0xf4[0x4];
+    Il2CppObject* solvedPelvisLocalRotation;  // 0xf8
+    uint8_t _pad_0x100[0x8];
+    Il2CppObject* solvedHeadLocalRotation;  // 0x108
+    uint8_t _pad_0x110[0x8];
     int32_t solvedFeet;  // 0x118
     bool solved;  // 0x11c
     uint8_t _pad_0x11d[0x3];
     float angle;  // 0x120
     uint8_t _pad_0x124[0x4];
-    ::pha::unity::Transform* forefeetRoot;  // 0x128
-    ::pha::unity::Quaternion headRotation;  // 0x130
+    Il2CppObject* forefeetRoot;  // 0x128
+    Il2CppObject* headRotation;  // 0x130
+    uint8_t _pad_0x138[0x8];
     float lastWeight;  // 0x140
     uint8_t _pad_0x144[0x4];
-    ::pha::unity::Rigidbody* characterRootRigidbody;  // 0x148
+    Il2CppObject* characterRootRigidbody;  // 0x148
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.GrounderQuadruped");
+        return klass;
+    }
+    void OpenUserManual() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenUserManual", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OpenScriptReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenScriptReference", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ResetPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetPosition", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsReadyToInitiate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsReadyToInitiate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsReadyToInitiateLegs(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsReadyToInitiateLegs", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Initiate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initiate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* InitiateFeet(Il2CppObject* a0, ::pha::game::GrounderQuadruped_Foot* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitiateFeet", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RootRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RootRotation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnSolverUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSolverUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateForefeetRoot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateForefeetRoot", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetFootIK(::pha::game::GrounderQuadruped_Foot* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFootIK", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnPostSolverUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPostSolverUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DestroyLegs(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyLegs", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_GrounderQuadruped) == 0x150, "sizeof(RootMotion_FinalIK_GrounderQuadruped)");
+static_assert(offsetof(RootMotion_FinalIK_GrounderQuadruped, forelegSolver) == 0x50, "RootMotion_FinalIK_GrounderQuadruped.forelegSolver");
+static_assert(offsetof(RootMotion_FinalIK_GrounderQuadruped, rootRotationWeight) == 0x58, "RootMotion_FinalIK_GrounderQuadruped.rootRotationWeight");
+static_assert(offsetof(RootMotion_FinalIK_GrounderQuadruped, minRootRotation) == 0x5c, "RootMotion_FinalIK_GrounderQuadruped.minRootRotation");
+static_assert(offsetof(RootMotion_FinalIK_GrounderQuadruped, maxRootRotation) == 0x60, "RootMotion_FinalIK_GrounderQuadruped.maxRootRotation");
+static_assert(offsetof(RootMotion_FinalIK_GrounderQuadruped, rootRotationSpeed) == 0x64, "RootMotion_FinalIK_GrounderQuadruped.rootRotationSpeed");
+static_assert(offsetof(RootMotion_FinalIK_GrounderQuadruped, maxLegOffset) == 0x68, "RootMotion_FinalIK_GrounderQuadruped.maxLegOffset");
+static_assert(offsetof(RootMotion_FinalIK_GrounderQuadruped, maxForeLegOffset) == 0x6c, "RootMotion_FinalIK_GrounderQuadruped.maxForeLegOffset");
+static_assert(offsetof(RootMotion_FinalIK_GrounderQuadruped, maintainHeadRotationWeight) == 0x70, "RootMotion_FinalIK_GrounderQuadruped.maintainHeadRotationWeight");
+static_assert(offsetof(RootMotion_FinalIK_GrounderQuadruped, characterRoot) == 0x78, "RootMotion_FinalIK_GrounderQuadruped.characterRoot");
+static_assert(offsetof(RootMotion_FinalIK_GrounderQuadruped, pelvis) == 0x80, "RootMotion_FinalIK_GrounderQuadruped.pelvis");
+static_assert(offsetof(RootMotion_FinalIK_GrounderQuadruped, lastSpineBone) == 0x88, "RootMotion_FinalIK_GrounderQuadruped.lastSpineBone");
+static_assert(offsetof(RootMotion_FinalIK_GrounderQuadruped, head) == 0x90, "RootMotion_FinalIK_GrounderQuadruped.head");
+static_assert(offsetof(RootMotion_FinalIK_GrounderQuadruped, legs) == 0x98, "RootMotion_FinalIK_GrounderQuadruped.legs");
+static_assert(offsetof(RootMotion_FinalIK_GrounderQuadruped, forelegs) == 0xa0, "RootMotion_FinalIK_GrounderQuadruped.forelegs");
+static_assert(offsetof(RootMotion_FinalIK_GrounderQuadruped, gravity) == 0xa8, "RootMotion_FinalIK_GrounderQuadruped.gravity");
+static_assert(offsetof(RootMotion_FinalIK_GrounderQuadruped, feet) == 0xb8, "RootMotion_FinalIK_GrounderQuadruped.feet");
+static_assert(offsetof(RootMotion_FinalIK_GrounderQuadruped, solvedPelvisLocalPosition) == 0xec, "RootMotion_FinalIK_GrounderQuadruped.solvedPelvisLocalPosition");
+static_assert(offsetof(RootMotion_FinalIK_GrounderQuadruped, solvedPelvisLocalRotation) == 0xf8, "RootMotion_FinalIK_GrounderQuadruped.solvedPelvisLocalRotation");
+static_assert(offsetof(RootMotion_FinalIK_GrounderQuadruped, solvedHeadLocalRotation) == 0x108, "RootMotion_FinalIK_GrounderQuadruped.solvedHeadLocalRotation");
+static_assert(offsetof(RootMotion_FinalIK_GrounderQuadruped, solvedFeet) == 0x118, "RootMotion_FinalIK_GrounderQuadruped.solvedFeet");
+static_assert(offsetof(RootMotion_FinalIK_GrounderQuadruped, solved) == 0x11c, "RootMotion_FinalIK_GrounderQuadruped.solved");
+static_assert(offsetof(RootMotion_FinalIK_GrounderQuadruped, angle) == 0x120, "RootMotion_FinalIK_GrounderQuadruped.angle");
+static_assert(offsetof(RootMotion_FinalIK_GrounderQuadruped, forefeetRoot) == 0x128, "RootMotion_FinalIK_GrounderQuadruped.forefeetRoot");
+static_assert(offsetof(RootMotion_FinalIK_GrounderQuadruped, headRotation) == 0x130, "RootMotion_FinalIK_GrounderQuadruped.headRotation");
+static_assert(offsetof(RootMotion_FinalIK_GrounderQuadruped, lastWeight) == 0x140, "RootMotion_FinalIK_GrounderQuadruped.lastWeight");
+static_assert(offsetof(RootMotion_FinalIK_GrounderQuadruped, characterRootRigidbody) == 0x148, "RootMotion_FinalIK_GrounderQuadruped.characterRootRigidbody");
 
 }  // namespace pha::game

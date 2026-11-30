@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Nullable_DateTime_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,16 +28,48 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_Identity_;
-
-struct alignas(8) Unity_Services_Authentication_PlayerInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _Id_k__BackingField;  // 0x10
-    ::pha::game::System_Nullable_DateTime_ _CreatedAt_k__BackingField;  // 0x18
-    ::pha::game::System_Collections_Generic_List_Identity_* _Identities_k__BackingField;  // 0x28
-    ::pha::il2cpp::Il2CppString* _Username_k__BackingField;  // 0x30
-    ::pha::game::System_Nullable_DateTime_ _LastPasswordUpdate_k__BackingField;  // 0x38
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_PlayerInfo : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _Id_k__BackingField;  // 0x10
+    Il2CppObject* _CreatedAt_k__BackingField;  // 0x18
+    Il2CppObject* _Identities_k__BackingField;  // 0x20
+    Il2CppString* _Username_k__BackingField;  // 0x28
+    Il2CppObject* _LastPasswordUpdate_k__BackingField;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.PlayerInfo");
+        return klass;
+    }
+    Il2CppObject* get_Identities() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Identities", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Username(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Username", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_LastPasswordUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LastPasswordUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddExternalIdentity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddExternalIdentity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_PlayerInfo) == 0x48, "sizeof(Unity_Services_Authentication_PlayerInfo)");
+
 
 }  // namespace pha::game

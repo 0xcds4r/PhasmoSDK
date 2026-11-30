@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTime.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,23 +28,97 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Vivox_VivoxMessage : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* SenderURI;  // 0x10
-    ::pha::il2cpp::Il2CppString* ChannelURI;  // 0x18
-    ::pha::il2cpp::Il2CppString* _SenderPlayerId_k__BackingField;  // 0x20
-    ::pha::il2cpp::Il2CppString* _SenderDisplayName_k__BackingField;  // 0x28
-    ::pha::il2cpp::Il2CppString* _RecipientPlayerId_k__BackingField;  // 0x30
-    ::pha::il2cpp::Il2CppString* _ChannelName_k__BackingField;  // 0x38
-    ::pha::il2cpp::Il2CppString* _MessageText_k__BackingField;  // 0x40
-    bool _FromSelf_k__BackingField;  // 0x48
-    uint8_t _pad_0x49[0x7];
-    ::pha::game::System_DateTime _ReceivedTime_k__BackingField;  // 0x50
-    ::pha::il2cpp::Il2CppString* _Language_k__BackingField;  // 0x58
-    ::pha::il2cpp::Il2CppString* _MessageId_k__BackingField;  // 0x60
-    bool _IsTranscribedMessage_k__BackingField;  // 0x68
-    uint8_t _tail_0x69[0x7];
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_VivoxMessage : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_ParentVivoxServiceInstance;  // 0x10
+    Il2CppString* SenderURI;  // 0x18
+    Il2CppString* ChannelURI;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.VivoxMessage");
+        return klass;
+    }
+    void set_SenderPlayerId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SenderPlayerId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_SenderDisplayName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SenderDisplayName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_RecipientPlayerId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RecipientPlayerId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_ChannelName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ChannelName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_MessageText(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MessageText", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_FromSelf(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_FromSelf", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_ReceivedTime(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ReceivedTime", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Language(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Language", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_MessageId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MessageId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_IsTranscribedMessage(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsTranscribedMessage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Metadata(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Metadata", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_VivoxMessage) == 0x70, "sizeof(Unity_Services_Vivox_VivoxMessage)");
+static_assert(offsetof(Unity_Services_Vivox_VivoxMessage, m_ParentVivoxServiceInstance) == 0x10, "Unity_Services_Vivox_VivoxMessage.m_ParentVivoxServiceInstance");
+static_assert(offsetof(Unity_Services_Vivox_VivoxMessage, SenderURI) == 0x18, "Unity_Services_Vivox_VivoxMessage.SenderURI");
+static_assert(offsetof(Unity_Services_Vivox_VivoxMessage, ChannelURI) == 0x20, "Unity_Services_Vivox_VivoxMessage.ChannelURI");
 
 }  // namespace pha::game

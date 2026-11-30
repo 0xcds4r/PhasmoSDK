@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,26 +30,134 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Math_BigInteger;
-struct Mono_Security_Cryptography_RSAManaged_KeyGeneratedEventHandler;
+struct RSAManaged_KeyGeneratedEventHandler;
 
-struct alignas(8) Mono_Security_Cryptography_RSAManaged : ::pha::game::System_Security_Cryptography_RSA {
+#pragma pack(push, 1)
+struct Mono_Security_Cryptography_RSAManaged : ::pha::game::System_Security_Cryptography_RSA {
     bool isCRTpossible;  // 0x20
     bool keyBlinding;  // 0x21
     bool keypairGenerated;  // 0x22
     bool m_disposed;  // 0x23
     uint8_t _pad_0x24[0x4];
-    ::pha::game::Mono_Math_BigInteger* d;  // 0x28
-    ::pha::game::Mono_Math_BigInteger* p;  // 0x30
-    ::pha::game::Mono_Math_BigInteger* q;  // 0x38
-    ::pha::game::Mono_Math_BigInteger* dp;  // 0x40
-    ::pha::game::Mono_Math_BigInteger* dq;  // 0x48
-    ::pha::game::Mono_Math_BigInteger* qInv;  // 0x50
-    ::pha::game::Mono_Math_BigInteger* n;  // 0x58
-    ::pha::game::Mono_Math_BigInteger* e;  // 0x60
-    ::pha::game::Mono_Security_Cryptography_RSAManaged_KeyGeneratedEventHandler* KeyGenerated;  // 0x68
+    Il2CppObject* d;  // 0x28
+    Il2CppObject* p;  // 0x30
+    Il2CppObject* q;  // 0x38
+    Il2CppObject* dp;  // 0x40
+    Il2CppObject* dq;  // 0x48
+    Il2CppObject* qInv;  // 0x50
+    Il2CppObject* n;  // 0x58
+    Il2CppObject* e;  // 0x60
+    ::pha::game::RSAManaged_KeyGeneratedEventHandler* KeyGenerated;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.Cryptography.RSAManaged");
+        return klass;
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void GenerateKeyPair() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateKeyPair", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t get_KeySize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeySize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_KeyExchangeAlgorithm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_KeyExchangeAlgorithm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_PublicOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PublicOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_SignatureAlgorithm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SignatureAlgorithm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t DecryptValue(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DecryptValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    uint8_t EncryptValue(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EncryptValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    Il2CppObject* ExportParameters(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExportParameters", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void ImportParameters(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ImportParameters", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToXmlString(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToXmlString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    uint8_t GetPaddedValue(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPaddedValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Security_Cryptography_RSAManaged) == 0x70, "sizeof(Mono_Security_Cryptography_RSAManaged)");
+static_assert(offsetof(Mono_Security_Cryptography_RSAManaged, isCRTpossible) == 0x20, "Mono_Security_Cryptography_RSAManaged.isCRTpossible");
+static_assert(offsetof(Mono_Security_Cryptography_RSAManaged, keyBlinding) == 0x21, "Mono_Security_Cryptography_RSAManaged.keyBlinding");
+static_assert(offsetof(Mono_Security_Cryptography_RSAManaged, keypairGenerated) == 0x22, "Mono_Security_Cryptography_RSAManaged.keypairGenerated");
+static_assert(offsetof(Mono_Security_Cryptography_RSAManaged, m_disposed) == 0x23, "Mono_Security_Cryptography_RSAManaged.m_disposed");
+static_assert(offsetof(Mono_Security_Cryptography_RSAManaged, d) == 0x28, "Mono_Security_Cryptography_RSAManaged.d");
+static_assert(offsetof(Mono_Security_Cryptography_RSAManaged, p) == 0x30, "Mono_Security_Cryptography_RSAManaged.p");
+static_assert(offsetof(Mono_Security_Cryptography_RSAManaged, q) == 0x38, "Mono_Security_Cryptography_RSAManaged.q");
+static_assert(offsetof(Mono_Security_Cryptography_RSAManaged, dp) == 0x40, "Mono_Security_Cryptography_RSAManaged.dp");
+static_assert(offsetof(Mono_Security_Cryptography_RSAManaged, dq) == 0x48, "Mono_Security_Cryptography_RSAManaged.dq");
+static_assert(offsetof(Mono_Security_Cryptography_RSAManaged, qInv) == 0x50, "Mono_Security_Cryptography_RSAManaged.qInv");
+static_assert(offsetof(Mono_Security_Cryptography_RSAManaged, n) == 0x58, "Mono_Security_Cryptography_RSAManaged.n");
+static_assert(offsetof(Mono_Security_Cryptography_RSAManaged, e) == 0x60, "Mono_Security_Cryptography_RSAManaged.e");
+static_assert(offsetof(Mono_Security_Cryptography_RSAManaged, KeyGenerated) == 0x68, "Mono_Security_Cryptography_RSAManaged.KeyGenerated");
 
 }  // namespace pha::game

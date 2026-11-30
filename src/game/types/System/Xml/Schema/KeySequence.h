@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,80 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_TypedObject;
-
-struct alignas(8) System_Xml_Schema_KeySequence : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::game::System_Xml_Schema_TypedObject*>* ks;  // 0x10
+#pragma pack(push, 1)
+struct System_Xml_Schema_KeySequence : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* ks;  // 0x10
     int32_t dim;  // 0x18
     int32_t hashcode;  // 0x1c
     int32_t posline;  // 0x20
     int32_t poscol;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.KeySequence");
+        return klass;
+    }
+    int32_t get_PosLine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PosLine", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_PosCol() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PosCol", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void set_Item(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Item", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool IsQualified() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsQualified", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_KeySequence) == 0x28, "sizeof(System_Xml_Schema_KeySequence)");
+static_assert(offsetof(System_Xml_Schema_KeySequence, ks) == 0x10, "System_Xml_Schema_KeySequence.ks");
+static_assert(offsetof(System_Xml_Schema_KeySequence, dim) == 0x18, "System_Xml_Schema_KeySequence.dim");
+static_assert(offsetof(System_Xml_Schema_KeySequence, hashcode) == 0x1c, "System_Xml_Schema_KeySequence.hashcode");
+static_assert(offsetof(System_Xml_Schema_KeySequence, posline) == 0x20, "System_Xml_Schema_KeySequence.posline");
+static_assert(offsetof(System_Xml_Schema_KeySequence, poscol) == 0x24, "System_Xml_Schema_KeySequence.poscol");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,111 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_SchemaNames;
-struct System_Xml_Schema_ValidationEventHandler;
-struct System_Xml_Schema_XmlSchemaCompilationSettings;
-struct System_Xml_XmlNameTable;
-
-struct alignas(8) System_Xml_Schema_BaseProcessor : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Xml_XmlNameTable* nameTable;  // 0x10
-    ::pha::game::System_Xml_Schema_SchemaNames* schemaNames;  // 0x18
-    ::pha::game::System_Xml_Schema_ValidationEventHandler* eventHandler;  // 0x20
-    ::pha::game::System_Xml_Schema_XmlSchemaCompilationSettings* compilationSettings;  // 0x28
+#pragma pack(push, 1)
+struct System_Xml_Schema_BaseProcessor : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* nameTable;  // 0x10
+    Il2CppObject* schemaNames;  // 0x18
+    Il2CppObject* eventHandler;  // 0x20
+    Il2CppObject* compilationSettings;  // 0x28
     int32_t errorCount;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::il2cpp::Il2CppString* NsXml;  // 0x38
+    Il2CppString* NsXml;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.BaseProcessor");
+        return klass;
+    }
+    Il2CppObject* get_NameTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NameTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_SchemaNames() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SchemaNames", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_EventHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EventHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_CompilationSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CompilationSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_HasErrors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasErrors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void AddToTable(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddToTable", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool IsValidAttributeGroupRedefine(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidAttributeGroupRedefine", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool IsValidGroupRedefine(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidGroupRedefine", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool IsValidTypeRedefine(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValidTypeRedefine", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void SendValidationEvent(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3, int32_t a4, int32_t a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendValidationEvent", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void SendValidationEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendValidationEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SendValidationEventNoThrow(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendValidationEventNoThrow", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_BaseProcessor) == 0x40, "sizeof(System_Xml_Schema_BaseProcessor)");
+static_assert(offsetof(System_Xml_Schema_BaseProcessor, nameTable) == 0x10, "System_Xml_Schema_BaseProcessor.nameTable");
+static_assert(offsetof(System_Xml_Schema_BaseProcessor, schemaNames) == 0x18, "System_Xml_Schema_BaseProcessor.schemaNames");
+static_assert(offsetof(System_Xml_Schema_BaseProcessor, eventHandler) == 0x20, "System_Xml_Schema_BaseProcessor.eventHandler");
+static_assert(offsetof(System_Xml_Schema_BaseProcessor, compilationSettings) == 0x28, "System_Xml_Schema_BaseProcessor.compilationSettings");
+static_assert(offsetof(System_Xml_Schema_BaseProcessor, errorCount) == 0x30, "System_Xml_Schema_BaseProcessor.errorCount");
+static_assert(offsetof(System_Xml_Schema_BaseProcessor, NsXml) == 0x38, "System_Xml_Schema_BaseProcessor.NsXml");
 
 }  // namespace pha::game

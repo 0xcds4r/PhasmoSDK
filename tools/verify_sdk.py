@@ -13,7 +13,11 @@ from __future__ import annotations
 
 import sys
 
-import generate_sdk as gen
+import os
+import sys as _sys
+
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import generate_sdk as gen  # noqa: E402
 
 
 def main(argv: list[str]) -> int:

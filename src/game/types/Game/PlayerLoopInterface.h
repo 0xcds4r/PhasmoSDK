@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,13 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) PlayerLoopInterface : ::pha::il2cpp::Il2CppObject {
+struct PlayerLoopSystem_UpdateFunction;
+
+#pragma pack(push, 1)
+struct PlayerLoopInterface : ::pha::il2cpp::Il2CppObject {
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PlayerLoopInterface");
         return klass;
-    }
-    static Il2CppObject* GetStatic_insertedSystems() {
-        return StaticClass().GetStaticField<Il2CppObject*>("insertedSystems");
     }
     static void Initialize() {
         static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
@@ -49,14 +50,14 @@ struct alignas(8) PlayerLoopInterface : ::pha::il2cpp::Il2CppObject {
         }
         method.InvokeStatic<void>();
     }
-    static void InsertSystemAfter(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+    static void InsertSystemAfter(Il2CppObject* a0, ::pha::game::PlayerLoopSystem_UpdateFunction* a1, Il2CppObject* a2) {
         static const il2cpp::Method method = StaticClass().GetMethod("InsertSystemAfter", 3);
         if (!method) {
             return;
         }
         method.InvokeStatic<void>(a0, a1, a2);
     }
-    static void InsertSystemBefore(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+    static void InsertSystemBefore(Il2CppObject* a0, ::pha::game::PlayerLoopSystem_UpdateFunction* a1, Il2CppObject* a2) {
         static const il2cpp::Method method = StaticClass().GetMethod("InsertSystemBefore", 3);
         if (!method) {
             return;
@@ -84,7 +85,7 @@ struct alignas(8) PlayerLoopInterface : ::pha::il2cpp::Il2CppObject {
         }
         return method.InvokeStatic<bool>(a0);
     }
-    static bool TryRemoveTypeFrom(Il2CppObject** a0, Il2CppObject* a1) {
+    static bool TryRemoveTypeFrom(Il2CppObject* a0, Il2CppObject* a1) {
         static const il2cpp::Method method = StaticClass().GetMethod("TryRemoveTypeFrom", 2);
         if (!method) {
             return {};
@@ -98,13 +99,6 @@ struct alignas(8) PlayerLoopInterface : ::pha::il2cpp::Il2CppObject {
         }
         return method.InvokeStatic<Il2CppObject*>(a0);
     }
-    static void InsertSystem(Il2CppObject** a0, Il2CppObject* a1, Il2CppObject* a2, ::pha::game::PlayerLoopInterface_InsertType a3, bool* a4) {
-        static const il2cpp::Method method = StaticClass().GetMethod("InsertSystem", 5);
-        if (!method) {
-            return;
-        }
-        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
-    }
     static Il2CppString* CurrentLoopToString() {
         static const il2cpp::Method method = StaticClass().GetMethod("CurrentLoopToString", 0);
         if (!method) {
@@ -113,7 +107,8 @@ struct alignas(8) PlayerLoopInterface : ::pha::il2cpp::Il2CppObject {
         return method.InvokeStatic<Il2CppString*>();
     }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(PlayerLoopInterface) == 0x10, "sizeof(PlayerLoopInterface)");
+
 
 }  // namespace pha::game

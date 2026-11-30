@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_TextCore_Text_WordInfo : ::pha::il2cpp::Il2CppObject {
-    int32_t firstCharacterIndex;  // 0x10
-    int32_t lastCharacterIndex;  // 0x14
-    int32_t characterCount;  // 0x18
-    uint8_t _tail_0x1c[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_TextCore_Text_WordInfo {
+    int32_t firstCharacterIndex;  // 0x0
+    int32_t lastCharacterIndex;  // 0x4
+    int32_t characterCount;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.Text.WordInfo");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Text_WordInfo) == 0x20, "sizeof(UnityEngine_TextCore_Text_WordInfo)");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordInfo, firstCharacterIndex) == 0x0, "UnityEngine_TextCore_Text_WordInfo.firstCharacterIndex");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordInfo, lastCharacterIndex) == 0x4, "UnityEngine_TextCore_Text_WordInfo.lastCharacterIndex");
+static_assert(offsetof(UnityEngine_TextCore_Text_WordInfo, characterCount) == 0x8, "UnityEngine_TextCore_Text_WordInfo.characterCount");
 
 }  // namespace pha::game

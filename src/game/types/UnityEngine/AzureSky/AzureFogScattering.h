@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,41 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Material;
-
-struct alignas(8) UnityEngine_AzureSky_AzureFogScattering : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Material* fogScatteringMaterial;  // 0x20
-    ::pha::unity::Camera* m_camera;  // 0x28
-    ::pha::unity::Transform* m_cameraTransform;  // 0x30
-    Il2CppArray<::pha::unity::Vector3*>* m_frustumCorners;  // 0x38
-    ::pha::unity::Rect m_rect;  // 0x40
-    ::pha::unity::Matrix4x4 m_frustumCornersArray;  // 0x50
+#pragma pack(push, 1)
+struct UnityEngine_AzureSky_AzureFogScattering : ::pha::unity::MonoBehaviour {
+    Il2CppObject* fogScatteringMaterial;  // 0x20
+    Il2CppObject* m_camera;  // 0x28
+    Il2CppObject* m_cameraTransform;  // 0x30
+    Il2CppObject* m_frustumCorners;  // 0x38
+    Il2CppObject* m_rect;  // 0x40
+    uint8_t _pad_0x48[0x8];
+    Il2CppObject* m_frustumCornersArray;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AzureSky.AzureFogScattering");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnRenderImage(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRenderImage", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AzureSky_AzureFogScattering) == 0x90, "sizeof(UnityEngine_AzureSky_AzureFogScattering)");
+static_assert(offsetof(UnityEngine_AzureSky_AzureFogScattering, fogScatteringMaterial) == 0x20, "UnityEngine_AzureSky_AzureFogScattering.fogScatteringMaterial");
+static_assert(offsetof(UnityEngine_AzureSky_AzureFogScattering, m_camera) == 0x28, "UnityEngine_AzureSky_AzureFogScattering.m_camera");
+static_assert(offsetof(UnityEngine_AzureSky_AzureFogScattering, m_cameraTransform) == 0x30, "UnityEngine_AzureSky_AzureFogScattering.m_cameraTransform");
+static_assert(offsetof(UnityEngine_AzureSky_AzureFogScattering, m_frustumCorners) == 0x38, "UnityEngine_AzureSky_AzureFogScattering.m_frustumCorners");
+static_assert(offsetof(UnityEngine_AzureSky_AzureFogScattering, m_rect) == 0x40, "UnityEngine_AzureSky_AzureFogScattering.m_rect");
+static_assert(offsetof(UnityEngine_AzureSky_AzureFogScattering, m_frustumCornersArray) == 0x50, "UnityEngine_AzureSky_AzureFogScattering.m_frustumCornersArray");
 
 }  // namespace pha::game

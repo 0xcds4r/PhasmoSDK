@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,35 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) MS_Internal_Xml_XPath_Operator : ::pha::game::MS_Internal_Xml_XPath_AstNode {
-    int32_t _opType;  // 0x10
+#pragma pack(push, 1)
+struct MS_Internal_Xml_XPath_Operator : ::pha::game::MS_Internal_Xml_XPath_AstNode {
+    ::pha::game::Operator_Op _opType;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::MS_Internal_Xml_XPath_AstNode* _opnd1;  // 0x18
-    ::pha::game::MS_Internal_Xml_XPath_AstNode* _opnd2;  // 0x20
+    Il2CppObject* _opnd1;  // 0x18
+    Il2CppObject* _opnd2;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MS.Internal.Xml.XPath.Operator");
+        return klass;
+    }
+    ::pha::game::AstNode_AstType get_Type() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Type", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::AstNode_AstType>(this);
+    }
+    Il2CppObject* get_ReturnType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReturnType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MS_Internal_Xml_XPath_Operator) == 0x28, "sizeof(MS_Internal_Xml_XPath_Operator)");
+static_assert(offsetof(MS_Internal_Xml_XPath_Operator, _opType) == 0x10, "MS_Internal_Xml_XPath_Operator._opType");
+static_assert(offsetof(MS_Internal_Xml_XPath_Operator, _opnd1) == 0x18, "MS_Internal_Xml_XPath_Operator._opnd1");
+static_assert(offsetof(MS_Internal_Xml_XPath_Operator, _opnd2) == 0x20, "MS_Internal_Xml_XPath_Operator._opnd2");
 
 }  // namespace pha::game

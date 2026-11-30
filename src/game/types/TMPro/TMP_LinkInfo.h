@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,58 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct TMPro_TMP_Text;
-
-struct alignas(8) TMPro_TMP_LinkInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::TMPro_TMP_Text* textComponent;  // 0x10
-    int32_t hashCode;  // 0x18
-    int32_t linkIdFirstCharacterIndex;  // 0x1c
-    int32_t linkIdLength;  // 0x20
-    int32_t linkTextfirstCharacterIndex;  // 0x24
-    int32_t linkTextLength;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    Il2CppArray<char16_t>* linkID;  // 0x30
+#pragma pack(push, 1)
+struct TMPro_TMP_LinkInfo {
+    Il2CppObject* textComponent;  // 0x0
+    int32_t hashCode;  // 0x8
+    int32_t linkIdFirstCharacterIndex;  // 0xc
+    int32_t linkIdLength;  // 0x10
+    int32_t linkTextfirstCharacterIndex;  // 0x14
+    int32_t linkTextLength;  // 0x18
+    uint8_t _pad_0x1c[0x4];
+    char16_t linkID;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_LinkInfo");
+        return klass;
+    }
+    void SetLinkID(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLinkID", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppString* GetLinkText() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLinkText", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* GetLink() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLink", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* GetLinkID() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLinkID", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    uint8_t _tail_0x22[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMP_LinkInfo) == 0x38, "sizeof(TMPro_TMP_LinkInfo)");
+static_assert(offsetof(TMPro_TMP_LinkInfo, textComponent) == 0x0, "TMPro_TMP_LinkInfo.textComponent");
+static_assert(offsetof(TMPro_TMP_LinkInfo, hashCode) == 0x8, "TMPro_TMP_LinkInfo.hashCode");
+static_assert(offsetof(TMPro_TMP_LinkInfo, linkIdFirstCharacterIndex) == 0xc, "TMPro_TMP_LinkInfo.linkIdFirstCharacterIndex");
+static_assert(offsetof(TMPro_TMP_LinkInfo, linkIdLength) == 0x10, "TMPro_TMP_LinkInfo.linkIdLength");
+static_assert(offsetof(TMPro_TMP_LinkInfo, linkTextfirstCharacterIndex) == 0x14, "TMPro_TMP_LinkInfo.linkTextfirstCharacterIndex");
+static_assert(offsetof(TMPro_TMP_LinkInfo, linkTextLength) == 0x18, "TMPro_TMP_LinkInfo.linkTextLength");
+static_assert(offsetof(TMPro_TMP_LinkInfo, linkID) == 0x20, "TMPro_TMP_LinkInfo.linkID");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Collections/NativeSlice_Vertex_.h"
-#include "game/types/Unity/Collections/NativeSlice_ushort_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,14 +28,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_MeshWriteData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Collections_NativeSlice_Vertex_ m_Vertices;  // 0x10
-    ::pha::game::Unity_Collections_NativeSlice_ushort_ m_Indices;  // 0x20
-    ::pha::unity::Rect m_UVRegion;  // 0x30
-    int32_t currentIndex;  // 0x40
-    int32_t currentVertex;  // 0x44
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_MeshWriteData : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Vertices;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    Il2CppObject* m_Indices;  // 0x20
+    uint8_t _pad_0x28[0x8];
+    int32_t currentIndex;  // 0x30
+    int32_t currentVertex;  // 0x34
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.MeshWriteData");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_MeshWriteData) == 0x48, "sizeof(UnityEngine_UIElements_MeshWriteData)");
+static_assert(offsetof(UnityEngine_UIElements_MeshWriteData, m_Vertices) == 0x10, "UnityEngine_UIElements_MeshWriteData.m_Vertices");
+static_assert(offsetof(UnityEngine_UIElements_MeshWriteData, m_Indices) == 0x20, "UnityEngine_UIElements_MeshWriteData.m_Indices");
+static_assert(offsetof(UnityEngine_UIElements_MeshWriteData, currentIndex) == 0x30, "UnityEngine_UIElements_MeshWriteData.currentIndex");
+static_assert(offsetof(UnityEngine_UIElements_MeshWriteData, currentVertex) == 0x34, "UnityEngine_UIElements_MeshWriteData.currentVertex");
 
 }  // namespace pha::game

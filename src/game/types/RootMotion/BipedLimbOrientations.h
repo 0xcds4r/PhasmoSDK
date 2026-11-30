@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_BipedLimbOrientations_LimbOrientation;
+struct BipedLimbOrientations_LimbOrientation;
 
-struct alignas(8) RootMotion_BipedLimbOrientations : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::RootMotion_BipedLimbOrientations_LimbOrientation* leftArm;  // 0x10
-    ::pha::game::RootMotion_BipedLimbOrientations_LimbOrientation* rightArm;  // 0x18
-    ::pha::game::RootMotion_BipedLimbOrientations_LimbOrientation* leftLeg;  // 0x20
-    ::pha::game::RootMotion_BipedLimbOrientations_LimbOrientation* rightLeg;  // 0x28
+#pragma pack(push, 1)
+struct RootMotion_BipedLimbOrientations : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::BipedLimbOrientations_LimbOrientation* leftArm;  // 0x10
+    ::pha::game::BipedLimbOrientations_LimbOrientation* rightArm;  // 0x18
+    ::pha::game::BipedLimbOrientations_LimbOrientation* leftLeg;  // 0x20
+    ::pha::game::BipedLimbOrientations_LimbOrientation* rightLeg;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.BipedLimbOrientations");
+        return klass;
+    }
+    static Il2CppObject* get_UMA() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UMA", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_MaxBiped() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaxBiped", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_BipedLimbOrientations) == 0x30, "sizeof(RootMotion_BipedLimbOrientations)");
+static_assert(offsetof(RootMotion_BipedLimbOrientations, leftArm) == 0x10, "RootMotion_BipedLimbOrientations.leftArm");
+static_assert(offsetof(RootMotion_BipedLimbOrientations, rightArm) == 0x18, "RootMotion_BipedLimbOrientations.rightArm");
+static_assert(offsetof(RootMotion_BipedLimbOrientations, leftLeg) == 0x20, "RootMotion_BipedLimbOrientations.leftLeg");
+static_assert(offsetof(RootMotion_BipedLimbOrientations, rightLeg) == 0x28, "RootMotion_BipedLimbOrientations.rightLeg");
 
 }  // namespace pha::game

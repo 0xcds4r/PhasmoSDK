@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,29 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct MeshCombineStudio_MeshFilterRevert;
-struct UnityEngine_Mesh;
-struct UnityEngine_MeshFilter;
-struct UnityEngine_MeshRenderer;
-
-struct alignas(8) MeshCombineStudio_CachedGameObject : ::pha::il2cpp::Il2CppObject {
-    ::pha::unity::Transform* searchParentT;  // 0x10
-    ::pha::unity::GameObject* go;  // 0x18
-    ::pha::unity::Transform* t;  // 0x20
-    ::pha::game::UnityEngine_MeshRenderer* mr;  // 0x28
-    ::pha::game::MeshCombineStudio_MeshFilterRevert* mfr;  // 0x30
-    ::pha::game::UnityEngine_MeshFilter* mf;  // 0x38
-    ::pha::game::UnityEngine_Mesh* mesh;  // 0x40
-    ::pha::unity::Matrix4x4 mt;  // 0x48
-    ::pha::unity::Matrix4x4 mtNormals;  // 0x88
-    ::pha::unity::Transform* rootT;  // 0xc8
-    ::pha::unity::Vector3 rootTLossyScale;  // 0xd0
+#pragma pack(push, 1)
+struct MeshCombineStudio_CachedGameObject : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* searchParentT;  // 0x10
+    Il2CppObject* go;  // 0x18
+    Il2CppObject* t;  // 0x20
+    Il2CppObject* mr;  // 0x28
+    Il2CppObject* mfr;  // 0x30
+    Il2CppObject* mf;  // 0x38
+    Il2CppObject* mesh;  // 0x40
+    Il2CppObject* mt;  // 0x48
+    uint8_t _pad_0x50[0x38];
+    Il2CppObject* mtNormals;  // 0x88
+    uint8_t _pad_0x90[0x38];
+    Il2CppObject* rootT;  // 0xc8
+    Il2CppObject* rootTLossyScale;  // 0xd0
+    uint8_t _pad_0xd8[0x4];
     int32_t rootInstanceId;  // 0xdc
     bool excludeCombine;  // 0xe0
     bool mrEnabled;  // 0xe1
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.CachedGameObject");
+        return klass;
+    }
     uint8_t _tail_0xe2[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_CachedGameObject) == 0xe8, "sizeof(MeshCombineStudio_CachedGameObject)");
+static_assert(offsetof(MeshCombineStudio_CachedGameObject, searchParentT) == 0x10, "MeshCombineStudio_CachedGameObject.searchParentT");
+static_assert(offsetof(MeshCombineStudio_CachedGameObject, go) == 0x18, "MeshCombineStudio_CachedGameObject.go");
+static_assert(offsetof(MeshCombineStudio_CachedGameObject, t) == 0x20, "MeshCombineStudio_CachedGameObject.t");
+static_assert(offsetof(MeshCombineStudio_CachedGameObject, mr) == 0x28, "MeshCombineStudio_CachedGameObject.mr");
+static_assert(offsetof(MeshCombineStudio_CachedGameObject, mfr) == 0x30, "MeshCombineStudio_CachedGameObject.mfr");
+static_assert(offsetof(MeshCombineStudio_CachedGameObject, mf) == 0x38, "MeshCombineStudio_CachedGameObject.mf");
+static_assert(offsetof(MeshCombineStudio_CachedGameObject, mesh) == 0x40, "MeshCombineStudio_CachedGameObject.mesh");
+static_assert(offsetof(MeshCombineStudio_CachedGameObject, mt) == 0x48, "MeshCombineStudio_CachedGameObject.mt");
+static_assert(offsetof(MeshCombineStudio_CachedGameObject, mtNormals) == 0x88, "MeshCombineStudio_CachedGameObject.mtNormals");
+static_assert(offsetof(MeshCombineStudio_CachedGameObject, rootT) == 0xc8, "MeshCombineStudio_CachedGameObject.rootT");
+static_assert(offsetof(MeshCombineStudio_CachedGameObject, rootTLossyScale) == 0xd0, "MeshCombineStudio_CachedGameObject.rootTLossyScale");
+static_assert(offsetof(MeshCombineStudio_CachedGameObject, rootInstanceId) == 0xdc, "MeshCombineStudio_CachedGameObject.rootInstanceId");
+static_assert(offsetof(MeshCombineStudio_CachedGameObject, excludeCombine) == 0xe0, "MeshCombineStudio_CachedGameObject.excludeCombine");
+static_assert(offsetof(MeshCombineStudio_CachedGameObject, mrEnabled) == 0xe1, "MeshCombineStudio_CachedGameObject.mrEnabled");
 
 }  // namespace pha::game

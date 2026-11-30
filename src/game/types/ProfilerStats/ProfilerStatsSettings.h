@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,14 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ProfilerStats_ProfilerStatsProjectSettings;
-struct ProfilerStats_StatInfo;
-
-struct alignas(8) ProfilerStats_ProfilerStatsSettings : ::pha::game::UnityEngine_ScriptableObject {
+#pragma pack(push, 1)
+struct ProfilerStats_ProfilerStatsSettings : ::pha::game::UnityEngine_ScriptableObject {
     int32_t valueUpdateInterval;  // 0x18
     int32_t valueCacheSize;  // 0x1c
     bool overrideStartState;  // 0x20
     uint8_t _pad_0x21[0x3];
     int32_t startState;  // 0x24
-    Il2CppArray<::pha::game::ProfilerStats_StatInfo*>* selectedStats;  // 0x28
+    Il2CppObject* selectedStats;  // 0x28
     bool displayOnScreen;  // 0x30
     uint8_t _pad_0x31[0x3];
     int32_t valueDisplayWidth;  // 0x34
@@ -46,20 +45,52 @@ struct alignas(8) ProfilerStats_ProfilerStatsSettings : ::pha::game::UnityEngine
     bool displayValueText;  // 0x3c
     bool displayValueGraphs;  // 0x3d
     uint8_t _pad_0x3e[0x2];
-    int32_t graphType;  // 0x40
-    bool serializeToDisk;  // 0x44
-    bool serializeFromStart;  // 0x45
-    bool asyncSerialization;  // 0x46
-    uint8_t _pad_0x47[0x1];
-    int32_t serializationInterval;  // 0x48
-    uint8_t _pad_0x4c[0x4];
-    ::pha::il2cpp::Il2CppString* serializeFilePath;  // 0x50
-    ::pha::il2cpp::Il2CppString* serializeSubfolder;  // 0x58
-    int32_t serializeFileType;  // 0x60
-    int32_t serializationCompression;  // 0x64
-    ::pha::game::ProfilerStats_ProfilerStatsProjectSettings* statsProjectSettings;  // 0x68
+    Il2CppObject* graphType;  // 0x40
+    bool serializeToDisk() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x44, sizeof(value)); return value; }
+    bool serializeFromStart() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x45, sizeof(value)); return value; }
+    bool asyncSerialization() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x46, sizeof(value)); return value; }
+    Il2CppObject* serializationInterval;  // 0x48
+    Il2CppString* serializeFilePath;  // 0x50
+    Il2CppString* serializeSubfolder;  // 0x58
+    Il2CppObject* serializeFileType;  // 0x60
+    Il2CppObject* serializationCompression() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x64, sizeof(value)); return value; }
+    Il2CppObject* statsProjectSettings;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ProfilerStats.ProfilerStatsSettings");
+        return klass;
+    }
+    int32_t get_ValueUpdateInterval() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ValueUpdateInterval", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_ValueCacheSize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ValueCacheSize", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ProfilerStats_ProfilerStatsSettings) == 0x70, "sizeof(ProfilerStats_ProfilerStatsSettings)");
+static_assert(offsetof(ProfilerStats_ProfilerStatsSettings, valueUpdateInterval) == 0x18, "ProfilerStats_ProfilerStatsSettings.valueUpdateInterval");
+static_assert(offsetof(ProfilerStats_ProfilerStatsSettings, valueCacheSize) == 0x1c, "ProfilerStats_ProfilerStatsSettings.valueCacheSize");
+static_assert(offsetof(ProfilerStats_ProfilerStatsSettings, overrideStartState) == 0x20, "ProfilerStats_ProfilerStatsSettings.overrideStartState");
+static_assert(offsetof(ProfilerStats_ProfilerStatsSettings, startState) == 0x24, "ProfilerStats_ProfilerStatsSettings.startState");
+static_assert(offsetof(ProfilerStats_ProfilerStatsSettings, selectedStats) == 0x28, "ProfilerStats_ProfilerStatsSettings.selectedStats");
+static_assert(offsetof(ProfilerStats_ProfilerStatsSettings, displayOnScreen) == 0x30, "ProfilerStats_ProfilerStatsSettings.displayOnScreen");
+static_assert(offsetof(ProfilerStats_ProfilerStatsSettings, valueDisplayWidth) == 0x34, "ProfilerStats_ProfilerStatsSettings.valueDisplayWidth");
+static_assert(offsetof(ProfilerStats_ProfilerStatsSettings, valueDisplayHeight) == 0x38, "ProfilerStats_ProfilerStatsSettings.valueDisplayHeight");
+static_assert(offsetof(ProfilerStats_ProfilerStatsSettings, displayValueText) == 0x3c, "ProfilerStats_ProfilerStatsSettings.displayValueText");
+static_assert(offsetof(ProfilerStats_ProfilerStatsSettings, displayValueGraphs) == 0x3d, "ProfilerStats_ProfilerStatsSettings.displayValueGraphs");
+static_assert(offsetof(ProfilerStats_ProfilerStatsSettings, graphType) == 0x40, "ProfilerStats_ProfilerStatsSettings.graphType");
+static_assert(offsetof(ProfilerStats_ProfilerStatsSettings, serializationInterval) == 0x48, "ProfilerStats_ProfilerStatsSettings.serializationInterval");
+static_assert(offsetof(ProfilerStats_ProfilerStatsSettings, serializeFilePath) == 0x50, "ProfilerStats_ProfilerStatsSettings.serializeFilePath");
+static_assert(offsetof(ProfilerStats_ProfilerStatsSettings, serializeSubfolder) == 0x58, "ProfilerStats_ProfilerStatsSettings.serializeSubfolder");
+static_assert(offsetof(ProfilerStats_ProfilerStatsSettings, serializeFileType) == 0x60, "ProfilerStats_ProfilerStatsSettings.serializeFileType");
+static_assert(offsetof(ProfilerStats_ProfilerStatsSettings, statsProjectSettings) == 0x68, "ProfilerStats_ProfilerStatsSettings.statsProjectSettings");
 
 }  // namespace pha::game

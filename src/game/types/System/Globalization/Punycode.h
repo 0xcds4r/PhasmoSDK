@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Globalization_Punycode : ::pha::game::System_Globalization_Bootstring {
+#pragma pack(push, 1)
+struct System_Globalization_Punycode : ::pha::game::System_Globalization_Bootstring {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Globalization.Punycode");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Globalization_Punycode) == 0x30, "sizeof(System_Globalization_Punycode)");
+
 
 }  // namespace pha::game

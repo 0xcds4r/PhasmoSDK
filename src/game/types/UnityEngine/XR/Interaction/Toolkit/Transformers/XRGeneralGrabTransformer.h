@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Pose.h"
 #include "game/types/UnityEngine/XR/Interaction/Toolkit/Transformers/XRBaseGrabTransformer.h"
 
 namespace pha::game {
@@ -30,13 +30,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_XR_Interaction_Toolkit_IXRInteractor;
-struct UnityEngine_XR_Interaction_Toolkit_IXRScaleValueProvider;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer : ::pha::game::UnityEngine_XR_Interaction_Toolkit_Transformers_XRBaseGrabTransformer {
-    int32_t m_PermittedDisplacementAxes;  // 0x20
-    int32_t m_ConstrainedAxisDisplacementMode;  // 0x24
-    int32_t m_TwoHandedRotationMode;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer : ::pha::game::UnityEngine_XR_Interaction_Toolkit_Transformers_XRBaseGrabTransformer {
+    ::pha::game::XRGeneralGrabTransformer_ManipulationAxes m_PermittedDisplacementAxes;  // 0x20
+    ::pha::game::XRGeneralGrabTransformer_ConstrainedAxisDisplacementMode m_ConstrainedAxisDisplacementMode;  // 0x24
+    ::pha::game::XRGeneralGrabTransformer_TwoHandedRotationMode m_TwoHandedRotationMode;  // 0x28
     bool m_AllowOneHandedScaling;  // 0x2c
     bool m_AllowTwoHandedScaling;  // 0x2d
     uint8_t _pad_0x2e[0x2];
@@ -47,36 +45,364 @@ struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabT
     float m_MinimumScaleRatio;  // 0x3c
     float m_MaximumScaleRatio;  // 0x40
     float m_ScaleMultiplier;  // 0x44
-    ::pha::game::UnityEngine_Pose m_OriginalObjectPose;  // 0x48
-    uint8_t _pad_0x64[0x4];
-    ::pha::game::UnityEngine_Pose m_OffsetPose;  // 0x68
-    uint8_t _pad_0x84[0x4];
-    ::pha::game::UnityEngine_Pose m_OriginalInteractorPose;  // 0x88
-    ::pha::unity::Vector3 m_InteractorLocalGrabPoint;  // 0xa4
-    ::pha::unity::Vector3 m_ObjectLocalGrabPoint;  // 0xb0
-    uint8_t _pad_0xbc[0x4];
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_IXRInteractor* m_OriginalInteractor;  // 0xc0
-    int32_t m_LastGrabCount;  // 0xc8
-    ::pha::unity::Vector3 m_StartHandleBar;  // 0xcc
-    ::pha::unity::Vector3 m_StartHandleBarNormalized;  // 0xd8
-    ::pha::unity::Quaternion m_StartHandleBarLookRotation;  // 0xe4
-    ::pha::unity::Quaternion m_InverseStartHandleBarLookRotation;  // 0xf4
-    ::pha::unity::Quaternion m_LastHandleBarLocalRotation;  // 0x104
-    ::pha::unity::Vector3 m_ScaleAtGrabStart;  // 0x114
-    bool m_FirstFrameSinceTwoHandedGrab;  // 0x120
-    uint8_t _pad_0x121[0x3];
-    ::pha::unity::Vector3 m_LastTwoHandedUp;  // 0x124
-    ::pha::unity::Vector3 m_InitialScale;  // 0x130
-    ::pha::unity::Vector3 m_InitialScaleProportions;  // 0x13c
-    ::pha::unity::Vector3 m_MinimumScale;  // 0x148
-    ::pha::unity::Vector3 m_MaximumScale;  // 0x154
-    int32_t m_ConstrainedAxisDisplacementModeOnGrab;  // 0x160
-    int32_t m_PermittedDisplacementAxesOnGrab;  // 0x164
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_IXRScaleValueProvider* m_ScaleValueProvider;  // 0x168
-    bool m_HasScaleValueProvider;  // 0x170
-    uint8_t _tail_0x171[0x7];
+    Il2CppObject* m_OriginalObjectPose;  // 0x48
+    uint8_t _pad_0x50[0x14];
+    Il2CppObject* m_OffsetPose;  // 0x64
+    uint8_t _pad_0x6c[0x14];
+    Il2CppObject* m_OriginalInteractorPose;  // 0x80
+    uint8_t _pad_0x88[0x14];
+    Il2CppObject* m_InteractorLocalGrabPoint;  // 0x9c
+    uint8_t _pad_0xa4[0x4];
+    Il2CppObject* m_ObjectLocalGrabPoint;  // 0xa8
+    uint8_t _pad_0xb0[0x8];
+    Il2CppObject* m_OriginalInteractor;  // 0xb8
+    int32_t m_LastGrabCount;  // 0xc0
+    Il2CppObject* m_StartHandleBar;  // 0xc4
+    uint8_t _pad_0xcc[0x4];
+    Il2CppObject* m_StartHandleBarNormalized;  // 0xd0
+    uint8_t _pad_0xd8[0x4];
+    Il2CppObject* m_StartHandleBarUp;  // 0xdc
+    uint8_t _pad_0xe4[0x4];
+    Il2CppObject* m_StartHandleBarLookRotation;  // 0xe8
+    uint8_t _pad_0xf0[0x8];
+    Il2CppObject* m_InverseStartHandleBarLookRotation;  // 0xf8
+    uint8_t _pad_0x100[0x8];
+    Il2CppObject* m_LastHandleBarLocalRotation;  // 0x108
+    uint8_t _pad_0x110[0x8];
+    Il2CppObject* m_ScaleAtGrabStart;  // 0x118
+    uint8_t _pad_0x120[0x4];
+    bool m_FirstFrameSinceTwoHandedGrab;  // 0x124
+    uint8_t _pad_0x125[0x3];
+    Il2CppObject* m_LastTwoHandedUp;  // 0x128
+    uint8_t _pad_0x130[0x4];
+    Il2CppObject* m_InitialScale;  // 0x134
+    uint8_t _pad_0x13c[0x4];
+    Il2CppObject* m_InitialScaleProportions;  // 0x140
+    uint8_t _pad_0x148[0x4];
+    Il2CppObject* m_MinimumScale;  // 0x14c
+    uint8_t _pad_0x154[0x4];
+    Il2CppObject* m_MaximumScale;  // 0x158
+    uint8_t _pad_0x160[0x4];
+    ::pha::game::XRGeneralGrabTransformer_ConstrainedAxisDisplacementMode m_ConstrainedAxisDisplacementModeOnGrab;  // 0x164
+    ::pha::game::XRGeneralGrabTransformer_ManipulationAxes m_PermittedDisplacementAxesOnGrab;  // 0x168
+    uint8_t _pad_0x16c[0x4];
+    Il2CppObject* m_ScaleValueProvider;  // 0x170
+    bool m_HasScaleValueProvider;  // 0x178
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Transformers.XRGeneralGrabTransformer");
+        return klass;
+    }
+    ::pha::game::XRGeneralGrabTransformer_ManipulationAxes get_permittedDisplacementAxes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_permittedDisplacementAxes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::XRGeneralGrabTransformer_ManipulationAxes>(this);
+    }
+    void set_permittedDisplacementAxes(::pha::game::XRGeneralGrabTransformer_ManipulationAxes a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_permittedDisplacementAxes", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::XRGeneralGrabTransformer_ConstrainedAxisDisplacementMode get_constrainedAxisDisplacementMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_constrainedAxisDisplacementMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::XRGeneralGrabTransformer_ConstrainedAxisDisplacementMode>(this);
+    }
+    void set_constrainedAxisDisplacementMode(::pha::game::XRGeneralGrabTransformer_ConstrainedAxisDisplacementMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_constrainedAxisDisplacementMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::XRGeneralGrabTransformer_TwoHandedRotationMode get_allowTwoHandedRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_allowTwoHandedRotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::XRGeneralGrabTransformer_TwoHandedRotationMode>(this);
+    }
+    void set_allowTwoHandedRotation(::pha::game::XRGeneralGrabTransformer_TwoHandedRotationMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_allowTwoHandedRotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_allowOneHandedScaling() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_allowOneHandedScaling", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_allowOneHandedScaling(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_allowOneHandedScaling", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_allowTwoHandedScaling() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_allowTwoHandedScaling", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_allowTwoHandedScaling(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_allowTwoHandedScaling", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_oneHandedScaleSpeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_oneHandedScaleSpeed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_oneHandedScaleSpeed(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_oneHandedScaleSpeed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_thresholdMoveRatioForScale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_thresholdMoveRatioForScale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_thresholdMoveRatioForScale(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_thresholdMoveRatioForScale", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_clampScaling() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_clampScaling", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_clampScaling(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_clampScaling", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_minimumScaleRatio() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minimumScaleRatio", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_minimumScaleRatio(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_minimumScaleRatio", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_maximumScaleRatio() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maximumScaleRatio", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_maximumScaleRatio(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maximumScaleRatio", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_scaleMultiplier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_scaleMultiplier", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_scaleMultiplier(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_scaleMultiplier", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::XRBaseGrabTransformer_RegistrationMode get_registrationMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_registrationMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::XRBaseGrabTransformer_RegistrationMode>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnLink(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLink", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Process(Il2CppObject* a0, ::pha::game::XRInteractionUpdateOrder_UpdatePhase a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Process", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void OnGrab(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGrab", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnGrabCountChanged(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGrabCountChanged", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void ComputeAdjustedInteractorPose(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeAdjustedInteractorPose", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void TranslateSetup(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TranslateSetup", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    static void ComputeNewObjectPosition(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4, Il2CppObject* a5, Il2CppObject* a6, Il2CppObject* a7, Il2CppObject* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeNewObjectPosition", 9);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static Il2CppObject* Scale(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Scale", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    Il2CppObject* ComputeNewObjectRotation(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeNewObjectRotation", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    static Il2CppObject* AdjustPositionForPermittedAxes(Il2CppObject* a0, Il2CppObject* a1, ::pha::game::XRGeneralGrabTransformer_ManipulationAxes a2, ::pha::game::XRGeneralGrabTransformer_ConstrainedAxisDisplacementMode a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AdjustPositionForPermittedAxes", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static void AdjustPositionForPermittedAxesBurst(Il2CppObject* a0, Il2CppObject* a1, ::pha::game::XRGeneralGrabTransformer_ConstrainedAxisDisplacementMode a2, bool a3, bool a4, bool a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AdjustPositionForPermittedAxesBurst", 7);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    Il2CppObject* ComputeNewScale(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, bool a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeNewScale", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4, a5);
+    }
+    static void ComputeNewOneHandedScale(Il2CppObject* a0, Il2CppObject* a1, bool a2, Il2CppObject* a3, Il2CppObject* a4, float a5, float a6, float a7, Il2CppObject* a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeNewOneHandedScale", 9);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static void ComputeNewTwoHandedScale(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, bool a4, float a5, float a6, Il2CppObject* a7, Il2CppObject* a8, Il2CppObject* a9) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ComputeNewTwoHandedScale", 10);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    }
+    void UpdateTarget(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTarget", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    uint8_t _tail_0x179[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer) == 0x178, "sizeof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_PermittedDisplacementAxes) == 0x20, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_PermittedDisplacementAxes");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_ConstrainedAxisDisplacementMode) == 0x24, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_ConstrainedAxisDisplacementMode");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_TwoHandedRotationMode) == 0x28, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_TwoHandedRotationMode");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_AllowOneHandedScaling) == 0x2c, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_AllowOneHandedScaling");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_AllowTwoHandedScaling) == 0x2d, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_AllowTwoHandedScaling");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_OneHandedScaleSpeed) == 0x30, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_OneHandedScaleSpeed");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_ThresholdMoveRatioForScale) == 0x34, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_ThresholdMoveRatioForScale");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_ClampScaling) == 0x38, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_ClampScaling");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_MinimumScaleRatio) == 0x3c, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_MinimumScaleRatio");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_MaximumScaleRatio) == 0x40, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_MaximumScaleRatio");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_ScaleMultiplier) == 0x44, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_ScaleMultiplier");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_OriginalObjectPose) == 0x48, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_OriginalObjectPose");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_OffsetPose) == 0x64, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_OffsetPose");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_OriginalInteractorPose) == 0x80, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_OriginalInteractorPose");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_InteractorLocalGrabPoint) == 0x9c, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_InteractorLocalGrabPoint");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_ObjectLocalGrabPoint) == 0xa8, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_ObjectLocalGrabPoint");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_OriginalInteractor) == 0xb8, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_OriginalInteractor");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_LastGrabCount) == 0xc0, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_LastGrabCount");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_StartHandleBar) == 0xc4, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_StartHandleBar");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_StartHandleBarNormalized) == 0xd0, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_StartHandleBarNormalized");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_StartHandleBarUp) == 0xdc, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_StartHandleBarUp");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_StartHandleBarLookRotation) == 0xe8, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_StartHandleBarLookRotation");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_InverseStartHandleBarLookRotation) == 0xf8, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_InverseStartHandleBarLookRotation");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_LastHandleBarLocalRotation) == 0x108, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_LastHandleBarLocalRotation");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_ScaleAtGrabStart) == 0x118, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_ScaleAtGrabStart");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_FirstFrameSinceTwoHandedGrab) == 0x124, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_FirstFrameSinceTwoHandedGrab");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_LastTwoHandedUp) == 0x128, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_LastTwoHandedUp");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_InitialScale) == 0x134, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_InitialScale");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_InitialScaleProportions) == 0x140, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_InitialScaleProportions");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_MinimumScale) == 0x14c, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_MinimumScale");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_MaximumScale) == 0x158, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_MaximumScale");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_ConstrainedAxisDisplacementModeOnGrab) == 0x164, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_ConstrainedAxisDisplacementModeOnGrab");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_PermittedDisplacementAxesOnGrab) == 0x168, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_PermittedDisplacementAxesOnGrab");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_ScaleValueProvider) == 0x170, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_ScaleValueProvider");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer, m_HasScaleValueProvider) == 0x178, "UnityEngine_XR_Interaction_Toolkit_Transformers_XRGeneralGrabTransformer.m_HasScaleValueProvider");
 
 }  // namespace pha::game

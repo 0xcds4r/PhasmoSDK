@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Experimental/GlobalIllumination/LinearColor.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,20 +28,35 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Experimental_GlobalIllumination_DirectionalLight : ::pha::il2cpp::Il2CppObject {
-    int32_t instanceID;  // 0x10
-    bool shadow;  // 0x14
-    uint8_t mode;  // 0x15
-    uint8_t _pad_0x16[0x2];
-    ::pha::unity::Vector3 position;  // 0x18
-    ::pha::unity::Quaternion orientation;  // 0x24
-    uint8_t _pad_0x34[0x4];
-    ::pha::game::UnityEngine_Experimental_GlobalIllumination_LinearColor color;  // 0x38
-    ::pha::game::UnityEngine_Experimental_GlobalIllumination_LinearColor indirectColor;  // 0x48
-    float penumbraWidthRadian;  // 0x58
-    ::pha::unity::Vector3 direction;  // 0x5c
+#pragma pack(push, 1)
+struct UnityEngine_Experimental_GlobalIllumination_DirectionalLight {
+    int32_t instanceID;  // 0x0
+    bool shadow;  // 0x4
+    Il2CppObject* mode;  // 0x5
+    Il2CppObject* position() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8, sizeof(value)); return value; }
+    uint8_t _pad_0xd[0x7];
+    Il2CppObject* orientation;  // 0x14
+    uint8_t _pad_0x1c[0x8];
+    Il2CppObject* color;  // 0x24
+    uint8_t _pad_0x2c[0x8];
+    Il2CppObject* indirectColor;  // 0x34
+    uint8_t _pad_0x3c[0x8];
+    float penumbraWidthRadian;  // 0x44
+    Il2CppObject* direction;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Experimental.GlobalIllumination.DirectionalLight");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Experimental_GlobalIllumination_DirectionalLight) == 0x68, "sizeof(UnityEngine_Experimental_GlobalIllumination_DirectionalLight)");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_DirectionalLight, instanceID) == 0x0, "UnityEngine_Experimental_GlobalIllumination_DirectionalLight.instanceID");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_DirectionalLight, shadow) == 0x4, "UnityEngine_Experimental_GlobalIllumination_DirectionalLight.shadow");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_DirectionalLight, mode) == 0x5, "UnityEngine_Experimental_GlobalIllumination_DirectionalLight.mode");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_DirectionalLight, orientation) == 0x14, "UnityEngine_Experimental_GlobalIllumination_DirectionalLight.orientation");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_DirectionalLight, color) == 0x24, "UnityEngine_Experimental_GlobalIllumination_DirectionalLight.color");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_DirectionalLight, indirectColor) == 0x34, "UnityEngine_Experimental_GlobalIllumination_DirectionalLight.indirectColor");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_DirectionalLight, penumbraWidthRadian) == 0x44, "UnityEngine_Experimental_GlobalIllumination_DirectionalLight.penumbraWidthRadian");
+static_assert(offsetof(UnityEngine_Experimental_GlobalIllumination_DirectionalLight, direction) == 0x48, "UnityEngine_Experimental_GlobalIllumination_DirectionalLight.direction");
 
 }  // namespace pha::game

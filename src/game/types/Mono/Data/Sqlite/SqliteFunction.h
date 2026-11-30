@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,128 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Data_Sqlite_SQLiteBase;
-struct Mono_Data_Sqlite_SQLiteCallback;
-struct Mono_Data_Sqlite_SQLiteCollation;
-struct Mono_Data_Sqlite_SQLiteFinalCallback;
-struct System_Collections_Generic_Dictionary_long__SqliteFunction_AggregateData_;
-
-struct alignas(8) Mono_Data_Sqlite_SqliteFunction : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Mono_Data_Sqlite_SQLiteBase* _base;  // 0x10
-    ::pha::game::System_Collections_Generic_Dictionary_long__SqliteFunction_AggregateData_* _contextDataList;  // 0x18
-    ::pha::game::Mono_Data_Sqlite_SQLiteCallback* _InvokeFunc;  // 0x20
-    ::pha::game::Mono_Data_Sqlite_SQLiteCallback* _StepFunc;  // 0x28
-    ::pha::game::Mono_Data_Sqlite_SQLiteFinalCallback* _FinalFunc;  // 0x30
-    ::pha::game::Mono_Data_Sqlite_SQLiteCollation* _CompareFunc;  // 0x38
-    ::pha::game::Mono_Data_Sqlite_SQLiteCollation* _CompareFunc16;  // 0x40
-    intptr_t _context;  // 0x48
+#pragma pack(push, 1)
+struct Mono_Data_Sqlite_SqliteFunction : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _base;  // 0x10
+    Il2CppObject* _contextDataList;  // 0x18
+    Il2CppObject* _InvokeFunc;  // 0x20
+    Il2CppObject* _StepFunc;  // 0x28
+    Il2CppObject* _FinalFunc;  // 0x30
+    Il2CppObject* _CompareFunc;  // 0x38
+    Il2CppObject* _CompareFunc16;  // 0x40
+    Il2CppObject* _context;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Data.Sqlite.SqliteFunction");
+        return klass;
+    }
+    Il2CppObject* Invoke(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Invoke", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void Step(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Step", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* Final(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Final", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t Compare(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compare", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    Il2CppObject* ConvertParams(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertParams", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void SetReturnValue(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetReturnValue", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ScalarCallback(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScalarCallback", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    int32_t CompareCallback(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareCallback", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    int32_t CompareCallback16(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareCallback16", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    void StepCallback(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StepCallback", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void FinalCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinalCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* BindFunctions(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BindFunctions", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Data_Sqlite_SqliteFunction) == 0x50, "sizeof(Mono_Data_Sqlite_SqliteFunction)");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteFunction, _base) == 0x10, "Mono_Data_Sqlite_SqliteFunction._base");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteFunction, _contextDataList) == 0x18, "Mono_Data_Sqlite_SqliteFunction._contextDataList");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteFunction, _InvokeFunc) == 0x20, "Mono_Data_Sqlite_SqliteFunction._InvokeFunc");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteFunction, _StepFunc) == 0x28, "Mono_Data_Sqlite_SqliteFunction._StepFunc");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteFunction, _FinalFunc) == 0x30, "Mono_Data_Sqlite_SqliteFunction._FinalFunc");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteFunction, _CompareFunc) == 0x38, "Mono_Data_Sqlite_SqliteFunction._CompareFunc");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteFunction, _CompareFunc16) == 0x40, "Mono_Data_Sqlite_SqliteFunction._CompareFunc16");
+static_assert(offsetof(Mono_Data_Sqlite_SqliteFunction, _context) == 0x48, "Mono_Data_Sqlite_SqliteFunction._context");
 
 }  // namespace pha::game

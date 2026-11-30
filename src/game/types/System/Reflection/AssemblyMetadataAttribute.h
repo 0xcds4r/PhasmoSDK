@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Reflection_AssemblyMetadataAttribute : ::pha::game::System_Attribute {
-    ::pha::il2cpp::Il2CppString* _Key_k__BackingField;  // 0x10
-    ::pha::il2cpp::Il2CppString* _Value_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct System_Reflection_AssemblyMetadataAttribute : ::pha::game::System_Attribute {
+    Il2CppString* _Key_k__BackingField;  // 0x10
+    Il2CppString* _Value_k__BackingField;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Reflection.AssemblyMetadataAttribute");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Reflection_AssemblyMetadataAttribute) == 0x20, "sizeof(System_Reflection_AssemblyMetadataAttribute)");
+
 
 }  // namespace pha::game

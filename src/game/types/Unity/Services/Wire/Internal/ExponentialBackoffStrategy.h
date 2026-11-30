@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Services_Wire_Internal_ExponentialBackoffStrategy : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_Services_Wire_Internal_ExponentialBackoffStrategy : ::pha::il2cpp::Il2CppObject {
     int32_t m_Attempt;  // 0x10
     float m_Factor;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Wire.Internal.ExponentialBackoffStrategy");
+        return klass;
+    }
+    float GetDuration(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDuration", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    float GetNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Wire_Internal_ExponentialBackoffStrategy) == 0x18, "sizeof(Unity_Services_Wire_Internal_ExponentialBackoffStrategy)");
+static_assert(offsetof(Unity_Services_Wire_Internal_ExponentialBackoffStrategy, m_Attempt) == 0x10, "Unity_Services_Wire_Internal_ExponentialBackoffStrategy.m_Attempt");
+static_assert(offsetof(Unity_Services_Wire_Internal_ExponentialBackoffStrategy, m_Factor) == 0x14, "Unity_Services_Wire_Internal_ExponentialBackoffStrategy.m_Factor");
 
 }  // namespace pha::game

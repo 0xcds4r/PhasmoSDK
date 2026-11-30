@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_MeshWriteDataInterface : ::pha::il2cpp::Il2CppObject {
-    intptr_t vertices;  // 0x10
-    intptr_t indices;  // 0x18
-    int32_t vertexCount;  // 0x20
-    int32_t indexCount;  // 0x24
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_MeshWriteDataInterface {
+    Il2CppObject* vertices;  // 0x0
+    Il2CppObject* indices;  // 0x8
+    int32_t vertexCount;  // 0x10
+    int32_t indexCount;  // 0x14
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.MeshWriteDataInterface");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_MeshWriteDataInterface) == 0x28, "sizeof(UnityEngine_UIElements_MeshWriteDataInterface)");
+static_assert(offsetof(UnityEngine_UIElements_MeshWriteDataInterface, vertices) == 0x0, "UnityEngine_UIElements_MeshWriteDataInterface.vertices");
+static_assert(offsetof(UnityEngine_UIElements_MeshWriteDataInterface, indices) == 0x8, "UnityEngine_UIElements_MeshWriteDataInterface.indices");
+static_assert(offsetof(UnityEngine_UIElements_MeshWriteDataInterface, vertexCount) == 0x10, "UnityEngine_UIElements_MeshWriteDataInterface.vertexCount");
+static_assert(offsetof(UnityEngine_UIElements_MeshWriteDataInterface, indexCount) == 0x14, "UnityEngine_UIElements_MeshWriteDataInterface.indexCount");
 
 }  // namespace pha::game

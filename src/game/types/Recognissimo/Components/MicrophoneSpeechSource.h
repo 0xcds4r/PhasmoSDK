@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Recognissimo/Components/MicrophoneSpeechSource/RecordingSettings.h"
+#include "game/types/MicrophoneSpeechSource/RecordingSettings.h"
 #include "game/types/Recognissimo/SpeechSource.h"
 
 namespace pha::game {
@@ -30,16 +31,133 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Recognissimo_Components_MicrophoneSpeechSource : ::pha::game::Recognissimo_SpeechSource {
-    ::pha::game::Recognissimo_Components_MicrophoneSpeechSource_RecordingSettings recordingSettings;  // 0x70
-    Il2CppArray<float>* _buffer;  // 0x80
-    int32_t _prevPos;  // 0x88
-    int32_t _recordingLength;  // 0x8c
-    bool _IsRecording_k__BackingField;  // 0x90
-    bool _IsPaused_k__BackingField;  // 0x91
+#pragma pack(push, 1)
+struct Recognissimo_Components_MicrophoneSpeechSource : ::pha::game::Recognissimo_SpeechSource {
+    ::pha::game::MicrophoneSpeechSource_RecordingSettings recordingSettings;  // 0x70
+    float field_80;  // 0x80
+    uint8_t _pad_0x84[0x4];
+    int32_t field_88;  // 0x88
+    int32_t field_8c;  // 0x8c
+    bool field_90;  // 0x90
+    bool field_91;  // 0x91
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Recognissimo.Components.MicrophoneSpeechSource");
+        return klass;
+    }
+    float get_TimeSensitivity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TimeSensitivity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    bool get_IsPaused() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsPaused", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void StopProducing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopProducing", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StartProducing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartProducing", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t GetCurrentPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t GetRecordingLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRecordingLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_DeviceName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DeviceName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    float GetAudioBuffer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAudioBuffer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* Devices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Devices", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_IsPaused(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsPaused", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_DeviceName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DeviceName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsRecording() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsRecording", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_TimeSensitivity(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_TimeSensitivity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x92[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Recognissimo_Components_MicrophoneSpeechSource) == 0x98, "sizeof(Recognissimo_Components_MicrophoneSpeechSource)");
+static_assert(offsetof(Recognissimo_Components_MicrophoneSpeechSource, recordingSettings) == 0x70, "Recognissimo_Components_MicrophoneSpeechSource.recordingSettings");
+static_assert(offsetof(Recognissimo_Components_MicrophoneSpeechSource, field_80) == 0x80, "Recognissimo_Components_MicrophoneSpeechSource.field_80");
+static_assert(offsetof(Recognissimo_Components_MicrophoneSpeechSource, field_88) == 0x88, "Recognissimo_Components_MicrophoneSpeechSource.field_88");
+static_assert(offsetof(Recognissimo_Components_MicrophoneSpeechSource, field_8c) == 0x8c, "Recognissimo_Components_MicrophoneSpeechSource.field_8c");
+static_assert(offsetof(Recognissimo_Components_MicrophoneSpeechSource, field_90) == 0x90, "Recognissimo_Components_MicrophoneSpeechSource.field_90");
+static_assert(offsetof(Recognissimo_Components_MicrophoneSpeechSource, field_91) == 0x91, "Recognissimo_Components_MicrophoneSpeechSource.field_91");
 
 }  // namespace pha::game

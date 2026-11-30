@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,57 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Unity_UnityTlsConversions : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Mono_Unity_UnityTlsConversions : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Unity.UnityTlsConversions");
+        return klass;
+    }
+    static ::pha::game::UnityTls_unitytls_protocol GetMinProtocol(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMinProtocol", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::UnityTls_unitytls_protocol>(a0);
+    }
+    static ::pha::game::UnityTls_unitytls_protocol GetMaxProtocol(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMaxProtocol", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::UnityTls_unitytls_protocol>(a0);
+    }
+    static Il2CppObject* ConvertProtocolVersion(::pha::game::UnityTls_unitytls_protocol a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertProtocolVersion", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* VerifyResultToAlertDescription(::pha::game::UnityTls_unitytls_x509verify_result a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifyResultToAlertDescription", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* VerifyResultToPolicyErrror(::pha::game::UnityTls_unitytls_x509verify_result a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifyResultToPolicyErrror", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* VerifyResultToChainStatus(::pha::game::UnityTls_unitytls_x509verify_result a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifyResultToChainStatus", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Unity_UnityTlsConversions) == 0x10, "sizeof(Mono_Unity_UnityTlsConversions)");
+
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,118 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_Reactor_Animations_Vector2Animation;
-struct Doozy_Runtime_Reactor_Reflection_ReflectedVector2;
-
-struct alignas(8) Doozy_Runtime_UIManager_Animators_UIContainerVector2Animator : ::pha::game::Doozy_Runtime_UIManager_Animators_BaseUIContainerAnimator {
-    ::pha::game::Doozy_Runtime_Reactor_Reflection_ReflectedVector2* ValueTarget;  // 0x50
-    ::pha::game::Doozy_Runtime_Reactor_Animations_Vector2Animation* ShowAnimation;  // 0x58
-    ::pha::game::Doozy_Runtime_Reactor_Animations_Vector2Animation* HideAnimation;  // 0x60
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Animators_UIContainerVector2Animator : ::pha::game::Doozy_Runtime_UIManager_Animators_BaseUIContainerAnimator {
+    Il2CppObject* field_50;  // 0x50
+    Il2CppObject* ShowAnimation;  // 0x58
+    Il2CppObject* HideAnimation;  // 0x60
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Animators.UIContainerVector2Animator");
+        return klass;
+    }
+    void Hide() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Hide", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_isValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_showAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_showAnimation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ResetToStartValues(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetToStartValues", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Show() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Show", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSettings", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopAllReactions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopAllReactions", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InstantHide() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InstantHide", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReverseShow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReverseShow", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_hideAnimation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hideAnimation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ReverseHide() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReverseHide", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InstantShow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InstantShow", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Animators_UIContainerVector2Animator) == 0x68, "sizeof(Doozy_Runtime_UIManager_Animators_UIContainerVector2Animator)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Animators_UIContainerVector2Animator, field_50) == 0x50, "Doozy_Runtime_UIManager_Animators_UIContainerVector2Animator.field_50");
+static_assert(offsetof(Doozy_Runtime_UIManager_Animators_UIContainerVector2Animator, ShowAnimation) == 0x58, "Doozy_Runtime_UIManager_Animators_UIContainerVector2Animator.ShowAnimation");
+static_assert(offsetof(Doozy_Runtime_UIManager_Animators_UIContainerVector2Animator, HideAnimation) == 0x60, "Doozy_Runtime_UIManager_Animators_UIContainerVector2Animator.HideAnimation");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,12 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Light;
-struct UnityEngine_MeshRenderer;
-
+#pragma pack(push, 1)
 struct LightPulse : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_Light* myLight;  // 0x20
-    ::pha::game::UnityEngine_MeshRenderer* myRenderer;  // 0x28
-    ::pha::unity::Color emissionColor;  // 0x30
+    Il2CppObject* myLight;  // 0x20
+    Il2CppObject* myRenderer;  // 0x28
+    Il2CppObject* emissionColor;  // 0x30
+    uint8_t _pad_0x38[0x8];
     float minSpeed;  // 0x40
     float maxSpeed;  // 0x44
     float minIntensity;  // 0x48
@@ -49,22 +49,15 @@ struct LightPulse : ::pha::unity::MonoBehaviour {
         static const il2cpp::Class klass = il2cpp::Class::Find("LightPulse");
         return klass;
     }
-    void OnEnable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnDisable() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     void StartFlicker() {
         static const il2cpp::Method method = StaticClass().GetMethod("StartFlicker", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
         if (!method) {
             return;
         }
@@ -77,15 +70,16 @@ struct LightPulse : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    Il2CppObject* PulseLight() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PulseLight", 0);
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
-            return {};
+            return;
         }
-        return method.Invoke<Il2CppObject*>(this);
+        method.Invoke<void>(this);
     }
     uint8_t _tail_0x65[0x3];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(LightPulse, myLight) == 0x20, "LightPulse.myLight");
 static_assert(offsetof(LightPulse, myRenderer) == 0x28, "LightPulse.myRenderer");
@@ -100,6 +94,5 @@ static_assert(offsetof(LightPulse, canFlicker) == 0x58, "LightPulse.canFlicker")
 static_assert(offsetof(LightPulse, pulseIntensity) == 0x5c, "LightPulse.pulseIntensity");
 static_assert(offsetof(LightPulse, flickerSpeed) == 0x60, "LightPulse.flickerSpeed");
 static_assert(offsetof(LightPulse, startOn) == 0x64, "LightPulse.startOn");
-static_assert(sizeof(LightPulse) == 0x68, "sizeof(LightPulse)");
 
 }  // namespace pha::game

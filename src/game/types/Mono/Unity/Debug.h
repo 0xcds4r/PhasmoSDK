@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,31 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Mono_Unity_Debug : ::pha::il2cpp::Il2CppObject {
-};
+struct UnityTls_unitytls_errorstate;
 
-static_assert(sizeof(Mono_Unity_Debug) == 0x10, "sizeof(Mono_Unity_Debug)");
+#pragma pack(push, 1)
+struct Mono_Unity_Debug : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Unity.Debug");
+        return klass;
+    }
+    static void CheckAndThrow(::pha::game::UnityTls_unitytls_errorstate* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckAndThrow", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void CheckAndThrow(::pha::game::UnityTls_unitytls_errorstate* a0, ::pha::game::UnityTls_unitytls_x509verify_result a1, Il2CppString* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckAndThrow", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

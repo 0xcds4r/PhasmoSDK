@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_VFX_VFXEventAttribute;
-
-struct alignas(8) UnityEngine_VFX_VFXOutputEventArgs : ::pha::il2cpp::Il2CppObject {
-    int32_t _nameId_k__BackingField;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::UnityEngine_VFX_VFXEventAttribute* _eventAttribute_k__BackingField;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_VFX_VFXOutputEventArgs {
+    int32_t _nameId_k__BackingField;  // 0x0
+    uint8_t _pad_0x4[0x4];
+    Il2CppObject* _eventAttribute_k__BackingField;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.VFX.VFXOutputEventArgs");
+        return klass;
+    }
+    int32_t get_nameId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_nameId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_eventAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_eventAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_VFX_VFXOutputEventArgs) == 0x20, "sizeof(UnityEngine_VFX_VFXOutputEventArgs)");
+
 
 }  // namespace pha::game

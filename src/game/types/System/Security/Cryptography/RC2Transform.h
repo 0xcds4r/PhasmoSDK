@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,35 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_RC2Transform : ::pha::game::Mono_Security_Cryptography_SymmetricTransform {
+#pragma pack(push, 1)
+struct System_Security_Cryptography_RC2Transform : ::pha::game::Mono_Security_Cryptography_SymmetricTransform {
     uint16_t R0;  // 0x58
     uint16_t R1;  // 0x5a
     uint16_t R2;  // 0x5c
     uint16_t R3;  // 0x5e
-    Il2CppArray<uint16_t>* K;  // 0x60
+    uint16_t K;  // 0x60
+    uint8_t _pad_0x62[0x6];
     int32_t j;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.RC2Transform");
+        return klass;
+    }
+    void ECB(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ECB", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
     uint8_t _tail_0x6c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_RC2Transform) == 0x70, "sizeof(System_Security_Cryptography_RC2Transform)");
+static_assert(offsetof(System_Security_Cryptography_RC2Transform, R0) == 0x58, "System_Security_Cryptography_RC2Transform.R0");
+static_assert(offsetof(System_Security_Cryptography_RC2Transform, R1) == 0x5a, "System_Security_Cryptography_RC2Transform.R1");
+static_assert(offsetof(System_Security_Cryptography_RC2Transform, R2) == 0x5c, "System_Security_Cryptography_RC2Transform.R2");
+static_assert(offsetof(System_Security_Cryptography_RC2Transform, R3) == 0x5e, "System_Security_Cryptography_RC2Transform.R3");
+static_assert(offsetof(System_Security_Cryptography_RC2Transform, K) == 0x60, "System_Security_Cryptography_RC2Transform.K");
+static_assert(offsetof(System_Security_Cryptography_RC2Transform, j) == 0x68, "System_Security_Cryptography_RC2Transform.j");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,164 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action;
-struct Unity_Services_Vivox_IParticipant;
-struct Unity_Services_Vivox_IVivoxServiceInternal;
-
-struct alignas(8) Unity_Services_Vivox_VivoxParticipant : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Services_Vivox_IVivoxServiceInternal* m_VivoxService;  // 0x10
-    ::pha::game::Unity_Services_Vivox_IParticipant* m_ParentParticipant;  // 0x18
-    ::pha::unity::GameObject* m_ParticipantTapGameObject;  // 0x20
-    ::pha::unity::AudioSource* _ParticipantTapAudioSource_k__BackingField;  // 0x28
-    ::pha::game::System_Action* ParticipantMuteStateChanged;  // 0x30
-    ::pha::game::System_Action* ParticipantSpeechDetected;  // 0x38
-    ::pha::game::System_Action* ParticipantAudioEnergyChanged;  // 0x40
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_VivoxParticipant : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_ParentVivoxServiceInstance;  // 0x10
+    Il2CppObject* m_ParentParticipant;  // 0x18
+    Il2CppObject* m_ParticipantTapGameObject;  // 0x20
+    uint8_t _pad_0x28[0x8];
+    Il2CppObject* ParticipantMuteStateChanged;  // 0x30
+    Il2CppObject* ParticipantSpeechDetected;  // 0x38
+    Il2CppObject* ParticipantAudioEnergyChanged;  // 0x40
+    Il2CppObject* ParticipantAudioStateChanged;  // 0x48
+    Il2CppObject* ParticipantTextStateChanged;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.VivoxParticipant");
+        return klass;
+    }
+    void OnParticipantRemoved(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnParticipantRemoved", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DestroyTap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyTap", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Cleanup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Cleanup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnUserInputDeviceMuteStateChanged(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUserInputDeviceMuteStateChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnPropertyChanged(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPropertyChanged", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetLocalVolume(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLocalVolume", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void MutePlayerLocally() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MutePlayerLocally", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UnmutePlayerLocally() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnmutePlayerLocally", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetLocalMuteState(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLocalMuteState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool ValidateParticipant(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateParticipant", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* CreateVivoxParticipantTap(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateVivoxParticipantTap", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void DestroyVivoxParticipantTap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyVivoxParticipantTap", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppString* get_DisplayName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DisplayName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_PlayerId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PlayerId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_ChannelName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChannelName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_IsSelf() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSelf", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    double get_AudioEnergy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AudioEnergy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    Il2CppObject* get_ParticipantTapAudioSource() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ParticipantTapAudioSource", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ParticipantTapAudioSource(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ParticipantTapAudioSource", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_VivoxParticipant) == 0x48, "sizeof(Unity_Services_Vivox_VivoxParticipant)");
+static_assert(offsetof(Unity_Services_Vivox_VivoxParticipant, m_ParentVivoxServiceInstance) == 0x10, "Unity_Services_Vivox_VivoxParticipant.m_ParentVivoxServiceInstance");
+static_assert(offsetof(Unity_Services_Vivox_VivoxParticipant, m_ParentParticipant) == 0x18, "Unity_Services_Vivox_VivoxParticipant.m_ParentParticipant");
+static_assert(offsetof(Unity_Services_Vivox_VivoxParticipant, m_ParticipantTapGameObject) == 0x20, "Unity_Services_Vivox_VivoxParticipant.m_ParticipantTapGameObject");
+static_assert(offsetof(Unity_Services_Vivox_VivoxParticipant, ParticipantMuteStateChanged) == 0x30, "Unity_Services_Vivox_VivoxParticipant.ParticipantMuteStateChanged");
+static_assert(offsetof(Unity_Services_Vivox_VivoxParticipant, ParticipantSpeechDetected) == 0x38, "Unity_Services_Vivox_VivoxParticipant.ParticipantSpeechDetected");
+static_assert(offsetof(Unity_Services_Vivox_VivoxParticipant, ParticipantAudioEnergyChanged) == 0x40, "Unity_Services_Vivox_VivoxParticipant.ParticipantAudioEnergyChanged");
+static_assert(offsetof(Unity_Services_Vivox_VivoxParticipant, ParticipantAudioStateChanged) == 0x48, "Unity_Services_Vivox_VivoxParticipant.ParticipantAudioStateChanged");
+static_assert(offsetof(Unity_Services_Vivox_VivoxParticipant, ParticipantTextStateChanged) == 0x50, "Unity_Services_Vivox_VivoxParticipant.ParticipantTextStateChanged");
 
 }  // namespace pha::game

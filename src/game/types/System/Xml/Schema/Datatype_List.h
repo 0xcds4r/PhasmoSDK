@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,75 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_DatatypeImplementation;
-
-struct alignas(8) System_Xml_Schema_Datatype_List : ::pha::game::System_Xml_Schema_Datatype_anySimpleType {
-    ::pha::game::System_Xml_Schema_DatatypeImplementation* itemType;  // 0x38
+#pragma pack(push, 1)
+struct System_Xml_Schema_Datatype_List : ::pha::game::System_Xml_Schema_Datatype_anySimpleType {
+    Il2CppObject* itemType;  // 0x38
     int32_t minListSize;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.Datatype_List");
+        return klass;
+    }
+    Il2CppObject* CreateValueConverter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateValueConverter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    int32_t Compare(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compare", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    Il2CppObject* get_ValueType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ValueType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_TokenizedType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TokenizedType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ListValueType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ListValueType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_FacetsChecker() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FacetsChecker", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_TypeCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypeCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ValidRestrictionFlags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ValidRestrictionFlags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0x44[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_Datatype_List) == 0x48, "sizeof(System_Xml_Schema_Datatype_List)");
+static_assert(offsetof(System_Xml_Schema_Datatype_List, itemType) == 0x38, "System_Xml_Schema_Datatype_List.itemType");
+static_assert(offsetof(System_Xml_Schema_Datatype_List, minListSize) == 0x40, "System_Xml_Schema_Datatype_List.minListSize");
 
 }  // namespace pha::game

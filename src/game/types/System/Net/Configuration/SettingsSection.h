@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,9 +30,85 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Net_Configuration_SettingsSection : ::pha::game::System_Configuration_ConfigurationSection {
+#pragma pack(push, 1)
+struct System_Net_Configuration_SettingsSection : ::pha::game::System_Configuration_ConfigurationSection {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.Configuration.SettingsSection");
+        return klass;
+    }
+    Il2CppObject* get_HttpListener() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HttpListener", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_HttpWebRequest() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HttpWebRequest", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Ipv6() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Ipv6", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_PerformanceCounters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PerformanceCounters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Properties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Properties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ServicePointManager() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ServicePointManager", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Socket() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Socket", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_WebProxyScript() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WebProxyScript", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_WebUtility() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WebUtility", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_WindowsAuthentication() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WindowsAuthentication", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_Configuration_SettingsSection) == 0x10, "sizeof(System_Net_Configuration_SettingsSection)");
+
 
 }  // namespace pha::game

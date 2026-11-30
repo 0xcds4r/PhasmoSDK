@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,18 +28,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Security_Cryptography_DSAParameters : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<uint8_t>* P;  // 0x10
-    Il2CppArray<uint8_t>* Q;  // 0x18
-    Il2CppArray<uint8_t>* G;  // 0x20
-    Il2CppArray<uint8_t>* Y;  // 0x28
-    Il2CppArray<uint8_t>* J;  // 0x30
-    Il2CppArray<uint8_t>* X;  // 0x38
-    Il2CppArray<uint8_t>* Seed;  // 0x40
-    int32_t Counter;  // 0x48
-    uint8_t _tail_0x4c[0x4];
+#pragma pack(push, 1)
+struct System_Security_Cryptography_DSAParameters {
+    uint8_t P;  // 0x0
+    uint8_t _pad_0x1[0x7];
+    uint8_t Q;  // 0x8
+    uint8_t _pad_0x9[0x7];
+    uint8_t G;  // 0x10
+    uint8_t _pad_0x11[0x7];
+    uint8_t Y;  // 0x18
+    uint8_t _pad_0x19[0x7];
+    uint8_t J;  // 0x20
+    uint8_t _pad_0x21[0x7];
+    uint8_t X;  // 0x28
+    uint8_t _pad_0x29[0x7];
+    uint8_t Seed;  // 0x30
+    uint8_t _pad_0x31[0x7];
+    int32_t Counter;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.DSAParameters");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_DSAParameters) == 0x50, "sizeof(System_Security_Cryptography_DSAParameters)");
+static_assert(offsetof(System_Security_Cryptography_DSAParameters, P) == 0x0, "System_Security_Cryptography_DSAParameters.P");
+static_assert(offsetof(System_Security_Cryptography_DSAParameters, Q) == 0x8, "System_Security_Cryptography_DSAParameters.Q");
+static_assert(offsetof(System_Security_Cryptography_DSAParameters, G) == 0x10, "System_Security_Cryptography_DSAParameters.G");
+static_assert(offsetof(System_Security_Cryptography_DSAParameters, Y) == 0x18, "System_Security_Cryptography_DSAParameters.Y");
+static_assert(offsetof(System_Security_Cryptography_DSAParameters, J) == 0x20, "System_Security_Cryptography_DSAParameters.J");
+static_assert(offsetof(System_Security_Cryptography_DSAParameters, X) == 0x28, "System_Security_Cryptography_DSAParameters.X");
+static_assert(offsetof(System_Security_Cryptography_DSAParameters, Seed) == 0x30, "System_Security_Cryptography_DSAParameters.Seed");
+static_assert(offsetof(System_Security_Cryptography_DSAParameters, Counter) == 0x38, "System_Security_Cryptography_DSAParameters.Counter");
 
 }  // namespace pha::game

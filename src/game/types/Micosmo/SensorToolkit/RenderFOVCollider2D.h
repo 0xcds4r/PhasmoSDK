@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,32 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Micosmo_SensorToolkit_FOVCollider2D;
-struct UnityEngine_MeshFilter;
-
-struct alignas(8) Micosmo_SensorToolkit_RenderFOVCollider2D : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_MeshFilter* mf;  // 0x20
-    ::pha::game::Micosmo_SensorToolkit_FOVCollider2D* fov;  // 0x28
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_RenderFOVCollider2D : ::pha::unity::MonoBehaviour {
+    Il2CppObject* field_20;  // 0x20
+    Il2CppObject* field_28;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.RenderFOVCollider2D");
+        return klass;
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_RenderFOVCollider2D) == 0x30, "sizeof(Micosmo_SensorToolkit_RenderFOVCollider2D)");
+static_assert(offsetof(Micosmo_SensorToolkit_RenderFOVCollider2D, field_20) == 0x20, "Micosmo_SensorToolkit_RenderFOVCollider2D.field_20");
+static_assert(offsetof(Micosmo_SensorToolkit_RenderFOVCollider2D, field_28) == 0x28, "Micosmo_SensorToolkit_RenderFOVCollider2D.field_28");
 
 }  // namespace pha::game

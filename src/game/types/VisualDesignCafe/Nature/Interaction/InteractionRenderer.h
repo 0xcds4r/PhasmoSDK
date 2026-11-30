@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VisualDesignCafe/Nature/Rendering/InstanceRenderer_InteractionRenderer_InteractionDrawCall_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,16 +28,86 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Mesh;
+struct InteractionRenderer_InteractionDrawCall;
 
-struct alignas(8) VisualDesignCafe_Nature_Interaction_InteractionRenderer : ::pha::game::VisualDesignCafe_Nature_Rendering_InstanceRenderer_InteractionRenderer_InteractionDrawCall_ {
-    float _FadeSpeed_k__BackingField;  // 0x60
-    uint8_t _pad_0x64[0x4];
-    ::pha::game::UnityEngine_Mesh* _sphereCollider;  // 0x68
-    ::pha::game::UnityEngine_Mesh* _boxCollider;  // 0x70
-    ::pha::game::UnityEngine_Mesh* _capsuleCollider;  // 0x78
+#pragma pack(push, 1)
+struct VisualDesignCafe_Nature_Interaction_InteractionRenderer : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x58];
+    Il2CppObject* _sphereCollider;  // 0x68
+    Il2CppObject* _boxCollider;  // 0x70
+    Il2CppObject* _capsuleCollider;  // 0x78
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VisualDesignCafe.Nature.Interaction.InteractionRenderer");
+        return klass;
+    }
+    float get_FadeSpeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FadeSpeed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_FadeSpeed(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_FadeSpeed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnBlit(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBlit", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnRender(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRender", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void OnRenderBatch(::pha::game::InteractionRenderer_InteractionDrawCall* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRenderBatch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddInstance(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddInstance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddCollider(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddCollider", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddMesh(Il2CppObject* a0, Il2CppObject* a1, float a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddMesh", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* GetPrimitiveMesh(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPrimitiveMesh", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VisualDesignCafe_Nature_Interaction_InteractionRenderer) == 0x80, "sizeof(VisualDesignCafe_Nature_Interaction_InteractionRenderer)");
+static_assert(offsetof(VisualDesignCafe_Nature_Interaction_InteractionRenderer, _sphereCollider) == 0x68, "VisualDesignCafe_Nature_Interaction_InteractionRenderer._sphereCollider");
+static_assert(offsetof(VisualDesignCafe_Nature_Interaction_InteractionRenderer, _boxCollider) == 0x70, "VisualDesignCafe_Nature_Interaction_InteractionRenderer._boxCollider");
+static_assert(offsetof(VisualDesignCafe_Nature_Interaction_InteractionRenderer, _capsuleCollider) == 0x78, "VisualDesignCafe_Nature_Interaction_InteractionRenderer._capsuleCollider");
 
 }  // namespace pha::game

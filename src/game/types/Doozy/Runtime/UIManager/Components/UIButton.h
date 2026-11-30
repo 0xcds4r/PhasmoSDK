@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,144 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_UIManager_UIButtonId;
+struct u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_;
 
-struct alignas(8) Doozy_Runtime_UIManager_Components_UIButton : ::pha::game::Doozy_Runtime_UIManager_Components_UISelectable {
-    ::pha::game::Doozy_Runtime_UIManager_UIButtonId* Id;  // 0x190
+#pragma pack(push, 1)
+struct Doozy_Runtime_UIManager_Components_UIButton : ::pha::game::Doozy_Runtime_UIManager_Components_UISelectable {
+    Il2CppObject* field_190;  // 0x190
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Doozy.Runtime.UIManager.Components.UIButton");
+        return klass;
+    }
+    void OnSubmit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSubmit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* GetSelectedButton() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSelectedButton", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetAvailableButtons() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAvailableButtons", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    ::pha::game::UISelectable_u__d2b__d26__d34__d29__d31__d1c__d36__d1d__d20_ get_selectableType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_selectableType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::UISelectable_u__d2b__d26__d34__d29__d31__d1c__d36__d1d__d20_>(this);
+    }
+    static Il2CppObject* GetButtons(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetButtons", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_isSelected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isSelected", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static bool SelectButton(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectButton", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Click() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Click", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPointerClick(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerClick", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Click(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Click", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_availableButtons() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_availableButtons", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static ::pha::game::u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_* get_stream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<::pha::game::u__d26__d29__d21__d3b__d32__d27__d39__d20__d35_*>();
+    }
+    static Il2CppObject* get_database() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_database", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetAllButtonsInCategory(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAllButtonsInCategory", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Doozy_Runtime_UIManager_Components_UIButton) == 0x198, "sizeof(Doozy_Runtime_UIManager_Components_UIButton)");
+static_assert(offsetof(Doozy_Runtime_UIManager_Components_UIButton, field_190) == 0x190, "Doozy_Runtime_UIManager_Components_UIButton.field_190");
 
 }  // namespace pha::game

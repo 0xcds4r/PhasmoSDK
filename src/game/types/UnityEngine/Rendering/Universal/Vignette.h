@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,19 +30,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_BoolParameter;
-struct UnityEngine_Rendering_ClampedFloatParameter;
-struct UnityEngine_Rendering_ColorParameter;
-struct UnityEngine_Rendering_Vector2Parameter;
-
-struct alignas(8) UnityEngine_Rendering_Universal_Vignette : ::pha::game::UnityEngine_Rendering_VolumeComponent {
-    ::pha::game::UnityEngine_Rendering_ColorParameter* color;  // 0x38
-    ::pha::game::UnityEngine_Rendering_Vector2Parameter* center;  // 0x40
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* intensity;  // 0x48
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* smoothness;  // 0x50
-    ::pha::game::UnityEngine_Rendering_BoolParameter* rounded;  // 0x58
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_Vignette : ::pha::game::UnityEngine_Rendering_VolumeComponent {
+    Il2CppObject* color;  // 0x38
+    Il2CppObject* center;  // 0x40
+    Il2CppObject* intensity;  // 0x48
+    Il2CppObject* smoothness;  // 0x50
+    Il2CppObject* rounded;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.Vignette");
+        return klass;
+    }
+    bool IsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsTileCompatible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTileCompatible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_Vignette) == 0x60, "sizeof(UnityEngine_Rendering_Universal_Vignette)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Vignette, color) == 0x38, "UnityEngine_Rendering_Universal_Vignette.color");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Vignette, center) == 0x40, "UnityEngine_Rendering_Universal_Vignette.center");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Vignette, intensity) == 0x48, "UnityEngine_Rendering_Universal_Vignette.intensity");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Vignette, smoothness) == 0x50, "UnityEngine_Rendering_Universal_Vignette.smoothness");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Vignette, rounded) == 0x58, "UnityEngine_Rendering_Universal_Vignette.rounded");
 
 }  // namespace pha::game

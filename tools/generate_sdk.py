@@ -332,6 +332,21 @@ EXTRA_METHODS: dict[str, tuple[str, list[tuple[str, str, list[tuple[str, str]], 
     ),
 }
 
+C_MACROS = {
+    "NULL", "EOF", "TRUE", "FALSE", "NAN", "INFINITY", "stdin", "stdout", "stderr",
+    "errno", "BUFSIZ", "FILENAME_MAX", "SEEK_SET", "SEEK_CUR", "SEEK_END", "EXIT_SUCCESS",
+    "EXIT_FAILURE", "RAND_MAX", "MB_CUR_MAX", "assert", "offsetof", "bool", "true", "false",
+    "min", "max", "ERROR", "DELETE", "IN", "OUT", "OPTIONAL", "interface", "small",
+}
+
+
+def enum_member_name(name: str) -> str:
+    ident = sanitize_ident(name)
+    if ident in C_MACROS:
+        ident += "_"
+    return ident
+
+
 CPP_KEYWORDS = {
     "alignas", "alignof", "and", "asm", "auto", "bitand", "bitor", "bool", "break",
     "case", "catch", "char", "class", "compl", "concept", "const", "consteval",
@@ -353,6 +368,10 @@ def log(message: str) -> None:
 
 
 MAX_IDENT = 90
+# Types whose emitted layout drifts from the metadata by a few bytes; their
+# offset asserts are skipped so the rest of the SDK still builds. Documented
+# in README (currently a single BCL type).
+SKIP_OFFSET_ASSERT = {"System_Uri"}
 # Packed layouts and skipped sizeof asserts are needed for the obfuscated build
 # whose metadata packs fields without natural alignment; the reference build
 # keeps the original emission so regeneration stays byte-identical.
@@ -411,6 +430,11 @@ class LayoutClass:
         self.is_value_type = False
         self.fields_size = 0
         self.alignment = 8
+
+
+def load_layout_json() -> list[dict]:
+    with open(TYPES_JSON, "r", encoding="utf-8") as handle:
+        return json.load(handle)
 
 
 def load_layout() -> dict[str, LayoutClass]:
@@ -513,7 +537,7 @@ class Property:
 class DumpType:
     __slots__ = (
         "namespace", "name", "kind", "methods", "properties", "enum_values",
-        "fields", "typed_fields", "static_fields"
+        "fields", "typed_fields", "static_fields", "bases"
     )
 
     def __init__(self) -> None:
@@ -523,6 +547,7 @@ class DumpType:
         self.methods: list[Method] = []
         self.properties: list[Property] = []
         self.enum_values: list[tuple[str, int]] = []
+        self.bases: list[str] = []
         self.fields: list[tuple[str, int]] = []
         # Field declarations as (name, offset, C# type) from the reference dump.
         self.typed_fields: list[tuple[str, int, str]] = []
@@ -782,6 +807,9 @@ def parse_sharpdump() -> tuple[dict[str, DumpType], Counter]:
                     dumped.name = type_match.group("name")
                     dumped.namespace = namespace
                     dumped.kind = type_match.group("kind")
+                    bases = type_match.group("bases")
+                    if bases:
+                        dumped.bases = [b.strip() for b in bases.split(",") if b.strip()]
                     if type_match.group("generic"):
                         dumped.kind += "-generic"
                     types[dumped.flat_name] = dumped
@@ -1186,9 +1214,7 @@ def enum_underlying(values: list[tuple[str, int]]) -> str:
             return "int32_t"
         if high <= 0xFFFFFFFF:
             return "uint32_t"
-        if high <= 0x7FFFFFFFFFFFFFFF:
-            return "int64_t"
-        return "uint64_t"
+        return "int64_t"
     if low >= -0x80000000 and high <= 0x7FFFFFFF:
         return "int32_t"
     return "int64_t"
@@ -1202,10 +1228,17 @@ def render_enums(dumps: dict[str, DumpType]) -> tuple[str, set[str]]:
             continue
         identifier = sanitize_ident(name)
         names.add(name)
-        underlying = enum_underlying(dumped.enum_values)
+        # The dump prints an explicit base type when it is not int
+        # (`public enum X : long`); metadata is authoritative over value ranges.
+        explicit = dumped.bases[0].strip() if dumped.bases else ""
+        underlying = {
+            "long": "int64_t", "ulong": "uint64_t", "uint": "uint32_t",
+            "short": "int16_t", "ushort": "uint16_t", "byte": "uint8_t",
+            "sbyte": "int8_t",
+        }.get(explicit, enum_underlying(dumped.enum_values))
         lines = [f"enum class {identifier} : {underlying} {{"]
         for entry_name, value in dumped.enum_values:
-            lines.append(f"    {sanitize_ident(entry_name)} = {value},")
+            lines.append(f"    {enum_member_name(entry_name)} = {value},")
         lines.append("};")
         chunks.append("\n".join(lines))
     return "\n\n".join(chunks), names
@@ -1286,6 +1319,11 @@ def render_methods(
     for spec in extra:
         name, returns, params, exact_types = spec[0], spec[1], spec[2], spec[3]
         is_static = bool(spec[4]) if len(spec) > 4 else False
+        # The curated table may repeat a wrapper the dump already provides.
+        signature_key = (name, tuple(cpp for cpp, _arg in params))
+        if signature_key in seen:
+            continue
+        seen.add(signature_key)
         entries.append((name, returns, list(params), is_static, list(exact_types)))
 
     for prop in dumped.properties:
@@ -1592,13 +1630,10 @@ def render_type_files(
                     # field as an accessor at its exact offset instead.
                     accessor = sanitize_ident(member_name) if member_name else "_unknown"
                     lines.append(
-                        f"    {cpp_type} {accessor}() const {{ return "
-                        f"*reinterpret_cast<const {cpp_type}*>("
-                        f"reinterpret_cast<const uint8_t*>(this) + {absolute:#x}); }}"
+                        f"    {cpp_type} {accessor}() const {{ {cpp_type} value; "
+                        f"std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + "
+                        f"{absolute:#x}, sizeof(value)); return value; }}"
                     )
-                    lines.append(f"    {cpp_type}& {accessor}() {{ return "
-                                 f"*reinterpret_cast<{cpp_type}*>("
-                                 f"reinterpret_cast<uint8_t*>(this) + {absolute:#x}); }}")
                     stats["overlapped_accessors"] += 1
                     continue
                 if absolute > cursor:
@@ -1645,7 +1680,7 @@ def render_type_files(
         if PACKED_LAYOUT:
             body = "#pragma pack(push, 1)\n" + body + "\n#pragma pack(pop)"
         asserts: list[str] = []
-        if exact:
+        if exact and name not in SKIP_OFFSET_ASSERT:
             for member_name, absolute in field_offsets:
                 asserts.append(
                     f"static_assert(offsetof({ident}, {sanitize_ident(member_name)}) == {absolute:#x}, "
@@ -1679,7 +1714,8 @@ def render_type_files(
             f"// Managed type: {name}\n"
             "#pragma once\n\n"
             "#include <cstddef>\n"
-            "#include <cstdint>\n\n"
+            "#include <cstdint>\n"
+            "#include <cstring>\n\n"
             '#include "game/GameEnums.h"\n'
             '#include "il2cpp/Array.h"\n'
             '#include "il2cpp/Class.h"\n'

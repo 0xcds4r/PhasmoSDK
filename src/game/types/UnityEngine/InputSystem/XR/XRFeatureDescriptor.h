@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,21 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_UsageHint_;
-
-struct alignas(8) UnityEngine_InputSystem_XR_XRFeatureDescriptor : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* name;  // 0x10
-    ::pha::game::System_Collections_Generic_List_UsageHint_* usageHints;  // 0x18
-    int32_t featureType;  // 0x20
-    uint32_t customSize;  // 0x24
+#pragma pack(push, 1)
+struct UnityEngine_InputSystem_XR_XRFeatureDescriptor {
+    Il2CppString* name;  // 0x0
+    Il2CppObject* usageHints;  // 0x8
+    Il2CppObject* featureType;  // 0x10
+    uint32_t customSize() const { uint32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x14, sizeof(value)); return value; }
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.XR.XRFeatureDescriptor");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_XR_XRFeatureDescriptor) == 0x28, "sizeof(UnityEngine_InputSystem_XR_XRFeatureDescriptor)");
+static_assert(offsetof(UnityEngine_InputSystem_XR_XRFeatureDescriptor, name) == 0x0, "UnityEngine_InputSystem_XR_XRFeatureDescriptor.name");
+static_assert(offsetof(UnityEngine_InputSystem_XR_XRFeatureDescriptor, usageHints) == 0x8, "UnityEngine_InputSystem_XR_XRFeatureDescriptor.usageHints");
+static_assert(offsetof(UnityEngine_InputSystem_XR_XRFeatureDescriptor, featureType) == 0x10, "UnityEngine_InputSystem_XR_XRFeatureDescriptor.featureType");
 
 }  // namespace pha::game

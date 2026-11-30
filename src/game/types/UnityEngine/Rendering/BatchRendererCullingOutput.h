@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Jobs/JobHandle.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,29 +28,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_BatchCullingOutputDrawCommands;
-struct UnityEngine_Rendering_CullingSplit;
-
-struct alignas(8) UnityEngine_Rendering_BatchRendererCullingOutput : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Unity_Jobs_JobHandle cullingJobsFence;  // 0x10
-    ::pha::unity::Matrix4x4 localToWorldMatrix;  // 0x20
-    ::pha::unity::Plane* cullingPlanes;  // 0x60
-    int32_t cullingPlaneCount;  // 0x68
-    int32_t receiverPlaneOffset;  // 0x6c
-    int32_t receiverPlaneCount;  // 0x70
-    uint8_t _pad_0x74[0x4];
-    ::pha::game::UnityEngine_Rendering_CullingSplit* cullingSplits;  // 0x78
-    int32_t cullingSplitCount;  // 0x80
-    int32_t viewType;  // 0x84
-    int32_t projectionType;  // 0x88
-    int32_t cullingFlags;  // 0x8c
-    uint64_t viewID;  // 0x90
-    uint32_t cullingLayerMask;  // 0x98
-    uint8_t _pad_0x9c[0x4];
-    uint64_t sceneCullingMask;  // 0xa0
-    ::pha::game::UnityEngine_Rendering_BatchCullingOutputDrawCommands* drawCommands;  // 0xa8
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_BatchRendererCullingOutput {
+    Il2CppObject* cullingJobsFence;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    Il2CppObject* localToWorldMatrix;  // 0x10
+    uint8_t _pad_0x18[0x40];
+    int32_t cullingPlaneCount;  // 0x58
+    int32_t receiverPlaneOffset;  // 0x5c
+    int32_t receiverPlaneCount;  // 0x60
+    uint8_t _pad_0x64[0xc];
+    int32_t cullingSplitCount;  // 0x70
+    Il2CppObject* viewType;  // 0x74
+    Il2CppObject* projectionType() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x78, sizeof(value)); return value; }
+    Il2CppObject* cullingFlags;  // 0x7c
+    uint64_t viewID() const { uint64_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x80, sizeof(value)); return value; }
+    uint8_t _pad_0x84[0x4];
+    uint32_t cullingLayerMask;  // 0x88
+    uint8_t splitExclusionMask;  // 0x8c
+    uint8_t _pad_0x8d[0x3];
+    uint64_t sceneCullingMask;  // 0x90
+    uint8_t _pad_0x98[0x8];
+    uint32_t brgId;  // 0xa0
+    uint8_t _pad_0xa4[0x4];
+    Il2CppObject* occlusionBuffer;  // 0xa8
+    Il2CppObject* customCullingResult;  // 0xb0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.BatchRendererCullingOutput");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_BatchRendererCullingOutput) == 0xb0, "sizeof(UnityEngine_Rendering_BatchRendererCullingOutput)");
+static_assert(offsetof(UnityEngine_Rendering_BatchRendererCullingOutput, cullingJobsFence) == 0x0, "UnityEngine_Rendering_BatchRendererCullingOutput.cullingJobsFence");
+static_assert(offsetof(UnityEngine_Rendering_BatchRendererCullingOutput, localToWorldMatrix) == 0x10, "UnityEngine_Rendering_BatchRendererCullingOutput.localToWorldMatrix");
+static_assert(offsetof(UnityEngine_Rendering_BatchRendererCullingOutput, cullingPlaneCount) == 0x58, "UnityEngine_Rendering_BatchRendererCullingOutput.cullingPlaneCount");
+static_assert(offsetof(UnityEngine_Rendering_BatchRendererCullingOutput, receiverPlaneOffset) == 0x5c, "UnityEngine_Rendering_BatchRendererCullingOutput.receiverPlaneOffset");
+static_assert(offsetof(UnityEngine_Rendering_BatchRendererCullingOutput, receiverPlaneCount) == 0x60, "UnityEngine_Rendering_BatchRendererCullingOutput.receiverPlaneCount");
+static_assert(offsetof(UnityEngine_Rendering_BatchRendererCullingOutput, cullingSplitCount) == 0x70, "UnityEngine_Rendering_BatchRendererCullingOutput.cullingSplitCount");
+static_assert(offsetof(UnityEngine_Rendering_BatchRendererCullingOutput, viewType) == 0x74, "UnityEngine_Rendering_BatchRendererCullingOutput.viewType");
+static_assert(offsetof(UnityEngine_Rendering_BatchRendererCullingOutput, cullingFlags) == 0x7c, "UnityEngine_Rendering_BatchRendererCullingOutput.cullingFlags");
+static_assert(offsetof(UnityEngine_Rendering_BatchRendererCullingOutput, cullingLayerMask) == 0x88, "UnityEngine_Rendering_BatchRendererCullingOutput.cullingLayerMask");
+static_assert(offsetof(UnityEngine_Rendering_BatchRendererCullingOutput, splitExclusionMask) == 0x8c, "UnityEngine_Rendering_BatchRendererCullingOutput.splitExclusionMask");
+static_assert(offsetof(UnityEngine_Rendering_BatchRendererCullingOutput, sceneCullingMask) == 0x90, "UnityEngine_Rendering_BatchRendererCullingOutput.sceneCullingMask");
+static_assert(offsetof(UnityEngine_Rendering_BatchRendererCullingOutput, brgId) == 0xa0, "UnityEngine_Rendering_BatchRendererCullingOutput.brgId");
+static_assert(offsetof(UnityEngine_Rendering_BatchRendererCullingOutput, occlusionBuffer) == 0xa8, "UnityEngine_Rendering_BatchRendererCullingOutput.occlusionBuffer");
+static_assert(offsetof(UnityEngine_Rendering_BatchRendererCullingOutput, customCullingResult) == 0xb0, "UnityEngine_Rendering_BatchRendererCullingOutput.customCullingResult");
 
 }  // namespace pha::game

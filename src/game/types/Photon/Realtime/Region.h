@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,104 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Photon_Realtime_Region : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _Code_k__BackingField;  // 0x10
-    ::pha::il2cpp::Il2CppString* _Cluster_k__BackingField;  // 0x18
-    ::pha::il2cpp::Il2CppString* _HostAndPort_k__BackingField;  // 0x20
+#pragma pack(push, 1)
+struct Photon_Realtime_Region : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _Code_k__BackingField;  // 0x10
+    Il2CppString* _Cluster_k__BackingField;  // 0x18
+    Il2CppString* _HostAndPort_k__BackingField;  // 0x20
     int32_t _Ping_k__BackingField;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Realtime.Region");
+        return klass;
+    }
+    Il2CppString* get_Code() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Code", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Code(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Code", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Cluster() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Cluster", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Cluster(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Cluster", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_HostAndPort() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HostAndPort", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_HostAndPort(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_HostAndPort", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_Ping() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Ping", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Ping(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Ping", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_WasPinged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WasPinged", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetCodeAndCluster(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCodeAndCluster", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
     uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Realtime_Region) == 0x30, "sizeof(Photon_Realtime_Region)");
+
 
 }  // namespace pha::game

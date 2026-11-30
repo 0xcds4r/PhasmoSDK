@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_InputHelpers : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_InputHelpers : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.InputHelpers");
+        return klass;
+    }
+    static bool IsPressed(Il2CppObject* a0, ::pha::game::InputHelpers_Button a1, bool a2, float a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPressed", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
+    static bool TryReadSingleValue(Il2CppObject* a0, ::pha::game::InputHelpers_Button a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryReadSingleValue", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    static bool TryReadAxis2DValue(Il2CppObject* a0, ::pha::game::InputHelpers_Axis2D a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryReadAxis2DValue", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_InputHelpers) == 0x10, "sizeof(UnityEngine_XR_Interaction_Toolkit_InputHelpers)");
+
 
 }  // namespace pha::game

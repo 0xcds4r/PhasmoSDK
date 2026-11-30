@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/Recognissimo/LanguageModelProvider.h"
-#include "game/types/Recognissimo/Utils/Network/RemoteFilesManifest.h"
 
 namespace pha::game {
 
@@ -30,17 +30,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Recognissimo_Utils_Network_DownloadManager;
-struct System_Collections_Generic_List_RemoteLanguageModelArchive_;
-
-struct alignas(8) Recognissimo_Components_RemoteLanguageModelProvider : ::pha::game::Recognissimo_LanguageModelProvider {
-    int32_t language;  // 0x58
-    uint8_t _pad_0x5c[0x4];
-    ::pha::game::System_Collections_Generic_List_RemoteLanguageModelArchive_* languageModels;  // 0x60
-    ::pha::game::Recognissimo_Utils_Network_DownloadManager* _downloadManager;  // 0x68
-    ::pha::game::Recognissimo_Utils_Network_RemoteFilesManifest _manifest;  // 0x70
+#pragma pack(push, 1)
+struct Recognissimo_Components_RemoteLanguageModelProvider : ::pha::game::Recognissimo_LanguageModelProvider {
+    Il2CppObject* field_58;  // 0x58
+    Il2CppObject* field_60;  // 0x60
+    Il2CppObject* field_68;  // 0x68
+    Il2CppObject* field_70;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Recognissimo.Components.RemoteLanguageModelProvider");
+        return klass;
+    }
+    bool IsDownloaded(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDownloaded", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void RemoveLanguageModelFiles(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveLanguageModelFiles", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Recognissimo_Components_RemoteLanguageModelProvider) == 0x78, "sizeof(Recognissimo_Components_RemoteLanguageModelProvider)");
+static_assert(offsetof(Recognissimo_Components_RemoteLanguageModelProvider, field_58) == 0x58, "Recognissimo_Components_RemoteLanguageModelProvider.field_58");
+static_assert(offsetof(Recognissimo_Components_RemoteLanguageModelProvider, field_60) == 0x60, "Recognissimo_Components_RemoteLanguageModelProvider.field_60");
+static_assert(offsetof(Recognissimo_Components_RemoteLanguageModelProvider, field_68) == 0x68, "Recognissimo_Components_RemoteLanguageModelProvider.field_68");
+static_assert(offsetof(Recognissimo_Components_RemoteLanguageModelProvider, field_70) == 0x70, "Recognissimo_Components_RemoteLanguageModelProvider.field_70");
 
 }  // namespace pha::game

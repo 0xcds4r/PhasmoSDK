@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,133 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_ABSSequentiable_;
-struct System_Collections_Generic_List_Tween_;
-
-struct alignas(8) DG_Tweening_Sequence : ::pha::game::DG_Tweening_Tween {
-    ::pha::game::System_Collections_Generic_List_Tween_* sequencedTweens;  // 0x120
-    ::pha::game::System_Collections_Generic_List_ABSSequentiable_* _sequencedObjs;  // 0x128
+#pragma pack(push, 1)
+struct DG_Tweening_Sequence : ::pha::game::DG_Tweening_Tween {
+    Il2CppObject* sequencedTweens;  // 0x120
+    Il2CppObject* _sequencedObjs;  // 0x128
     float lastTweenInsertTime;  // 0x130
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.Sequence");
+        return klass;
+    }
+    static Il2CppObject* DoPrepend(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoPrepend", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* DoInsert(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoInsert", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* DoAppendInterval(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoAppendInterval", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* DoPrependInterval(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoPrependInterval", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* DoInsertCallback(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoInsertCallback", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    float UpdateDelay(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateDelay", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Validate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Validate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool Startup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Startup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool ApplyTween(float a0, int32_t a1, int32_t a2, bool a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyTween", 6);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3, a4, a5);
+    }
+    static void Setup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Setup", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool DoStartup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoStartup", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool DoApplyTween(Il2CppObject* a0, float a1, int32_t a2, int32_t a3, bool a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoApplyTween", 6);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5);
+    }
+    static bool ApplyInternalCycle(Il2CppObject* a0, float a1, float a2, Il2CppObject* a3, bool a4, bool a5, bool a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyInternalCycle", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static void StableSortSequencedObjs(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StableSortSequencedObjs", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static bool IsAnyCallbackSet(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAnyCallbackSet", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
     uint8_t _tail_0x134[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_Sequence) == 0x138, "sizeof(DG_Tweening_Sequence)");
+static_assert(offsetof(DG_Tweening_Sequence, sequencedTweens) == 0x120, "DG_Tweening_Sequence.sequencedTweens");
+static_assert(offsetof(DG_Tweening_Sequence, _sequencedObjs) == 0x128, "DG_Tweening_Sequence._sequencedObjs");
+static_assert(offsetof(DG_Tweening_Sequence, lastTweenInsertTime) == 0x130, "DG_Tweening_Sequence.lastTweenInsertTime");
 
 }  // namespace pha::game

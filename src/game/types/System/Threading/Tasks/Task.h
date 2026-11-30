@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,783 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Delegate;
-struct System_Threading_Tasks_TaskScheduler;
-struct System_Threading_Tasks_Task_ContingentProperties;
+struct Task_ContingentProperties;
 
-struct alignas(8) System_Threading_Tasks_Task : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Threading_Tasks_Task : ::pha::il2cpp::Il2CppObject {
     int32_t m_taskId;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::game::System_Delegate* m_action;  // 0x18
+    Il2CppObject* m_action;  // 0x18
     Il2CppObject* m_stateObject;  // 0x20
-    ::pha::game::System_Threading_Tasks_TaskScheduler* m_taskScheduler;  // 0x28
-    ::pha::game::System_Threading_Tasks_Task* m_parent;  // 0x30
+    Il2CppObject* m_taskScheduler;  // 0x28
+    Il2CppObject* m_parent;  // 0x30
     int32_t m_stateFlags;  // 0x38
     uint8_t _pad_0x3c[0x4];
     Il2CppObject* m_continuationObject;  // 0x40
-    ::pha::game::System_Threading_Tasks_Task_ContingentProperties* m_contingentProperties;  // 0x48
+    ::pha::game::Task_ContingentProperties* m_contingentProperties;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Threading.Tasks.Task");
+        return klass;
+    }
+    void TaskConstructorCore(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TaskConstructorCore", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
+    void AssignCancellationToken(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignCancellationToken", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    static void TaskCancelCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TaskCancelCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    bool TrySetCanceled(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrySetCanceled", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool TrySetCanceled(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrySetCanceled", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool TrySetException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TrySetException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* get_Options() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Options", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* OptionsMethod(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OptionsMethod", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    bool AtomicStateUpdate(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AtomicStateUpdate", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool AtomicStateUpdate(int32_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AtomicStateUpdate", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void SetNotificationForWaitCompletion(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetNotificationForWaitCompletion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool NotifyDebuggerOfWaitCompletionIfNecessary() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotifyDebuggerOfWaitCompletionIfNecessary", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsWaitNotificationEnabledOrNotRanToCompletion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsWaitNotificationEnabledOrNotRanToCompletion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_ShouldNotifyDebuggerOfWaitCompletion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ShouldNotifyDebuggerOfWaitCompletion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsWaitNotificationEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsWaitNotificationEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void NotifyDebuggerOfWaitCompletion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotifyDebuggerOfWaitCompletion", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool MarkStarted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkStarted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void AddNewChild() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddNewChild", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DisregardChild() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisregardChild", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RunSynchronously(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RunSynchronously", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InternalRunSynchronously(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalRunSynchronously", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static Il2CppObject* InternalStartNew(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalStartNew", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    int32_t get_Id() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Id", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static Il2CppObject* get_CurrentId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_InternalCurrent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InternalCurrent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* InternalCurrentIfAttached(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalCurrentIfAttached", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* get_CurrentStackGuard() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentStackGuard", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_Exception() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Exception", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Status() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Status", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsCanceled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCanceled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsCancellationRequested() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCancellationRequested", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    ::pha::game::Task_ContingentProperties* EnsureContingentPropertiesInitialized(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureContingentPropertiesInitialized", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Task_ContingentProperties*>(this, a0);
+    }
+    ::pha::game::Task_ContingentProperties* EnsureContingentPropertiesInitializedCore(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureContingentPropertiesInitializedCore", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Task_ContingentProperties*>(this, a0);
+    }
+    Il2CppObject* get_CancellationToken() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CancellationToken", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsCancellationAcknowledged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCancellationAcknowledged", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsCompleted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCompleted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static bool IsCompletedMethod(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsCompletedMethod", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    bool get_IsCompletedSuccessfully() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCompletedSuccessfully", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_CreationOptions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CreationOptions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_AsyncState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AsyncState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ExecutingTaskScheduler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ExecutingTaskScheduler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* get_Factory() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Factory", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* get_CompletedTask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CompletedTask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_CompletedEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CompletedEvent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_ExceptionRecorded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ExceptionRecorded", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsFaulted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsFaulted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_CapturedContext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CapturedContext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_CapturedContext(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CapturedContext", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ScheduleAndStart(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ScheduleAndStart", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddException", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddException(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddException", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetExceptions(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetExceptions", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetExceptionDispatchInfos() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetExceptionDispatchInfos", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetCancellationExceptionDispatchInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCancellationExceptionDispatchInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ThrowIfExceptional(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowIfExceptional", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateExceptionObservedStatus() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateExceptionObservedStatus", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_IsExceptionObservedByParent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsExceptionObservedByParent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsDelegateInvoked() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsDelegateInvoked", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Finish(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finish", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FinishStageTwo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishStageTwo", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FinishStageThree() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishStageThree", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ProcessChildCompletion(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessChildCompletion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddExceptionsFromChildren() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddExceptionsFromChildren", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Execute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool ExecuteEntry(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteEntry", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static void ExecutionContextCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecutionContextCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void InnerInvoke() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InnerInvoke", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HandleException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleException", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetAwaiter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAwaiter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ConfigureAwait(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConfigureAwait", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SetContinuationForAwait(Il2CppObject* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetContinuationForAwait", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    static Il2CppObject* Yield() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Yield", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void Wait() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Wait", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool Wait(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Wait", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool Wait(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Wait", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool WrappedTryRunInline() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WrappedTryRunInline", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool InternalWait(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalWait", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool SpinThenBlockingWait(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SpinThenBlockingWait", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool SpinWait(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SpinWait", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool InternalCancel(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalCancel", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void RecordInternalCancellationRequest() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecordInternalCancellationRequest", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RecordInternalCancellationRequest(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecordInternalCancellationRequest", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RecordInternalCancellationRequest(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecordInternalCancellationRequest", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CancellationCleanupLogic() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CancellationCleanupLogic", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetCancellationAcknowledged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCancellationAcknowledged", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FinishContinuations() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FinishContinuations", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LogFinishCompletionNotification() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LogFinishCompletionNotification", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* ContinueWith(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ContinueWith", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static void CreationOptionsFromContinuationOptions(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreationOptionsFromContinuationOptions", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    void ContinueWithCore(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ContinueWithCore", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void AddCompletionAction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddCompletionAction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddCompletionAction(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddCompletionAction", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool AddTaskContinuationComplex(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddTaskContinuationComplex", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool AddTaskContinuation(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddTaskContinuation", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void RemoveContinuation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveContinuation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* FromException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromCancellation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromCancellation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FromCanceled(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FromCanceled", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* Run(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Run", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* Delay(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Delay", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool AddToActiveTasks(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddToActiveTasks", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void RemoveFromActiveTasks(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveFromActiveTasks", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void MarkAborted(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkAborted", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ExecuteWithThreadLocal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecuteWithThreadLocal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Threading_Tasks_Task) == 0x50, "sizeof(System_Threading_Tasks_Task)");
+static_assert(offsetof(System_Threading_Tasks_Task, m_taskId) == 0x10, "System_Threading_Tasks_Task.m_taskId");
+static_assert(offsetof(System_Threading_Tasks_Task, m_action) == 0x18, "System_Threading_Tasks_Task.m_action");
+static_assert(offsetof(System_Threading_Tasks_Task, m_stateObject) == 0x20, "System_Threading_Tasks_Task.m_stateObject");
+static_assert(offsetof(System_Threading_Tasks_Task, m_taskScheduler) == 0x28, "System_Threading_Tasks_Task.m_taskScheduler");
+static_assert(offsetof(System_Threading_Tasks_Task, m_parent) == 0x30, "System_Threading_Tasks_Task.m_parent");
+static_assert(offsetof(System_Threading_Tasks_Task, m_stateFlags) == 0x38, "System_Threading_Tasks_Task.m_stateFlags");
+static_assert(offsetof(System_Threading_Tasks_Task, m_continuationObject) == 0x40, "System_Threading_Tasks_Task.m_continuationObject");
+static_assert(offsetof(System_Threading_Tasks_Task, m_contingentProperties) == 0x48, "System_Threading_Tasks_Task.m_contingentProperties");
 
 }  // namespace pha::game

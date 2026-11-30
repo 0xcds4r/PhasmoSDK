@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,22 +30,85 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Photon_Pun_PhotonTransformView : ::pha::game::Photon_Pun_MonoBehaviourPun {
+#pragma pack(push, 1)
+struct Photon_Pun_PhotonTransformView : ::pha::game::Photon_Pun_MonoBehaviourPun {
     float m_Distance;  // 0x28
     float m_Angle;  // 0x2c
-    ::pha::unity::Vector3 m_Direction;  // 0x30
-    ::pha::unity::Vector3 m_NetworkPosition;  // 0x3c
-    ::pha::unity::Vector3 m_StoredPosition;  // 0x48
-    ::pha::unity::Quaternion m_NetworkRotation;  // 0x54
+    Il2CppObject* m_Direction;  // 0x30
+    uint8_t _pad_0x38[0x4];
+    Il2CppObject* m_NetworkPosition;  // 0x3c
+    uint8_t _pad_0x44[0x4];
+    Il2CppObject* m_StoredPosition;  // 0x48
+    uint8_t _pad_0x50[0x4];
+    Il2CppObject* m_NetworkRotation;  // 0x54
+    uint8_t _pad_0x5c[0x8];
     bool m_SynchronizePosition;  // 0x64
     bool m_SynchronizeRotation;  // 0x65
     bool m_SynchronizeScale;  // 0x66
     bool m_UseLocal;  // 0x67
     bool m_firstTake;  // 0x68
     bool m_hasReceivedData;  // 0x69
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Pun.PhotonTransformView");
+        return klass;
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPhotonSerializeView(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPhotonSerializeView", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ForcePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForcePosition", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x6a[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Pun_PhotonTransformView) == 0x70, "sizeof(Photon_Pun_PhotonTransformView)");
+static_assert(offsetof(Photon_Pun_PhotonTransformView, m_Distance) == 0x28, "Photon_Pun_PhotonTransformView.m_Distance");
+static_assert(offsetof(Photon_Pun_PhotonTransformView, m_Angle) == 0x2c, "Photon_Pun_PhotonTransformView.m_Angle");
+static_assert(offsetof(Photon_Pun_PhotonTransformView, m_Direction) == 0x30, "Photon_Pun_PhotonTransformView.m_Direction");
+static_assert(offsetof(Photon_Pun_PhotonTransformView, m_NetworkPosition) == 0x3c, "Photon_Pun_PhotonTransformView.m_NetworkPosition");
+static_assert(offsetof(Photon_Pun_PhotonTransformView, m_StoredPosition) == 0x48, "Photon_Pun_PhotonTransformView.m_StoredPosition");
+static_assert(offsetof(Photon_Pun_PhotonTransformView, m_NetworkRotation) == 0x54, "Photon_Pun_PhotonTransformView.m_NetworkRotation");
+static_assert(offsetof(Photon_Pun_PhotonTransformView, m_SynchronizePosition) == 0x64, "Photon_Pun_PhotonTransformView.m_SynchronizePosition");
+static_assert(offsetof(Photon_Pun_PhotonTransformView, m_SynchronizeRotation) == 0x65, "Photon_Pun_PhotonTransformView.m_SynchronizeRotation");
+static_assert(offsetof(Photon_Pun_PhotonTransformView, m_SynchronizeScale) == 0x66, "Photon_Pun_PhotonTransformView.m_SynchronizeScale");
+static_assert(offsetof(Photon_Pun_PhotonTransformView, m_UseLocal) == 0x67, "Photon_Pun_PhotonTransformView.m_UseLocal");
+static_assert(offsetof(Photon_Pun_PhotonTransformView, m_firstTake) == 0x68, "Photon_Pun_PhotonTransformView.m_firstTake");
+static_assert(offsetof(Photon_Pun_PhotonTransformView, m_hasReceivedData) == 0x69, "Photon_Pun_PhotonTransformView.m_hasReceivedData");
 
 }  // namespace pha::game

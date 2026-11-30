@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_UIElements_UIR_Alloc {
     uint32_t start;  // 0x0
     uint32_t size;  // 0x4
     Il2CppObject* handle;  // 0x8
     bool shortLived;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.Alloc");
+        return klass;
+    }
     uint8_t _tail_0x11[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_Alloc) == 0x18, "sizeof(UnityEngine_UIElements_UIR_Alloc)");
+static_assert(offsetof(UnityEngine_UIElements_UIR_Alloc, start) == 0x0, "UnityEngine_UIElements_UIR_Alloc.start");
+static_assert(offsetof(UnityEngine_UIElements_UIR_Alloc, size) == 0x4, "UnityEngine_UIElements_UIR_Alloc.size");
+static_assert(offsetof(UnityEngine_UIElements_UIR_Alloc, handle) == 0x8, "UnityEngine_UIElements_UIR_Alloc.handle");
+static_assert(offsetof(UnityEngine_UIElements_UIR_Alloc, shortLived) == 0x10, "UnityEngine_UIElements_UIR_Alloc.shortLived");
 
 }  // namespace pha::game

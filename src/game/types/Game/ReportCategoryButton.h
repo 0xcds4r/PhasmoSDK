@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,23 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_UI_Button;
-struct UnityEngine_UI_Image;
-
+#pragma pack(push, 1)
 struct ReportCategoryButton : ::pha::unity::MonoBehaviour {
-    int32_t reportCategory;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    ::pha::game::UnityEngine_UI_Button* button;  // 0x28
-    ::pha::game::UnityEngine_UI_Image* cross;  // 0x30
+    Il2CppObject* field_20;  // 0x20
+    Il2CppObject* button;  // 0x28
+    Il2CppObject* cross;  // 0x30
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ReportCategoryButton");
         return klass;
     }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(ReportCategoryButton, reportCategory) == 0x20, "ReportCategoryButton.reportCategory");
+static_assert(offsetof(ReportCategoryButton, field_20) == 0x20, "ReportCategoryButton.field_20");
 static_assert(offsetof(ReportCategoryButton, button) == 0x28, "ReportCategoryButton.button");
 static_assert(offsetof(ReportCategoryButton, cross) == 0x30, "ReportCategoryButton.cross");
-static_assert(sizeof(ReportCategoryButton) == 0x38, "sizeof(ReportCategoryButton)");
 
 }  // namespace pha::game

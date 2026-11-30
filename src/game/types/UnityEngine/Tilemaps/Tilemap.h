@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,153 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Tilemaps_Tilemap : ::pha::game::UnityEngine_GridLayout {
+struct Tilemap_SyncTile;
+struct Tilemap_SyncTileCallbackSettings;
+
+#pragma pack(push, 1)
+struct UnityEngine_Tilemaps_Tilemap : ::pha::game::UnityEngine_GridLayout {
     bool m_BufferSyncTile;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Tilemaps.Tilemap");
+        return klass;
+    }
+    bool get_bufferSyncTile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_bufferSyncTile", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static bool HasLoopEndedForTileAnimationCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasLoopEndedForTileAnimationCallback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    void HandleLoopEndedForTileAnimationCallback(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleLoopEndedForTileAnimationCallback", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SendLoopEndedForTileAnimationCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendLoopEndedForTileAnimationCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static bool HasSyncTileCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasSyncTileCallback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static bool HasPositionsChangedCallback() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasPositionsChangedCallback", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    void HandleSyncTileCallback(::pha::game::Tilemap_SyncTile* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleSyncTileCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void HandlePositionsChangedCallback(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandlePositionsChangedCallback", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SendTilemapTileChangedCallback(::pha::game::Tilemap_SyncTile* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendTilemapTileChangedCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SendTilemapPositionsChangedCallback(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendTilemapPositionsChangedCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RefreshTile(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshTile", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RefreshTilesNative(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshTilesNative", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void GetLoopEndedForTileAnimationCallbackSettings(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLoopEndedForTileAnimationCallbackSettings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DoLoopEndedForTileAnimationCallback(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoLoopEndedForTileAnimationCallback", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void GetSyncTileCallbackSettings(::pha::game::Tilemap_SyncTileCallbackSettings* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSyncTileCallbackSettings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DoSyncTileCallback(::pha::game::Tilemap_SyncTile* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoSyncTileCallback", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void DoPositionsChangedCallback(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoPositionsChangedCallback", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void RefreshTile_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshTile_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void RefreshTilesNative_Injected(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RefreshTilesNative_Injected", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
     uint8_t _tail_0x19[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Tilemaps_Tilemap) == 0x20, "sizeof(UnityEngine_Tilemaps_Tilemap)");
+static_assert(offsetof(UnityEngine_Tilemaps_Tilemap, m_BufferSyncTile) == 0x18, "UnityEngine_Tilemaps_Tilemap.m_BufferSyncTile");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/AnimatorClipInfo.h"
-#include "game/types/UnityEngine/AnimatorStateInfo.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,24 +28,53 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AnimationState;
-
-struct alignas(8) UnityEngine_AnimationEvent : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_AnimationEvent : ::pha::il2cpp::Il2CppObject {
     float m_Time;  // 0x10
     uint8_t _pad_0x14[0x4];
-    ::pha::il2cpp::Il2CppString* m_FunctionName;  // 0x18
-    ::pha::il2cpp::Il2CppString* m_StringParameter;  // 0x20
-    ::pha::unity::Object* m_ObjectReferenceParameter;  // 0x28
+    Il2CppString* m_FunctionName;  // 0x18
+    Il2CppString* m_StringParameter;  // 0x20
+    Il2CppObject* m_ObjectReferenceParameter;  // 0x28
     float m_FloatParameter;  // 0x30
     int32_t m_IntParameter;  // 0x34
     int32_t m_MessageOptions;  // 0x38
-    int32_t m_Source;  // 0x3c
-    ::pha::game::UnityEngine_AnimationState* m_StateSender;  // 0x40
-    ::pha::game::UnityEngine_AnimatorStateInfo m_AnimatorStateInfo;  // 0x48
-    uint8_t _pad_0x6c[0x4];
-    ::pha::game::UnityEngine_AnimatorClipInfo m_AnimatorClipInfo;  // 0x70
+    Il2CppObject* m_Source;  // 0x3c
+    Il2CppObject* m_StateSender() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x40, sizeof(value)); return value; }
+    uint8_t _pad_0x44[0x4];
+    Il2CppObject* m_AnimatorStateInfo;  // 0x48
+    uint8_t _pad_0x50[0x1c];
+    Il2CppObject* m_AnimatorClipInfo;  // 0x6c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AnimationEvent");
+        return klass;
+    }
+    Il2CppString* get_functionName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_functionName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    float get_time() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_time", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    uint8_t _tail_0x74[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AnimationEvent) == 0x78, "sizeof(UnityEngine_AnimationEvent)");
+static_assert(offsetof(UnityEngine_AnimationEvent, m_Time) == 0x10, "UnityEngine_AnimationEvent.m_Time");
+static_assert(offsetof(UnityEngine_AnimationEvent, m_FunctionName) == 0x18, "UnityEngine_AnimationEvent.m_FunctionName");
+static_assert(offsetof(UnityEngine_AnimationEvent, m_StringParameter) == 0x20, "UnityEngine_AnimationEvent.m_StringParameter");
+static_assert(offsetof(UnityEngine_AnimationEvent, m_ObjectReferenceParameter) == 0x28, "UnityEngine_AnimationEvent.m_ObjectReferenceParameter");
+static_assert(offsetof(UnityEngine_AnimationEvent, m_FloatParameter) == 0x30, "UnityEngine_AnimationEvent.m_FloatParameter");
+static_assert(offsetof(UnityEngine_AnimationEvent, m_IntParameter) == 0x34, "UnityEngine_AnimationEvent.m_IntParameter");
+static_assert(offsetof(UnityEngine_AnimationEvent, m_MessageOptions) == 0x38, "UnityEngine_AnimationEvent.m_MessageOptions");
+static_assert(offsetof(UnityEngine_AnimationEvent, m_Source) == 0x3c, "UnityEngine_AnimationEvent.m_Source");
+static_assert(offsetof(UnityEngine_AnimationEvent, m_AnimatorStateInfo) == 0x48, "UnityEngine_AnimationEvent.m_AnimatorStateInfo");
+static_assert(offsetof(UnityEngine_AnimationEvent, m_AnimatorClipInfo) == 0x6c, "UnityEngine_AnimationEvent.m_AnimatorClipInfo");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Schema_XmlSchemaChoice;
-
-struct alignas(8) System_Xml_Schema_XmlSchemaSubstitutionGroupV1Compat : ::pha::game::System_Xml_Schema_XmlSchemaSubstitutionGroup {
-    ::pha::game::System_Xml_Schema_XmlSchemaChoice* choice;  // 0x48
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlSchemaSubstitutionGroupV1Compat : ::pha::game::System_Xml_Schema_XmlSchemaSubstitutionGroup {
+    Il2CppObject* choice;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlSchemaSubstitutionGroupV1Compat");
+        return klass;
+    }
+    Il2CppObject* get_Choice() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Choice", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlSchemaSubstitutionGroupV1Compat) == 0x50, "sizeof(System_Xml_Schema_XmlSchemaSubstitutionGroupV1Compat)");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaSubstitutionGroupV1Compat, choice) == 0x48, "System_Xml_Schema_XmlSchemaSubstitutionGroupV1Compat.choice");
 
 }  // namespace pha::game

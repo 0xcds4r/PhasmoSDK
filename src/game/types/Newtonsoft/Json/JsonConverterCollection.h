@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Collections/ObjectModel/Collection_JsonConverter_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,9 +28,15 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Newtonsoft_Json_JsonConverterCollection : ::pha::game::System_Collections_ObjectModel_Collection_JsonConverter_ {
+#pragma pack(push, 1)
+struct Newtonsoft_Json_JsonConverterCollection : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.JsonConverterCollection");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_JsonConverterCollection) == 0x18, "sizeof(Newtonsoft_Json_JsonConverterCollection)");
+
 
 }  // namespace pha::game

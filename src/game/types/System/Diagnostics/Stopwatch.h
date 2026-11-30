@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,91 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Diagnostics_Stopwatch : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Diagnostics_Stopwatch : ::pha::il2cpp::Il2CppObject {
     int64_t elapsed;  // 0x10
     int64_t started;  // 0x18
     bool is_running;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Diagnostics.Stopwatch");
+        return klass;
+    }
+    static int64_t GetTimestamp() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTimestamp", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>();
+    }
+    static Il2CppObject* StartNew() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartNew", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_Elapsed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Elapsed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int64_t get_ElapsedMilliseconds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ElapsedMilliseconds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    int64_t get_ElapsedTicks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ElapsedTicks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    bool get_IsRunning() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsRunning", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Stop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Stop", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Restart() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Restart", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Diagnostics_Stopwatch) == 0x28, "sizeof(System_Diagnostics_Stopwatch)");
+static_assert(offsetof(System_Diagnostics_Stopwatch, elapsed) == 0x10, "System_Diagnostics_Stopwatch.elapsed");
+static_assert(offsetof(System_Diagnostics_Stopwatch, started) == 0x18, "System_Diagnostics_Stopwatch.started");
+static_assert(offsetof(System_Diagnostics_Stopwatch, is_running) == 0x20, "System_Diagnostics_Stopwatch.is_running");
 
 }  // namespace pha::game

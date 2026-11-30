@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,22 +28,217 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Linq_Expressions_Interpreter_Interpreter;
-struct System_Runtime_CompilerServices_IStrongBox;
-
-struct alignas(8) System_Linq_Expressions_Interpreter_InterpretedFrame : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Linq_Expressions_Interpreter_Interpreter* Interpreter;  // 0x10
-    ::pha::game::System_Linq_Expressions_Interpreter_InterpretedFrame* _parent;  // 0x18
-    Il2CppArray<int32_t>* _continuations;  // 0x20
+#pragma pack(push, 1)
+struct System_Linq_Expressions_Interpreter_InterpretedFrame : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* Interpreter;  // 0x10
+    Il2CppObject* _parent;  // 0x18
+    int32_t _continuations;  // 0x20
+    uint8_t _pad_0x24[0x4];
     int32_t _continuationIndex;  // 0x28
     int32_t _pendingContinuation;  // 0x2c
     Il2CppObject* _pendingValue;  // 0x30
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* Data;  // 0x38
-    Il2CppArray<::pha::game::System_Runtime_CompilerServices_IStrongBox*>* Closure;  // 0x40
+    Il2CppObject* Data;  // 0x38
+    Il2CppObject* Closure;  // 0x40
     int32_t StackIndex;  // 0x48
     int32_t InstructionIndex;  // 0x4c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.Interpreter.InterpretedFrame");
+        return klass;
+    }
+    Il2CppObject* GetDebugInfo(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDebugInfo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void Push(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Push", {"System.Object"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Push(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Push", {"System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Push(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Push", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Push(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Push", {"System.Byte"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Push(int8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Push", {"System.SByte"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Push(int16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Push", {"System.Int16"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Push(uint16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Push", {"System.UInt16"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Pop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Pop", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SetStackDepth(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetStackDepth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Peek() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Peek", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Dup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_Parent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Parent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetStackTraceDebugInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStackTraceDebugInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void SaveTraceToException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SaveTraceToException", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Enter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Enter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Leave(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Leave", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsJumpHappened() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsJumpHappened", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void RemoveContinuation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveContinuation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PushContinuation(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PushContinuation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t YieldToCurrentContinuation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("YieldToCurrentContinuation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t YieldToPendingContinuation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("YieldToPendingContinuation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void PushPendingContinuation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PushPendingContinuation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PopPendingContinuation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopPendingContinuation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t Goto(int32_t a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Goto", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_Interpreter_InterpretedFrame) == 0x50, "sizeof(System_Linq_Expressions_Interpreter_InterpretedFrame)");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_InterpretedFrame, Interpreter) == 0x10, "System_Linq_Expressions_Interpreter_InterpretedFrame.Interpreter");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_InterpretedFrame, _parent) == 0x18, "System_Linq_Expressions_Interpreter_InterpretedFrame._parent");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_InterpretedFrame, _continuations) == 0x20, "System_Linq_Expressions_Interpreter_InterpretedFrame._continuations");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_InterpretedFrame, _continuationIndex) == 0x28, "System_Linq_Expressions_Interpreter_InterpretedFrame._continuationIndex");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_InterpretedFrame, _pendingContinuation) == 0x2c, "System_Linq_Expressions_Interpreter_InterpretedFrame._pendingContinuation");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_InterpretedFrame, _pendingValue) == 0x30, "System_Linq_Expressions_Interpreter_InterpretedFrame._pendingValue");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_InterpretedFrame, Data) == 0x38, "System_Linq_Expressions_Interpreter_InterpretedFrame.Data");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_InterpretedFrame, Closure) == 0x40, "System_Linq_Expressions_Interpreter_InterpretedFrame.Closure");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_InterpretedFrame, StackIndex) == 0x48, "System_Linq_Expressions_Interpreter_InterpretedFrame.StackIndex");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_InterpretedFrame, InstructionIndex) == 0x4c, "System_Linq_Expressions_Interpreter_InterpretedFrame.InstructionIndex");
 
 }  // namespace pha::game

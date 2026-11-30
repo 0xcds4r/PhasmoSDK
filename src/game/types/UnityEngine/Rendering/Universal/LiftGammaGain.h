@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,34 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_Vector4Parameter;
-
-struct alignas(8) UnityEngine_Rendering_Universal_LiftGammaGain : ::pha::game::UnityEngine_Rendering_VolumeComponent {
-    ::pha::game::UnityEngine_Rendering_Vector4Parameter* lift;  // 0x38
-    ::pha::game::UnityEngine_Rendering_Vector4Parameter* gamma;  // 0x40
-    ::pha::game::UnityEngine_Rendering_Vector4Parameter* gain;  // 0x48
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_LiftGammaGain : ::pha::game::UnityEngine_Rendering_VolumeComponent {
+    Il2CppObject* lift;  // 0x38
+    Il2CppObject* gamma;  // 0x40
+    Il2CppObject* gain;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.LiftGammaGain");
+        return klass;
+    }
+    bool IsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsTileCompatible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTileCompatible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_LiftGammaGain) == 0x50, "sizeof(UnityEngine_Rendering_Universal_LiftGammaGain)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_LiftGammaGain, lift) == 0x38, "UnityEngine_Rendering_Universal_LiftGammaGain.lift");
+static_assert(offsetof(UnityEngine_Rendering_Universal_LiftGammaGain, gamma) == 0x40, "UnityEngine_Rendering_Universal_LiftGammaGain.gamma");
+static_assert(offsetof(UnityEngine_Rendering_Universal_LiftGammaGain, gain) == 0x48, "UnityEngine_Rendering_Universal_LiftGammaGain.gain");
 
 }  // namespace pha::game

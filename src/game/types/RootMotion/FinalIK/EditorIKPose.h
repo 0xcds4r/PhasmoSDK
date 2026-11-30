@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_FinalIK_EditorIKPose : ::pha::game::UnityEngine_ScriptableObject {
-    Il2CppArray<::pha::unity::Vector3*>* localPositions;  // 0x18
-    Il2CppArray<::pha::unity::Quaternion*>* localRotations;  // 0x20
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_EditorIKPose : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppObject* localPositions;  // 0x18
+    Il2CppObject* localRotations;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.EditorIKPose");
+        return klass;
+    }
+    bool get_poseStored() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_poseStored", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Store(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Store", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Restore(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Restore", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_EditorIKPose) == 0x28, "sizeof(RootMotion_FinalIK_EditorIKPose)");
+static_assert(offsetof(RootMotion_FinalIK_EditorIKPose, localPositions) == 0x18, "RootMotion_FinalIK_EditorIKPose.localPositions");
+static_assert(offsetof(RootMotion_FinalIK_EditorIKPose, localRotations) == 0x20, "RootMotion_FinalIK_EditorIKPose.localRotations");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Data_DataTable;
-struct System_Xml_Schema_XmlSchemaIdentityConstraint;
-
-struct alignas(8) System_Data_ConstraintTable : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Data_DataTable* table;  // 0x10
-    ::pha::game::System_Xml_Schema_XmlSchemaIdentityConstraint* constraint;  // 0x18
+#pragma pack(push, 1)
+struct System_Data_ConstraintTable : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* table;  // 0x10
+    Il2CppObject* constraint;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.ConstraintTable");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_ConstraintTable) == 0x20, "sizeof(System_Data_ConstraintTable)");
+static_assert(offsetof(System_Data_ConstraintTable, table) == 0x10, "System_Data_ConstraintTable.table");
+static_assert(offsetof(System_Data_ConstraintTable, constraint) == 0x18, "System_Data_ConstraintTable.constraint");
 
 }  // namespace pha::game

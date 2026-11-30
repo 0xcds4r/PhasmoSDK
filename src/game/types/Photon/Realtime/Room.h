@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,22 +30,358 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Photon_Realtime_LoadBalancingClient;
-struct System_Collections_Generic_Dictionary_int__Player_;
+struct Player;
 
-struct alignas(8) Photon_Realtime_Room : ::pha::game::Photon_Realtime_RoomInfo {
-    ::pha::game::Photon_Realtime_LoadBalancingClient* _LoadBalancingClient_k__BackingField;  // 0x60
+#pragma pack(push, 1)
+struct Photon_Realtime_Room : ::pha::game::Photon_Realtime_RoomInfo {
+    uint8_t _pad_0x58[0x10];
     bool isOffline;  // 0x68
     uint8_t _pad_0x69[0x7];
-    ::pha::game::System_Collections_Generic_Dictionary_int__Player_* players;  // 0x70
-    bool _BroadcastPropertiesChangeToAll_k__BackingField;  // 0x78
-    bool _SuppressRoomEvents_k__BackingField;  // 0x79
-    bool _SuppressPlayerInfo_k__BackingField;  // 0x7a
-    bool _PublishUserId_k__BackingField;  // 0x7b
-    bool _DeleteNullProperties_k__BackingField;  // 0x7c
-    uint8_t _tail_0x7d[0x3];
+    Il2CppObject* players;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Realtime.Room");
+        return klass;
+    }
+    Il2CppObject* get_LoadBalancingClient() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LoadBalancingClient", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_LoadBalancingClient(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_LoadBalancingClient", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Name(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Name", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsOffline() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsOffline", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsOffline(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsOffline", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsOpen() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsOpen", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsOpen(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsOpen", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsVisible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsVisible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsVisible(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsVisible", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t get_MaxPlayers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaxPlayers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void set_MaxPlayers(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MaxPlayers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t get_PlayerCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PlayerCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppObject* get_Players() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Players", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Players(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Players", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_ExpectedUsers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ExpectedUsers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_PlayerTtl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PlayerTtl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_PlayerTtl(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PlayerTtl", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_EmptyRoomTtl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_EmptyRoomTtl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_EmptyRoomTtl(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_EmptyRoomTtl", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_MasterClientId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MasterClientId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* get_PropertiesListedInLobby() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PropertiesListedInLobby", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_PropertiesListedInLobby(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PropertiesListedInLobby", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_AutoCleanUp() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AutoCleanUp", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_BroadcastPropertiesChangeToAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BroadcastPropertiesChangeToAll", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_BroadcastPropertiesChangeToAll(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_BroadcastPropertiesChangeToAll", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_SuppressRoomEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SuppressRoomEvents", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_SuppressRoomEvents(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SuppressRoomEvents", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_SuppressPlayerInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SuppressPlayerInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_SuppressPlayerInfo(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SuppressPlayerInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_PublishUserId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PublishUserId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_PublishUserId(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PublishUserId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_DeleteNullProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DeleteNullProperties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_DeleteNullProperties(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DeleteNullProperties", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InternalCacheRoomFlags(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalCacheRoomFlags", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InternalCacheProperties(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalCacheProperties", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool SetCustomProperties(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCustomProperties", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool SetPropertiesListedInLobby(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPropertiesListedInLobby", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void RemovePlayer(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("RemovePlayer", {"Player"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemovePlayer(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("RemovePlayer", {"System.Int32"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool AddPlayer(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPlayer", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    ::pha::game::Player* StorePlayer(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StorePlayer", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Player*>(this, a0);
+    }
+    ::pha::game::Player* GetPlayer(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPlayer", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Player*>(this, a0, a1);
+    }
+    bool ClearExpectedUsers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearExpectedUsers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool SetExpectedUsers(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetExpectedUsers", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool SetExpectedUsers(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetExpectedUsers", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToStringFull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToStringFull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Realtime_Room) == 0x80, "sizeof(Photon_Realtime_Room)");
+static_assert(offsetof(Photon_Realtime_Room, isOffline) == 0x68, "Photon_Realtime_Room.isOffline");
+static_assert(offsetof(Photon_Realtime_Room, players) == 0x70, "Photon_Realtime_Room.players");
 
 }  // namespace pha::game

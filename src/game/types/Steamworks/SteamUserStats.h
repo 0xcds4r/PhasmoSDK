@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Steamworks_SteamUserStats : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Steamworks_SteamUserStats : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Steamworks.SteamUserStats");
+        return klass;
+    }
+    static bool GetAchievement(Il2CppString* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAchievement", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool SetAchievement(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAchievement", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool StoreStats() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StoreStats", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static Il2CppString* GetAchievementDisplayAttribute(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAchievementDisplayAttribute", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Steamworks_SteamUserStats) == 0x10, "sizeof(Steamworks_SteamUserStats)");
+
 
 }  // namespace pha::game

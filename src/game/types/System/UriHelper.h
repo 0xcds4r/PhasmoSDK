@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,85 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_UriHelper : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_UriHelper : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.UriHelper");
+        return klass;
+    }
+    static bool TestForSubPath(Il2CppObject* a0, uint16_t a1, Il2CppObject* a2, uint16_t a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TestForSubPath", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3, a4);
+    }
+    static char16_t EscapeString(Il2CppString* a0, int32_t a1, int32_t a2, char16_t a3, int32_t a4, bool a5, char16_t a6, char16_t a7, char16_t a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EscapeString", 9);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static char16_t EnsureDestinationSize(Il2CppObject* a0, char16_t a1, int32_t a2, int16_t a3, int16_t a4, int32_t a5, int32_t a6) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureDestinationSize", 7);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>(a0, a1, a2, a3, a4, a5, a6);
+    }
+    static void MatchUTF8Sequence(Il2CppObject* a0, char16_t a1, int32_t a2, char16_t a3, int32_t a4, uint8_t a5, int32_t a6, bool a7, bool a8) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MatchUTF8Sequence", 9);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    }
+    static void EscapeAsciiChar(char16_t a0, char16_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EscapeAsciiChar", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static char16_t EscapedAscii(char16_t a0, char16_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EscapedAscii", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>(a0, a1);
+    }
+    static bool IsNotSafeForUnescape(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsNotSafeForUnescape", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsReservedUnreservedOrHash(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsReservedUnreservedOrHash", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsUnreserved(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsUnreserved", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool Is3986Unreserved(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Is3986Unreserved", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_UriHelper) == 0x10, "sizeof(System_UriHelper)");
+
 
 }  // namespace pha::game

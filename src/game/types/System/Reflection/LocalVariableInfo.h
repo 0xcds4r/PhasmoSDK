@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) System_Reflection_LocalVariableInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Type* type;  // 0x10
+#pragma pack(push, 1)
+struct System_Reflection_LocalVariableInfo : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* type;  // 0x10
     bool is_pinned;  // 0x18
     uint8_t _pad_0x19[0x1];
     uint16_t position;  // 0x1a
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Reflection.LocalVariableInfo");
+        return klass;
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
     uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Reflection_LocalVariableInfo) == 0x20, "sizeof(System_Reflection_LocalVariableInfo)");
+static_assert(offsetof(System_Reflection_LocalVariableInfo, type) == 0x10, "System_Reflection_LocalVariableInfo.type");
+static_assert(offsetof(System_Reflection_LocalVariableInfo, is_pinned) == 0x18, "System_Reflection_LocalVariableInfo.is_pinned");
+static_assert(offsetof(System_Reflection_LocalVariableInfo, position) == 0x1a, "System_Reflection_LocalVariableInfo.position");
 
 }  // namespace pha::game

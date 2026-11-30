@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,9 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/Newtonsoft/Json/Serialization/JsonContract.h"
-#include "game/types/System/Nullable/ReferenceLoopHandling_.h"
-#include "game/types/System/Nullable/TypeNameHandling_.h"
-#include "game/types/System/Nullable_bool_.h"
 
 namespace pha::game {
 
@@ -32,18 +30,96 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_JsonConverter;
-
-struct alignas(8) Newtonsoft_Json_Serialization_JsonContainerContract : ::pha::game::Newtonsoft_Json_Serialization_JsonContract {
-    ::pha::game::Newtonsoft_Json_Serialization_JsonContract* _itemContract;  // 0x90
-    ::pha::game::Newtonsoft_Json_Serialization_JsonContract* _finalItemContract;  // 0x98
-    ::pha::game::Newtonsoft_Json_JsonConverter* _ItemConverter_k__BackingField;  // 0xa0
-    ::pha::game::System_Nullable_bool_ _ItemIsReference_k__BackingField;  // 0xa8
-    uint8_t _pad_0xaa[0x6];
-    ::pha::game::System_Nullable_ReferenceLoopHandling_ _ItemReferenceLoopHandling_k__BackingField;  // 0xb0
-    ::pha::game::System_Nullable_TypeNameHandling_ _ItemTypeNameHandling_k__BackingField;  // 0xb8
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Serialization_JsonContainerContract : ::pha::game::Newtonsoft_Json_Serialization_JsonContract {
+    uint8_t _pad_0x60[0x30];
+    Il2CppObject* _itemContract;  // 0x90
+    Il2CppObject* _finalItemContract;  // 0x98
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Serialization.JsonContainerContract");
+        return klass;
+    }
+    Il2CppObject* get_ItemContract() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ItemContract", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ItemContract(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ItemContract", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_FinalItemContract() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FinalItemContract", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ItemConverter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ItemConverter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ItemConverter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ItemConverter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ItemIsReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ItemIsReference", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ItemIsReference(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ItemIsReference", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ItemReferenceLoopHandling() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ItemReferenceLoopHandling", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ItemReferenceLoopHandling(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ItemReferenceLoopHandling", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ItemTypeNameHandling() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ItemTypeNameHandling", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ItemTypeNameHandling(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ItemTypeNameHandling", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Serialization_JsonContainerContract) == 0xc0, "sizeof(Newtonsoft_Json_Serialization_JsonContainerContract)");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonContainerContract, _itemContract) == 0x90, "Newtonsoft_Json_Serialization_JsonContainerContract._itemContract");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonContainerContract, _finalItemContract) == 0x98, "Newtonsoft_Json_Serialization_JsonContainerContract._finalItemContract");
 
 }  // namespace pha::game

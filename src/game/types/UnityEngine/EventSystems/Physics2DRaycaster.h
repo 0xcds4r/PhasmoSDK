@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_RaycastHit2D;
-
-struct alignas(8) UnityEngine_EventSystems_Physics2DRaycaster : ::pha::game::UnityEngine_EventSystems_PhysicsRaycaster {
-    Il2CppArray<::pha::game::UnityEngine_RaycastHit2D*>* m_Hits;  // 0x48
+#pragma pack(push, 1)
+struct UnityEngine_EventSystems_Physics2DRaycaster : ::pha::game::UnityEngine_EventSystems_PhysicsRaycaster {
+    Il2CppObject* m_Hits;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.EventSystems.Physics2DRaycaster");
+        return klass;
+    }
+    void Raycast(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Raycast", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_EventSystems_Physics2DRaycaster) == 0x50, "sizeof(UnityEngine_EventSystems_Physics2DRaycaster)");
+static_assert(offsetof(UnityEngine_EventSystems_Physics2DRaycaster, m_Hits) == 0x48, "UnityEngine_EventSystems_Physics2DRaycaster.m_Hits");
 
 }  // namespace pha::game

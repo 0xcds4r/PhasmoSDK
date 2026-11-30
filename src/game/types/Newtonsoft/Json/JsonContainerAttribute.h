@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,9 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/System/Attribute.h"
-#include "game/types/System/Nullable/ReferenceLoopHandling_.h"
-#include "game/types/System/Nullable/TypeNameHandling_.h"
-#include "game/types/System/Nullable_bool_.h"
 
 namespace pha::game {
 
@@ -32,23 +30,69 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_Serialization_NamingStrategy;
-struct System_Type;
-
-struct alignas(8) Newtonsoft_Json_JsonContainerAttribute : ::pha::game::System_Attribute {
-    ::pha::game::System_Type* _ItemConverterType_k__BackingField;  // 0x10
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _ItemConverterParameters_k__BackingField;  // 0x18
-    ::pha::game::Newtonsoft_Json_Serialization_NamingStrategy* _NamingStrategyInstance_k__BackingField;  // 0x20
-    ::pha::game::System_Nullable_bool_ _isReference;  // 0x28
-    uint8_t _pad_0x2a[0x6];
-    ::pha::game::System_Nullable_bool_ _itemIsReference;  // 0x30
-    uint8_t _pad_0x32[0x6];
-    ::pha::game::System_Nullable_ReferenceLoopHandling_ _itemReferenceLoopHandling;  // 0x38
-    ::pha::game::System_Nullable_TypeNameHandling_ _itemTypeNameHandling;  // 0x40
-    ::pha::game::System_Type* _namingStrategyType;  // 0x48
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _namingStrategyParameters;  // 0x50
+#pragma pack(push, 1)
+struct Newtonsoft_Json_JsonContainerAttribute : ::pha::game::System_Attribute {
+    uint8_t _pad_0x10[0x18];
+    Il2CppObject* _isReference;  // 0x28
+    Il2CppObject* _itemIsReference() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2a, sizeof(value)); return value; }
+    Il2CppObject* _itemReferenceLoopHandling() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2c, sizeof(value)); return value; }
+    uint8_t _pad_0x30[0x4];
+    Il2CppObject* _itemTypeNameHandling;  // 0x34
+    uint8_t _pad_0x3c[0x4];
+    Il2CppObject* _namingStrategyType;  // 0x40
+    Il2CppObject* _namingStrategyParameters;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.JsonContainerAttribute");
+        return klass;
+    }
+    Il2CppObject* get_ItemConverterType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ItemConverterType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ItemConverterParameters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ItemConverterParameters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_NamingStrategyType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NamingStrategyType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_NamingStrategyParameters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NamingStrategyParameters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_NamingStrategyInstance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NamingStrategyInstance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_NamingStrategyInstance(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_NamingStrategyInstance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_JsonContainerAttribute) == 0x58, "sizeof(Newtonsoft_Json_JsonContainerAttribute)");
+static_assert(offsetof(Newtonsoft_Json_JsonContainerAttribute, _isReference) == 0x28, "Newtonsoft_Json_JsonContainerAttribute._isReference");
+static_assert(offsetof(Newtonsoft_Json_JsonContainerAttribute, _itemTypeNameHandling) == 0x34, "Newtonsoft_Json_JsonContainerAttribute._itemTypeNameHandling");
+static_assert(offsetof(Newtonsoft_Json_JsonContainerAttribute, _namingStrategyType) == 0x40, "Newtonsoft_Json_JsonContainerAttribute._namingStrategyType");
+static_assert(offsetof(Newtonsoft_Json_JsonContainerAttribute, _namingStrategyParameters) == 0x48, "Newtonsoft_Json_JsonContainerAttribute._namingStrategyParameters");
 
 }  // namespace pha::game

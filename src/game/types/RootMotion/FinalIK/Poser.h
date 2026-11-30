@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,137 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) RootMotion_FinalIK_Poser : ::pha::game::RootMotion_SolverManager {
-    ::pha::unity::Transform* poseRoot;  // 0x40
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_Poser : ::pha::game::RootMotion_SolverManager {
+    Il2CppObject* poseRoot;  // 0x40
     float weight;  // 0x48
     float localRotationWeight;  // 0x4c
     float localPositionWeight;  // 0x50
     bool initiated;  // 0x54
-    uint8_t _tail_0x55[0x3];
+    uint8_t _pad_0x55[0x3];
+    Il2CppObject* nextPoseRoot;  // 0x58
+    bool storeCurrentPoseFlag;  // 0x60
+    bool isLerping;  // 0x61
+    uint8_t _pad_0x62[0x2];
+    float lerpTimer;  // 0x64
+    Il2CppObject* autoMappingBones;  // 0x68
+    float blendSpeed;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.Poser");
+        return klass;
+    }
+    void AutoMapping() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AutoMapping", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AutoMapping(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AutoMapping", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateManual(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateManual", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetPoseRoot(Il2CppObject* a0, Il2CppObject* a1, float a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPoseRoot", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void InitiatePoser() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitiatePoser", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdatePoser() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePoser", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StoreCurrentPose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StoreCurrentPose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void BlendFromLastPose(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BlendFromLastPose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void FixPoserTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixPoserTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateLerping(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateLerping", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateSolver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateSolver", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnStoreCurrentPoseFlag() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnStoreCurrentPoseFlag", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitiateSolver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitiateSolver", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x74[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_Poser) == 0x58, "sizeof(RootMotion_FinalIK_Poser)");
+static_assert(offsetof(RootMotion_FinalIK_Poser, poseRoot) == 0x40, "RootMotion_FinalIK_Poser.poseRoot");
+static_assert(offsetof(RootMotion_FinalIK_Poser, weight) == 0x48, "RootMotion_FinalIK_Poser.weight");
+static_assert(offsetof(RootMotion_FinalIK_Poser, localRotationWeight) == 0x4c, "RootMotion_FinalIK_Poser.localRotationWeight");
+static_assert(offsetof(RootMotion_FinalIK_Poser, localPositionWeight) == 0x50, "RootMotion_FinalIK_Poser.localPositionWeight");
+static_assert(offsetof(RootMotion_FinalIK_Poser, initiated) == 0x54, "RootMotion_FinalIK_Poser.initiated");
+static_assert(offsetof(RootMotion_FinalIK_Poser, nextPoseRoot) == 0x58, "RootMotion_FinalIK_Poser.nextPoseRoot");
+static_assert(offsetof(RootMotion_FinalIK_Poser, storeCurrentPoseFlag) == 0x60, "RootMotion_FinalIK_Poser.storeCurrentPoseFlag");
+static_assert(offsetof(RootMotion_FinalIK_Poser, isLerping) == 0x61, "RootMotion_FinalIK_Poser.isLerping");
+static_assert(offsetof(RootMotion_FinalIK_Poser, lerpTimer) == 0x64, "RootMotion_FinalIK_Poser.lerpTimer");
+static_assert(offsetof(RootMotion_FinalIK_Poser, autoMappingBones) == 0x68, "RootMotion_FinalIK_Poser.autoMappingBones");
+static_assert(offsetof(RootMotion_FinalIK_Poser, blendSpeed) == 0x70, "RootMotion_FinalIK_Poser.blendSpeed");
 
 }  // namespace pha::game

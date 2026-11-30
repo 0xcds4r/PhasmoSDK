@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,6 +28,7 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_StencilState {
     uint8_t m_Enabled;  // 0x0
     uint8_t m_ReadMask;  // 0x1
@@ -40,8 +42,227 @@ struct UnityEngine_Rendering_StencilState {
     uint8_t m_PassOperationBack;  // 0x9
     uint8_t m_FailOperationBack;  // 0xa
     uint8_t m_ZFailOperationBack;  // 0xb
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.StencilState");
+        return klass;
+    }
+    static Il2CppObject* get_defaultValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_defaultValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    bool get_enabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_enabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_enabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_enabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t get_readMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_readMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void set_readMask(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_readMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t get_writeMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_writeMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void set_writeMask(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_writeMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetCompareFunction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetCompareFunction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetPassOperation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPassOperation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetFailOperation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFailOperation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetZFailOperation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetZFailOperation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_compareFunctionFront() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_compareFunctionFront", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_compareFunctionFront(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_compareFunctionFront", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_passOperationFront() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_passOperationFront", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_passOperationFront(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_passOperationFront", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_failOperationFront() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_failOperationFront", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_failOperationFront(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_failOperationFront", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_zFailOperationFront() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_zFailOperationFront", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_zFailOperationFront(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_zFailOperationFront", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_compareFunctionBack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_compareFunctionBack", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_compareFunctionBack(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_compareFunctionBack", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_passOperationBack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_passOperationBack", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_passOperationBack(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_passOperationBack", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_failOperationBack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_failOperationBack", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_failOperationBack(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_failOperationBack", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_zFailOperationBack() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_zFailOperationBack", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_zFailOperationBack(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_zFailOperationBack", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_StencilState) == 0xc, "sizeof(UnityEngine_Rendering_StencilState)");
+static_assert(offsetof(UnityEngine_Rendering_StencilState, m_Enabled) == 0x0, "UnityEngine_Rendering_StencilState.m_Enabled");
+static_assert(offsetof(UnityEngine_Rendering_StencilState, m_ReadMask) == 0x1, "UnityEngine_Rendering_StencilState.m_ReadMask");
+static_assert(offsetof(UnityEngine_Rendering_StencilState, m_WriteMask) == 0x2, "UnityEngine_Rendering_StencilState.m_WriteMask");
+static_assert(offsetof(UnityEngine_Rendering_StencilState, m_Padding) == 0x3, "UnityEngine_Rendering_StencilState.m_Padding");
+static_assert(offsetof(UnityEngine_Rendering_StencilState, m_CompareFunctionFront) == 0x4, "UnityEngine_Rendering_StencilState.m_CompareFunctionFront");
+static_assert(offsetof(UnityEngine_Rendering_StencilState, m_PassOperationFront) == 0x5, "UnityEngine_Rendering_StencilState.m_PassOperationFront");
+static_assert(offsetof(UnityEngine_Rendering_StencilState, m_FailOperationFront) == 0x6, "UnityEngine_Rendering_StencilState.m_FailOperationFront");
+static_assert(offsetof(UnityEngine_Rendering_StencilState, m_ZFailOperationFront) == 0x7, "UnityEngine_Rendering_StencilState.m_ZFailOperationFront");
+static_assert(offsetof(UnityEngine_Rendering_StencilState, m_CompareFunctionBack) == 0x8, "UnityEngine_Rendering_StencilState.m_CompareFunctionBack");
+static_assert(offsetof(UnityEngine_Rendering_StencilState, m_PassOperationBack) == 0x9, "UnityEngine_Rendering_StencilState.m_PassOperationBack");
+static_assert(offsetof(UnityEngine_Rendering_StencilState, m_FailOperationBack) == 0xa, "UnityEngine_Rendering_StencilState.m_FailOperationBack");
+static_assert(offsetof(UnityEngine_Rendering_StencilState, m_ZFailOperationBack) == 0xb, "UnityEngine_Rendering_StencilState.m_ZFailOperationBack");
 
 }  // namespace pha::game

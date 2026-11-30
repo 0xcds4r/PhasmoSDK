@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/ES3Internal/ES3Reflection/ES3ReflectedMember.h"
+#include "game/types/ES3Reflection/ES3ReflectedMember.h"
 
 namespace pha::game {
 
@@ -29,18 +30,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) ES3Internal_ES3Member : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* name;  // 0x10
-    ::pha::game::System_Type* type;  // 0x18
+#pragma pack(push, 1)
+struct ES3Internal_ES3Member : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* name;  // 0x10
+    Il2CppObject* type;  // 0x18
     bool isProperty;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::ES3Internal_ES3Reflection_ES3ReflectedMember reflectedMember;  // 0x28
+    ::pha::game::ES3Reflection_ES3ReflectedMember reflectedMember;  // 0x28
     bool useReflection;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ES3Internal.ES3Member");
+        return klass;
+    }
     uint8_t _tail_0x41[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ES3Internal_ES3Member) == 0x48, "sizeof(ES3Internal_ES3Member)");
+static_assert(offsetof(ES3Internal_ES3Member, name) == 0x10, "ES3Internal_ES3Member.name");
+static_assert(offsetof(ES3Internal_ES3Member, type) == 0x18, "ES3Internal_ES3Member.type");
+static_assert(offsetof(ES3Internal_ES3Member, isProperty) == 0x20, "ES3Internal_ES3Member.isProperty");
+static_assert(offsetof(ES3Internal_ES3Member, reflectedMember) == 0x28, "ES3Internal_ES3Member.reflectedMember");
+static_assert(offsetof(ES3Internal_ES3Member, useReflection) == 0x40, "ES3Internal_ES3Member.useReflection");
 
 }  // namespace pha::game

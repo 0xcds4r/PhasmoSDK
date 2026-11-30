@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,69 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_ClaimsIdentity_;
-
-struct alignas(8) System_Security_Claims_ClaimsPrincipal : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* m_version;  // 0x10
-    ::pha::il2cpp::Il2CppString* m_serializedClaimsIdentities;  // 0x18
-    ::pha::game::System_Collections_Generic_List_ClaimsIdentity_* m_identities;  // 0x20
+#pragma pack(push, 1)
+struct System_Security_Claims_ClaimsPrincipal : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* m_version;  // 0x10
+    Il2CppString* m_serializedClaimsIdentities;  // 0x18
+    Il2CppObject* m_identities;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Claims.ClaimsPrincipal");
+        return klass;
+    }
+    static Il2CppObject* SelectPrimaryIdentity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelectPrimaryIdentity", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* get_ClaimsPrincipalSelector() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ClaimsPrincipalSelector", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void OnSerializingMethod(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSerializingMethod", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDeserializedMethod(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeserializedMethod", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Deserialize(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Deserialize", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void DeserializeIdentities(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeserializeIdentities", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* SerializeIdentities() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializeIdentities", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Claims_ClaimsPrincipal) == 0x28, "sizeof(System_Security_Claims_ClaimsPrincipal)");
+static_assert(offsetof(System_Security_Claims_ClaimsPrincipal, m_version) == 0x10, "System_Security_Claims_ClaimsPrincipal.m_version");
+static_assert(offsetof(System_Security_Claims_ClaimsPrincipal, m_serializedClaimsIdentities) == 0x18, "System_Security_Claims_ClaimsPrincipal.m_serializedClaimsIdentities");
+static_assert(offsetof(System_Security_Claims_ClaimsPrincipal, m_identities) == 0x20, "System_Security_Claims_ClaimsPrincipal.m_identities");
 
 }  // namespace pha::game

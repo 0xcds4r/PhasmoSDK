@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/FinalBlitPass/BlitMaterialData.h"
 #include "game/types/UnityEngine/Rendering/Universal/ScriptableRenderPass.h"
 
 namespace pha::game {
@@ -29,16 +31,72 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_RTHandle;
-struct UnityEngine_Rendering_Universal_Internal_FinalBlitPass_BlitMaterialData;
-struct UnityEngine_Rendering_Universal_Internal_FinalBlitPass_PassData;
+struct FinalBlitPass_PassData;
 
-struct alignas(8) UnityEngine_Rendering_Universal_Internal_FinalBlitPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
-    ::pha::game::UnityEngine_Rendering_RTHandle* m_Source;  // 0xe0
-    ::pha::game::UnityEngine_Rendering_Universal_Internal_FinalBlitPass_PassData* m_PassData;  // 0xe8
-    Il2CppArray<::pha::game::UnityEngine_Rendering_Universal_Internal_FinalBlitPass_BlitMaterialData*>* m_BlitMaterialData;  // 0xf0
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_Internal_FinalBlitPass : ::pha::game::UnityEngine_Rendering_Universal_ScriptableRenderPass {
+    uint8_t _pad_0xb0[0x8];
+    Il2CppObject* m_Source;  // 0xb8
+    ::pha::game::FinalBlitPass_PassData* m_PassData;  // 0xc0
+    ::pha::game::FinalBlitPass_BlitMaterialData m_BlitMaterialData;  // 0xc8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.Internal.FinalBlitPass");
+        return klass;
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void SetupHDROutput(Il2CppObject* a0, Il2CppObject* a1, ::pha::game::HDROutputUtils_Operation a2, Il2CppObject* a3, bool a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupHDROutput", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    void OnCameraSetup(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCameraSetup", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Execute(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Execute", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void ExecutePass(Il2CppObject* a0, ::pha::game::FinalBlitPass_PassData* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExecutePass", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    void InitPassData(Il2CppObject* a0, ::pha::game::FinalBlitPass_PassData* a1, ::pha::game::FinalBlitPass_BlitType a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitPassData", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void Render(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Render", 6);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3, a4, a5);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_Internal_FinalBlitPass) == 0xf8, "sizeof(UnityEngine_Rendering_Universal_Internal_FinalBlitPass)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_FinalBlitPass, m_Source) == 0xb8, "UnityEngine_Rendering_Universal_Internal_FinalBlitPass.m_Source");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_FinalBlitPass, m_PassData) == 0xc0, "UnityEngine_Rendering_Universal_Internal_FinalBlitPass.m_PassData");
+static_assert(offsetof(UnityEngine_Rendering_Universal_Internal_FinalBlitPass, m_BlitMaterialData) == 0xc8, "UnityEngine_Rendering_Universal_Internal_FinalBlitPass.m_BlitMaterialData");
 
 }  // namespace pha::game

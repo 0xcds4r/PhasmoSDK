@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,116 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_AI_NavMeshPath : ::pha::il2cpp::Il2CppObject {
-    intptr_t m_Ptr;  // 0x10
-    Il2CppArray<::pha::unity::Vector3*>* m_Corners;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_AI_NavMeshPath : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Ptr;  // 0x10
+    Il2CppObject* m_Corners;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.AI.NavMeshPath");
+        return klass;
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* InitializeNavMeshPath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeNavMeshPath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void DestroyNavMeshPath(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyNavMeshPath", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    int32_t GetCornersNonAlloc(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCornersNonAlloc", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    Il2CppObject* CalculateCornersInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateCornersInternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void ClearCornersInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearCornersInternal", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearCorners() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearCorners", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CalculateCorners() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateCorners", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_corners() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_corners", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_status() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_status", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static int32_t GetCornersNonAlloc_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCornersNonAlloc_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static void CalculateCornersInternal_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateCornersInternal_Injected", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void ClearCornersInternal_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearCornersInternal_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* get_status_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_status_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_AI_NavMeshPath) == 0x20, "sizeof(UnityEngine_AI_NavMeshPath)");
+static_assert(offsetof(UnityEngine_AI_NavMeshPath, m_Ptr) == 0x10, "UnityEngine_AI_NavMeshPath.m_Ptr");
+static_assert(offsetof(UnityEngine_AI_NavMeshPath, m_Corners) == 0x18, "UnityEngine_AI_NavMeshPath.m_Corners");
 
 }  // namespace pha::game

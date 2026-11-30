@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,39 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Resources_ResourceManager_ResourceManagerMediator;
+struct ResourceManager_ResourceManagerMediator;
 
-struct alignas(8) System_Resources_FileBasedResourceGroveler : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Resources_ResourceManager_ResourceManagerMediator* _mediator;  // 0x10
+#pragma pack(push, 1)
+struct System_Resources_FileBasedResourceGroveler : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::ResourceManager_ResourceManagerMediator* _mediator;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Resources.FileBasedResourceGroveler");
+        return klass;
+    }
+    Il2CppObject* GrovelForResourceSet(Il2CppObject* a0, Il2CppObject* a1, bool a2, bool a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GrovelForResourceSet", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppString* FindResourceFile(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindResourceFile", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    Il2CppObject* CreateResourceSet(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateResourceSet", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Resources_FileBasedResourceGroveler) == 0x18, "sizeof(System_Resources_FileBasedResourceGroveler)");
+static_assert(offsetof(System_Resources_FileBasedResourceGroveler, _mediator) == 0x10, "System_Resources_FileBasedResourceGroveler._mediator");
 
 }  // namespace pha::game

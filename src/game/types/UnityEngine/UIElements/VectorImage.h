@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,42 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Texture2D;
-struct UnityEngine_UIElements_GradientSettings;
-struct UnityEngine_UIElements_VectorImageVertex;
-
-struct alignas(8) UnityEngine_UIElements_VectorImage : ::pha::game::UnityEngine_ScriptableObject {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_VectorImage : ::pha::game::UnityEngine_ScriptableObject {
     int32_t version;  // 0x18
     uint8_t _pad_0x1c[0x4];
-    ::pha::game::UnityEngine_Texture2D* atlas;  // 0x20
-    Il2CppArray<::pha::game::UnityEngine_UIElements_VectorImageVertex*>* vertices;  // 0x28
-    Il2CppArray<uint16_t>* indices;  // 0x30
-    Il2CppArray<::pha::game::UnityEngine_UIElements_GradientSettings*>* settings;  // 0x38
-    ::pha::unity::Vector2 size;  // 0x40
+    Il2CppObject* atlas;  // 0x20
+    Il2CppObject* vertices;  // 0x28
+    uint16_t indices;  // 0x30
+    uint8_t _pad_0x32[0x6];
+    Il2CppObject* settings;  // 0x38
+    Il2CppObject* size;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.VectorImage");
+        return klass;
+    }
+    float get_width() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_width", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    float get_height() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_height", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_VectorImage) == 0x48, "sizeof(UnityEngine_UIElements_VectorImage)");
+static_assert(offsetof(UnityEngine_UIElements_VectorImage, version) == 0x18, "UnityEngine_UIElements_VectorImage.version");
+static_assert(offsetof(UnityEngine_UIElements_VectorImage, atlas) == 0x20, "UnityEngine_UIElements_VectorImage.atlas");
+static_assert(offsetof(UnityEngine_UIElements_VectorImage, vertices) == 0x28, "UnityEngine_UIElements_VectorImage.vertices");
+static_assert(offsetof(UnityEngine_UIElements_VectorImage, indices) == 0x30, "UnityEngine_UIElements_VectorImage.indices");
+static_assert(offsetof(UnityEngine_UIElements_VectorImage, settings) == 0x38, "UnityEngine_UIElements_VectorImage.settings");
+static_assert(offsetof(UnityEngine_UIElements_VectorImage, size) == 0x40, "UnityEngine_UIElements_VectorImage.size");
 
 }  // namespace pha::game

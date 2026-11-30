@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,8 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct ExitGames_Client_Photon_Hashtable;
-
-struct alignas(8) Photon_Realtime_RoomOptions : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Photon_Realtime_RoomOptions : ::pha::il2cpp::Il2CppObject {
     bool isVisible;  // 0x10
     bool isOpen;  // 0x11
     uint8_t MaxPlayers;  // 0x12
@@ -38,17 +38,140 @@ struct alignas(8) Photon_Realtime_RoomOptions : ::pha::il2cpp::Il2CppObject {
     int32_t EmptyRoomTtl;  // 0x18
     bool cleanupCacheOnLeave;  // 0x1c
     uint8_t _pad_0x1d[0x3];
-    ::pha::game::ExitGames_Client_Photon_Hashtable* CustomRoomProperties;  // 0x20
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* CustomRoomPropertiesForLobby;  // 0x28
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* Plugins;  // 0x30
-    bool _SuppressRoomEvents_k__BackingField;  // 0x38
-    bool _SuppressPlayerInfo_k__BackingField;  // 0x39
-    bool _PublishUserId_k__BackingField;  // 0x3a
-    bool _DeleteNullProperties_k__BackingField;  // 0x3b
+    Il2CppObject* CustomRoomProperties;  // 0x20
+    Il2CppString* CustomRoomPropertiesForLobby;  // 0x28
+    Il2CppString* Plugins;  // 0x30
+    uint8_t _pad_0x38[0x4];
     bool broadcastPropsChangeToAll;  // 0x3c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Realtime.RoomOptions");
+        return klass;
+    }
+    bool get_IsVisible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsVisible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsVisible(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsVisible", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsOpen() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsOpen", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsOpen(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsOpen", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_CleanupCacheOnLeave() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CleanupCacheOnLeave", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_CleanupCacheOnLeave(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CleanupCacheOnLeave", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_SuppressRoomEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SuppressRoomEvents", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_SuppressRoomEvents(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SuppressRoomEvents", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_SuppressPlayerInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SuppressPlayerInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_SuppressPlayerInfo(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SuppressPlayerInfo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_PublishUserId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PublishUserId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_PublishUserId(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PublishUserId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_DeleteNullProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DeleteNullProperties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_DeleteNullProperties(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DeleteNullProperties", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_BroadcastPropsChangeToAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BroadcastPropsChangeToAll", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_BroadcastPropsChangeToAll(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_BroadcastPropsChangeToAll", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x3d[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Realtime_RoomOptions) == 0x40, "sizeof(Photon_Realtime_RoomOptions)");
+static_assert(offsetof(Photon_Realtime_RoomOptions, isVisible) == 0x10, "Photon_Realtime_RoomOptions.isVisible");
+static_assert(offsetof(Photon_Realtime_RoomOptions, isOpen) == 0x11, "Photon_Realtime_RoomOptions.isOpen");
+static_assert(offsetof(Photon_Realtime_RoomOptions, MaxPlayers) == 0x12, "Photon_Realtime_RoomOptions.MaxPlayers");
+static_assert(offsetof(Photon_Realtime_RoomOptions, PlayerTtl) == 0x14, "Photon_Realtime_RoomOptions.PlayerTtl");
+static_assert(offsetof(Photon_Realtime_RoomOptions, EmptyRoomTtl) == 0x18, "Photon_Realtime_RoomOptions.EmptyRoomTtl");
+static_assert(offsetof(Photon_Realtime_RoomOptions, cleanupCacheOnLeave) == 0x1c, "Photon_Realtime_RoomOptions.cleanupCacheOnLeave");
+static_assert(offsetof(Photon_Realtime_RoomOptions, CustomRoomProperties) == 0x20, "Photon_Realtime_RoomOptions.CustomRoomProperties");
+static_assert(offsetof(Photon_Realtime_RoomOptions, CustomRoomPropertiesForLobby) == 0x28, "Photon_Realtime_RoomOptions.CustomRoomPropertiesForLobby");
+static_assert(offsetof(Photon_Realtime_RoomOptions, Plugins) == 0x30, "Photon_Realtime_RoomOptions.Plugins");
+static_assert(offsetof(Photon_Realtime_RoomOptions, broadcastPropsChangeToAll) == 0x3c, "Photon_Realtime_RoomOptions.broadcastPropsChangeToAll");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,34 +30,612 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_AnimationClip;
-struct UnityEngine_AvatarMask;
-
-struct alignas(8) UnityEngine_Timeline_AnimationTrack : ::pha::game::UnityEngine_Timeline_TrackAsset {
-    int32_t m_InfiniteClipPreExtrapolation;  // 0xa8
-    int32_t m_InfiniteClipPostExtrapolation;  // 0xac
-    ::pha::unity::Vector3 m_InfiniteClipOffsetPosition;  // 0xb0
-    ::pha::unity::Vector3 m_InfiniteClipOffsetEulerAngles;  // 0xbc
-    double m_InfiniteClipTimeOffset;  // 0xc8
-    bool m_InfiniteClipRemoveOffset;  // 0xd0
-    bool m_InfiniteClipApplyFootIK;  // 0xd1
-    uint8_t _pad_0xd2[0x2];
-    int32_t mInfiniteClipLoop;  // 0xd4
-    int32_t m_MatchTargetFields;  // 0xd8
-    ::pha::unity::Vector3 m_Position;  // 0xdc
-    ::pha::unity::Vector3 m_EulerAngles;  // 0xe8
-    uint8_t _pad_0xf4[0x4];
-    ::pha::game::UnityEngine_AvatarMask* m_AvatarMask;  // 0xf8
-    bool m_ApplyAvatarMask;  // 0x100
-    uint8_t _pad_0x101[0x3];
-    int32_t m_TrackOffset;  // 0x104
-    ::pha::game::UnityEngine_AnimationClip* m_InfiniteClip;  // 0x108
-    ::pha::unity::Quaternion m_OpenClipOffsetRotation;  // 0x110
-    ::pha::unity::Quaternion m_Rotation;  // 0x120
-    bool m_ApplyOffsets;  // 0x130
-    uint8_t _tail_0x131[0x7];
+#pragma pack(push, 1)
+struct UnityEngine_Timeline_AnimationTrack : ::pha::game::UnityEngine_Timeline_TrackAsset {
+    uint8_t _pad_0x90[0x10];
+    ::pha::game::TimelineClip_ClipExtrapolation m_InfiniteClipPreExtrapolation;  // 0xa0
+    ::pha::game::TimelineClip_ClipExtrapolation m_InfiniteClipPostExtrapolation;  // 0xa4
+    Il2CppObject* m_InfiniteClipOffsetPosition;  // 0xa8
+    uint8_t _pad_0xb0[0x4];
+    Il2CppObject* m_InfiniteClipOffsetEulerAngles;  // 0xb4
+    uint8_t _pad_0xbc[0x4];
+    double m_InfiniteClipTimeOffset;  // 0xc0
+    bool m_InfiniteClipRemoveOffset;  // 0xc8
+    bool m_InfiniteClipApplyFootIK;  // 0xc9
+    uint8_t _pad_0xca[0x2];
+    ::pha::game::AnimationPlayableAsset_LoopMode mInfiniteClipLoop;  // 0xcc
+    Il2CppObject* m_MatchTargetFields;  // 0xd0
+    Il2CppObject* m_Position() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xd4, sizeof(value)); return value; }
+    uint8_t _pad_0xd8[0x8];
+    Il2CppObject* m_EulerAngles;  // 0xe0
+    uint8_t _pad_0xe8[0x8];
+    Il2CppObject* m_AvatarMask;  // 0xf0
+    bool m_ApplyAvatarMask;  // 0xf8
+    uint8_t _pad_0xf9[0x3];
+    Il2CppObject* m_TrackOffset;  // 0xfc
+    Il2CppObject* m_InfiniteClip() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x100, sizeof(value)); return value; }
+    uint8_t _pad_0x104[0x4];
+    Il2CppObject* m_OpenClipOffsetRotation;  // 0x108
+    uint8_t _pad_0x110[0x8];
+    Il2CppObject* m_Rotation;  // 0x118
+    uint8_t _pad_0x120[0x8];
+    bool m_ApplyOffsets;  // 0x128
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Timeline.AnimationTrack");
+        return klass;
+    }
+    Il2CppObject* get_position() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_position", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_position(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_position", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_rotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_rotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_eulerAngles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_eulerAngles", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_eulerAngles(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_eulerAngles", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_applyOffsets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_applyOffsets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_applyOffsets(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_applyOffsets", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_trackOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_trackOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_trackOffset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_trackOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_matchTargetFields() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_matchTargetFields", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_matchTargetFields(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_matchTargetFields", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_infiniteClip() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_infiniteClip", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_infiniteClip(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_infiniteClip", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_infiniteClipRemoveOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_infiniteClipRemoveOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_infiniteClipRemoveOffset(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_infiniteClipRemoveOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_avatarMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_avatarMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_avatarMask(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_avatarMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_applyAvatarMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_applyAvatarMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_applyAvatarMask(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_applyAvatarMask", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool CanCompileClips() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanCompileClips", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_outputs() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_outputs", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_inClipMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inClipMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* get_infiniteClipOffsetPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_infiniteClipOffsetPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_infiniteClipOffsetPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_infiniteClipOffsetPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_infiniteClipOffsetRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_infiniteClipOffsetRotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_infiniteClipOffsetRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_infiniteClipOffsetRotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_infiniteClipOffsetEulerAngles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_infiniteClipOffsetEulerAngles", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_infiniteClipOffsetEulerAngles(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_infiniteClipOffsetEulerAngles", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_infiniteClipApplyFootIK() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_infiniteClipApplyFootIK", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_infiniteClipApplyFootIK(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_infiniteClipApplyFootIK", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    double get_infiniteClipTimeOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_infiniteClipTimeOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<double>(this);
+    }
+    void set_infiniteClipTimeOffset(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_infiniteClipTimeOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::TimelineClip_ClipExtrapolation get_infiniteClipPreExtrapolation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_infiniteClipPreExtrapolation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TimelineClip_ClipExtrapolation>(this);
+    }
+    void set_infiniteClipPreExtrapolation(::pha::game::TimelineClip_ClipExtrapolation a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_infiniteClipPreExtrapolation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::TimelineClip_ClipExtrapolation get_infiniteClipPostExtrapolation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_infiniteClipPostExtrapolation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TimelineClip_ClipExtrapolation>(this);
+    }
+    void set_infiniteClipPostExtrapolation(::pha::game::TimelineClip_ClipExtrapolation a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_infiniteClipPostExtrapolation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::AnimationPlayableAsset_LoopMode get_infiniteClipLoop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_infiniteClipLoop", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::AnimationPlayableAsset_LoopMode>(this);
+    }
+    void set_infiniteClipLoop(::pha::game::AnimationPlayableAsset_LoopMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_infiniteClipLoop", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ResetOffsets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetOffsets", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* CreateClip(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateClip", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void CreateInfiniteClip(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateInfiniteClip", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CreateRecordableClip(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateRecordableClip", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void OnCreateClip(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCreateClip", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t CalculateItemsHash() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CalculateItemsHash", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void UpdateClipOffsets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateClipOffsets", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* CompileTrackPlayable(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompileTrackPlayable", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* CreateMixerPlayableGraph(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateMixerPlayableGraph", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    int32_t GetDefaultBlendCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDefaultBlendCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void AttachDefaultBlend(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AttachDefaultBlend", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* AttachOffsetPlayable(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AttachOffsetPlayable", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    bool RequiresMotionXPlayable(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RequiresMotionXPlayable", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    static bool UsesAbsoluteMotion(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UsesAbsoluteMotion", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    bool HasController(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasController", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* GetBinding(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBinding", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* CreateGroupMixer(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateGroupMixer", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    Il2CppObject* CreateInfiniteTrackPlayable(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateInfiniteTrackPlayable", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* ApplyTrackOffset(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ApplyTrackOffset", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    void GetEvaluationTime(double a0, double a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEvaluationTime", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void GetSequenceTime(double a0, double a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSequenceTime", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AssignAnimationClip(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignAnimationClip", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void GatherProperties(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GatherProperties", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void GetAnimationClips(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAnimationClips", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetOffsetMode(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOffsetMode", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool IsRootTransformDisabledByMask(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsRootTransformDisabledByMask", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* GetGenericRootNode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGenericRootNode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool AnimatesRootTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AnimatesRootTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static Il2CppObject* FindInHierarchyBreadthFirst(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindInHierarchyBreadthFirst", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    Il2CppObject* get_openClipOffsetPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_openClipOffsetPosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_openClipOffsetPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_openClipOffsetPosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_openClipOffsetRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_openClipOffsetRotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_openClipOffsetRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_openClipOffsetRotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_openClipOffsetEulerAngles() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_openClipOffsetEulerAngles", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_openClipOffsetEulerAngles(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_openClipOffsetEulerAngles", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::TimelineClip_ClipExtrapolation get_openClipPreExtrapolation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_openClipPreExtrapolation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TimelineClip_ClipExtrapolation>(this);
+    }
+    void set_openClipPreExtrapolation(::pha::game::TimelineClip_ClipExtrapolation a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_openClipPreExtrapolation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::TimelineClip_ClipExtrapolation get_openClipPostExtrapolation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_openClipPostExtrapolation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::TimelineClip_ClipExtrapolation>(this);
+    }
+    void set_openClipPostExtrapolation(::pha::game::TimelineClip_ClipExtrapolation a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_openClipPostExtrapolation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnUpgradeFromVersion(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUpgradeFromVersion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x129[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Timeline_AnimationTrack) == 0x138, "sizeof(UnityEngine_Timeline_AnimationTrack)");
+static_assert(offsetof(UnityEngine_Timeline_AnimationTrack, m_InfiniteClipPreExtrapolation) == 0xa0, "UnityEngine_Timeline_AnimationTrack.m_InfiniteClipPreExtrapolation");
+static_assert(offsetof(UnityEngine_Timeline_AnimationTrack, m_InfiniteClipPostExtrapolation) == 0xa4, "UnityEngine_Timeline_AnimationTrack.m_InfiniteClipPostExtrapolation");
+static_assert(offsetof(UnityEngine_Timeline_AnimationTrack, m_InfiniteClipOffsetPosition) == 0xa8, "UnityEngine_Timeline_AnimationTrack.m_InfiniteClipOffsetPosition");
+static_assert(offsetof(UnityEngine_Timeline_AnimationTrack, m_InfiniteClipOffsetEulerAngles) == 0xb4, "UnityEngine_Timeline_AnimationTrack.m_InfiniteClipOffsetEulerAngles");
+static_assert(offsetof(UnityEngine_Timeline_AnimationTrack, m_InfiniteClipTimeOffset) == 0xc0, "UnityEngine_Timeline_AnimationTrack.m_InfiniteClipTimeOffset");
+static_assert(offsetof(UnityEngine_Timeline_AnimationTrack, m_InfiniteClipRemoveOffset) == 0xc8, "UnityEngine_Timeline_AnimationTrack.m_InfiniteClipRemoveOffset");
+static_assert(offsetof(UnityEngine_Timeline_AnimationTrack, m_InfiniteClipApplyFootIK) == 0xc9, "UnityEngine_Timeline_AnimationTrack.m_InfiniteClipApplyFootIK");
+static_assert(offsetof(UnityEngine_Timeline_AnimationTrack, mInfiniteClipLoop) == 0xcc, "UnityEngine_Timeline_AnimationTrack.mInfiniteClipLoop");
+static_assert(offsetof(UnityEngine_Timeline_AnimationTrack, m_MatchTargetFields) == 0xd0, "UnityEngine_Timeline_AnimationTrack.m_MatchTargetFields");
+static_assert(offsetof(UnityEngine_Timeline_AnimationTrack, m_EulerAngles) == 0xe0, "UnityEngine_Timeline_AnimationTrack.m_EulerAngles");
+static_assert(offsetof(UnityEngine_Timeline_AnimationTrack, m_AvatarMask) == 0xf0, "UnityEngine_Timeline_AnimationTrack.m_AvatarMask");
+static_assert(offsetof(UnityEngine_Timeline_AnimationTrack, m_ApplyAvatarMask) == 0xf8, "UnityEngine_Timeline_AnimationTrack.m_ApplyAvatarMask");
+static_assert(offsetof(UnityEngine_Timeline_AnimationTrack, m_TrackOffset) == 0xfc, "UnityEngine_Timeline_AnimationTrack.m_TrackOffset");
+static_assert(offsetof(UnityEngine_Timeline_AnimationTrack, m_OpenClipOffsetRotation) == 0x108, "UnityEngine_Timeline_AnimationTrack.m_OpenClipOffsetRotation");
+static_assert(offsetof(UnityEngine_Timeline_AnimationTrack, m_Rotation) == 0x118, "UnityEngine_Timeline_AnimationTrack.m_Rotation");
+static_assert(offsetof(UnityEngine_Timeline_AnimationTrack, m_ApplyOffsets) == 0x128, "UnityEngine_Timeline_AnimationTrack.m_ApplyOffsets");
 
 }  // namespace pha::game

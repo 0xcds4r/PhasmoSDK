@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,51 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-
-struct alignas(8) System_Runtime_Remoting_Contexts_DynamicPropertyCollection : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_ArrayList* _properties;  // 0x10
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Contexts_DynamicPropertyCollection : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _properties;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Contexts.DynamicPropertyCollection");
+        return klass;
+    }
+    bool get_HasProperties() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasProperties", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool RegisterDynamicProperty(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterDynamicProperty", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool UnregisterDynamicProperty(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnregisterDynamicProperty", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void NotifyMessage(bool a0, Il2CppObject* a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotifyMessage", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    int32_t FindProperty(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindProperty", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Contexts_DynamicPropertyCollection) == 0x18, "sizeof(System_Runtime_Remoting_Contexts_DynamicPropertyCollection)");
+static_assert(offsetof(System_Runtime_Remoting_Contexts_DynamicPropertyCollection, _properties) == 0x10, "System_Runtime_Remoting_Contexts_DynamicPropertyCollection._properties");
 
 }  // namespace pha::game

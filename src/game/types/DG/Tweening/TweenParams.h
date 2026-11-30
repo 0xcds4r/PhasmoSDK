@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,42 +28,219 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_EaseFunction;
-struct DG_Tweening_TweenCallback;
-struct DG_Tweening_TweenCallback_int_;
-
-struct alignas(8) DG_Tweening_TweenParams : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct DG_Tweening_TweenParams : ::pha::il2cpp::Il2CppObject {
     Il2CppObject* id;  // 0x10
-    ::pha::il2cpp::Il2CppString* stringId;  // 0x18
+    Il2CppString* stringId;  // 0x18
     int32_t intId;  // 0x20
     uint8_t _pad_0x24[0x4];
     Il2CppObject* target;  // 0x28
-    int32_t updateType;  // 0x30
-    bool isIndependentUpdate;  // 0x34
-    uint8_t _pad_0x35[0x3];
-    ::pha::game::DG_Tweening_TweenCallback* onStart;  // 0x38
-    ::pha::game::DG_Tweening_TweenCallback* onPlay;  // 0x40
-    ::pha::game::DG_Tweening_TweenCallback* onRewind;  // 0x48
-    ::pha::game::DG_Tweening_TweenCallback* onUpdate;  // 0x50
-    ::pha::game::DG_Tweening_TweenCallback* onStepComplete;  // 0x58
-    ::pha::game::DG_Tweening_TweenCallback* onComplete;  // 0x60
-    ::pha::game::DG_Tweening_TweenCallback* onKill;  // 0x68
-    ::pha::game::DG_Tweening_TweenCallback_int_* onWaypointChange;  // 0x70
+    Il2CppObject* updateType;  // 0x30
+    bool isIndependentUpdate() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x34, sizeof(value)); return value; }
+    Il2CppObject* onStart;  // 0x38
+    Il2CppObject* onPlay;  // 0x40
+    Il2CppObject* onRewind;  // 0x48
+    Il2CppObject* onUpdate;  // 0x50
+    Il2CppObject* onStepComplete;  // 0x58
+    Il2CppObject* onComplete;  // 0x60
+    Il2CppObject* onKill;  // 0x68
+    Il2CppObject* onWaypointChange;  // 0x70
     bool isRecyclable;  // 0x78
     bool isSpeedBased;  // 0x79
     bool autoKill;  // 0x7a
     uint8_t _pad_0x7b[0x1];
     int32_t loops;  // 0x7c
-    int32_t loopType;  // 0x80
-    float delay;  // 0x84
+    Il2CppObject* loopType;  // 0x80
+    float delay() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x84, sizeof(value)); return value; }
     bool isRelative;  // 0x88
     uint8_t _pad_0x89[0x3];
-    int32_t easeType;  // 0x8c
-    ::pha::game::DG_Tweening_EaseFunction* customEase;  // 0x90
+    Il2CppObject* easeType;  // 0x8c
+    Il2CppObject* customEase() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x90, sizeof(value)); return value; }
+    uint8_t _pad_0x94[0x4];
     float easeOvershootOrAmplitude;  // 0x98
     float easePeriod;  // 0x9c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DG.Tweening.TweenParams");
+        return klass;
+    }
+    Il2CppObject* Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* SetAutoKill(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetAutoKill", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* SetId(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetId", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* SetId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetId", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* SetId(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetId", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* SetTarget(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTarget", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* SetLoops(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLoops", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* SetEase(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetEase", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* SetRecyclable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRecyclable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* SetUpdate(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUpdate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* SetUpdate(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUpdate", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* OnStart(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnStart", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* OnPlay(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPlay", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* OnRewind(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRewind", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* OnUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUpdate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* OnStepComplete(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnStepComplete", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* OnComplete(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnComplete", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* OnKill(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnKill", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* OnWaypointChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnWaypointChange", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* SetDelay(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDelay", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* SetRelative(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRelative", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* SetSpeedBased(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSpeedBased", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DG_Tweening_TweenParams) == 0xa0, "sizeof(DG_Tweening_TweenParams)");
+static_assert(offsetof(DG_Tweening_TweenParams, id) == 0x10, "DG_Tweening_TweenParams.id");
+static_assert(offsetof(DG_Tweening_TweenParams, stringId) == 0x18, "DG_Tweening_TweenParams.stringId");
+static_assert(offsetof(DG_Tweening_TweenParams, intId) == 0x20, "DG_Tweening_TweenParams.intId");
+static_assert(offsetof(DG_Tweening_TweenParams, target) == 0x28, "DG_Tweening_TweenParams.target");
+static_assert(offsetof(DG_Tweening_TweenParams, updateType) == 0x30, "DG_Tweening_TweenParams.updateType");
+static_assert(offsetof(DG_Tweening_TweenParams, onStart) == 0x38, "DG_Tweening_TweenParams.onStart");
+static_assert(offsetof(DG_Tweening_TweenParams, onPlay) == 0x40, "DG_Tweening_TweenParams.onPlay");
+static_assert(offsetof(DG_Tweening_TweenParams, onRewind) == 0x48, "DG_Tweening_TweenParams.onRewind");
+static_assert(offsetof(DG_Tweening_TweenParams, onUpdate) == 0x50, "DG_Tweening_TweenParams.onUpdate");
+static_assert(offsetof(DG_Tweening_TweenParams, onStepComplete) == 0x58, "DG_Tweening_TweenParams.onStepComplete");
+static_assert(offsetof(DG_Tweening_TweenParams, onComplete) == 0x60, "DG_Tweening_TweenParams.onComplete");
+static_assert(offsetof(DG_Tweening_TweenParams, onKill) == 0x68, "DG_Tweening_TweenParams.onKill");
+static_assert(offsetof(DG_Tweening_TweenParams, onWaypointChange) == 0x70, "DG_Tweening_TweenParams.onWaypointChange");
+static_assert(offsetof(DG_Tweening_TweenParams, isRecyclable) == 0x78, "DG_Tweening_TweenParams.isRecyclable");
+static_assert(offsetof(DG_Tweening_TweenParams, isSpeedBased) == 0x79, "DG_Tweening_TweenParams.isSpeedBased");
+static_assert(offsetof(DG_Tweening_TweenParams, autoKill) == 0x7a, "DG_Tweening_TweenParams.autoKill");
+static_assert(offsetof(DG_Tweening_TweenParams, loops) == 0x7c, "DG_Tweening_TweenParams.loops");
+static_assert(offsetof(DG_Tweening_TweenParams, loopType) == 0x80, "DG_Tweening_TweenParams.loopType");
+static_assert(offsetof(DG_Tweening_TweenParams, isRelative) == 0x88, "DG_Tweening_TweenParams.isRelative");
+static_assert(offsetof(DG_Tweening_TweenParams, easeType) == 0x8c, "DG_Tweening_TweenParams.easeType");
+static_assert(offsetof(DG_Tweening_TweenParams, easeOvershootOrAmplitude) == 0x98, "DG_Tweening_TweenParams.easeOvershootOrAmplitude");
+static_assert(offsetof(DG_Tweening_TweenParams, easePeriod) == 0x9c, "DG_Tweening_TweenParams.easePeriod");
 
 }  // namespace pha::game

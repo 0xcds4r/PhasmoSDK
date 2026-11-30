@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,20 +30,66 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_Demos_MotionAbsorb_Absorber;
-struct UnityEngine_AnimationCurve;
+struct MotionAbsorb_Absorber;
 
-struct alignas(8) RootMotion_Demos_MotionAbsorb : ::pha::game::RootMotion_FinalIK_OffsetModifier {
-    int32_t mode;  // 0x38
+#pragma pack(push, 1)
+struct RootMotion_Demos_MotionAbsorb : ::pha::game::RootMotion_FinalIK_OffsetModifier {
+    ::pha::game::MotionAbsorb_Mode mode;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    Il2CppArray<::pha::game::RootMotion_Demos_MotionAbsorb_Absorber*>* absorbers;  // 0x40
-    ::pha::game::UnityEngine_AnimationCurve* falloff;  // 0x48
+    ::pha::game::MotionAbsorb_Absorber* absorbers;  // 0x40
+    Il2CppObject* falloff;  // 0x48
     float falloffSpeed;  // 0x50
     float timer;  // 0x54
     float w;  // 0x58
-    int32_t initialMode;  // 0x5c
+    ::pha::game::MotionAbsorb_Mode initialMode;  // 0x5c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.Demos.MotionAbsorb");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnCollisionEnter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCollisionEnter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnModifyOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnModifyOffset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AfterIK() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AfterIK", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_Demos_MotionAbsorb) == 0x60, "sizeof(RootMotion_Demos_MotionAbsorb)");
+static_assert(offsetof(RootMotion_Demos_MotionAbsorb, mode) == 0x38, "RootMotion_Demos_MotionAbsorb.mode");
+static_assert(offsetof(RootMotion_Demos_MotionAbsorb, absorbers) == 0x40, "RootMotion_Demos_MotionAbsorb.absorbers");
+static_assert(offsetof(RootMotion_Demos_MotionAbsorb, falloff) == 0x48, "RootMotion_Demos_MotionAbsorb.falloff");
+static_assert(offsetof(RootMotion_Demos_MotionAbsorb, falloffSpeed) == 0x50, "RootMotion_Demos_MotionAbsorb.falloffSpeed");
+static_assert(offsetof(RootMotion_Demos_MotionAbsorb, timer) == 0x54, "RootMotion_Demos_MotionAbsorb.timer");
+static_assert(offsetof(RootMotion_Demos_MotionAbsorb, w) == 0x58, "RootMotion_Demos_MotionAbsorb.w");
+static_assert(offsetof(RootMotion_Demos_MotionAbsorb, initialMode) == 0x5c, "RootMotion_Demos_MotionAbsorb.initialMode");
 
 }  // namespace pha::game

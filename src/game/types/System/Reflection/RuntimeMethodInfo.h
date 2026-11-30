@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,14 +30,384 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) System_Reflection_RuntimeMethodInfo : ::pha::game::System_Reflection_MethodInfo {
-    intptr_t mhandle;  // 0x10
-    ::pha::il2cpp::Il2CppString* name;  // 0x18
-    ::pha::game::System_Type* reftype;  // 0x20
+#pragma pack(push, 1)
+struct System_Reflection_RuntimeMethodInfo : ::pha::game::System_Reflection_MethodInfo {
+    Il2CppObject* mhandle;  // 0x10
+    Il2CppString* name;  // 0x18
+    Il2CppObject* reftype;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Reflection.RuntimeMethodInfo");
+        return klass;
+    }
+    Il2CppObject* get_BindingFlags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BindingFlags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Module() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Module", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ReflectedTypeInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReflectedTypeInternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* FormatNameAndSig(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FormatNameAndSig", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppObject* CreateDelegate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDelegate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CreateDelegate(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDelegate", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* GetRuntimeModule() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetRuntimeModule", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* SerializationToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SerializationToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    static Il2CppObject* GetMethodFromHandleNoGenericCheck(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMethodFromHandleNoGenericCheck", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* GetMethodFromHandleNoGenericCheck(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMethodFromHandleNoGenericCheck", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetMethodFromHandleInternalType(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMethodFromHandleInternalType", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetMethodFromHandleInternalType_native(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMethodFromHandleInternalType_native", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppString* get_name(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_name", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppObject* get_base_method(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_base_method", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static int32_t get_metadata_token(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_metadata_token", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    Il2CppObject* GetBaseDefinition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBaseDefinition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetBaseMethod() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBaseMethod", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ReturnParameter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReturnParameter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ReturnType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReturnType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_MetadataToken() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MetadataToken", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* GetMethodImplementationFlags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMethodImplementationFlags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetParameters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParameters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetParametersInternal() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParametersInternal", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t GetParametersCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParametersCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* InternalInvoke(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalInvoke", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* Invoke(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Invoke", 5);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3, a4);
+    }
+    static void ConvertValues(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertValues", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    Il2CppObject* get_MethodHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MethodHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Attributes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Attributes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_CallingConvention() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CallingConvention", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ReflectedType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReflectedType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_DeclaringType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DeclaringType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_Name() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Name", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool IsDefined(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDefined", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* GetCustomAttributes(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCustomAttributes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetCustomAttributes(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCustomAttributes", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void GetPInvoke(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPInvoke", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetPseudoCustomAttributes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPseudoCustomAttributes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetPseudoCustomAttributesData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPseudoCustomAttributesData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetDllImportAttributeData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDllImportAttributeData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* MakeGenericMethod(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeGenericMethod", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* MakeGenericMethod_impl(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeGenericMethod_impl", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* GetGenericArguments() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGenericArguments", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetGenericMethodDefinition_impl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGenericMethodDefinition_impl", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetGenericMethodDefinition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGenericMethodDefinition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsGenericMethodDefinition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsGenericMethodDefinition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_IsGenericMethod() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsGenericMethod", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_ContainsGenericParameters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ContainsGenericParameters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static int32_t get_core_clr_security_level() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_core_clr_security_level", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    bool get_IsSecurityCritical() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsSecurityCritical", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Reflection_RuntimeMethodInfo) == 0x28, "sizeof(System_Reflection_RuntimeMethodInfo)");
+static_assert(offsetof(System_Reflection_RuntimeMethodInfo, mhandle) == 0x10, "System_Reflection_RuntimeMethodInfo.mhandle");
+static_assert(offsetof(System_Reflection_RuntimeMethodInfo, name) == 0x18, "System_Reflection_RuntimeMethodInfo.name");
+static_assert(offsetof(System_Reflection_RuntimeMethodInfo, reftype) == 0x20, "System_Reflection_RuntimeMethodInfo.reftype");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) TFHC_ForceShield_Shader_Sample_ForceShieldShootBall : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Rigidbody* bullet;  // 0x20
-    ::pha::unity::Transform* origshoot;  // 0x28
+#pragma pack(push, 1)
+struct TFHC_ForceShield_Shader_Sample_ForceShieldShootBall : ::pha::unity::MonoBehaviour {
+    Il2CppObject* bullet;  // 0x20
+    Il2CppObject* origshoot;  // 0x28
     float speed;  // 0x30
     float distance;  // 0x34
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TFHC_ForceShield_Shader_Sample.ForceShieldShootBall");
+        return klass;
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TFHC_ForceShield_Shader_Sample_ForceShieldShootBall) == 0x38, "sizeof(TFHC_ForceShield_Shader_Sample_ForceShieldShootBall)");
+static_assert(offsetof(TFHC_ForceShield_Shader_Sample_ForceShieldShootBall, bullet) == 0x20, "TFHC_ForceShield_Shader_Sample_ForceShieldShootBall.bullet");
+static_assert(offsetof(TFHC_ForceShield_Shader_Sample_ForceShieldShootBall, origshoot) == 0x28, "TFHC_ForceShield_Shader_Sample_ForceShieldShootBall.origshoot");
+static_assert(offsetof(TFHC_ForceShield_Shader_Sample_ForceShieldShootBall, speed) == 0x30, "TFHC_ForceShield_Shader_Sample_ForceShieldShootBall.speed");
+static_assert(offsetof(TFHC_ForceShield_Shader_Sample_ForceShieldShootBall, distance) == 0x34, "TFHC_ForceShield_Shader_Sample_ForceShieldShootBall.distance");
 
 }  // namespace pha::game

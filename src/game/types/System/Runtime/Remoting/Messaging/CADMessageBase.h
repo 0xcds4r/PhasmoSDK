@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,104 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Runtime_Remoting_Messaging_CADArgHolder;
-
-struct alignas(8) System_Runtime_Remoting_Messaging_CADMessageBase : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* _args;  // 0x10
-    Il2CppArray<uint8_t>* _serializedArgs;  // 0x18
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Messaging_CADMessageBase : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _args;  // 0x10
+    uint8_t _serializedArgs;  // 0x18
+    uint8_t _pad_0x19[0x7];
     int32_t _propertyCount;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_Runtime_Remoting_Messaging_CADArgHolder* _callContext;  // 0x28
-    Il2CppArray<uint8_t>* serializedMethod;  // 0x30
+    Il2CppObject* _callContext;  // 0x28
+    uint8_t serializedMethod;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Messaging.CADMessageBase");
+        return klass;
+    }
+    Il2CppObject* GetMethod() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMethod", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* GetSignature(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSignature", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static int32_t MarshalProperties(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarshalProperties", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static void UnmarshalProperties(Il2CppObject* a0, int32_t a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnmarshalProperties", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static bool IsPossibleToIgnoreMarshal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsPossibleToIgnoreMarshal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    Il2CppObject* MarshalArgument(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarshalArgument", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* UnmarshalArgument(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnmarshalArgument", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* MarshalArguments(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarshalArguments", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* UnmarshalArguments(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnmarshalArguments", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void SaveLogicalCallContext(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SaveLogicalCallContext", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetLogicalCallContext(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLogicalCallContext", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    uint8_t _tail_0x31[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Messaging_CADMessageBase) == 0x38, "sizeof(System_Runtime_Remoting_Messaging_CADMessageBase)");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_CADMessageBase, _args) == 0x10, "System_Runtime_Remoting_Messaging_CADMessageBase._args");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_CADMessageBase, _serializedArgs) == 0x18, "System_Runtime_Remoting_Messaging_CADMessageBase._serializedArgs");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_CADMessageBase, _propertyCount) == 0x20, "System_Runtime_Remoting_Messaging_CADMessageBase._propertyCount");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_CADMessageBase, _callContext) == 0x28, "System_Runtime_Remoting_Messaging_CADMessageBase._callContext");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_CADMessageBase, serializedMethod) == 0x30, "System_Runtime_Remoting_Messaging_CADMessageBase.serializedMethod");
 
 }  // namespace pha::game

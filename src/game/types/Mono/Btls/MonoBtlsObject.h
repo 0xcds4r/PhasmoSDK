@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,111 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Btls_MonoBtlsObject_MonoBtlsHandle;
-struct System_Exception;
+struct MonoBtlsObject_MonoBtlsHandle;
 
-struct alignas(8) Mono_Btls_MonoBtlsObject : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Mono_Btls_MonoBtlsObject_MonoBtlsHandle* handle;  // 0x10
-    ::pha::game::System_Exception* lastError;  // 0x18
+#pragma pack(push, 1)
+struct Mono_Btls_MonoBtlsObject : ::pha::il2cpp::Il2CppObject {
+    ::pha::game::MonoBtlsObject_MonoBtlsHandle* handle;  // 0x10
+    Il2CppObject* lastError;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Btls.MonoBtlsObject");
+        return klass;
+    }
+    ::pha::game::MonoBtlsObject_MonoBtlsHandle* get_Handle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Handle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::MonoBtlsObject_MonoBtlsHandle*>(this);
+    }
+    bool get_IsValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void CheckThrow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckThrow", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* SetException(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void CheckError(bool a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CheckError", {"System.Boolean", "System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CheckError(int32_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CheckError", {"System.Int32", "System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void CheckLastError(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckLastError", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static void mono_btls_free(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("mono_btls_free", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void FreeDataPtr(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreeDataPtr", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Btls_MonoBtlsObject) == 0x20, "sizeof(Mono_Btls_MonoBtlsObject)");
+static_assert(offsetof(Mono_Btls_MonoBtlsObject, handle) == 0x10, "Mono_Btls_MonoBtlsObject.handle");
+static_assert(offsetof(Mono_Btls_MonoBtlsObject, lastError) == 0x18, "Mono_Btls_MonoBtlsObject.lastError");
 
 }  // namespace pha::game

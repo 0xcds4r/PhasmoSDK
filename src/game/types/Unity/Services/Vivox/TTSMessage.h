@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,59 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_ComponentModel_PropertyChangedEventHandler;
-
-struct alignas(8) Unity_Services_Vivox_TTSMessage : ::pha::il2cpp::Il2CppObject {
-    int32_t _state;  // 0x10
-    uint32_t _numConsumers;  // 0x14
+#pragma pack(push, 1)
+struct Unity_Services_Vivox_TTSMessage : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _state;  // 0x10
+    uint32_t _numConsumers() const { uint32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x14, sizeof(value)); return value; }
     double _duration;  // 0x18
     uint32_t _key;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_ComponentModel_PropertyChangedEventHandler* PropertyChanged;  // 0x28
+    Il2CppObject* PropertyChanged;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Vivox.TTSMessage");
+        return klass;
+    }
+    void set_State(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_State", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_NumConsumers(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_NumConsumers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Duration(double a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Duration", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint32_t get_Key() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Key", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void OnPropertyChanged(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPropertyChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Vivox_TTSMessage) == 0x30, "sizeof(Unity_Services_Vivox_TTSMessage)");
+static_assert(offsetof(Unity_Services_Vivox_TTSMessage, _state) == 0x10, "Unity_Services_Vivox_TTSMessage._state");
+static_assert(offsetof(Unity_Services_Vivox_TTSMessage, _duration) == 0x18, "Unity_Services_Vivox_TTSMessage._duration");
+static_assert(offsetof(Unity_Services_Vivox_TTSMessage, _key) == 0x20, "Unity_Services_Vivox_TTSMessage._key");
+static_assert(offsetof(Unity_Services_Vivox_TTSMessage, PropertyChanged) == 0x28, "Unity_Services_Vivox_TTSMessage.PropertyChanged");
 
 }  // namespace pha::game

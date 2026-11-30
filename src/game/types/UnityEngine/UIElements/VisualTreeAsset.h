@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,6 +22,7 @@
 #include "unity/Types.h"
 
 #include "game/types/UnityEngine/ScriptableObject.h"
+#include "game/types/VisualTreeAsset/UxmlObjectEntry.h"
 
 namespace pha::game {
 
@@ -29,31 +31,386 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_TemplateAsset_;
-struct System_Collections_Generic_List_VisualElementAsset_;
-struct System_Collections_Generic_List_VisualTreeAsset_AssetEntry_;
-struct System_Collections_Generic_List_VisualTreeAsset_SlotDefinition_;
-struct System_Collections_Generic_List_VisualTreeAsset_UsingEntry_;
-struct System_Collections_Generic_List_VisualTreeAsset_UxmlObjectEntry_;
-struct System_Collections_Generic_List_int_;
-struct UnityEngine_UIElements_StyleSheet;
+struct VisualTreeAsset_UsingEntry;
 
-struct alignas(8) UnityEngine_UIElements_VisualTreeAsset : ::pha::game::UnityEngine_ScriptableObject {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_VisualTreeAsset : ::pha::game::UnityEngine_ScriptableObject {
     bool m_ImportedWithErrors;  // 0x18
-    bool m_ImportedWithWarnings;  // 0x19
-    uint8_t _pad_0x1a[0x6];
-    ::pha::game::System_Collections_Generic_List_VisualTreeAsset_UsingEntry_* m_Usings;  // 0x20
-    ::pha::game::UnityEngine_UIElements_StyleSheet* inlineSheet;  // 0x28
-    ::pha::game::System_Collections_Generic_List_VisualElementAsset_* m_VisualElementAssets;  // 0x30
-    ::pha::game::System_Collections_Generic_List_TemplateAsset_* m_TemplateAssets;  // 0x38
-    ::pha::game::System_Collections_Generic_List_VisualTreeAsset_UxmlObjectEntry_* m_UxmlObjectEntries;  // 0x40
-    ::pha::game::System_Collections_Generic_List_int_* m_UxmlObjectIds;  // 0x48
-    ::pha::game::System_Collections_Generic_List_VisualTreeAsset_AssetEntry_* m_AssetEntries;  // 0x50
-    ::pha::game::System_Collections_Generic_List_VisualTreeAsset_SlotDefinition_* m_Slots;  // 0x58
+    bool m_HasUpdatedUrls;  // 0x19
+    bool m_ImportedWithWarnings;  // 0x1a
+    uint8_t _pad_0x1b[0x5];
+    Il2CppObject* m_Usings;  // 0x20
+    Il2CppObject* inlineSheet;  // 0x28
+    Il2CppObject* m_VisualElementAssets;  // 0x30
+    Il2CppObject* m_TemplateAssets;  // 0x38
+    Il2CppObject* m_UxmlObjectEntries;  // 0x40
+    Il2CppObject* m_UxmlObjectIds;  // 0x48
+    Il2CppObject* m_AssetEntries;  // 0x50
+    Il2CppObject* m_Slots;  // 0x58
     int32_t m_ContentContainerId;  // 0x60
     int32_t m_ContentHash;  // 0x64
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.VisualTreeAsset");
+        return klass;
+    }
+    bool get_importedWithErrors() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_importedWithErrors", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_importedWithErrors(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_importedWithErrors", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_importerWithUpdatedUrls() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_importerWithUpdatedUrls", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_importerWithUpdatedUrls(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_importerWithUpdatedUrls", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_importedWithWarnings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_importedWithWarnings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_importedWithWarnings(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_importedWithWarnings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t GetNextChildSerialNumber() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNextChildSerialNumber", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_usings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_usings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_templateDependencies() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_templateDependencies", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_stylesheets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stylesheets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_visualElementAssets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_visualElementAssets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_templateAssets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_templateAssets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_uxmlObjectEntries() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uxmlObjectEntries", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_uxmlObjectIds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_uxmlObjectIds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void RemoveElementAndDependencies(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveElementAndDependencies", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RegisterUxmlObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterUxmlObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* AddUxmlObject(Il2CppObject* a0, Il2CppString* a1, Il2CppString* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddUxmlObject", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    int32_t GetNextUxmlAssetId(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNextUxmlAssetId", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void RemoveUxmlObject(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveUxmlObject", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RemoveUxmlObjectEntryDependencies(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveUxmlObjectEntryDependencies", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void CollectUxmlObjectAssets(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CollectUxmlObjectAssets", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetUxmlObjectAssets(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUxmlObjectAssets", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    bool AssetEntryExists(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssetEntryExists", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void RegisterAssetEntry(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterAssetEntry", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void TransferAssetEntries(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TransferAssetEntries", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetAsset(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAsset", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* GetAssetType(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAssetType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    ::pha::game::VisualTreeAsset_UxmlObjectEntry GetUxmlObjectEntry(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUxmlObjectEntry", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::VisualTreeAsset_UxmlObjectEntry>(this, a0);
+    }
+    Il2CppObject* GetUxmlObjectFactory(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUxmlObjectFactory", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* get_slots() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_slots", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_contentContainerId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_contentContainerId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_contentContainerId(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_contentContainerId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Instantiate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Instantiate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Instantiate(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Instantiate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* CloneTree() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloneTree", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CloneTree(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("CloneTree", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void CloneTree(Il2CppObject* a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloneTree", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void CloneTree(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloneTree", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* CloneSetupRecursively(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CloneSetupRecursively", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    static int32_t CompareForOrder(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareForOrder", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    bool TryGetSlotInsertionPoint(int32_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetSlotInsertionPoint", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    bool TryGetUsingEntry(Il2CppString* a0, ::pha::game::VisualTreeAsset_UsingEntry* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetUsingEntry", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void RemoveUsingEntry(::pha::game::VisualTreeAsset_UsingEntry* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveUsingEntry", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* ResolveTemplate(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveTemplate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static Il2CppObject* Create(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static void AssignClassListFromAssetToElement(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignClassListFromAssetToElement", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void AssignStyleSheetFromAssetToElement(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignStyleSheetFromAssetToElement", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    int32_t get_contentHash() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_contentHash", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_contentHash(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_contentHash", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_VisualTreeAsset) == 0x68, "sizeof(UnityEngine_UIElements_VisualTreeAsset)");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeAsset, m_ImportedWithErrors) == 0x18, "UnityEngine_UIElements_VisualTreeAsset.m_ImportedWithErrors");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeAsset, m_HasUpdatedUrls) == 0x19, "UnityEngine_UIElements_VisualTreeAsset.m_HasUpdatedUrls");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeAsset, m_ImportedWithWarnings) == 0x1a, "UnityEngine_UIElements_VisualTreeAsset.m_ImportedWithWarnings");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeAsset, m_Usings) == 0x20, "UnityEngine_UIElements_VisualTreeAsset.m_Usings");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeAsset, inlineSheet) == 0x28, "UnityEngine_UIElements_VisualTreeAsset.inlineSheet");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeAsset, m_VisualElementAssets) == 0x30, "UnityEngine_UIElements_VisualTreeAsset.m_VisualElementAssets");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeAsset, m_TemplateAssets) == 0x38, "UnityEngine_UIElements_VisualTreeAsset.m_TemplateAssets");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeAsset, m_UxmlObjectEntries) == 0x40, "UnityEngine_UIElements_VisualTreeAsset.m_UxmlObjectEntries");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeAsset, m_UxmlObjectIds) == 0x48, "UnityEngine_UIElements_VisualTreeAsset.m_UxmlObjectIds");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeAsset, m_AssetEntries) == 0x50, "UnityEngine_UIElements_VisualTreeAsset.m_AssetEntries");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeAsset, m_Slots) == 0x58, "UnityEngine_UIElements_VisualTreeAsset.m_Slots");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeAsset, m_ContentContainerId) == 0x60, "UnityEngine_UIElements_VisualTreeAsset.m_ContentContainerId");
+static_assert(offsetof(UnityEngine_UIElements_VisualTreeAsset, m_ContentHash) == 0x64, "UnityEngine_UIElements_VisualTreeAsset.m_ContentHash");
 
 }  // namespace pha::game

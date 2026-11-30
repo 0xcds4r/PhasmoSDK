@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,53 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Hashtable;
-
-struct alignas(8) System_Runtime_Remoting_Messaging_IllogicalCallContext : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Hashtable* m_Datastore;  // 0x10
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Messaging_IllogicalCallContext : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Datastore;  // 0x10
     Il2CppObject* m_HostContext;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Messaging.IllogicalCallContext");
+        return klass;
+    }
+    Il2CppObject* get_Datastore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Datastore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_HostContext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HostContext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_HostContext(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_HostContext", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_HasUserData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HasUserData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* CreateCopy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateCopy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Messaging_IllogicalCallContext) == 0x20, "sizeof(System_Runtime_Remoting_Messaging_IllogicalCallContext)");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_IllogicalCallContext, m_Datastore) == 0x10, "System_Runtime_Remoting_Messaging_IllogicalCallContext.m_Datastore");
+static_assert(offsetof(System_Runtime_Remoting_Messaging_IllogicalCallContext, m_HostContext) == 0x18, "System_Runtime_Remoting_Messaging_IllogicalCallContext.m_HostContext");
 
 }  // namespace pha::game

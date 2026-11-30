@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,1863 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Data_ExceptionBuilder : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_Data_ExceptionBuilder : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Data.ExceptionBuilder");
+        return klass;
+    }
+    static void TraceException(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TraceException", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* TraceExceptionAsReturnValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TraceExceptionAsReturnValue", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* TraceExceptionForCapture(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TraceExceptionForCapture", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* TraceExceptionWithoutRethrow(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TraceExceptionWithoutRethrow", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* _Argument(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_Argument", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* _Argument(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("_Argument", {"System.String", "System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* _ArgumentNull(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_ArgumentNull", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* _ArgumentOutOfRange(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_ArgumentOutOfRange", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* _IndexOutOfRange(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_IndexOutOfRange", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* _InvalidOperation(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_InvalidOperation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* _InvalidEnumArgumentException(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_InvalidEnumArgumentException", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void ThrowDataException(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowDataException", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* _Data(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_Data", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* _Constraint(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_Constraint", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* _InvalidConstraint(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_InvalidConstraint", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* _DeletedRowInaccessible(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_DeletedRowInaccessible", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* _DuplicateName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_DuplicateName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* _InRowChangingEvent(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_InRowChangingEvent", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* _NoNullAllowed(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_NoNullAllowed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* _ReadOnly(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_ReadOnly", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* _RowNotInTable(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_RowNotInTable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* _VersionNotFound(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("_VersionNotFound", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ArgumentNull(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ArgumentNull", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ArgumentOutOfRange(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ArgumentOutOfRange", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* BadObjectPropertyAccess(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BadObjectPropertyAccess", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ArgumentContainsNull(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ArgumentContainsNull", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* TypeNotAllowed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TypeNotAllowed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CannotModifyCollection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannotModifyCollection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CaseInsensitiveNameConflict(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CaseInsensitiveNameConflict", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* NamespaceNameConflict(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NamespaceNameConflict", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* InvalidOffsetLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvalidOffsetLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* ColumnNotInTheTable(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ColumnNotInTheTable", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* ColumnNotInAnyTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ColumnNotInAnyTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* ColumnOutOfRange(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ColumnOutOfRange", {"System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ColumnOutOfRange(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ColumnOutOfRange", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CannotAddColumn1(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannotAddColumn1", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CannotAddColumn2(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannotAddColumn2", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CannotAddColumn3() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannotAddColumn3", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CannotAddColumn4(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannotAddColumn4", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CannotAddDuplicate(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannotAddDuplicate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CannotAddDuplicate2(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannotAddDuplicate2", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CannotAddDuplicate3(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannotAddDuplicate3", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CannotRemoveColumn() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannotRemoveColumn", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CannotRemovePrimaryKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannotRemovePrimaryKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CannotRemoveChildKey(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannotRemoveChildKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CannotRemoveConstraint(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannotRemoveConstraint", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* CannotRemoveExpression(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannotRemoveExpression", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* AddPrimaryKeyConstraint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPrimaryKeyConstraint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* NoConstraintName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NoConstraintName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* ConstraintViolation(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConstraintViolation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppString* KeysToString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("KeysToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* UniqueConstraintViolationText(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UniqueConstraintViolationText", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    static Il2CppObject* ConstraintViolation(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConstraintViolation", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* ConstraintOutOfRange(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConstraintOutOfRange", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* DuplicateConstraint(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DuplicateConstraint", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* DuplicateConstraintName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DuplicateConstraintName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* NeededForForeignKeyConstraint(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NeededForForeignKeyConstraint", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* UniqueConstraintViolation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UniqueConstraintViolation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* ConstraintForeignTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConstraintForeignTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* ConstraintParentValues() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConstraintParentValues", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* ConstraintAddFailed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConstraintAddFailed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ConstraintRemoveFailed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConstraintRemoveFailed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* FailedCascadeDelete(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FailedCascadeDelete", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FailedCascadeUpdate(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FailedCascadeUpdate", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FailedClearParentTable(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FailedClearParentTable", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* ForeignKeyViolation(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForeignKeyViolation", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* RemoveParentRow(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveParentRow", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppString* MaxLengthViolationText(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MaxLengthViolationText", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppString* NotAllowDBNullViolationText(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotAllowDBNullViolationText", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    static Il2CppObject* CantAddConstraintToMultipleNestedTable(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CantAddConstraintToMultipleNestedTable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* AutoIncrementAndExpression() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AutoIncrementAndExpression", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* AutoIncrementAndDefaultValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AutoIncrementAndDefaultValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* AutoIncrementSeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AutoIncrementSeed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CantChangeDataType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CantChangeDataType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* NullDataType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NullDataType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* ColumnNameRequired() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ColumnNameRequired", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* DefaultValueAndAutoIncrement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DefaultValueAndAutoIncrement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* DefaultValueDataType(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DefaultValueDataType", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* DefaultValueColumnDataType(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DefaultValueColumnDataType", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* ExpressionAndUnique() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpressionAndUnique", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* ExpressionAndReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpressionAndReadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* ExpressionAndConstraint(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpressionAndConstraint", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* ExpressionInConstraint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpressionInConstraint", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ExpressionCircular() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ExpressionCircular", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* NonUniqueValues(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NonUniqueValues", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* NullKeyValues(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NullKeyValues", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* NullValues(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NullValues", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ReadOnlyAndExpression() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadOnlyAndExpression", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* ReadOnly(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadOnly", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* UniqueAndExpression() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UniqueAndExpression", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* SetFailed(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFailed", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3);
+    }
+    static Il2CppObject* CannotSetToNull(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannotSetToNull", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* LongerThanMaxLength(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LongerThanMaxLength", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CannotSetMaxLength(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannotSetMaxLength", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* CannotSetMaxLength2(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannotSetMaxLength2", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CannotSetSimpleContentType(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannotSetSimpleContentType", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* CannotSetSimpleContent(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannotSetSimpleContent", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* CannotChangeNamespace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannotChangeNamespace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* HasToBeStringType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasToBeStringType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* AutoIncrementCannotSetIfHasData(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AutoIncrementCannotSetIfHasData", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* INullableUDTwithoutStaticNull(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("INullableUDTwithoutStaticNull", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* IComparableNotImplemented(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IComparableNotImplemented", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* UDTImplementsIChangeTrackingButnotIRevertible(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UDTImplementsIChangeTrackingButnotIRevertible", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* InvalidDataColumnMapping(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvalidDataColumnMapping", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CannotSetDateTimeModeForNonDateTimeColumns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannotSetDateTimeModeForNonDateTimeColumns", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* InvalidDateTimeMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvalidDateTimeMode", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CantChangeDateTimeMode(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CantChangeDateTimeMode", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* ColumnTypeNotSupported() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ColumnTypeNotSupported", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* SetFailed(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetFailed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* SetRowStateFilter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetRowStateFilter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CanNotUseDataViewManager() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanNotUseDataViewManager", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CanNotSetTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanNotSetTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CanNotUse() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanNotUse", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CanNotBindTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanNotBindTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* SetTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* SetIListObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIListObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* AddNewNotAllowNull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddNewNotAllowNull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* NotOpen() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotOpen", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CreateChildView() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateChildView", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CanNotDelete() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanNotDelete", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetElementIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetElementIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* AddExternalObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddExternalObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CanNotClear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanNotClear", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* InsertExternalObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InsertExternalObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* RemoveExternalObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveExternalObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* ColumnToSortIsOutOfRange(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ColumnToSortIsOutOfRange", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* KeyTableMismatch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("KeyTableMismatch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* KeyNoColumns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("KeyNoColumns", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* KeyTooManyColumns(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("KeyTooManyColumns", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* KeyDuplicateColumns(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("KeyDuplicateColumns", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* RelationDataSetMismatch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RelationDataSetMismatch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* ColumnsTypeMismatch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ColumnsTypeMismatch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* KeyLengthMismatch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("KeyLengthMismatch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* KeyLengthZero() {
+        static const il2cpp::Method method = StaticClass().GetMethod("KeyLengthZero", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* ForeignRelation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ForeignRelation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* KeyColumnsIdentical() {
+        static const il2cpp::Method method = StaticClass().GetMethod("KeyColumnsIdentical", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* RelationForeignTable(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RelationForeignTable", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* GetParentRowTableMismatch(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetParentRowTableMismatch", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* SetParentRowTableMismatch(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetParentRowTableMismatch", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* RelationForeignRow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RelationForeignRow", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* RelationNestedReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RelationNestedReadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* TableCantBeNestedInTwoTables(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TableCantBeNestedInTwoTables", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* LoopInNestedRelations(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoopInNestedRelations", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* RelationDoesNotExist() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RelationDoesNotExist", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* ParentOrChildColumnsDoNotHaveDataSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParentOrChildColumnsDoNotHaveDataSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* InValidNestedRelation(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InValidNestedRelation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* InvalidParentNamespaceinNestedRelation(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvalidParentNamespaceinNestedRelation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* RowNotInTheDataSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RowNotInTheDataSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* RowNotInTheTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RowNotInTheTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* EditInRowChanging() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EditInRowChanging", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* EndEditInRowChanging() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndEditInRowChanging", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* BeginEditInRowChanging() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BeginEditInRowChanging", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CancelEditInRowChanging() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CancelEditInRowChanging", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* DeleteInRowDeleting() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeleteInRowDeleting", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* ValueArrayLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValueArrayLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* NoCurrentData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NoCurrentData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* NoOriginalData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NoOriginalData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* NoProposedData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NoProposedData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* RowRemovedFromTheTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RowRemovedFromTheTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* DeletedRowInaccessible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeletedRowInaccessible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* RowAlreadyDeleted() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RowAlreadyDeleted", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* RowEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RowEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* InvalidRowVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvalidRowVersion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* RowOutOfRange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RowOutOfRange", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* RowOutOfRange(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RowOutOfRange", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* RowInsertTwice(int32_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RowInsertTwice", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* RowInsertMissing(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RowInsertMissing", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* RowAlreadyRemoved() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RowAlreadyRemoved", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* MultipleParents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MultipleParents", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* InvalidRowState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvalidRowState", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* InvalidRowBitPattern() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvalidRowBitPattern", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* SetDataSetNameToEmpty() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDataSetNameToEmpty", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* SetDataSetNameConflicting(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDataSetNameConflicting", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* DataSetUnsupportedSchema(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DataSetUnsupportedSchema", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* MergeMissingDefinition(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MergeMissingDefinition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* TablesInDifferentSets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TablesInDifferentSets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* RelationAlreadyExists() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RelationAlreadyExists", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* RowAlreadyInOtherCollection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RowAlreadyInOtherCollection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* RowAlreadyInTheCollection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RowAlreadyInTheCollection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* RecordStateRange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecordStateRange", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* IndexKeyLength(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IndexKeyLength", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* RemovePrimaryKey(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemovePrimaryKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* RelationAlreadyInOtherDataSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RelationAlreadyInOtherDataSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* RelationAlreadyInTheDataSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RelationAlreadyInTheDataSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* RelationNotInTheDataSet(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RelationNotInTheDataSet", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* RelationOutOfRange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RelationOutOfRange", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* DuplicateRelation(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DuplicateRelation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* RelationTableNull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RelationTableNull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* RelationDataSetNull() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RelationDataSetNull", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* RelationTableWasRemoved() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RelationTableWasRemoved", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* ParentTableMismatch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParentTableMismatch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* ChildTableMismatch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChildTableMismatch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* EnforceConstraint() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnforceConstraint", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CaseLocaleMismatch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CaseLocaleMismatch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CannotChangeCaseLocale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannotChangeCaseLocale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CannotChangeCaseLocale(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannotChangeCaseLocale", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* InvalidRemotingFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvalidRemotingFormat", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* TableForeignPrimaryKey() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TableForeignPrimaryKey", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* TableCannotAddToSimpleContent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TableCannotAddToSimpleContent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* NoTableName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NoTableName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* MultipleTextOnlyColumns() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MultipleTextOnlyColumns", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* InvalidSortString(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvalidSortString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* DuplicateTableName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DuplicateTableName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* DuplicateTableName2(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DuplicateTableName2", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* SelfnestedDatasetConflictingName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SelfnestedDatasetConflictingName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* DatasetConflictingName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DatasetConflictingName", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* TableAlreadyInOtherDataSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TableAlreadyInOtherDataSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* TableAlreadyInTheDataSet() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TableAlreadyInTheDataSet", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* TableOutOfRange(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TableOutOfRange", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* TableNotInTheDataSet(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TableNotInTheDataSet", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* TableInRelation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TableInRelation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* TableInConstraint(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TableInConstraint", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* CanNotSerializeDataTableHierarchy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanNotSerializeDataTableHierarchy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CanNotRemoteDataTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanNotRemoteDataTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CanNotSetRemotingFormat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanNotSetRemotingFormat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* CanNotSerializeDataTableWithEmptyName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanNotSerializeDataTableWithEmptyName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* TableNotFound(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TableNotFound", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* AggregateException(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AggregateException", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* InvalidStorageType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvalidStorageType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* RangeArgument(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RangeArgument", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* NullRange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NullRange", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* NegativeMinimumCapacity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("NegativeMinimumCapacity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* ProblematicChars(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProblematicChars", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* StorageSetFailed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StorageSetFailed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* SimpleTypeNotSupported() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SimpleTypeNotSupported", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* MissingAttribute(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MissingAttribute", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* MissingAttribute(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MissingAttribute", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* InvalidAttributeValue(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvalidAttributeValue", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* AttributeValues(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AttributeValues", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppObject* ElementTypeNotFound(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ElementTypeNotFound", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* RelationParentNameMissing(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RelationParentNameMissing", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* RelationChildNameMissing(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RelationChildNameMissing", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* RelationTableKeyMissing(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RelationTableKeyMissing", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* RelationChildKeyMissing(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RelationChildKeyMissing", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* UndefinedDatatype(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UndefinedDatatype", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* DatatypeNotDefined() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DatatypeNotDefined", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* MismatchKeyLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MismatchKeyLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* InvalidField(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvalidField", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* InvalidSelector(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvalidSelector", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CircularComplexType(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CircularComplexType", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CannotInstantiateAbstract(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannotInstantiateAbstract", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* InvalidKey(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvalidKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* DiffgramMissingTable(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DiffgramMissingTable", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* DiffgramMissingSQL() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DiffgramMissingSQL", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* DuplicateConstraintRead(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DuplicateConstraintRead", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ColumnTypeConflict(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ColumnTypeConflict", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CannotConvert(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CannotConvert", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* MissingRefer(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MissingRefer", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* InvalidPrefix(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvalidPrefix", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CanNotDeserializeObjectType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CanNotDeserializeObjectType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* IsDataSetAttributeMissingInSchema() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDataSetAttributeMissingInSchema", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* TooManyIsDataSetAtributeInSchema() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TooManyIsDataSetAtributeInSchema", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* NestedCircular(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NestedCircular", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* MultipleParentRows(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MultipleParentRows", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* PolymorphismNotSupported(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PolymorphismNotSupported", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* DataTableInferenceNotSupported() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DataTableInferenceNotSupported", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void ThrowMultipleTargetConverter(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ThrowMultipleTargetConverter", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* DuplicateDeclaration(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DuplicateDeclaration", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FoundEntity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FoundEntity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* MergeFailed(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MergeFailed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ConvertFailed(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertFailed", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* InvalidDuplicateNamedSimpleTypeDelaration(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvalidDuplicateNamedSimpleTypeDelaration", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* InternalRBTreeError(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalRBTreeError", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* EnumeratorModified() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnumeratorModified", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Data_ExceptionBuilder) == 0x10, "sizeof(System_Data_ExceptionBuilder)");
+
 
 }  // namespace pha::game

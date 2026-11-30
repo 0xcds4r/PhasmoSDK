@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityWebSocketSharp_WebSocketException : ::pha::game::System_Exception {
+#pragma pack(push, 1)
+struct UnityWebSocketSharp_WebSocketException : ::pha::game::System_Exception {
     uint16_t _code;  // 0x90
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityWebSocketSharp.WebSocketException");
+        return klass;
+    }
+    uint16_t get_Code() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Code", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint16_t>(this);
+    }
     uint8_t _tail_0x92[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityWebSocketSharp_WebSocketException) == 0x98, "sizeof(UnityWebSocketSharp_WebSocketException)");
+static_assert(offsetof(UnityWebSocketSharp_WebSocketException, _code) == 0x90, "UnityWebSocketSharp_WebSocketException._code");
 
 }  // namespace pha::game

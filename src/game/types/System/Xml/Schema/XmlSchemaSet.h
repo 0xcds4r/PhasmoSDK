@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,42 +28,385 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Hashtable;
-struct System_Collections_SortedList;
-struct System_Xml_Schema_SchemaInfo;
-struct System_Xml_Schema_SchemaNames;
-struct System_Xml_Schema_ValidationEventHandler;
-struct System_Xml_Schema_XmlSchema;
-struct System_Xml_Schema_XmlSchemaCompilationSettings;
-struct System_Xml_Schema_XmlSchemaObjectTable;
-struct System_Xml_XmlNameTable;
-struct System_Xml_XmlReaderSettings;
-
-struct alignas(8) System_Xml_Schema_XmlSchemaSet : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Xml_XmlNameTable* nameTable;  // 0x10
-    ::pha::game::System_Xml_Schema_SchemaNames* schemaNames;  // 0x18
-    ::pha::game::System_Collections_SortedList* schemas;  // 0x20
-    ::pha::game::System_Xml_Schema_ValidationEventHandler* internalEventHandler;  // 0x28
-    ::pha::game::System_Xml_Schema_ValidationEventHandler* eventHandler;  // 0x30
+#pragma pack(push, 1)
+struct System_Xml_Schema_XmlSchemaSet : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* nameTable;  // 0x10
+    Il2CppObject* schemaNames;  // 0x18
+    Il2CppObject* schemas;  // 0x20
+    Il2CppObject* internalEventHandler;  // 0x28
+    Il2CppObject* eventHandler;  // 0x30
     bool isCompiled;  // 0x38
     uint8_t _pad_0x39[0x7];
-    ::pha::game::System_Collections_Hashtable* schemaLocations;  // 0x40
-    ::pha::game::System_Collections_Hashtable* chameleonSchemas;  // 0x48
-    ::pha::game::System_Collections_Hashtable* targetNamespaces;  // 0x50
+    Il2CppObject* schemaLocations;  // 0x40
+    Il2CppObject* chameleonSchemas;  // 0x48
+    Il2CppObject* targetNamespaces;  // 0x50
     bool compileAll;  // 0x58
     uint8_t _pad_0x59[0x7];
-    ::pha::game::System_Xml_Schema_SchemaInfo* cachedCompiledInfo;  // 0x60
-    ::pha::game::System_Xml_XmlReaderSettings* readerSettings;  // 0x68
-    ::pha::game::System_Xml_Schema_XmlSchema* schemaForSchema;  // 0x70
-    ::pha::game::System_Xml_Schema_XmlSchemaCompilationSettings* compilationSettings;  // 0x78
-    ::pha::game::System_Xml_Schema_XmlSchemaObjectTable* elements;  // 0x80
-    ::pha::game::System_Xml_Schema_XmlSchemaObjectTable* attributes;  // 0x88
-    ::pha::game::System_Xml_Schema_XmlSchemaObjectTable* schemaTypes;  // 0x90
-    ::pha::game::System_Xml_Schema_XmlSchemaObjectTable* substitutionGroups;  // 0x98
-    ::pha::game::System_Xml_Schema_XmlSchemaObjectTable* typeExtensions;  // 0xa0
+    Il2CppObject* cachedCompiledInfo;  // 0x60
+    Il2CppObject* readerSettings;  // 0x68
+    Il2CppObject* schemaForSchema;  // 0x70
+    Il2CppObject* compilationSettings;  // 0x78
+    Il2CppObject* elements;  // 0x80
+    Il2CppObject* attributes;  // 0x88
+    Il2CppObject* schemaTypes;  // 0x90
+    Il2CppObject* substitutionGroups;  // 0x98
+    Il2CppObject* typeExtensions;  // 0xa0
     Il2CppObject* internalSyncObject;  // 0xa8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XmlSchemaSet");
+        return klass;
+    }
+    Il2CppObject* get_InternalSyncObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InternalSyncObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void add_ValidationEventHandler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_ValidationEventHandler", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_ValidationEventHandler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_ValidationEventHandler", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsCompiled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsCompiled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_XmlResolver(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_XmlResolver", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_CompilationSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CompilationSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_CompilationSettings(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CompilationSettings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_GlobalElements() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GlobalElements", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_GlobalAttributes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GlobalAttributes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_GlobalTypes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_GlobalTypes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_SubstitutionGroups() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SubstitutionGroups", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_SchemaLocations() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SchemaLocations", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_TypeExtensions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypeExtensions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool RemoveRecursive(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveRecursive", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool Contains(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Contains", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Compile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compile", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* Reprocess(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reprocess", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void CopyTo(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTo", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* Schemas() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Schemas", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* Schemas(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Schemas", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Add(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void Add(Il2CppString* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    Il2CppObject* FindSchemaByNSAndUrl(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindSchemaByNSAndUrl", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    void AddSchemaToSet(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddSchemaToSet", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ProcessNewSubstitutionGroups(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessNewSubstitutionGroups", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ResolveSubstitutionGroup(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolveSubstitutionGroup", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* Remove(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Remove", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void ClearTables() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearTables", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool PreprocessSchema(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreprocessSchema", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* ParseSchema(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseSchema", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void CopyFromCompiledSet(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyFromCompiledSet", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_CompiledInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CompiledInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ReaderSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ReaderSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetResolver() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResolver", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetEventHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEventHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetSchemaNames(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSchemaNames", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool IsSchemaLoaded(Il2CppObject* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSchemaLoaded", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    bool GetSchemaByUri(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSchemaByUri", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppString* GetTargetNamespace(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTargetNamespace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppObject* get_SortedSchemas() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SortedSchemas", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void RemoveSchemaFromCaches(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveSchemaFromCaches", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveSchemaFromGlobalTables(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveSchemaFromGlobalTables", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool AddToTable(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddToTable", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void VerifyTables() {
+        static const il2cpp::Method method = StaticClass().GetMethod("VerifyTables", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InternalValidationCallback(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalValidationCallback", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SendValidationEvent(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendValidationEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XmlSchemaSet) == 0xb0, "sizeof(System_Xml_Schema_XmlSchemaSet)");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaSet, nameTable) == 0x10, "System_Xml_Schema_XmlSchemaSet.nameTable");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaSet, schemaNames) == 0x18, "System_Xml_Schema_XmlSchemaSet.schemaNames");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaSet, schemas) == 0x20, "System_Xml_Schema_XmlSchemaSet.schemas");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaSet, internalEventHandler) == 0x28, "System_Xml_Schema_XmlSchemaSet.internalEventHandler");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaSet, eventHandler) == 0x30, "System_Xml_Schema_XmlSchemaSet.eventHandler");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaSet, isCompiled) == 0x38, "System_Xml_Schema_XmlSchemaSet.isCompiled");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaSet, schemaLocations) == 0x40, "System_Xml_Schema_XmlSchemaSet.schemaLocations");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaSet, chameleonSchemas) == 0x48, "System_Xml_Schema_XmlSchemaSet.chameleonSchemas");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaSet, targetNamespaces) == 0x50, "System_Xml_Schema_XmlSchemaSet.targetNamespaces");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaSet, compileAll) == 0x58, "System_Xml_Schema_XmlSchemaSet.compileAll");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaSet, cachedCompiledInfo) == 0x60, "System_Xml_Schema_XmlSchemaSet.cachedCompiledInfo");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaSet, readerSettings) == 0x68, "System_Xml_Schema_XmlSchemaSet.readerSettings");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaSet, schemaForSchema) == 0x70, "System_Xml_Schema_XmlSchemaSet.schemaForSchema");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaSet, compilationSettings) == 0x78, "System_Xml_Schema_XmlSchemaSet.compilationSettings");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaSet, elements) == 0x80, "System_Xml_Schema_XmlSchemaSet.elements");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaSet, attributes) == 0x88, "System_Xml_Schema_XmlSchemaSet.attributes");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaSet, schemaTypes) == 0x90, "System_Xml_Schema_XmlSchemaSet.schemaTypes");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaSet, substitutionGroups) == 0x98, "System_Xml_Schema_XmlSchemaSet.substitutionGroups");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaSet, typeExtensions) == 0xa0, "System_Xml_Schema_XmlSchemaSet.typeExtensions");
+static_assert(offsetof(System_Xml_Schema_XmlSchemaSet, internalSyncObject) == 0xa8, "System_Xml_Schema_XmlSchemaSet.internalSyncObject");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VIVE/OpenXR/XrAction.h"
-#include "game/types/VIVE/OpenXR/XrPath.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,14 +28,22 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) VIVE_OpenXR_XrActionStateGetInfo : ::pha::il2cpp::Il2CppObject {
-    int32_t type;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    intptr_t next;  // 0x18
-    ::pha::game::VIVE_OpenXR_XrAction action;  // 0x20
-    ::pha::game::VIVE_OpenXR_XrPath subactionPath;  // 0x28
+#pragma pack(push, 1)
+struct VIVE_OpenXR_XrActionStateGetInfo {
+    Il2CppObject* type;  // 0x0
+    Il2CppObject* next;  // 0x8
+    Il2CppObject* action;  // 0x10
+    Il2CppObject* subactionPath;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VIVE.OpenXR.XrActionStateGetInfo");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VIVE_OpenXR_XrActionStateGetInfo) == 0x30, "sizeof(VIVE_OpenXR_XrActionStateGetInfo)");
+static_assert(offsetof(VIVE_OpenXR_XrActionStateGetInfo, type) == 0x0, "VIVE_OpenXR_XrActionStateGetInfo.type");
+static_assert(offsetof(VIVE_OpenXR_XrActionStateGetInfo, next) == 0x8, "VIVE_OpenXR_XrActionStateGetInfo.next");
+static_assert(offsetof(VIVE_OpenXR_XrActionStateGetInfo, action) == 0x10, "VIVE_OpenXR_XrActionStateGetInfo.action");
+static_assert(offsetof(VIVE_OpenXR_XrActionStateGetInfo, subactionPath) == 0x18, "VIVE_OpenXR_XrActionStateGetInfo.subactionPath");
 
 }  // namespace pha::game

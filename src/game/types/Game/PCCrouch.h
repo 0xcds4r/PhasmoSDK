@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Photon/Pun/MonoBehaviourPun.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,16 +28,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Player;
+struct FirstPersonController;
+struct InputAction_CallbackContext;
+struct LocalPCPlayer;
+struct NetworkedCrouch;
 
-struct PCCrouch : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    ::pha::unity::Vector3 startPos;  // 0x28
-    ::pha::unity::Vector3 crouchPos;  // 0x34
-    ::pha::game::Player* player;  // 0x40
-    bool isCrouched;  // 0x48
-    bool isCrouching;  // 0x49
-    uint8_t _pad_0x4a[0x2];
-    ::pha::unity::LayerMask standUpMask;  // 0x4c
+#pragma pack(push, 1)
+struct PCCrouch : ::pha::unity::MonoBehaviour {
+    Il2CppObject* field_20;  // 0x20
+    uint8_t _pad_0x28[0x4];
+    Il2CppObject* field_2c;  // 0x2c
+    uint8_t _pad_0x34[0x4];
+    Il2CppObject* field_38;  // 0x38
+    uint8_t _pad_0x40[0x8];
+    Il2CppObject* pcTriggerObject;  // 0x48
+    ::pha::game::LocalPCPlayer* player;  // 0x50
+    ::pha::game::FirstPersonController* firstPersonController;  // 0x58
+    bool field_60;  // 0x60
+    uint8_t _pad_0x61[0x3];
+    Il2CppObject* crouchCameraOffset;  // 0x64
+    uint8_t _pad_0x6c[0x4];
+    float crouchSpeed;  // 0x70
+    bool field_74;  // 0x74
+    bool field_75;  // 0x75
+    uint8_t _pad_0x76[0x2];
+    Il2CppObject* standUpMask;  // 0x78
+    ::pha::game::NetworkedCrouch* field_80;  // 0x80
+    Il2CppObject* field_88;  // 0x88
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PCCrouch");
         return klass;
@@ -50,42 +66,50 @@ struct PCCrouch : ::pha::game::Photon_Pun_MonoBehaviourPun {
         }
         method.Invoke<void>(this);
     }
-    void OnCrouch(Il2CppObject* a0) {
+    void Crouch(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Crouch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateCamera() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateCamera", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_CrouchCameraOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CrouchCameraOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnCrouch(::pha::game::InputAction_CallbackContext* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnCrouch", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void Crouch() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Crouch", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* CrouchAnim() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CrouchAnim", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void NetworkedCrouch(bool a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("NetworkedCrouch", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(PCCrouch, startPos) == 0x28, "PCCrouch.startPos");
-static_assert(offsetof(PCCrouch, crouchPos) == 0x34, "PCCrouch.crouchPos");
-static_assert(offsetof(PCCrouch, player) == 0x40, "PCCrouch.player");
-static_assert(offsetof(PCCrouch, isCrouched) == 0x48, "PCCrouch.isCrouched");
-static_assert(offsetof(PCCrouch, isCrouching) == 0x49, "PCCrouch.isCrouching");
-static_assert(offsetof(PCCrouch, standUpMask) == 0x4c, "PCCrouch.standUpMask");
-static_assert(sizeof(PCCrouch) == 0x50, "sizeof(PCCrouch)");
+static_assert(offsetof(PCCrouch, field_20) == 0x20, "PCCrouch.field_20");
+static_assert(offsetof(PCCrouch, field_2c) == 0x2c, "PCCrouch.field_2c");
+static_assert(offsetof(PCCrouch, field_38) == 0x38, "PCCrouch.field_38");
+static_assert(offsetof(PCCrouch, pcTriggerObject) == 0x48, "PCCrouch.pcTriggerObject");
+static_assert(offsetof(PCCrouch, player) == 0x50, "PCCrouch.player");
+static_assert(offsetof(PCCrouch, firstPersonController) == 0x58, "PCCrouch.firstPersonController");
+static_assert(offsetof(PCCrouch, field_60) == 0x60, "PCCrouch.field_60");
+static_assert(offsetof(PCCrouch, crouchCameraOffset) == 0x64, "PCCrouch.crouchCameraOffset");
+static_assert(offsetof(PCCrouch, crouchSpeed) == 0x70, "PCCrouch.crouchSpeed");
+static_assert(offsetof(PCCrouch, field_74) == 0x74, "PCCrouch.field_74");
+static_assert(offsetof(PCCrouch, field_75) == 0x75, "PCCrouch.field_75");
+static_assert(offsetof(PCCrouch, standUpMask) == 0x78, "PCCrouch.standUpMask");
+static_assert(offsetof(PCCrouch, field_80) == 0x80, "PCCrouch.field_80");
+static_assert(offsetof(PCCrouch, field_88) == 0x88, "PCCrouch.field_88");
 
 }  // namespace pha::game

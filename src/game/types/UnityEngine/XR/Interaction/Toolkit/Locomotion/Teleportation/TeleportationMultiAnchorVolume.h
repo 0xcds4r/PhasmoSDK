@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/XR/Interaction/Toolkit/BaseTeleportationInteractable.h"
+#include "game/types/UnityEngine/XR/Interaction/Toolkit/Locomotion/Teleportation/BaseTeleportationInteractable.h"
 
 namespace pha::game {
 
@@ -29,26 +30,185 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_TeleportationMultiAnchorVolume_;
-struct System_Collections_Generic_List_Transform_;
-struct UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_ITeleportationVolumeAnchorFilter;
-struct UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportVolumeDestinationSettingsDatumProperty;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportationMultiAnchorVolume : ::pha::game::UnityEngine_XR_Interaction_Toolkit_BaseTeleportationInteractable {
-    ::pha::game::System_Collections_Generic_List_Transform_* m_AnchorTransforms;  // 0x208
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportVolumeDestinationSettingsDatumProperty* m_DestinationEvaluationSettings;  // 0x210
-    float _destinationEvaluationProgress_k__BackingField;  // 0x218
-    uint8_t _pad_0x21c[0x4];
-    ::pha::unity::Transform* _destinationAnchor_k__BackingField;  // 0x220
-    ::pha::game::System_Action_TeleportationMultiAnchorVolume_* destinationAnchorChanged;  // 0x228
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_ITeleportationVolumeAnchorFilter* m_DefaultAnchorFilterCache;  // 0x230
-    bool m_WaitingToEvaluateDestination;  // 0x238
-    uint8_t _pad_0x239[0x3];
-    float m_WaitStartTime;  // 0x23c
-    float m_LastDestinationQueryTime;  // 0x240
-    uint8_t _tail_0x244[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportationMultiAnchorVolume : ::pha::game::UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_BaseTeleportationInteractable {
+    Il2CppObject* m_AnchorTransforms;  // 0x1f8
+    Il2CppObject* m_DestinationEvaluationSettings;  // 0x200
+    uint8_t _pad_0x208[0x10];
+    Il2CppObject* destinationAnchorChanged;  // 0x218
+    Il2CppObject* m_DefaultAnchorFilterCache;  // 0x220
+    bool m_WaitingToEvaluateDestination;  // 0x228
+    uint8_t _pad_0x229[0x3];
+    float m_WaitStartTime;  // 0x22c
+    float m_LastDestinationQueryTime;  // 0x230
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Locomotion.Teleportation.TeleportationMultiAnchorVolume");
+        return klass;
+    }
+    Il2CppObject* get_anchorTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_anchorTransforms", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_destinationEvaluationSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_destinationEvaluationSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_destinationEvaluationSettings(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_destinationEvaluationSettings", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_destinationEvaluationFilter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_destinationEvaluationFilter", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float get_destinationEvaluationProgress() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_destinationEvaluationProgress", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_destinationEvaluationProgress(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_destinationEvaluationProgress", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_destinationAnchor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_destinationAnchor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_destinationAnchor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_destinationAnchor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_destinationAnchorChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_destinationAnchorChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_destinationAnchorChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_destinationAnchorChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_shouldDelayDestinationEvaluation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_shouldDelayDestinationEvaluation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void OnDrawGizmosSelected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmosSelected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnHoverEntered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnHoverEntered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnHoverExited(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnHoverExited", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ProcessInteractable(::pha::game::XRInteractionUpdateOrder_UpdatePhase a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessInteractable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EvaluateDestinationAnchor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EvaluateDestinationAnchor", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetDestinationAtValidIndex(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDestinationAtValidIndex", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ClearDestinationAnchor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearDestinationAnchor", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetAttachTransform(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAttachTransform", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool GenerateTeleportRequest(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GenerateTeleportRequest", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    uint8_t _tail_0x234[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportationMultiAnchorVolume) == 0x248, "sizeof(UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportationMultiAnchorVolume)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportationMultiAnchorVolume, m_AnchorTransforms) == 0x1f8, "UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportationMultiAnchorVolume.m_AnchorTransforms");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportationMultiAnchorVolume, m_DestinationEvaluationSettings) == 0x200, "UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportationMultiAnchorVolume.m_DestinationEvaluationSettings");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportationMultiAnchorVolume, destinationAnchorChanged) == 0x218, "UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportationMultiAnchorVolume.destinationAnchorChanged");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportationMultiAnchorVolume, m_DefaultAnchorFilterCache) == 0x220, "UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportationMultiAnchorVolume.m_DefaultAnchorFilterCache");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportationMultiAnchorVolume, m_WaitingToEvaluateDestination) == 0x228, "UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportationMultiAnchorVolume.m_WaitingToEvaluateDestination");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportationMultiAnchorVolume, m_WaitStartTime) == 0x22c, "UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportationMultiAnchorVolume.m_WaitStartTime");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportationMultiAnchorVolume, m_LastDestinationQueryTime) == 0x230, "UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportationMultiAnchorVolume.m_LastDestinationQueryTime");
 
 }  // namespace pha::game

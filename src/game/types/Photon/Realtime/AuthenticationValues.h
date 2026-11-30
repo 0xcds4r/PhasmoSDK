@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,121 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Photon_Realtime_AuthenticationValues : ::pha::il2cpp::Il2CppObject {
-    uint8_t authType;  // 0x10
-    uint8_t _pad_0x11[0x7];
-    ::pha::il2cpp::Il2CppString* _AuthGetParameters_k__BackingField;  // 0x18
-    Il2CppObject* _AuthPostData_k__BackingField;  // 0x20
-    Il2CppObject* _Token_k__BackingField;  // 0x28
-    ::pha::il2cpp::Il2CppString* _UserId_k__BackingField;  // 0x30
+#pragma pack(push, 1)
+struct Photon_Realtime_AuthenticationValues : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* authType;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Photon.Realtime.AuthenticationValues");
+        return klass;
+    }
+    Il2CppObject* get_AuthType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AuthType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_AuthType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AuthType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_AuthGetParameters() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AuthGetParameters", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_AuthGetParameters(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AuthGetParameters", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_AuthPostData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AuthPostData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_AuthPostData(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AuthPostData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Token() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Token", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Token(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Token", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_UserId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UserId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_UserId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UserId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetAuthPostData(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetAuthPostData", {"System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetAuthPostData(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetAuthPostData", {"System.Byte"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddAuthParameter(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddAuthParameter", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* CopyTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CopyTo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Photon_Realtime_AuthenticationValues) == 0x38, "sizeof(Photon_Realtime_AuthenticationValues)");
+static_assert(offsetof(Photon_Realtime_AuthenticationValues, authType) == 0x10, "Photon_Realtime_AuthenticationValues.authType");
 
 }  // namespace pha::game

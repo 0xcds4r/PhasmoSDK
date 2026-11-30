@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,26 +30,50 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Rendering_BoolParameter;
-struct UnityEngine_Rendering_ClampedFloatParameter;
-struct UnityEngine_Rendering_ClampedIntParameter;
-struct UnityEngine_Rendering_MinFloatParameter;
-struct UnityEngine_Rendering_Universal_DepthOfFieldModeParameter;
-
-struct alignas(8) UnityEngine_Rendering_Universal_DepthOfField : ::pha::game::UnityEngine_Rendering_VolumeComponent {
-    ::pha::game::UnityEngine_Rendering_Universal_DepthOfFieldModeParameter* mode;  // 0x38
-    ::pha::game::UnityEngine_Rendering_MinFloatParameter* gaussianStart;  // 0x40
-    ::pha::game::UnityEngine_Rendering_MinFloatParameter* gaussianEnd;  // 0x48
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* gaussianMaxRadius;  // 0x50
-    ::pha::game::UnityEngine_Rendering_BoolParameter* highQualitySampling;  // 0x58
-    ::pha::game::UnityEngine_Rendering_MinFloatParameter* focusDistance;  // 0x60
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* aperture;  // 0x68
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* focalLength;  // 0x70
-    ::pha::game::UnityEngine_Rendering_ClampedIntParameter* bladeCount;  // 0x78
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* bladeCurvature;  // 0x80
-    ::pha::game::UnityEngine_Rendering_ClampedFloatParameter* bladeRotation;  // 0x88
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_DepthOfField : ::pha::game::UnityEngine_Rendering_VolumeComponent {
+    Il2CppObject* mode;  // 0x38
+    Il2CppObject* gaussianStart;  // 0x40
+    Il2CppObject* gaussianEnd;  // 0x48
+    Il2CppObject* gaussianMaxRadius;  // 0x50
+    Il2CppObject* highQualitySampling;  // 0x58
+    Il2CppObject* focusDistance;  // 0x60
+    Il2CppObject* aperture;  // 0x68
+    Il2CppObject* focalLength;  // 0x70
+    Il2CppObject* bladeCount;  // 0x78
+    Il2CppObject* bladeCurvature;  // 0x80
+    Il2CppObject* bladeRotation;  // 0x88
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.DepthOfField");
+        return klass;
+    }
+    bool IsActive() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsActive", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsTileCompatible() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsTileCompatible", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_DepthOfField) == 0x90, "sizeof(UnityEngine_Rendering_Universal_DepthOfField)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DepthOfField, mode) == 0x38, "UnityEngine_Rendering_Universal_DepthOfField.mode");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DepthOfField, gaussianStart) == 0x40, "UnityEngine_Rendering_Universal_DepthOfField.gaussianStart");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DepthOfField, gaussianEnd) == 0x48, "UnityEngine_Rendering_Universal_DepthOfField.gaussianEnd");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DepthOfField, gaussianMaxRadius) == 0x50, "UnityEngine_Rendering_Universal_DepthOfField.gaussianMaxRadius");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DepthOfField, highQualitySampling) == 0x58, "UnityEngine_Rendering_Universal_DepthOfField.highQualitySampling");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DepthOfField, focusDistance) == 0x60, "UnityEngine_Rendering_Universal_DepthOfField.focusDistance");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DepthOfField, aperture) == 0x68, "UnityEngine_Rendering_Universal_DepthOfField.aperture");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DepthOfField, focalLength) == 0x70, "UnityEngine_Rendering_Universal_DepthOfField.focalLength");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DepthOfField, bladeCount) == 0x78, "UnityEngine_Rendering_Universal_DepthOfField.bladeCount");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DepthOfField, bladeCurvature) == 0x80, "UnityEngine_Rendering_Universal_DepthOfField.bladeCurvature");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DepthOfField, bladeRotation) == 0x88, "UnityEngine_Rendering_Universal_DepthOfField.bladeRotation");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,81 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_TextEditingUtilities;
-struct UnityEngine_UIElements_IVisualElementScheduledItem;
-struct UnityEngine_UIElements_TextEditorEventHandler;
-struct UnityEngine_UIElements_TextElement;
-
-struct alignas(8) UnityEngine_UIElements_TextEditingManipulator : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_UIElements_TextElement* m_TextElement;  // 0x10
-    ::pha::game::UnityEngine_UIElements_TextEditorEventHandler* editingEventHandler;  // 0x18
-    ::pha::game::UnityEngine_TextEditingUtilities* editingUtilities;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_TextEditingManipulator : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_TextElement;  // 0x10
+    Il2CppObject* m_EditingEventHandler;  // 0x18
+    Il2CppObject* editingUtilities;  // 0x20
     bool m_TouchScreenTextFieldInitialized;  // 0x28
     uint8_t _pad_0x29[0x7];
-    ::pha::game::UnityEngine_UIElements_IVisualElementScheduledItem* m_HardwareKeyboardPoller;  // 0x30
+    Il2CppObject* m_HardwareKeyboardPoller;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.TextEditingManipulator");
+        return klass;
+    }
+    Il2CppObject* get_editingEventHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_editingEventHandler", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_editingEventHandler(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_editingEventHandler", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_touchScreenTextFieldChanged() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_touchScreenTextFieldChanged", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InitTextEditorEventHandler() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitTextEditorEventHandler", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void HandleEventBubbleUp(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HandleEventBubbleUp", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnFocusInEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFocusInEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnFocusOutEvent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnFocusOutEvent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_TextEditingManipulator) == 0x38, "sizeof(UnityEngine_UIElements_TextEditingManipulator)");
+static_assert(offsetof(UnityEngine_UIElements_TextEditingManipulator, m_TextElement) == 0x10, "UnityEngine_UIElements_TextEditingManipulator.m_TextElement");
+static_assert(offsetof(UnityEngine_UIElements_TextEditingManipulator, m_EditingEventHandler) == 0x18, "UnityEngine_UIElements_TextEditingManipulator.m_EditingEventHandler");
+static_assert(offsetof(UnityEngine_UIElements_TextEditingManipulator, editingUtilities) == 0x20, "UnityEngine_UIElements_TextEditingManipulator.editingUtilities");
+static_assert(offsetof(UnityEngine_UIElements_TextEditingManipulator, m_TouchScreenTextFieldInitialized) == 0x28, "UnityEngine_UIElements_TextEditingManipulator.m_TouchScreenTextFieldInitialized");
+static_assert(offsetof(UnityEngine_UIElements_TextEditingManipulator, m_HardwareKeyboardPoller) == 0x30, "UnityEngine_UIElements_TextEditingManipulator.m_HardwareKeyboardPoller");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) TMPro_TMP_ScrollbarEventHandler : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct TMPro_TMP_ScrollbarEventHandler : ::pha::unity::MonoBehaviour {
     bool isSelected;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_ScrollbarEventHandler");
+        return klass;
+    }
+    void OnPointerClick(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPointerClick", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSelect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSelect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDeselect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeselect", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x21[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMP_ScrollbarEventHandler) == 0x28, "sizeof(TMPro_TMP_ScrollbarEventHandler)");
+static_assert(offsetof(TMPro_TMP_ScrollbarEventHandler, isSelected) == 0x20, "TMPro_TMP_ScrollbarEventHandler.isSelected");
 
 }  // namespace pha::game

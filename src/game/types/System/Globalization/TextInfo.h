@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Nullable_bool_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,25 +28,256 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Globalization_CultureData;
-
-struct alignas(8) System_Globalization_TextInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* m_listSeparator;  // 0x10
-    bool m_isReadOnly;  // 0x18
-    uint8_t _pad_0x19[0x7];
-    ::pha::il2cpp::Il2CppString* m_cultureName;  // 0x20
-    ::pha::game::System_Globalization_CultureData* m_cultureData;  // 0x28
-    ::pha::il2cpp::Il2CppString* m_textInfoName;  // 0x30
-    ::pha::game::System_Nullable_bool_ m_IsAsciiCasingSameAsInvariant;  // 0x38
-    uint8_t _pad_0x3a[0x6];
-    ::pha::il2cpp::Il2CppString* customCultureName;  // 0x40
-    int32_t m_nDataItem;  // 0x48
-    bool m_useUserOverride;  // 0x4c
-    uint8_t _pad_0x4d[0x3];
-    int32_t m_win32LangID;  // 0x50
-    uint8_t _tail_0x54[0x4];
+#pragma pack(push, 1)
+struct System_Globalization_TextInfo : ::pha::il2cpp::Il2CppObject {
+    bool m_isReadOnly;  // 0x10
+    uint8_t _pad_0x11[0x7];
+    Il2CppString* m_cultureName;  // 0x18
+    Il2CppObject* m_cultureData;  // 0x20
+    Il2CppString* m_textInfoName;  // 0x28
+    Il2CppObject* m_IsAsciiCasingSameAsInvariant;  // 0x30
+    Il2CppString* customCultureName;  // 0x38
+    bool m_useUserOverride;  // 0x40
+    uint8_t _pad_0x41[0x3];
+    int32_t m_win32LangID;  // 0x44
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Globalization.TextInfo");
+        return klass;
+    }
+    static Il2CppObject* get_Invariant() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Invariant", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    void OnDeserializing(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeserializing", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDeserialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeserialized", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDeserialized(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeserialized", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnSerializing(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSerializing", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_CultureName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CultureName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool get_IsReadOnly() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsReadOnly", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static Il2CppObject* ReadOnly(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadOnly", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void SetReadOnlyState(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetReadOnlyState", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    char16_t ToLower(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToLower", {"System.Char"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this, a0);
+    }
+    Il2CppString* ToLower(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToLower", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    static char16_t ToLowerAsciiInvariant(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToLowerAsciiInvariant", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>(a0);
+    }
+    char16_t ToUpper(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToUpper", {"System.Char"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this, a0);
+    }
+    Il2CppString* ToUpper(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToUpper", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    static char16_t ToUpperAsciiInvariant(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToUpperAsciiInvariant", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<char16_t>(a0);
+    }
+    static bool IsAscii(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsAscii", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    bool get_IsAsciiCasingSameAsInvariant() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsAsciiCasingSameAsInvariant", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToTitleCase(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToTitleCase", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    static int32_t AddNonLetter(Il2CppObject* a0, Il2CppString* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddNonLetter", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3);
+    }
+    int32_t AddTitlecaseLetter(Il2CppObject* a0, Il2CppString* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddTitlecaseLetter", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3);
+    }
+    static bool IsWordSeparator(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsWordSeparator", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static bool IsLetterCategory(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsLetterCategory", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    Il2CppString* ToUpperInternal(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToUpperInternal", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    Il2CppString* ToLowerInternal(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToLowerInternal", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
+    char16_t ToUpperInternal(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToUpperInternal", {"System.Char"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this, a0);
+    }
+    char16_t ToLowerInternal(char16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ToLowerInternal", {"System.Char"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<char16_t>(this, a0);
+    }
+    void ToUpperAsciiInvariant(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToUpperAsciiInvariant", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ChangeCase(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ChangeCase", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Globalization_TextInfo) == 0x58, "sizeof(System_Globalization_TextInfo)");
+static_assert(offsetof(System_Globalization_TextInfo, m_isReadOnly) == 0x10, "System_Globalization_TextInfo.m_isReadOnly");
+static_assert(offsetof(System_Globalization_TextInfo, m_cultureName) == 0x18, "System_Globalization_TextInfo.m_cultureName");
+static_assert(offsetof(System_Globalization_TextInfo, m_cultureData) == 0x20, "System_Globalization_TextInfo.m_cultureData");
+static_assert(offsetof(System_Globalization_TextInfo, m_textInfoName) == 0x28, "System_Globalization_TextInfo.m_textInfoName");
+static_assert(offsetof(System_Globalization_TextInfo, m_IsAsciiCasingSameAsInvariant) == 0x30, "System_Globalization_TextInfo.m_IsAsciiCasingSameAsInvariant");
+static_assert(offsetof(System_Globalization_TextInfo, customCultureName) == 0x38, "System_Globalization_TextInfo.customCultureName");
+static_assert(offsetof(System_Globalization_TextInfo, m_useUserOverride) == 0x40, "System_Globalization_TextInfo.m_useUserOverride");
+static_assert(offsetof(System_Globalization_TextInfo, m_win32LangID) == 0x44, "System_Globalization_TextInfo.m_win32LangID");
 
 }  // namespace pha::game

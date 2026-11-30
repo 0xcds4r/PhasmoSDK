@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,63 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Micosmo_SensorToolkit_Signal {
-    ::pha::unity::GameObject* _object;  // 0x0
+    Il2CppObject* _object;  // 0x0
     float Strength;  // 0x8
-    ::pha::unity::Bounds Shape;  // 0xc
-    uint8_t _tail_0x24[0x4];
+    Il2CppObject* Shape;  // 0xc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.Signal");
+        return klass;
+    }
+    Il2CppObject* get_Object() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Object", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Object(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Object", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_Bounds(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Bounds", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* get_safePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_safePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Bounds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Bounds", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_Signal) == 0x28, "sizeof(Micosmo_SensorToolkit_Signal)");
+static_assert(offsetof(Micosmo_SensorToolkit_Signal, _object) == 0x0, "Micosmo_SensorToolkit_Signal._object");
+static_assert(offsetof(Micosmo_SensorToolkit_Signal, Strength) == 0x8, "Micosmo_SensorToolkit_Signal.Strength");
+static_assert(offsetof(Micosmo_SensorToolkit_Signal, Shape) == 0xc, "Micosmo_SensorToolkit_Signal.Shape");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/System/Security/Cryptography/DeriveBytes.h"
-#include "game/types/System/Security/Cryptography/HashAlgorithmName.h"
 
 namespace pha::game {
 
@@ -30,24 +30,122 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Cryptography_HMAC;
-
-struct alignas(8) System_Security_Cryptography_Rfc2898DeriveBytes : ::pha::game::System_Security_Cryptography_DeriveBytes {
-    Il2CppArray<uint8_t>* _password;  // 0x10
-    Il2CppArray<uint8_t>* _salt;  // 0x18
+#pragma pack(push, 1)
+struct System_Security_Cryptography_Rfc2898DeriveBytes : ::pha::game::System_Security_Cryptography_DeriveBytes {
+    uint8_t _password;  // 0x10
+    uint8_t _pad_0x11[0x7];
+    uint8_t _salt;  // 0x18
+    uint8_t _pad_0x19[0x7];
     uint32_t _iterations;  // 0x20
     uint8_t _pad_0x24[0x4];
-    ::pha::game::System_Security_Cryptography_HMAC* _hmac;  // 0x28
+    Il2CppObject* _hmac;  // 0x28
     int32_t _blockSize;  // 0x30
     uint8_t _pad_0x34[0x4];
-    Il2CppArray<uint8_t>* _buffer;  // 0x38
+    uint8_t _buffer;  // 0x38
+    uint8_t _pad_0x39[0x7];
     uint32_t _block;  // 0x40
     int32_t _startIndex;  // 0x44
     int32_t _endIndex;  // 0x48
-    uint8_t _pad_0x4c[0x4];
-    ::pha::game::System_Security_Cryptography_HashAlgorithmName _HashAlgorithm_k__BackingField;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.Rfc2898DeriveBytes");
+        return klass;
+    }
+    Il2CppObject* get_HashAlgorithm() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_HashAlgorithm", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_IterationCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IterationCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_IterationCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IterationCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t get_Salt() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Salt", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void set_Salt(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Salt", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Dispose(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t GetBytes(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBytes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    uint8_t CryptDeriveKey(Il2CppString* a0, Il2CppString* a1, int32_t a2, uint8_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CryptDeriveKey", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1, a2, a3);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* OpenHmac() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OpenHmac", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Initialize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t Func() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Func", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    uint8_t _tail_0x4c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_Rfc2898DeriveBytes) == 0x58, "sizeof(System_Security_Cryptography_Rfc2898DeriveBytes)");
+static_assert(offsetof(System_Security_Cryptography_Rfc2898DeriveBytes, _password) == 0x10, "System_Security_Cryptography_Rfc2898DeriveBytes._password");
+static_assert(offsetof(System_Security_Cryptography_Rfc2898DeriveBytes, _salt) == 0x18, "System_Security_Cryptography_Rfc2898DeriveBytes._salt");
+static_assert(offsetof(System_Security_Cryptography_Rfc2898DeriveBytes, _iterations) == 0x20, "System_Security_Cryptography_Rfc2898DeriveBytes._iterations");
+static_assert(offsetof(System_Security_Cryptography_Rfc2898DeriveBytes, _hmac) == 0x28, "System_Security_Cryptography_Rfc2898DeriveBytes._hmac");
+static_assert(offsetof(System_Security_Cryptography_Rfc2898DeriveBytes, _blockSize) == 0x30, "System_Security_Cryptography_Rfc2898DeriveBytes._blockSize");
+static_assert(offsetof(System_Security_Cryptography_Rfc2898DeriveBytes, _buffer) == 0x38, "System_Security_Cryptography_Rfc2898DeriveBytes._buffer");
+static_assert(offsetof(System_Security_Cryptography_Rfc2898DeriveBytes, _block) == 0x40, "System_Security_Cryptography_Rfc2898DeriveBytes._block");
+static_assert(offsetof(System_Security_Cryptography_Rfc2898DeriveBytes, _startIndex) == 0x44, "System_Security_Cryptography_Rfc2898DeriveBytes._startIndex");
+static_assert(offsetof(System_Security_Cryptography_Rfc2898DeriveBytes, _endIndex) == 0x48, "System_Security_Cryptography_Rfc2898DeriveBytes._endIndex");
 
 }  // namespace pha::game

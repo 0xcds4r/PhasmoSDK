@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,90 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_Universal_XRPassUniversal : ::pha::game::UnityEngine_Experimental_Rendering_XRPass {
-    bool _isLateLatchEnabled_k__BackingField;  // 0x4a0
-    bool _canMarkLateLatch_k__BackingField;  // 0x4a1
-    bool _hasMarkedLateLatch_k__BackingField;  // 0x4a2
-    uint8_t _tail_0x4a3[0x5];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_XRPassUniversal : ::pha::game::UnityEngine_Experimental_Rendering_XRPass {
+    bool _isLateLatchEnabled_k__BackingField;  // 0x20
+    bool _canMarkLateLatch_k__BackingField;  // 0x21
+    bool _hasMarkedLateLatch_k__BackingField;  // 0x22
+    bool _canFoveateIntermediatePasses_k__BackingField;  // 0x23
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.XRPassUniversal");
+        return klass;
+    }
+    static Il2CppObject* Create(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void Release() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Release", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool get_isLateLatchEnabled() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_isLateLatchEnabled", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_isLateLatchEnabled(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_isLateLatchEnabled", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_canMarkLateLatch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canMarkLateLatch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_canMarkLateLatch(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_canMarkLateLatch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_hasMarkedLateLatch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasMarkedLateLatch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_hasMarkedLateLatch(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_hasMarkedLateLatch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_canFoveateIntermediatePasses() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canFoveateIntermediatePasses", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_canFoveateIntermediatePasses(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_canFoveateIntermediatePasses", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_XRPassUniversal) == 0x4a8, "sizeof(UnityEngine_Rendering_Universal_XRPassUniversal)");
+
 
 }  // namespace pha::game

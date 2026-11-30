@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,109 +30,1063 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_ArrayList;
-struct System_Collections_Hashtable;
-struct System_Collections_Stack;
-struct System_Xml_HWStack;
-struct System_Xml_PositionInfo;
-struct System_Xml_Schema_SchemaNames;
-struct System_Xml_Schema_ValidationEventHandler;
-struct System_Xml_Schema_XmlSchema;
-struct System_Xml_Schema_XmlSchemaAll;
-struct System_Xml_Schema_XmlSchemaAnnotation;
-struct System_Xml_Schema_XmlSchemaAny;
-struct System_Xml_Schema_XmlSchemaAnyAttribute;
-struct System_Xml_Schema_XmlSchemaAppInfo;
-struct System_Xml_Schema_XmlSchemaAttribute;
-struct System_Xml_Schema_XmlSchemaAttributeGroup;
-struct System_Xml_Schema_XmlSchemaAttributeGroupRef;
-struct System_Xml_Schema_XmlSchemaChoice;
-struct System_Xml_Schema_XmlSchemaComplexContent;
-struct System_Xml_Schema_XmlSchemaComplexContentExtension;
-struct System_Xml_Schema_XmlSchemaComplexContentRestriction;
-struct System_Xml_Schema_XmlSchemaComplexType;
-struct System_Xml_Schema_XmlSchemaDocumentation;
-struct System_Xml_Schema_XmlSchemaElement;
-struct System_Xml_Schema_XmlSchemaFacet;
-struct System_Xml_Schema_XmlSchemaGroup;
-struct System_Xml_Schema_XmlSchemaGroupRef;
-struct System_Xml_Schema_XmlSchemaIdentityConstraint;
-struct System_Xml_Schema_XmlSchemaImport;
-struct System_Xml_Schema_XmlSchemaInclude;
-struct System_Xml_Schema_XmlSchemaNotation;
-struct System_Xml_Schema_XmlSchemaObject;
-struct System_Xml_Schema_XmlSchemaParticle;
-struct System_Xml_Schema_XmlSchemaRedefine;
-struct System_Xml_Schema_XmlSchemaSequence;
-struct System_Xml_Schema_XmlSchemaSimpleContent;
-struct System_Xml_Schema_XmlSchemaSimpleContentExtension;
-struct System_Xml_Schema_XmlSchemaSimpleContentRestriction;
-struct System_Xml_Schema_XmlSchemaSimpleType;
-struct System_Xml_Schema_XmlSchemaSimpleTypeList;
-struct System_Xml_Schema_XmlSchemaSimpleTypeRestriction;
-struct System_Xml_Schema_XmlSchemaSimpleTypeUnion;
-struct System_Xml_Schema_XmlSchemaXPath;
-struct System_Xml_Schema_XsdBuilder_XsdEntry;
-struct System_Xml_XmlNameTable;
-struct System_Xml_XmlNamespaceManager;
-struct System_Xml_XmlNode;
-struct System_Xml_XmlReader;
+struct XsdBuilder_XsdEntry;
 
-struct alignas(8) System_Xml_Schema_XsdBuilder : ::pha::game::System_Xml_Schema_SchemaBuilder {
-    ::pha::game::System_Xml_XmlReader* reader;  // 0x10
-    ::pha::game::System_Xml_PositionInfo* positionInfo;  // 0x18
-    ::pha::game::System_Xml_Schema_XsdBuilder_XsdEntry* currentEntry;  // 0x20
-    ::pha::game::System_Xml_Schema_XsdBuilder_XsdEntry* nextEntry;  // 0x28
+#pragma pack(push, 1)
+struct System_Xml_Schema_XsdBuilder : ::pha::game::System_Xml_Schema_SchemaBuilder {
+    Il2CppObject* reader;  // 0x10
+    Il2CppObject* positionInfo;  // 0x18
+    ::pha::game::XsdBuilder_XsdEntry* currentEntry;  // 0x20
+    ::pha::game::XsdBuilder_XsdEntry* nextEntry;  // 0x28
     bool hasChild;  // 0x30
     uint8_t _pad_0x31[0x7];
-    ::pha::game::System_Xml_HWStack* stateHistory;  // 0x38
-    ::pha::game::System_Collections_Stack* containerStack;  // 0x40
-    ::pha::game::System_Xml_XmlNameTable* nameTable;  // 0x48
-    ::pha::game::System_Xml_Schema_SchemaNames* schemaNames;  // 0x50
-    ::pha::game::System_Xml_XmlNamespaceManager* namespaceManager;  // 0x58
+    Il2CppObject* stateHistory;  // 0x38
+    Il2CppObject* containerStack;  // 0x40
+    Il2CppObject* nameTable;  // 0x48
+    Il2CppObject* schemaNames;  // 0x50
+    Il2CppObject* namespaceManager;  // 0x58
     bool canIncludeImport;  // 0x60
     uint8_t _pad_0x61[0x7];
-    ::pha::game::System_Xml_Schema_XmlSchema* schema;  // 0x68
-    ::pha::game::System_Xml_Schema_XmlSchemaObject* xso;  // 0x70
-    ::pha::game::System_Xml_Schema_XmlSchemaElement* element;  // 0x78
-    ::pha::game::System_Xml_Schema_XmlSchemaAny* anyElement;  // 0x80
-    ::pha::game::System_Xml_Schema_XmlSchemaAttribute* attribute;  // 0x88
-    ::pha::game::System_Xml_Schema_XmlSchemaAnyAttribute* anyAttribute;  // 0x90
-    ::pha::game::System_Xml_Schema_XmlSchemaComplexType* complexType;  // 0x98
-    ::pha::game::System_Xml_Schema_XmlSchemaSimpleType* simpleType;  // 0xa0
-    ::pha::game::System_Xml_Schema_XmlSchemaComplexContent* complexContent;  // 0xa8
-    ::pha::game::System_Xml_Schema_XmlSchemaComplexContentExtension* complexContentExtension;  // 0xb0
-    ::pha::game::System_Xml_Schema_XmlSchemaComplexContentRestriction* complexContentRestriction;  // 0xb8
-    ::pha::game::System_Xml_Schema_XmlSchemaSimpleContent* simpleContent;  // 0xc0
-    ::pha::game::System_Xml_Schema_XmlSchemaSimpleContentExtension* simpleContentExtension;  // 0xc8
-    ::pha::game::System_Xml_Schema_XmlSchemaSimpleContentRestriction* simpleContentRestriction;  // 0xd0
-    ::pha::game::System_Xml_Schema_XmlSchemaSimpleTypeUnion* simpleTypeUnion;  // 0xd8
-    ::pha::game::System_Xml_Schema_XmlSchemaSimpleTypeList* simpleTypeList;  // 0xe0
-    ::pha::game::System_Xml_Schema_XmlSchemaSimpleTypeRestriction* simpleTypeRestriction;  // 0xe8
-    ::pha::game::System_Xml_Schema_XmlSchemaGroup* group;  // 0xf0
-    ::pha::game::System_Xml_Schema_XmlSchemaGroupRef* groupRef;  // 0xf8
-    ::pha::game::System_Xml_Schema_XmlSchemaAll* all;  // 0x100
-    ::pha::game::System_Xml_Schema_XmlSchemaChoice* choice;  // 0x108
-    ::pha::game::System_Xml_Schema_XmlSchemaSequence* sequence;  // 0x110
-    ::pha::game::System_Xml_Schema_XmlSchemaParticle* particle;  // 0x118
-    ::pha::game::System_Xml_Schema_XmlSchemaAttributeGroup* attributeGroup;  // 0x120
-    ::pha::game::System_Xml_Schema_XmlSchemaAttributeGroupRef* attributeGroupRef;  // 0x128
-    ::pha::game::System_Xml_Schema_XmlSchemaNotation* notation;  // 0x130
-    ::pha::game::System_Xml_Schema_XmlSchemaIdentityConstraint* identityConstraint;  // 0x138
-    ::pha::game::System_Xml_Schema_XmlSchemaXPath* xpath;  // 0x140
-    ::pha::game::System_Xml_Schema_XmlSchemaInclude* include;  // 0x148
-    ::pha::game::System_Xml_Schema_XmlSchemaImport* import;  // 0x150
-    ::pha::game::System_Xml_Schema_XmlSchemaAnnotation* annotation;  // 0x158
-    ::pha::game::System_Xml_Schema_XmlSchemaAppInfo* appInfo;  // 0x160
-    ::pha::game::System_Xml_Schema_XmlSchemaDocumentation* documentation;  // 0x168
-    ::pha::game::System_Xml_Schema_XmlSchemaFacet* facet;  // 0x170
-    Il2CppArray<::pha::game::System_Xml_XmlNode*>* markup;  // 0x178
-    ::pha::game::System_Xml_Schema_XmlSchemaRedefine* redefine;  // 0x180
-    ::pha::game::System_Xml_Schema_ValidationEventHandler* validationEventHandler;  // 0x188
-    ::pha::game::System_Collections_ArrayList* unhandledAttributes;  // 0x190
-    ::pha::game::System_Collections_Hashtable* namespaces;  // 0x198
+    Il2CppObject* schema;  // 0x68
+    Il2CppObject* xso;  // 0x70
+    Il2CppObject* element;  // 0x78
+    Il2CppObject* anyElement;  // 0x80
+    Il2CppObject* attribute;  // 0x88
+    Il2CppObject* anyAttribute;  // 0x90
+    Il2CppObject* complexType;  // 0x98
+    Il2CppObject* simpleType;  // 0xa0
+    Il2CppObject* complexContent;  // 0xa8
+    Il2CppObject* complexContentExtension;  // 0xb0
+    Il2CppObject* complexContentRestriction;  // 0xb8
+    Il2CppObject* simpleContent;  // 0xc0
+    Il2CppObject* simpleContentExtension;  // 0xc8
+    Il2CppObject* simpleContentRestriction;  // 0xd0
+    Il2CppObject* simpleTypeUnion;  // 0xd8
+    Il2CppObject* simpleTypeList;  // 0xe0
+    Il2CppObject* simpleTypeRestriction;  // 0xe8
+    Il2CppObject* group;  // 0xf0
+    Il2CppObject* groupRef;  // 0xf8
+    Il2CppObject* all;  // 0x100
+    Il2CppObject* choice;  // 0x108
+    Il2CppObject* sequence;  // 0x110
+    Il2CppObject* particle;  // 0x118
+    Il2CppObject* attributeGroup;  // 0x120
+    Il2CppObject* attributeGroupRef;  // 0x128
+    Il2CppObject* notation;  // 0x130
+    Il2CppObject* identityConstraint;  // 0x138
+    Il2CppObject* xpath;  // 0x140
+    Il2CppObject* include;  // 0x148
+    Il2CppObject* import;  // 0x150
+    Il2CppObject* annotation;  // 0x158
+    Il2CppObject* appInfo;  // 0x160
+    Il2CppObject* documentation;  // 0x168
+    Il2CppObject* facet;  // 0x170
+    Il2CppObject* markup;  // 0x178
+    Il2CppObject* redefine;  // 0x180
+    Il2CppObject* validationEventHandler;  // 0x188
+    Il2CppObject* unhandledAttributes;  // 0x190
+    Il2CppObject* namespaces;  // 0x198
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Schema.XsdBuilder");
+        return klass;
+    }
+    bool ProcessElement(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessElement", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2);
+    }
+    void ProcessAttribute(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessAttribute", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    bool IsContentParsed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsContentParsed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ProcessMarkup(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessMarkup", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ProcessCData(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProcessCData", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StartChildren() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartChildren", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EndChildren() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndChildren", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Push() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Push", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Pop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Pop", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::SchemaNames_Token get_CurrentElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::SchemaNames_Token>(this);
+    }
+    ::pha::game::SchemaNames_Token get_ParentElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ParentElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::SchemaNames_Token>(this);
+    }
+    Il2CppObject* get_ParentContainer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ParentContainer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetContainer(::pha::game::XsdBuilder_State a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetContainer", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void SetContainer(::pha::game::XsdBuilder_State a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetContainer", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static void BuildAnnotated_Id(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildAnnotated_Id", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildSchema_AttributeFormDefault(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildSchema_AttributeFormDefault", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildSchema_ElementFormDefault(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildSchema_ElementFormDefault", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildSchema_TargetNamespace(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildSchema_TargetNamespace", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildSchema_Version(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildSchema_Version", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildSchema_FinalDefault(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildSchema_FinalDefault", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildSchema_BlockDefault(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildSchema_BlockDefault", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitSchema(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitSchema", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitInclude(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitInclude", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildInclude_SchemaLocation(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildInclude_SchemaLocation", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitImport(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitImport", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildImport_Namespace(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildImport_Namespace", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildImport_SchemaLocation(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildImport_SchemaLocation", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitRedefine(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitRedefine", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildRedefine_SchemaLocation(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildRedefine_SchemaLocation", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void EndRedefine(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndRedefine", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void InitAttribute(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitAttribute", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildAttribute_Default(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildAttribute_Default", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildAttribute_Fixed(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildAttribute_Fixed", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildAttribute_Form(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildAttribute_Form", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildAttribute_Use(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildAttribute_Use", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildAttribute_Ref(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildAttribute_Ref", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildAttribute_Name(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildAttribute_Name", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildAttribute_Type(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildAttribute_Type", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitElement(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitElement", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildElement_Abstract(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildElement_Abstract", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildElement_Block(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildElement_Block", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildElement_Default(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildElement_Default", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildElement_Form(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildElement_Form", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildElement_SubstitutionGroup(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildElement_SubstitutionGroup", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildElement_Final(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildElement_Final", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildElement_Fixed(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildElement_Fixed", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildElement_MaxOccurs(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildElement_MaxOccurs", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildElement_MinOccurs(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildElement_MinOccurs", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildElement_Name(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildElement_Name", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildElement_Nillable(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildElement_Nillable", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildElement_Ref(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildElement_Ref", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildElement_Type(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildElement_Type", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitSimpleType(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitSimpleType", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildSimpleType_Name(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildSimpleType_Name", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildSimpleType_Final(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildSimpleType_Final", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitSimpleTypeUnion(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitSimpleTypeUnion", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildSimpleTypeUnion_MemberTypes(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildSimpleTypeUnion_MemberTypes", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitSimpleTypeList(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitSimpleTypeList", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildSimpleTypeList_ItemType(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildSimpleTypeList_ItemType", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitSimpleTypeRestriction(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitSimpleTypeRestriction", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildSimpleTypeRestriction_Base(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildSimpleTypeRestriction_Base", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitComplexType(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitComplexType", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildComplexType_Abstract(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildComplexType_Abstract", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildComplexType_Block(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildComplexType_Block", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildComplexType_Final(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildComplexType_Final", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildComplexType_Mixed(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildComplexType_Mixed", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildComplexType_Name(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildComplexType_Name", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitComplexContent(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitComplexContent", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildComplexContent_Mixed(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildComplexContent_Mixed", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitComplexContentExtension(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitComplexContentExtension", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildComplexContentExtension_Base(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildComplexContentExtension_Base", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitComplexContentRestriction(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitComplexContentRestriction", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildComplexContentRestriction_Base(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildComplexContentRestriction_Base", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitSimpleContent(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitSimpleContent", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitSimpleContentExtension(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitSimpleContentExtension", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildSimpleContentExtension_Base(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildSimpleContentExtension_Base", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitSimpleContentRestriction(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitSimpleContentRestriction", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildSimpleContentRestriction_Base(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildSimpleContentRestriction_Base", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitAttributeGroup(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitAttributeGroup", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildAttributeGroup_Name(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildAttributeGroup_Name", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitAttributeGroupRef(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitAttributeGroupRef", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildAttributeGroupRef_Ref(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildAttributeGroupRef_Ref", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitAnyAttribute(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitAnyAttribute", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildAnyAttribute_Namespace(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildAnyAttribute_Namespace", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildAnyAttribute_ProcessContents(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildAnyAttribute_ProcessContents", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitGroup(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitGroup", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildGroup_Name(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildGroup_Name", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitGroupRef(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitGroupRef", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildParticle_MaxOccurs(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildParticle_MaxOccurs", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildParticle_MinOccurs(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildParticle_MinOccurs", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildGroupRef_Ref(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildGroupRef_Ref", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitAll(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitAll", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitChoice(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitChoice", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitSequence(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitSequence", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitAny(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitAny", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildAny_Namespace(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildAny_Namespace", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildAny_ProcessContents(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildAny_ProcessContents", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitNotation(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitNotation", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildNotation_Name(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildNotation_Name", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildNotation_Public(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildNotation_Public", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildNotation_System(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildNotation_System", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitFacet(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitFacet", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildFacet_Fixed(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildFacet_Fixed", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildFacet_Value(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildFacet_Value", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitIdentityConstraint(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitIdentityConstraint", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildIdentityConstraint_Name(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildIdentityConstraint_Name", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildIdentityConstraint_Refer(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildIdentityConstraint_Refer", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitSelector(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitSelector", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildSelector_XPath(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildSelector_XPath", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitField(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitField", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildField_XPath(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildField_XPath", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitAnnotation(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitAnnotation", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void InitAppinfo(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitAppinfo", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildAppinfo_Source(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildAppinfo_Source", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void EndAppinfo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndAppinfo", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void InitDocumentation(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitDocumentation", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildDocumentation_Source(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildDocumentation_Source", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void BuildDocumentation_XmlLang(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildDocumentation_XmlLang", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void EndDocumentation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EndDocumentation", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void AddAttribute(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddAttribute", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddParticle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddParticle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool GetNextState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetNextState", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool IsSkipableElement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSkipableElement", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void SetMinOccurs(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMinOccurs", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetMaxOccurs(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMaxOccurs", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool ParseBoolean(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseBoolean", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    int32_t ParseEnum(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseEnum", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    Il2CppObject* ParseQName(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseQName", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    int32_t ParseBlockFinalEnum(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseBlockFinalEnum", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    static Il2CppString* ParseUriReference(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParseUriReference", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0);
+    }
+    void SendValidationEvent(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendValidationEvent", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void SendValidationEvent(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SendValidationEvent", {"System.String", "System.String"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SendValidationEvent(Il2CppString* a0, Il2CppString* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendValidationEvent", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SendValidationEvent(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendValidationEvent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RecordPosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RecordPosition", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Schema_XsdBuilder) == 0x1a0, "sizeof(System_Xml_Schema_XsdBuilder)");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, reader) == 0x10, "System_Xml_Schema_XsdBuilder.reader");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, positionInfo) == 0x18, "System_Xml_Schema_XsdBuilder.positionInfo");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, currentEntry) == 0x20, "System_Xml_Schema_XsdBuilder.currentEntry");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, nextEntry) == 0x28, "System_Xml_Schema_XsdBuilder.nextEntry");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, hasChild) == 0x30, "System_Xml_Schema_XsdBuilder.hasChild");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, stateHistory) == 0x38, "System_Xml_Schema_XsdBuilder.stateHistory");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, containerStack) == 0x40, "System_Xml_Schema_XsdBuilder.containerStack");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, nameTable) == 0x48, "System_Xml_Schema_XsdBuilder.nameTable");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, schemaNames) == 0x50, "System_Xml_Schema_XsdBuilder.schemaNames");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, namespaceManager) == 0x58, "System_Xml_Schema_XsdBuilder.namespaceManager");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, canIncludeImport) == 0x60, "System_Xml_Schema_XsdBuilder.canIncludeImport");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, schema) == 0x68, "System_Xml_Schema_XsdBuilder.schema");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, xso) == 0x70, "System_Xml_Schema_XsdBuilder.xso");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, element) == 0x78, "System_Xml_Schema_XsdBuilder.element");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, anyElement) == 0x80, "System_Xml_Schema_XsdBuilder.anyElement");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, attribute) == 0x88, "System_Xml_Schema_XsdBuilder.attribute");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, anyAttribute) == 0x90, "System_Xml_Schema_XsdBuilder.anyAttribute");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, complexType) == 0x98, "System_Xml_Schema_XsdBuilder.complexType");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, simpleType) == 0xa0, "System_Xml_Schema_XsdBuilder.simpleType");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, complexContent) == 0xa8, "System_Xml_Schema_XsdBuilder.complexContent");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, complexContentExtension) == 0xb0, "System_Xml_Schema_XsdBuilder.complexContentExtension");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, complexContentRestriction) == 0xb8, "System_Xml_Schema_XsdBuilder.complexContentRestriction");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, simpleContent) == 0xc0, "System_Xml_Schema_XsdBuilder.simpleContent");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, simpleContentExtension) == 0xc8, "System_Xml_Schema_XsdBuilder.simpleContentExtension");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, simpleContentRestriction) == 0xd0, "System_Xml_Schema_XsdBuilder.simpleContentRestriction");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, simpleTypeUnion) == 0xd8, "System_Xml_Schema_XsdBuilder.simpleTypeUnion");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, simpleTypeList) == 0xe0, "System_Xml_Schema_XsdBuilder.simpleTypeList");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, simpleTypeRestriction) == 0xe8, "System_Xml_Schema_XsdBuilder.simpleTypeRestriction");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, group) == 0xf0, "System_Xml_Schema_XsdBuilder.group");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, groupRef) == 0xf8, "System_Xml_Schema_XsdBuilder.groupRef");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, all) == 0x100, "System_Xml_Schema_XsdBuilder.all");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, choice) == 0x108, "System_Xml_Schema_XsdBuilder.choice");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, sequence) == 0x110, "System_Xml_Schema_XsdBuilder.sequence");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, particle) == 0x118, "System_Xml_Schema_XsdBuilder.particle");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, attributeGroup) == 0x120, "System_Xml_Schema_XsdBuilder.attributeGroup");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, attributeGroupRef) == 0x128, "System_Xml_Schema_XsdBuilder.attributeGroupRef");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, notation) == 0x130, "System_Xml_Schema_XsdBuilder.notation");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, identityConstraint) == 0x138, "System_Xml_Schema_XsdBuilder.identityConstraint");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, xpath) == 0x140, "System_Xml_Schema_XsdBuilder.xpath");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, include) == 0x148, "System_Xml_Schema_XsdBuilder.include");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, import) == 0x150, "System_Xml_Schema_XsdBuilder.import");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, annotation) == 0x158, "System_Xml_Schema_XsdBuilder.annotation");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, appInfo) == 0x160, "System_Xml_Schema_XsdBuilder.appInfo");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, documentation) == 0x168, "System_Xml_Schema_XsdBuilder.documentation");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, facet) == 0x170, "System_Xml_Schema_XsdBuilder.facet");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, markup) == 0x178, "System_Xml_Schema_XsdBuilder.markup");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, redefine) == 0x180, "System_Xml_Schema_XsdBuilder.redefine");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, validationEventHandler) == 0x188, "System_Xml_Schema_XsdBuilder.validationEventHandler");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, unhandledAttributes) == 0x190, "System_Xml_Schema_XsdBuilder.unhandledAttributes");
+static_assert(offsetof(System_Xml_Schema_XsdBuilder, namespaces) == 0x198, "System_Xml_Schema_XsdBuilder.namespaces");
 
 }  // namespace pha::game

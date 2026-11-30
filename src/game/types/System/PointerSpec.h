@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_PointerSpec : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_PointerSpec : ::pha::il2cpp::Il2CppObject {
     int32_t pointer_level;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.PointerSpec");
+        return klass;
+    }
+    Il2CppObject* Resolve(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Resolve", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Append(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Append", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
     uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_PointerSpec) == 0x18, "sizeof(System_PointerSpec)");
+static_assert(offsetof(System_PointerSpec, pointer_level) == 0x10, "System_PointerSpec.pointer_level");
 
 }  // namespace pha::game

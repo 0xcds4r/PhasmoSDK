@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,28 +28,162 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Net_HttpWebRequest;
-struct System_Net_WebHeaderCollection;
-struct System_Uri;
-struct System_Version;
+struct Stream;
 
-struct alignas(8) System_Net_WebConnectionTunnel : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Net_HttpWebRequest* _Request_k__BackingField;  // 0x10
-    ::pha::game::System_Uri* _ConnectUri_k__BackingField;  // 0x18
-    ::pha::game::System_Net_HttpWebRequest* connectRequest;  // 0x20
-    int32_t ntlmAuthState;  // 0x28
-    bool _Success_k__BackingField;  // 0x2c
-    bool _CloseConnection_k__BackingField;  // 0x2d
-    uint8_t _pad_0x2e[0x2];
-    int32_t _StatusCode_k__BackingField;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    ::pha::il2cpp::Il2CppString* _StatusDescription_k__BackingField;  // 0x38
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* _Challenge_k__BackingField;  // 0x40
-    ::pha::game::System_Net_WebHeaderCollection* _Headers_k__BackingField;  // 0x48
-    ::pha::game::System_Version* _ProxyVersion_k__BackingField;  // 0x50
-    Il2CppArray<uint8_t>* _Data_k__BackingField;  // 0x58
+#pragma pack(push, 1)
+struct System_Net_WebConnectionTunnel : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x10];
+    Il2CppObject* connectRequest;  // 0x20
+    ::pha::game::WebConnectionTunnel_NtlmAuthState ntlmAuthState;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.WebConnectionTunnel");
+        return klass;
+    }
+    Il2CppObject* get_Request() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Request", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ConnectUri() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ConnectUri", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_Success() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Success", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_Success(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Success", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_CloseConnection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CloseConnection", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_CloseConnection(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_CloseConnection", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_StatusCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_StatusCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_StatusCode(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_StatusCode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_StatusDescription(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_StatusDescription", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Challenge() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Challenge", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Challenge(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Challenge", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Headers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Headers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Headers(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Headers", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_ProxyVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ProxyVersion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ProxyVersion(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ProxyVersion", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t get_Data() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Data", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    void set_Data(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Data", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Initialize(::pha::game::Stream* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Initialize", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* ReadHeaders(::pha::game::Stream* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadHeaders", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void FlushContents(::pha::game::Stream* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FlushContents", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_WebConnectionTunnel) == 0x60, "sizeof(System_Net_WebConnectionTunnel)");
+static_assert(offsetof(System_Net_WebConnectionTunnel, connectRequest) == 0x20, "System_Net_WebConnectionTunnel.connectRequest");
+static_assert(offsetof(System_Net_WebConnectionTunnel, ntlmAuthState) == 0x28, "System_Net_WebConnectionTunnel.ntlmAuthState");
 
 }  // namespace pha::game

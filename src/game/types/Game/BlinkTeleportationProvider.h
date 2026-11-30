@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/XR/Interaction/Toolkit/TeleportationProvider.h"
+#include "game/types/UnityEngine/XR/Interaction/Toolkit/Locomotion/Teleportation/TeleportationProvider.h"
 
 namespace pha::game {
 
@@ -29,16 +30,18 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Events_UnityEvent;
-struct UnityEngine_Rendering_Universal_ColorAdjustments;
-struct UnityEngine_Rendering_Volume;
+struct LocalVRPlayer;
 
-struct BlinkTeleportationProvider : ::pha::game::UnityEngine_XR_Interaction_Toolkit_TeleportationProvider {
-    ::pha::game::UnityEngine_Rendering_Volume* postProcessing;  // 0x80
-    float transitionTime;  // 0x88
-    uint8_t _pad_0x8c[0x4];
-    ::pha::game::UnityEngine_Events_UnityEvent* OnTeleport;  // 0x90
-    ::pha::game::UnityEngine_Rendering_Universal_ColorAdjustments* colorGrading;  // 0x98
+#pragma pack(push, 1)
+struct BlinkTeleportationProvider : ::pha::game::UnityEngine_XR_Interaction_Toolkit_Locomotion_Teleportation_TeleportationProvider {
+    Il2CppObject* postProcessing;  // 0xe8
+    float transitionTime;  // 0xf0
+    uint8_t _pad_0xf4[0x4];
+    ::pha::game::LocalVRPlayer* localVRPlayer;  // 0xf8
+    Il2CppObject* cam;  // 0x100
+    Il2CppObject* field_108;  // 0x108
+    Il2CppObject* colorGrading;  // 0x110
+    Il2CppObject* field_118;  // 0x118
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("BlinkTeleportationProvider");
         return klass;
@@ -57,13 +60,6 @@ struct BlinkTeleportationProvider : ::pha::game::UnityEngine_XR_Interaction_Tool
         }
         method.Invoke<void>(this);
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     bool QueueTeleportRequest(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("QueueTeleportRequest", 1);
         if (!method) {
@@ -71,19 +67,22 @@ struct BlinkTeleportationProvider : ::pha::game::UnityEngine_XR_Interaction_Tool
         }
         return method.Invoke<bool>(this, a0);
     }
-    void Blink(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("Blink", 1);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(BlinkTeleportationProvider, postProcessing) == 0x80, "BlinkTeleportationProvider.postProcessing");
-static_assert(offsetof(BlinkTeleportationProvider, transitionTime) == 0x88, "BlinkTeleportationProvider.transitionTime");
-static_assert(offsetof(BlinkTeleportationProvider, OnTeleport) == 0x90, "BlinkTeleportationProvider.OnTeleport");
-static_assert(offsetof(BlinkTeleportationProvider, colorGrading) == 0x98, "BlinkTeleportationProvider.colorGrading");
-static_assert(sizeof(BlinkTeleportationProvider) == 0xa0, "sizeof(BlinkTeleportationProvider)");
+static_assert(offsetof(BlinkTeleportationProvider, postProcessing) == 0xe8, "BlinkTeleportationProvider.postProcessing");
+static_assert(offsetof(BlinkTeleportationProvider, transitionTime) == 0xf0, "BlinkTeleportationProvider.transitionTime");
+static_assert(offsetof(BlinkTeleportationProvider, localVRPlayer) == 0xf8, "BlinkTeleportationProvider.localVRPlayer");
+static_assert(offsetof(BlinkTeleportationProvider, cam) == 0x100, "BlinkTeleportationProvider.cam");
+static_assert(offsetof(BlinkTeleportationProvider, field_108) == 0x108, "BlinkTeleportationProvider.field_108");
+static_assert(offsetof(BlinkTeleportationProvider, colorGrading) == 0x110, "BlinkTeleportationProvider.colorGrading");
+static_assert(offsetof(BlinkTeleportationProvider, field_118) == 0x118, "BlinkTeleportationProvider.field_118");
 
 }  // namespace pha::game

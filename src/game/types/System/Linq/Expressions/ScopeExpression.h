@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_IReadOnlyList_ParameterExpression_;
-
-struct alignas(8) System_Linq_Expressions_ScopeExpression : ::pha::game::System_Linq_Expressions_BlockExpression {
-    ::pha::game::System_Collections_Generic_IReadOnlyList_ParameterExpression_* _variables;  // 0x10
+#pragma pack(push, 1)
+struct System_Linq_Expressions_ScopeExpression : ::pha::game::System_Linq_Expressions_BlockExpression {
+    Il2CppObject* _variables;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.ScopeExpression");
+        return klass;
+    }
+    Il2CppObject* GetOrMakeVariables() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetOrMakeVariables", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_VariablesList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_VariablesList", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* ReuseOrValidateVariables(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReuseOrValidateVariables", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_ScopeExpression) == 0x18, "sizeof(System_Linq_Expressions_ScopeExpression)");
+static_assert(offsetof(System_Linq_Expressions_ScopeExpression, _variables) == 0x10, "System_Linq_Expressions_ScopeExpression._variables");
 
 }  // namespace pha::game

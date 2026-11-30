@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Diagnostics_Switch : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* description;  // 0x10
-    ::pha::il2cpp::Il2CppString* displayName;  // 0x18
-    ::pha::il2cpp::Il2CppString* switchValueString;  // 0x20
-    ::pha::il2cpp::Il2CppString* defaultValue;  // 0x28
+#pragma pack(push, 1)
+struct System_Diagnostics_Switch : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* description;  // 0x10
+    Il2CppString* displayName;  // 0x18
+    Il2CppString* switchValueString;  // 0x20
+    Il2CppString* defaultValue;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Diagnostics.Switch");
+        return klass;
+    }
+    static void _pruneCachedSwitches() {
+        static const il2cpp::Method method = StaticClass().GetMethod("_pruneCachedSwitches", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Diagnostics_Switch) == 0x30, "sizeof(System_Diagnostics_Switch)");
+static_assert(offsetof(System_Diagnostics_Switch, description) == 0x10, "System_Diagnostics_Switch.description");
+static_assert(offsetof(System_Diagnostics_Switch, displayName) == 0x18, "System_Diagnostics_Switch.displayName");
+static_assert(offsetof(System_Diagnostics_Switch, switchValueString) == 0x20, "System_Diagnostics_Switch.switchValueString");
+static_assert(offsetof(System_Diagnostics_Switch, defaultValue) == 0x28, "System_Diagnostics_Switch.defaultValue");
 
 }  // namespace pha::game

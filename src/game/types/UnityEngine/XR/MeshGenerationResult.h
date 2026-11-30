@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/XR/MeshId.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,21 +28,94 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Mesh;
-struct UnityEngine_MeshCollider;
-
-struct alignas(8) UnityEngine_XR_MeshGenerationResult : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_XR_MeshId _MeshId_k__BackingField;  // 0x10
-    ::pha::game::UnityEngine_Mesh* _Mesh_k__BackingField;  // 0x20
-    ::pha::game::UnityEngine_MeshCollider* _MeshCollider_k__BackingField;  // 0x28
-    int32_t _Status_k__BackingField;  // 0x30
-    int32_t _Attributes_k__BackingField;  // 0x34
-    uint64_t _Timestamp_k__BackingField;  // 0x38
-    ::pha::unity::Vector3 _Position_k__BackingField;  // 0x40
-    ::pha::unity::Quaternion _Rotation_k__BackingField;  // 0x4c
-    ::pha::unity::Vector3 _Scale_k__BackingField;  // 0x5c
+#pragma pack(push, 1)
+struct UnityEngine_XR_MeshGenerationResult {
+    Il2CppObject* _MeshId_k__BackingField;  // 0x0
+    Il2CppObject* _Mesh_k__BackingField;  // 0x8
+    Il2CppObject* _MeshCollider_k__BackingField;  // 0x10
+    Il2CppObject* _Status_k__BackingField;  // 0x18
+    Il2CppObject* _Attributes_k__BackingField;  // 0x20
+    uint64_t _Timestamp_k__BackingField;  // 0x28
+    Il2CppObject* _Position_k__BackingField;  // 0x30
+    Il2CppObject* _Rotation_k__BackingField;  // 0x38
+    Il2CppObject* _Scale_k__BackingField;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.MeshGenerationResult");
+        return klass;
+    }
+    Il2CppObject* get_MeshId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MeshId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Mesh() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Mesh", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_MeshCollider() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MeshCollider", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Status() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Status", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Attributes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Attributes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Position() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Position", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Rotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Rotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Scale() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Scale", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_MeshGenerationResult) == 0x68, "sizeof(UnityEngine_XR_MeshGenerationResult)");
+
 
 }  // namespace pha::game

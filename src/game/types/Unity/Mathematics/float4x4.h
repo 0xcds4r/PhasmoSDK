@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Mathematics/float4.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,74 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct Unity_Mathematics_float4x4 {
-    ::pha::game::Unity_Mathematics_float4 c0;  // 0x0
-    ::pha::game::Unity_Mathematics_float4 c1;  // 0x10
-    ::pha::game::Unity_Mathematics_float4 c2;  // 0x20
-    ::pha::game::Unity_Mathematics_float4 c3;  // 0x30
+    Il2CppObject* c0;  // 0x0
+    uint8_t _pad_0x8[0x8];
+    Il2CppObject* c1;  // 0x10
+    uint8_t _pad_0x18[0x8];
+    Il2CppObject* c2;  // 0x20
+    uint8_t _pad_0x28[0x8];
+    Il2CppObject* c3;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Mathematics.float4x4");
+        return klass;
+    }
+    Il2CppObject* get_Item(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Item", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* ToString(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
+    static Il2CppObject* op_Implicit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("op_Implicit", {"UnityEngine.Matrix4x4"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* TRS(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TRS", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Mathematics_float4x4) == 0x40, "sizeof(Unity_Mathematics_float4x4)");
+static_assert(offsetof(Unity_Mathematics_float4x4, c0) == 0x0, "Unity_Mathematics_float4x4.c0");
+static_assert(offsetof(Unity_Mathematics_float4x4, c1) == 0x10, "Unity_Mathematics_float4x4.c1");
+static_assert(offsetof(Unity_Mathematics_float4x4, c2) == 0x20, "Unity_Mathematics_float4x4.c2");
+static_assert(offsetof(Unity_Mathematics_float4x4, c3) == 0x30, "Unity_Mathematics_float4x4.c3");
 
 }  // namespace pha::game

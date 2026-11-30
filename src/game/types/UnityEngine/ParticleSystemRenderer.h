@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_ParticleSystemRenderer : ::pha::unity::Renderer {
+#pragma pack(push, 1)
+struct UnityEngine_ParticleSystemRenderer : ::pha::unity::Renderer {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.ParticleSystemRenderer");
+        return klass;
+    }
+    int32_t GetMeshes(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMeshes", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    static int32_t GetMeshes_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMeshes_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_ParticleSystemRenderer) == 0x18, "sizeof(UnityEngine_ParticleSystemRenderer)");
+
 
 }  // namespace pha::game

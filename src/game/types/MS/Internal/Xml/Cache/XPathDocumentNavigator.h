@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,15 +30,134 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct MS_Internal_Xml_Cache_XPathNode;
-
-struct alignas(8) MS_Internal_Xml_Cache_XPathDocumentNavigator : ::pha::game::System_Xml_XPath_XPathNavigator {
-    Il2CppArray<::pha::game::MS_Internal_Xml_Cache_XPathNode*>* _pageCurrent;  // 0x10
-    Il2CppArray<::pha::game::MS_Internal_Xml_Cache_XPathNode*>* _pageParent;  // 0x18
+#pragma pack(push, 1)
+struct MS_Internal_Xml_Cache_XPathDocumentNavigator : ::pha::game::System_Xml_XPath_XPathNavigator {
+    Il2CppObject* _pageCurrent;  // 0x10
+    Il2CppObject* _pageParent;  // 0x18
     int32_t _idxCurrent;  // 0x20
     int32_t _idxParent;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MS.Internal.Xml.Cache.XPathDocumentNavigator");
+        return klass;
+    }
+    Il2CppString* get_Value() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Value", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_NodeType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NodeType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_LocalName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LocalName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_NamespaceURI() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NamespaceURI", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_Prefix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Prefix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_NameTable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NameTable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool MoveToFirstNamespace(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveToFirstNamespace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool MoveToNextNamespace(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveToNextNamespace", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool MoveToParent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveToParent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool IsSamePosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsSamePosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* get_UnderlyingObject() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UnderlyingObject", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool HasLineInfo() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasLineInfo", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_LineNumber() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LineNumber", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_LinePosition() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_LinePosition", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t GetPositionHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPositionHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MS_Internal_Xml_Cache_XPathDocumentNavigator) == 0x28, "sizeof(MS_Internal_Xml_Cache_XPathDocumentNavigator)");
+static_assert(offsetof(MS_Internal_Xml_Cache_XPathDocumentNavigator, _pageCurrent) == 0x10, "MS_Internal_Xml_Cache_XPathDocumentNavigator._pageCurrent");
+static_assert(offsetof(MS_Internal_Xml_Cache_XPathDocumentNavigator, _pageParent) == 0x18, "MS_Internal_Xml_Cache_XPathDocumentNavigator._pageParent");
+static_assert(offsetof(MS_Internal_Xml_Cache_XPathDocumentNavigator, _idxCurrent) == 0x20, "MS_Internal_Xml_Cache_XPathDocumentNavigator._idxCurrent");
+static_assert(offsetof(MS_Internal_Xml_Cache_XPathDocumentNavigator, _idxParent) == 0x24, "MS_Internal_Xml_Cache_XPathDocumentNavigator._idxParent");
 
 }  // namespace pha::game

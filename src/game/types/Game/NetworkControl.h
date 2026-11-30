@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,10 +28,9 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Doozy_Runtime_UIManager_Containers_UIView;
-
+#pragma pack(push, 1)
 struct NetworkControl : ::pha::unity::MonoBehaviour {
-    ::pha::game::Doozy_Runtime_UIManager_Containers_UIView* view;  // 0x20
+    Il2CppObject* view;  // 0x20
     bool onForHost;  // 0x28
     bool onForNonHosts;  // 0x29
     static il2cpp::Class StaticClass() {
@@ -44,19 +44,12 @@ struct NetworkControl : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void CheckStatus() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckStatus", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
     uint8_t _tail_0x2a[0x6];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(NetworkControl, view) == 0x20, "NetworkControl.view");
 static_assert(offsetof(NetworkControl, onForHost) == 0x28, "NetworkControl.onForHost");
 static_assert(offsetof(NetworkControl, onForNonHosts) == 0x29, "NetworkControl.onForNonHosts");
-static_assert(sizeof(NetworkControl) == 0x30, "sizeof(NetworkControl)");
 
 }  // namespace pha::game

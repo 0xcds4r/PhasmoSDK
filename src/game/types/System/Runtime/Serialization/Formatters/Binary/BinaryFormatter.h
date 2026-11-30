@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/Runtime/Serialization/StreamingContext.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,20 +28,93 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Runtime_Serialization_ISurrogateSelector;
-struct System_Runtime_Serialization_SerializationBinder;
+struct Stream;
 
-struct alignas(8) System_Runtime_Serialization_Formatters_Binary_BinaryFormatter : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Runtime_Serialization_ISurrogateSelector* m_surrogates;  // 0x10
-    ::pha::game::System_Runtime_Serialization_StreamingContext m_context;  // 0x18
-    ::pha::game::System_Runtime_Serialization_SerializationBinder* m_binder;  // 0x28
-    int32_t m_typeFormat;  // 0x30
-    int32_t m_assemblyFormat;  // 0x34
-    int32_t m_securityLevel;  // 0x38
-    uint8_t _pad_0x3c[0x4];
-    Il2CppArray<::pha::il2cpp::Il2CppObject*>* m_crossAppDomainArray;  // 0x40
+#pragma pack(push, 1)
+struct System_Runtime_Serialization_Formatters_Binary_BinaryFormatter : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_surrogates;  // 0x10
+    Il2CppObject* m_context;  // 0x18
+    uint8_t _pad_0x20[0x8];
+    Il2CppObject* m_binder;  // 0x28
+    Il2CppObject* m_typeFormat;  // 0x30
+    Il2CppObject* m_assemblyFormat() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x34, sizeof(value)); return value; }
+    Il2CppObject* m_securityLevel;  // 0x38
+    Il2CppObject* m_crossAppDomainArray;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Serialization.Formatters.Binary.BinaryFormatter");
+        return klass;
+    }
+    void set_AssemblyFormat(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AssemblyFormat", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_SurrogateSelector(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_SurrogateSelector", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Deserialize(::pha::game::Stream* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Deserialize", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* Deserialize(::pha::game::Stream* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Deserialize", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* Deserialize(::pha::game::Stream* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Deserialize", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void Serialize(::pha::game::Stream* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Serialize", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Serialize(::pha::game::Stream* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Serialize", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Serialize(::pha::game::Stream* a0, Il2CppObject* a1, Il2CppObject* a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Serialize", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    static Il2CppObject* GetTypeInformation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTypeInformation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Serialization_Formatters_Binary_BinaryFormatter) == 0x48, "sizeof(System_Runtime_Serialization_Formatters_Binary_BinaryFormatter)");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_BinaryFormatter, m_surrogates) == 0x10, "System_Runtime_Serialization_Formatters_Binary_BinaryFormatter.m_surrogates");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_BinaryFormatter, m_context) == 0x18, "System_Runtime_Serialization_Formatters_Binary_BinaryFormatter.m_context");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_BinaryFormatter, m_binder) == 0x28, "System_Runtime_Serialization_Formatters_Binary_BinaryFormatter.m_binder");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_BinaryFormatter, m_typeFormat) == 0x30, "System_Runtime_Serialization_Formatters_Binary_BinaryFormatter.m_typeFormat");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_BinaryFormatter, m_securityLevel) == 0x38, "System_Runtime_Serialization_Formatters_Binary_BinaryFormatter.m_securityLevel");
+static_assert(offsetof(System_Runtime_Serialization_Formatters_Binary_BinaryFormatter, m_crossAppDomainArray) == 0x40, "System_Runtime_Serialization_Formatters_Binary_BinaryFormatter.m_crossAppDomainArray");
 
 }  // namespace pha::game

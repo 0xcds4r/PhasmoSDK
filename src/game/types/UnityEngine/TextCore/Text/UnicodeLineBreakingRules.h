@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,62 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_HashSet_uint_;
-struct UnityEngine_TextAsset;
-
-struct alignas(8) UnityEngine_TextCore_Text_UnicodeLineBreakingRules : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_TextAsset* m_UnicodeLineBreakingRules;  // 0x10
-    ::pha::game::UnityEngine_TextAsset* m_LeadingCharacters;  // 0x18
-    ::pha::game::UnityEngine_TextAsset* m_FollowingCharacters;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_TextCore_Text_UnicodeLineBreakingRules : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_UnicodeLineBreakingRules;  // 0x10
+    Il2CppObject* m_LeadingCharacters;  // 0x18
+    Il2CppObject* m_FollowingCharacters;  // 0x20
     bool m_UseModernHangulLineBreakingRules;  // 0x28
     uint8_t _pad_0x29[0x7];
-    ::pha::game::System_Collections_Generic_HashSet_uint_* m_LeadingCharactersLookup;  // 0x30
-    ::pha::game::System_Collections_Generic_HashSet_uint_* m_FollowingCharactersLookup;  // 0x38
+    Il2CppObject* m_LeadingCharactersLookup;  // 0x30
+    Il2CppObject* m_FollowingCharactersLookup;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.Text.UnicodeLineBreakingRules");
+        return klass;
+    }
+    Il2CppObject* get_leadingCharactersLookup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_leadingCharactersLookup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_followingCharactersLookup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_followingCharactersLookup", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_useModernHangulLineBreakingRules() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useModernHangulLineBreakingRules", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void LoadLineBreakingRules() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadLineBreakingRules", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* GetCharacters(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCharacters", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Text_UnicodeLineBreakingRules) == 0x40, "sizeof(UnityEngine_TextCore_Text_UnicodeLineBreakingRules)");
+static_assert(offsetof(UnityEngine_TextCore_Text_UnicodeLineBreakingRules, m_UnicodeLineBreakingRules) == 0x10, "UnityEngine_TextCore_Text_UnicodeLineBreakingRules.m_UnicodeLineBreakingRules");
+static_assert(offsetof(UnityEngine_TextCore_Text_UnicodeLineBreakingRules, m_LeadingCharacters) == 0x18, "UnityEngine_TextCore_Text_UnicodeLineBreakingRules.m_LeadingCharacters");
+static_assert(offsetof(UnityEngine_TextCore_Text_UnicodeLineBreakingRules, m_FollowingCharacters) == 0x20, "UnityEngine_TextCore_Text_UnicodeLineBreakingRules.m_FollowingCharacters");
+static_assert(offsetof(UnityEngine_TextCore_Text_UnicodeLineBreakingRules, m_UseModernHangulLineBreakingRules) == 0x28, "UnityEngine_TextCore_Text_UnicodeLineBreakingRules.m_UseModernHangulLineBreakingRules");
+static_assert(offsetof(UnityEngine_TextCore_Text_UnicodeLineBreakingRules, m_LeadingCharactersLookup) == 0x30, "UnityEngine_TextCore_Text_UnicodeLineBreakingRules.m_LeadingCharactersLookup");
+static_assert(offsetof(UnityEngine_TextCore_Text_UnicodeLineBreakingRules, m_FollowingCharactersLookup) == 0x38, "UnityEngine_TextCore_Text_UnicodeLineBreakingRules.m_FollowingCharactersLookup");
 
 }  // namespace pha::game

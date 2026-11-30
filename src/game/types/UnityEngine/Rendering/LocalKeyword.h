@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Rendering/LocalKeywordSpace.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,13 +28,98 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Rendering_LocalKeyword : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::UnityEngine_Rendering_LocalKeywordSpace m_SpaceInfo;  // 0x10
-    ::pha::il2cpp::Il2CppString* m_Name;  // 0x18
-    uint32_t m_Index;  // 0x20
-    uint8_t _tail_0x24[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_LocalKeyword {
+    Il2CppObject* m_SpaceInfo;  // 0x0
+    Il2CppString* m_Name;  // 0x8
+    uint32_t m_Index;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.LocalKeyword");
+        return klass;
+    }
+    static uint32_t GetShaderKeywordCount(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetShaderKeywordCount", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static uint32_t GetShaderKeywordIndex(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetShaderKeywordIndex", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+    static uint32_t GetComputeShaderKeywordCount(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetComputeShaderKeywordCount", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static uint32_t GetComputeShaderKeywordIndex(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetComputeShaderKeywordIndex", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static uint32_t GetShaderKeywordCount_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetShaderKeywordCount_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static uint32_t GetShaderKeywordIndex_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetShaderKeywordIndex_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+    static uint32_t GetComputeShaderKeywordCount_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetComputeShaderKeywordCount_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+    static uint32_t GetComputeShaderKeywordIndex_Injected(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetComputeShaderKeywordIndex_Injected", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0, a1);
+    }
+    uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_LocalKeyword) == 0x28, "sizeof(UnityEngine_Rendering_LocalKeyword)");
+static_assert(offsetof(UnityEngine_Rendering_LocalKeyword, m_SpaceInfo) == 0x0, "UnityEngine_Rendering_LocalKeyword.m_SpaceInfo");
+static_assert(offsetof(UnityEngine_Rendering_LocalKeyword, m_Name) == 0x8, "UnityEngine_Rendering_LocalKeyword.m_Name");
+static_assert(offsetof(UnityEngine_Rendering_LocalKeyword, m_Index) == 0x10, "UnityEngine_Rendering_LocalKeyword.m_Index");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_IO_Error : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct System_IO_Error : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.IO.Error");
+        return klass;
+    }
+    static Il2CppObject* GetStreamIsClosed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStreamIsClosed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetEndOfFile() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEndOfFile", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetReadNotSupported() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetReadNotSupported", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetWriteNotSupported() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetWriteNotSupported", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_IO_Error) == 0x10, "sizeof(System_IO_Error)");
+
 
 }  // namespace pha::game

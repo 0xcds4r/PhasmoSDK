@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,66 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_Serialization_XmlArrayAttribute : ::pha::game::System_Attribute {
-    ::pha::il2cpp::Il2CppString* elementName;  // 0x10
-    int32_t form;  // 0x18
-    bool isNullable;  // 0x1c
-    uint8_t _pad_0x1d[0x3];
-    ::pha::il2cpp::Il2CppString* ns;  // 0x20
+#pragma pack(push, 1)
+struct System_Xml_Serialization_XmlArrayAttribute : ::pha::game::System_Attribute {
+    Il2CppString* elementName;  // 0x10
+    Il2CppObject* form;  // 0x18
+    bool isNullable() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c, sizeof(value)); return value; }
+    Il2CppString* ns;  // 0x20
     int32_t order;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.XmlArrayAttribute");
+        return klass;
+    }
+    Il2CppString* get_ElementName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ElementName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Form() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Form", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_IsNullable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsNullable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_Namespace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Namespace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_Order() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Order", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void AddKeyHash(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddKeyHash", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x2c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_XmlArrayAttribute) == 0x30, "sizeof(System_Xml_Serialization_XmlArrayAttribute)");
+static_assert(offsetof(System_Xml_Serialization_XmlArrayAttribute, elementName) == 0x10, "System_Xml_Serialization_XmlArrayAttribute.elementName");
+static_assert(offsetof(System_Xml_Serialization_XmlArrayAttribute, form) == 0x18, "System_Xml_Serialization_XmlArrayAttribute.form");
+static_assert(offsetof(System_Xml_Serialization_XmlArrayAttribute, ns) == 0x20, "System_Xml_Serialization_XmlArrayAttribute.ns");
+static_assert(offsetof(System_Xml_Serialization_XmlArrayAttribute, order) == 0x28, "System_Xml_Serialization_XmlArrayAttribute.order");
 
 }  // namespace pha::game

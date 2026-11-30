@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,67 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Kinetic_Debugging_BenchmarkRunnable;
-
-struct alignas(8) Kinetic_Debugging_BenchmarkManager : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::game::Kinetic_Debugging_BenchmarkRunnable*>* benchmarks;  // 0x20
+#pragma pack(push, 1)
+struct Kinetic_Debugging_BenchmarkManager : ::pha::unity::MonoBehaviour {
+    Il2CppObject* benchmarks;  // 0x20
     bool autoRun;  // 0x28
     bool runInEditor;  // 0x29
     uint8_t _pad_0x2a[0x6];
-    ::pha::game::Kinetic_Debugging_BenchmarkRunnable* _currentBenchmark;  // 0x30
+    Il2CppObject* _currentBenchmark;  // 0x30
+    Il2CppObject* field_38;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Kinetic.Debugging.BenchmarkManager");
+        return klass;
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RunBenchmark() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RunBenchmark", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* get_Benchmarks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Benchmarks", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void RunSpecificBenchmark(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RunSpecificBenchmark", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Continue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Continue", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Kinetic_Debugging_BenchmarkManager) == 0x38, "sizeof(Kinetic_Debugging_BenchmarkManager)");
+static_assert(offsetof(Kinetic_Debugging_BenchmarkManager, benchmarks) == 0x20, "Kinetic_Debugging_BenchmarkManager.benchmarks");
+static_assert(offsetof(Kinetic_Debugging_BenchmarkManager, autoRun) == 0x28, "Kinetic_Debugging_BenchmarkManager.autoRun");
+static_assert(offsetof(Kinetic_Debugging_BenchmarkManager, runInEditor) == 0x29, "Kinetic_Debugging_BenchmarkManager.runInEditor");
+static_assert(offsetof(Kinetic_Debugging_BenchmarkManager, _currentBenchmark) == 0x30, "Kinetic_Debugging_BenchmarkManager._currentBenchmark");
+static_assert(offsetof(Kinetic_Debugging_BenchmarkManager, field_38) == 0x38, "Kinetic_Debugging_BenchmarkManager.field_38");
 
 }  // namespace pha::game

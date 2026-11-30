@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,24 +28,810 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_BranchLabel_;
-struct System_Collections_Generic_List_Instruction_;
-struct System_Collections_Generic_List_KeyValuePair_int__object__;
-struct System_Collections_Generic_List_object_;
-
-struct alignas(8) System_Linq_Expressions_Interpreter_InstructionList : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_Instruction_* _instructions;  // 0x10
-    ::pha::game::System_Collections_Generic_List_object_* _objects;  // 0x18
+#pragma pack(push, 1)
+struct System_Linq_Expressions_Interpreter_InstructionList : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _instructions;  // 0x10
+    Il2CppObject* _objects;  // 0x18
     int32_t _currentStackDepth;  // 0x20
     int32_t _maxStackDepth;  // 0x24
     int32_t _currentContinuationsDepth;  // 0x28
     int32_t _maxContinuationDepth;  // 0x2c
     int32_t _runtimeLabelCount;  // 0x30
     uint8_t _pad_0x34[0x4];
-    ::pha::game::System_Collections_Generic_List_BranchLabel_* _labels;  // 0x38
-    ::pha::game::System_Collections_Generic_List_KeyValuePair_int__object__* _debugCookies;  // 0x40
+    Il2CppObject* _labels;  // 0x38
+    Il2CppObject* _debugCookies;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Linq.Expressions.Interpreter.InstructionList");
+        return klass;
+    }
+    void Emit(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Emit", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateStackDepth(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateStackDepth", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnEmit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnEmit", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_CurrentStackDepth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentStackDepth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    int32_t get_CurrentContinuationsDepth() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_CurrentContinuationsDepth", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* GetInstruction(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetInstruction", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppObject* ToArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void EmitLoad(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("EmitLoad", {"System.Object"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitLoad(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("EmitLoad", {"System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitLoad(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitLoad", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EmitDup() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitDup", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EmitPop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitPop", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SwitchToBoxed(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SwitchToBoxed", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EmitLoadLocal(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitLoadLocal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitLoadLocalBoxed(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitLoadLocalBoxed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* LoadLocalBoxed(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("LoadLocalBoxed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void EmitLoadLocalFromClosure(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitLoadLocalFromClosure", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitLoadLocalFromClosureBoxed(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitLoadLocalFromClosureBoxed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitAssignLocal(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitAssignLocal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitStoreLocal(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitStoreLocal", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitAssignLocalBoxed(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitAssignLocalBoxed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* AssignLocalBoxed(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssignLocalBoxed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void EmitStoreLocalBoxed(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitStoreLocalBoxed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* StoreLocalBoxed(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("StoreLocalBoxed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void EmitAssignLocalToClosure(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitAssignLocalToClosure", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitStoreLocalToClosure(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitStoreLocalToClosure", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitInitializeLocal(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitInitializeLocal", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EmitInitializeParameter(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitInitializeParameter", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* Parameter(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parameter", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* ParameterBox(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ParameterBox", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* InitReference(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitReference", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* InitImmutableRefBox(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitImmutableRefBox", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    void EmitNewRuntimeVariables(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitNewRuntimeVariables", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitGetArrayItem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitGetArrayItem", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EmitSetArrayItem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitSetArrayItem", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EmitNewArray(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitNewArray", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitNewArrayBounds(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitNewArrayBounds", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EmitNewArrayInit(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitNewArrayInit", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EmitAdd(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitAdd", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EmitSub(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitSub", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EmitMul(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitMul", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EmitDiv(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitDiv", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitModulo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitModulo", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitExclusiveOr(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitExclusiveOr", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitAnd(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitAnd", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitOr(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitOr", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitLeftShift(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitLeftShift", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitRightShift(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitRightShift", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitEqual(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitEqual", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EmitNotEqual(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitNotEqual", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EmitLessThan(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitLessThan", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EmitLessThanOrEqual(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitLessThanOrEqual", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EmitGreaterThan(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitGreaterThan", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EmitGreaterThanOrEqual(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitGreaterThanOrEqual", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EmitNumericConvertChecked(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitNumericConvertChecked", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void EmitNumericConvertUnchecked(Il2CppObject* a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitNumericConvertUnchecked", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void EmitConvertToUnderlying(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitConvertToUnderlying", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EmitCast(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitCast", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitCastToEnum(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitCastToEnum", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitCastReferenceToEnum(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitCastReferenceToEnum", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitNot(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitNot", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitDefaultValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitDefaultValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitNew(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitNew", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EmitByRefNew(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitByRefNew", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void EmitCreateDelegate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitCreateDelegate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitTypeEquals() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitTypeEquals", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EmitArrayLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitArrayLength", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EmitNegate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitNegate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitNegateChecked(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitNegateChecked", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitIncrement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitIncrement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitDecrement(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitDecrement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitTypeIs(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitTypeIs", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitTypeAs(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitTypeAs", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitLoadField(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitLoadField", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetLoadField(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLoadField", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void EmitStoreField(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitStoreField", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitCall(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitCall", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitCall(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitCall", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EmitByRefCall(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitByRefCall", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void EmitNullableCall(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitNullableCall", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* BuildRuntimeLabels() {
+        static const il2cpp::Method method = StaticClass().GetMethod("BuildRuntimeLabels", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* MakeLabel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MakeLabel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void FixupBranch(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixupBranch", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    int32_t EnsureLabelIndex(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EnsureLabelIndex", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t MarkRuntimeLabel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkRuntimeLabel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void MarkLabel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MarkLabel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitGoto(Il2CppObject* a0, bool a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitGoto", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    void EmitBranch(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitBranch", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EmitBranch(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitBranch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitBranch(Il2CppObject* a0, bool a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitBranch", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void EmitCoalescingBranch(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitCoalescingBranch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitBranchTrue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitBranchTrue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitBranchFalse(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitBranchFalse", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitThrow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitThrow", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EmitThrowVoid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitThrowVoid", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EmitRethrow() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitRethrow", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EmitRethrowVoid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitRethrowVoid", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EmitEnterTryFinally(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitEnterTryFinally", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitEnterTryCatch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitEnterTryCatch", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* EmitEnterTryFault(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitEnterTryFault", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void EmitEnterFinally(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitEnterFinally", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitLeaveFinally() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitLeaveFinally", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EmitEnterFault(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitEnterFault", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void EmitLeaveFault() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitLeaveFault", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EmitEnterExceptionFilter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitEnterExceptionFilter", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EmitLeaveExceptionFilter() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitLeaveExceptionFilter", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EmitEnterExceptionHandlerNonVoid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitEnterExceptionHandlerNonVoid", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EmitEnterExceptionHandlerVoid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitEnterExceptionHandlerVoid", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void EmitLeaveExceptionHandler(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitLeaveExceptionHandler", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void EmitStringSwitch(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EmitStringSwitch", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Linq_Expressions_Interpreter_InstructionList) == 0x48, "sizeof(System_Linq_Expressions_Interpreter_InstructionList)");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_InstructionList, _instructions) == 0x10, "System_Linq_Expressions_Interpreter_InstructionList._instructions");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_InstructionList, _objects) == 0x18, "System_Linq_Expressions_Interpreter_InstructionList._objects");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_InstructionList, _currentStackDepth) == 0x20, "System_Linq_Expressions_Interpreter_InstructionList._currentStackDepth");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_InstructionList, _maxStackDepth) == 0x24, "System_Linq_Expressions_Interpreter_InstructionList._maxStackDepth");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_InstructionList, _currentContinuationsDepth) == 0x28, "System_Linq_Expressions_Interpreter_InstructionList._currentContinuationsDepth");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_InstructionList, _maxContinuationDepth) == 0x2c, "System_Linq_Expressions_Interpreter_InstructionList._maxContinuationDepth");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_InstructionList, _runtimeLabelCount) == 0x30, "System_Linq_Expressions_Interpreter_InstructionList._runtimeLabelCount");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_InstructionList, _labels) == 0x38, "System_Linq_Expressions_Interpreter_InstructionList._labels");
+static_assert(offsetof(System_Linq_Expressions_Interpreter_InstructionList, _debugCookies) == 0x40, "System_Linq_Expressions_Interpreter_InstructionList._debugCookies");
 
 }  // namespace pha::game

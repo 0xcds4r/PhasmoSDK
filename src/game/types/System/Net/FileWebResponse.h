@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,21 +30,71 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_IO_Stream;
-struct System_Net_WebHeaderCollection;
-struct System_Uri;
+struct Stream;
 
-struct alignas(8) System_Net_FileWebResponse : ::pha::game::System_Net_WebResponse {
+#pragma pack(push, 1)
+struct System_Net_FileWebResponse : ::pha::game::System_Net_WebResponse {
     bool m_closed;  // 0x20
     uint8_t _pad_0x21[0x7];
     int64_t m_contentLength;  // 0x28
-    int32_t m_fileAccess;  // 0x30
-    uint8_t _pad_0x34[0x4];
-    ::pha::game::System_Net_WebHeaderCollection* m_headers;  // 0x38
-    ::pha::game::System_IO_Stream* m_stream;  // 0x40
-    ::pha::game::System_Uri* m_uri;  // 0x48
+    Il2CppObject* m_fileAccess;  // 0x30
+    Il2CppObject* m_headers;  // 0x38
+    ::pha::game::Stream* m_stream;  // 0x40
+    Il2CppObject* m_uri;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Net.FileWebResponse");
+        return klass;
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* get_Headers() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Headers", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ResponseUri() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ResponseUri", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void CheckDisposed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckDisposed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Close() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Close", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::Stream* GetResponseStream() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResponseStream", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Stream*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Net_FileWebResponse) == 0x50, "sizeof(System_Net_FileWebResponse)");
+static_assert(offsetof(System_Net_FileWebResponse, m_closed) == 0x20, "System_Net_FileWebResponse.m_closed");
+static_assert(offsetof(System_Net_FileWebResponse, m_contentLength) == 0x28, "System_Net_FileWebResponse.m_contentLength");
+static_assert(offsetof(System_Net_FileWebResponse, m_fileAccess) == 0x30, "System_Net_FileWebResponse.m_fileAccess");
+static_assert(offsetof(System_Net_FileWebResponse, m_headers) == 0x38, "System_Net_FileWebResponse.m_headers");
+static_assert(offsetof(System_Net_FileWebResponse, m_stream) == 0x40, "System_Net_FileWebResponse.m_stream");
+static_assert(offsetof(System_Net_FileWebResponse, m_uri) == 0x48, "System_Net_FileWebResponse.m_uri");
 
 }  // namespace pha::game

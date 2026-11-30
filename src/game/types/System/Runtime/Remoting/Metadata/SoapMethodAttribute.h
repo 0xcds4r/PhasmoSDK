@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,16 +30,48 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Runtime_Remoting_Metadata_SoapMethodAttribute : ::pha::game::System_Runtime_Remoting_Metadata_SoapAttribute {
-    ::pha::il2cpp::Il2CppString* _responseElement;  // 0x28
-    ::pha::il2cpp::Il2CppString* _responseNamespace;  // 0x30
-    ::pha::il2cpp::Il2CppString* _returnElement;  // 0x38
-    ::pha::il2cpp::Il2CppString* _soapAction;  // 0x40
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_Metadata_SoapMethodAttribute : ::pha::game::System_Runtime_Remoting_Metadata_SoapAttribute {
+    Il2CppString* _responseElement;  // 0x28
+    Il2CppString* _responseNamespace;  // 0x30
+    Il2CppString* _returnElement;  // 0x38
+    Il2CppString* _soapAction;  // 0x40
     bool _useAttribute;  // 0x48
     uint8_t _pad_0x49[0x7];
-    ::pha::il2cpp::Il2CppString* _namespace;  // 0x50
+    Il2CppString* _namespace;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.Metadata.SoapMethodAttribute");
+        return klass;
+    }
+    bool get_UseAttribute() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UseAttribute", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_XmlNamespace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_XmlNamespace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void SetReflectionObject(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetReflectionObject", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_Metadata_SoapMethodAttribute) == 0x58, "sizeof(System_Runtime_Remoting_Metadata_SoapMethodAttribute)");
+static_assert(offsetof(System_Runtime_Remoting_Metadata_SoapMethodAttribute, _responseElement) == 0x28, "System_Runtime_Remoting_Metadata_SoapMethodAttribute._responseElement");
+static_assert(offsetof(System_Runtime_Remoting_Metadata_SoapMethodAttribute, _responseNamespace) == 0x30, "System_Runtime_Remoting_Metadata_SoapMethodAttribute._responseNamespace");
+static_assert(offsetof(System_Runtime_Remoting_Metadata_SoapMethodAttribute, _returnElement) == 0x38, "System_Runtime_Remoting_Metadata_SoapMethodAttribute._returnElement");
+static_assert(offsetof(System_Runtime_Remoting_Metadata_SoapMethodAttribute, _soapAction) == 0x40, "System_Runtime_Remoting_Metadata_SoapMethodAttribute._soapAction");
+static_assert(offsetof(System_Runtime_Remoting_Metadata_SoapMethodAttribute, _useAttribute) == 0x48, "System_Runtime_Remoting_Metadata_SoapMethodAttribute._useAttribute");
+static_assert(offsetof(System_Runtime_Remoting_Metadata_SoapMethodAttribute, _namespace) == 0x50, "System_Runtime_Remoting_Metadata_SoapMethodAttribute._namespace");
 
 }  // namespace pha::game

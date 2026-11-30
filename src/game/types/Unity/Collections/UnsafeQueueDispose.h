@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Unity/Collections/AllocatorManager/AllocatorHandle.h"
+#include "game/types/AllocatorManager/AllocatorHandle.h"
 
 namespace pha::game {
 
@@ -29,16 +30,24 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Unity_Collections_UnsafeQueueBlockPoolData;
-struct Unity_Collections_UnsafeQueueData;
-
+#pragma pack(push, 1)
 struct Unity_Collections_UnsafeQueueDispose {
-    ::pha::game::Unity_Collections_UnsafeQueueData* m_Buffer;  // 0x0
-    ::pha::game::Unity_Collections_UnsafeQueueBlockPoolData* m_QueuePool;  // 0x8
-    ::pha::game::Unity_Collections_AllocatorManager_AllocatorHandle m_AllocatorLabel;  // 0x10
-    uint8_t _tail_0x14[0x4];
+    uint8_t _pad_0x0[0x8];
+    ::pha::game::AllocatorManager_AllocatorHandle m_AllocatorLabel;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Collections.UnsafeQueueDispose");
+        return klass;
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Collections_UnsafeQueueDispose) == 0x18, "sizeof(Unity_Collections_UnsafeQueueDispose)");
+static_assert(offsetof(Unity_Collections_UnsafeQueueDispose, m_AllocatorLabel) == 0x8, "Unity_Collections_UnsafeQueueDispose.m_AllocatorLabel");
 
 }  // namespace pha::game

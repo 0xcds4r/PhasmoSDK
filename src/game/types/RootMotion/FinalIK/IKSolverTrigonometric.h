@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,21 +30,193 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct RootMotion_FinalIK_IKSolverTrigonometric_TrigonometricBone;
+struct IKSolverTrigonometric_TrigonometricBone;
+struct IKSolver_Point;
 
-struct alignas(8) RootMotion_FinalIK_IKSolverTrigonometric : ::pha::game::RootMotion_FinalIK_IKSolver {
-    ::pha::unity::Transform* target;  // 0x58
+#pragma pack(push, 1)
+struct RootMotion_FinalIK_IKSolverTrigonometric : ::pha::game::RootMotion_FinalIK_IKSolver {
+    Il2CppObject* target;  // 0x58
     float IKRotationWeight;  // 0x60
-    ::pha::unity::Quaternion IKRotation;  // 0x64
-    ::pha::unity::Vector3 bendNormal;  // 0x74
-    ::pha::game::RootMotion_FinalIK_IKSolverTrigonometric_TrigonometricBone* bone1;  // 0x80
-    ::pha::game::RootMotion_FinalIK_IKSolverTrigonometric_TrigonometricBone* bone2;  // 0x88
-    ::pha::game::RootMotion_FinalIK_IKSolverTrigonometric_TrigonometricBone* bone3;  // 0x90
-    ::pha::unity::Vector3 weightIKPosition;  // 0x98
+    Il2CppObject* IKRotation;  // 0x64
+    uint8_t _pad_0x6c[0x8];
+    Il2CppObject* bendNormal;  // 0x74
+    uint8_t _pad_0x7c[0x4];
+    ::pha::game::IKSolverTrigonometric_TrigonometricBone* bone1;  // 0x80
+    ::pha::game::IKSolverTrigonometric_TrigonometricBone* bone2;  // 0x88
+    ::pha::game::IKSolverTrigonometric_TrigonometricBone* bone3;  // 0x90
+    Il2CppObject* weightIKPosition;  // 0x98
+    uint8_t _pad_0xa0[0x4];
     bool directHierarchy;  // 0xa4
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("RootMotion.FinalIK.IKSolverTrigonometric");
+        return klass;
+    }
+    void SetBendGoalPosition(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBendGoalPosition", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SetBendPlaneToCurrent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetBendPlaneToCurrent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetIKRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIKRotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetIKRotationWeight(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetIKRotationWeight", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* GetIKRotation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIKRotation", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    float GetIKRotationWeight() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIKRotationWeight", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    ::pha::game::IKSolver_Point* GetPoints() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPoints", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::IKSolver_Point*>(this);
+    }
+    ::pha::game::IKSolver_Point* GetPoint(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPoint", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::IKSolver_Point*>(this, a0);
+    }
+    void StoreDefaultLocalState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StoreDefaultLocalState", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void FixTransforms() {
+        static const il2cpp::Method method = StaticClass().GetMethod("FixTransforms", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsValid(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool SetChain(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetChain", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    static void Solve(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, Il2CppObject* a4, float a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Solve", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static Il2CppObject* GetDirectionToBendPoint(Il2CppObject* a0, float a1, Il2CppObject* a2, float a3, float a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDirectionToBendPoint", 5);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4);
+    }
+    void OnInitiate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInitiate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsDirectHierarchy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsDirectHierarchy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void InitiateBones() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitiateBones", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnInitiateVirtual() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnInitiateVirtual", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnUpdateVirtual() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnUpdateVirtual", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnPostSolveVirtual() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPostSolveVirtual", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetBendDirection(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBendDirection", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
     uint8_t _tail_0xa5[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(RootMotion_FinalIK_IKSolverTrigonometric) == 0xa8, "sizeof(RootMotion_FinalIK_IKSolverTrigonometric)");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverTrigonometric, target) == 0x58, "RootMotion_FinalIK_IKSolverTrigonometric.target");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverTrigonometric, IKRotationWeight) == 0x60, "RootMotion_FinalIK_IKSolverTrigonometric.IKRotationWeight");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverTrigonometric, IKRotation) == 0x64, "RootMotion_FinalIK_IKSolverTrigonometric.IKRotation");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverTrigonometric, bendNormal) == 0x74, "RootMotion_FinalIK_IKSolverTrigonometric.bendNormal");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverTrigonometric, bone1) == 0x80, "RootMotion_FinalIK_IKSolverTrigonometric.bone1");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverTrigonometric, bone2) == 0x88, "RootMotion_FinalIK_IKSolverTrigonometric.bone2");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverTrigonometric, bone3) == 0x90, "RootMotion_FinalIK_IKSolverTrigonometric.bone3");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverTrigonometric, weightIKPosition) == 0x98, "RootMotion_FinalIK_IKSolverTrigonometric.weightIKPosition");
+static_assert(offsetof(RootMotion_FinalIK_IKSolverTrigonometric, directHierarchy) == 0xa4, "RootMotion_FinalIK_IKSolverTrigonometric.directHierarchy");
 
 }  // namespace pha::game

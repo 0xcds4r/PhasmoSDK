@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,63 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct VisualDesignCafe_Packages_Version {
-    ::pha::il2cpp::Il2CppString* _bundleIdentifier;  // 0x0
-    ::pha::il2cpp::Il2CppString* _versionNumber;  // 0x8
+    Il2CppString* _bundleIdentifier;  // 0x0
+    Il2CppString* _versionNumber;  // 0x8
     int32_t _buildNumber;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VisualDesignCafe.Packages.Version");
+        return klass;
+    }
+    bool get_IsValid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsValid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    Il2CppString* get_BundleIdentifier() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BundleIdentifier", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_VersionNumber() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_VersionNumber", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t get_BuildNumber() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BuildNumber", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    int32_t CompareTo(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareTo", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
     uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VisualDesignCafe_Packages_Version) == 0x18, "sizeof(VisualDesignCafe_Packages_Version)");
+static_assert(offsetof(VisualDesignCafe_Packages_Version, _bundleIdentifier) == 0x0, "VisualDesignCafe_Packages_Version._bundleIdentifier");
+static_assert(offsetof(VisualDesignCafe_Packages_Version, _versionNumber) == 0x8, "VisualDesignCafe_Packages_Version._versionNumber");
+static_assert(offsetof(VisualDesignCafe_Packages_Version, _buildNumber) == 0x10, "VisualDesignCafe_Packages_Version._buildNumber");
 
 }  // namespace pha::game

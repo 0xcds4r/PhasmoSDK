@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,12 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/LIV/SDK/Unity/SDKInputFrame.h"
-#include "game/types/LIV/SDK/Unity/SDKOutputFrame.h"
-#include "game/types/LIV/SDK/Unity/SDKPose.h"
-#include "game/types/LIV/SDK/Unity/SDKResolution.h"
-#include "game/types/UnityEngine/Rendering/RenderTargetIdentifier.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -33,49 +28,402 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct LIV_SDK_Unity_LIV;
-struct LIV_SDK_Unity_SDKPass;
-struct UnityEngine_Material;
-struct UnityEngine_Mesh;
-struct UnityEngine_RenderTexture;
-struct UnityEngine_Rendering_Universal_UniversalAdditionalCameraData;
-
-struct alignas(8) LIV_SDK_Unity_SDKRender : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::LIV_SDK_Unity_LIV* _liv;  // 0x10
-    ::pha::game::LIV_SDK_Unity_SDKOutputFrame _outputFrame;  // 0x18
-    ::pha::game::LIV_SDK_Unity_SDKInputFrame _inputFrame;  // 0xd0
-    ::pha::game::LIV_SDK_Unity_SDKResolution _resolution;  // 0x238
-    ::pha::unity::Camera* _cameraInstance;  // 0x240
-    ::pha::game::LIV_SDK_Unity_SDKPose _requestedPose;  // 0x248
-    int32_t _requestedPoseFrameIndex;  // 0x2bc
-    ::pha::game::LIV_SDK_Unity_SDKPass* _clipPlanePass;  // 0x2c0
-    ::pha::game::LIV_SDK_Unity_SDKPass* _combineAlphaPass;  // 0x2c8
-    ::pha::game::LIV_SDK_Unity_SDKPass* _captureTexturePass;  // 0x2d0
-    ::pha::game::LIV_SDK_Unity_SDKPass* _applyTexturePass;  // 0x2d8
-    ::pha::game::LIV_SDK_Unity_SDKPass* _optimizedRenderingPass;  // 0x2e0
-    int32_t _clipPlaneRenderPassEvent;  // 0x2e8
-    int32_t _addAlphaRenderPassEvent;  // 0x2ec
-    int32_t _captureTextureRenderPassEvent;  // 0x2f0
-    int32_t _applyTextureRenderPassEvent;  // 0x2f4
-    int32_t _optimizedRenderingPassEvent;  // 0x2f8
-    uint8_t _pad_0x2fc[0x4];
-    ::pha::game::UnityEngine_Mesh* _clipPlaneMesh;  // 0x300
-    ::pha::game::UnityEngine_Material* _clipPlaneSimpleMaterial;  // 0x308
-    ::pha::game::UnityEngine_Material* _clipPlaneSimpleDebugMaterial;  // 0x310
-    ::pha::game::UnityEngine_Material* _clipPlaneComplexMaterial;  // 0x318
-    ::pha::game::UnityEngine_Material* _clipPlaneComplexDebugMaterial;  // 0x320
-    ::pha::game::UnityEngine_Material* _writeOpaqueToAlphaMaterial;  // 0x328
-    ::pha::game::UnityEngine_Material* _combineAlphaMaterial;  // 0x330
-    ::pha::game::UnityEngine_Material* _writeMaterial;  // 0x338
-    ::pha::game::UnityEngine_Material* _forceForwardRenderingMaterial;  // 0x340
-    ::pha::game::UnityEngine_RenderTexture* _backgroundRenderTexture;  // 0x348
-    ::pha::game::UnityEngine_RenderTexture* _foregroundRenderTexture;  // 0x350
-    ::pha::game::UnityEngine_RenderTexture* _optimizedRenderTexture;  // 0x358
-    ::pha::game::UnityEngine_RenderTexture* _complexClipPlaneRenderTexture;  // 0x360
-    ::pha::game::UnityEngine_Rendering_Universal_UniversalAdditionalCameraData* _universalAdditionalCameraData;  // 0x368
-    ::pha::game::UnityEngine_Rendering_RenderTargetIdentifier _cameraColorTextureIdentifier;  // 0x370
+#pragma pack(push, 1)
+struct LIV_SDK_Unity_SDKRender : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _liv;  // 0x10
+    Il2CppObject* _outputFrame;  // 0x18
+    uint8_t _pad_0x20[0xa8];
+    Il2CppObject* _inputFrame;  // 0xc8
+    uint8_t _pad_0xd0[0x150];
+    Il2CppObject* _resolution;  // 0x220
+    Il2CppObject* _cameraInstance;  // 0x228
+    Il2CppObject* _requestedPose;  // 0x230
+    uint8_t _pad_0x238[0x68];
+    int32_t _requestedPoseFrameIndex;  // 0x2a0
+    uint8_t _pad_0x2a4[0x4];
+    Il2CppObject* _clipPlanePass;  // 0x2a8
+    Il2CppObject* _combineAlphaPass;  // 0x2b0
+    Il2CppObject* _captureTexturePass;  // 0x2b8
+    Il2CppObject* _applyTexturePass;  // 0x2c0
+    Il2CppObject* _optimizedRenderingPass;  // 0x2c8
+    Il2CppObject* _clipPlaneRenderPassEvent;  // 0x2d0
+    Il2CppObject* _addAlphaRenderPassEvent() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2d4, sizeof(value)); return value; }
+    Il2CppObject* _captureTextureRenderPassEvent;  // 0x2d8
+    Il2CppObject* _applyTextureRenderPassEvent() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x2dc, sizeof(value)); return value; }
+    Il2CppObject* _optimizedRenderingPassEvent;  // 0x2e0
+    Il2CppObject* _clipPlaneMesh;  // 0x2e8
+    Il2CppObject* _clipPlaneSimpleMaterial;  // 0x2f0
+    Il2CppObject* _clipPlaneSimpleDebugMaterial;  // 0x2f8
+    Il2CppObject* _clipPlaneComplexMaterial;  // 0x300
+    Il2CppObject* _clipPlaneComplexDebugMaterial;  // 0x308
+    Il2CppObject* _writeOpaqueToAlphaMaterial;  // 0x310
+    Il2CppObject* _combineAlphaMaterial;  // 0x318
+    Il2CppObject* _writeMaterial;  // 0x320
+    Il2CppObject* _forceForwardRenderingMaterial;  // 0x328
+    Il2CppObject* _backgroundRenderTexture;  // 0x330
+    Il2CppObject* _foregroundRenderTexture;  // 0x338
+    Il2CppObject* _optimizedRenderTexture;  // 0x340
+    Il2CppObject* _complexClipPlaneRenderTexture;  // 0x348
+    Il2CppObject* _universalAdditionalCameraData;  // 0x350
+    Il2CppObject* _cameraColorTextureIdentifier;  // 0x358
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("LIV.SDK.Unity.SDKRender");
+        return klass;
+    }
+    Il2CppObject* get_liv() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_liv", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_outputFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_outputFrame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_inputFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_inputFrame", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_resolution() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_resolution", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_cameraInstance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cameraInstance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_cameraReference() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_cameraReference", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_hmdCamera() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hmdCamera", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_stage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_stageTransform() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stageTransform", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_stageLocalToWorldMatrix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_stageLocalToWorldMatrix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_localToWorldMatrix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_localToWorldMatrix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_spectatorLayerMask() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_spectatorLayerMask", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    bool get_disableStandardAssets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_disableStandardAssets", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_canSetPose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canSetPose", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool SetPose(Il2CppObject* a0, Il2CppObject* a1, float a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPose", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1, a2, a3);
+    }
+    void SetGroundPlane(float a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetGroundPlane", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void SetGroundPlane(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("SetGroundPlane", {"UnityEngine.Plane", "System.Boolean"});
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ReleaseBridgePoseControl() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReleaseBridgePoseControl", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateBridgeResolution() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateBridgeResolution", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateBridgeInputFrame() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateBridgeInputFrame", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InvokePreRender() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokePreRender", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void IvokePostRender() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IvokePostRender", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InvokePreRenderBackground() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokePreRenderBackground", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InvokePostRenderBackground() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokePostRenderBackground", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InvokePreRenderForeground() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokePreRenderForeground", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void InvokePostRenderForeground() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InvokePostRenderForeground", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CreateBackgroundTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateBackgroundTexture", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CreateForegroundTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateForegroundTexture", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CreateOptimizedTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateOptimizedTexture", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CreateComplexClipPlaneTexture() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateComplexClipPlaneTexture", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateTextures() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateTextures", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SendTextureToBridge(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SendTextureToBridge", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* GetClipPlaneMaterial(bool a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetClipPlaneMaterial", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetGroundClipPlaneMaterial(bool a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetGroundClipPlaneMaterial", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool get_useDeferredRendering() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_useDeferredRendering", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_interlacedRendering() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_interlacedRendering", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_canRenderBackground() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canRenderBackground", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_canRenderForeground() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canRenderForeground", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_canRenderOptimized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_canRenderOptimized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Render() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Render", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RenderBackground() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderBackground", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RenderForeground() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderForeground", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void RenderOptimized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RenderOptimized", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CreateAssets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateAssets", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DestroyAssets() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyAssets", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(LIV_SDK_Unity_SDKRender) == 0x398, "sizeof(LIV_SDK_Unity_SDKRender)");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _liv) == 0x10, "LIV_SDK_Unity_SDKRender._liv");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _outputFrame) == 0x18, "LIV_SDK_Unity_SDKRender._outputFrame");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _inputFrame) == 0xc8, "LIV_SDK_Unity_SDKRender._inputFrame");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _resolution) == 0x220, "LIV_SDK_Unity_SDKRender._resolution");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _cameraInstance) == 0x228, "LIV_SDK_Unity_SDKRender._cameraInstance");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _requestedPose) == 0x230, "LIV_SDK_Unity_SDKRender._requestedPose");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _requestedPoseFrameIndex) == 0x2a0, "LIV_SDK_Unity_SDKRender._requestedPoseFrameIndex");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _clipPlanePass) == 0x2a8, "LIV_SDK_Unity_SDKRender._clipPlanePass");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _combineAlphaPass) == 0x2b0, "LIV_SDK_Unity_SDKRender._combineAlphaPass");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _captureTexturePass) == 0x2b8, "LIV_SDK_Unity_SDKRender._captureTexturePass");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _applyTexturePass) == 0x2c0, "LIV_SDK_Unity_SDKRender._applyTexturePass");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _optimizedRenderingPass) == 0x2c8, "LIV_SDK_Unity_SDKRender._optimizedRenderingPass");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _clipPlaneRenderPassEvent) == 0x2d0, "LIV_SDK_Unity_SDKRender._clipPlaneRenderPassEvent");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _captureTextureRenderPassEvent) == 0x2d8, "LIV_SDK_Unity_SDKRender._captureTextureRenderPassEvent");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _optimizedRenderingPassEvent) == 0x2e0, "LIV_SDK_Unity_SDKRender._optimizedRenderingPassEvent");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _clipPlaneMesh) == 0x2e8, "LIV_SDK_Unity_SDKRender._clipPlaneMesh");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _clipPlaneSimpleMaterial) == 0x2f0, "LIV_SDK_Unity_SDKRender._clipPlaneSimpleMaterial");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _clipPlaneSimpleDebugMaterial) == 0x2f8, "LIV_SDK_Unity_SDKRender._clipPlaneSimpleDebugMaterial");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _clipPlaneComplexMaterial) == 0x300, "LIV_SDK_Unity_SDKRender._clipPlaneComplexMaterial");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _clipPlaneComplexDebugMaterial) == 0x308, "LIV_SDK_Unity_SDKRender._clipPlaneComplexDebugMaterial");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _writeOpaqueToAlphaMaterial) == 0x310, "LIV_SDK_Unity_SDKRender._writeOpaqueToAlphaMaterial");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _combineAlphaMaterial) == 0x318, "LIV_SDK_Unity_SDKRender._combineAlphaMaterial");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _writeMaterial) == 0x320, "LIV_SDK_Unity_SDKRender._writeMaterial");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _forceForwardRenderingMaterial) == 0x328, "LIV_SDK_Unity_SDKRender._forceForwardRenderingMaterial");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _backgroundRenderTexture) == 0x330, "LIV_SDK_Unity_SDKRender._backgroundRenderTexture");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _foregroundRenderTexture) == 0x338, "LIV_SDK_Unity_SDKRender._foregroundRenderTexture");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _optimizedRenderTexture) == 0x340, "LIV_SDK_Unity_SDKRender._optimizedRenderTexture");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _complexClipPlaneRenderTexture) == 0x348, "LIV_SDK_Unity_SDKRender._complexClipPlaneRenderTexture");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _universalAdditionalCameraData) == 0x350, "LIV_SDK_Unity_SDKRender._universalAdditionalCameraData");
+static_assert(offsetof(LIV_SDK_Unity_SDKRender, _cameraColorTextureIdentifier) == 0x358, "LIV_SDK_Unity_SDKRender._cameraColorTextureIdentifier");
 
 }  // namespace pha::game

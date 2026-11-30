@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,56 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_WindowsConsoleDriver : ::pha::il2cpp::Il2CppObject {
-    intptr_t inputHandle;  // 0x10
-    intptr_t outputHandle;  // 0x18
+#pragma pack(push, 1)
+struct System_WindowsConsoleDriver : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* inputHandle;  // 0x10
+    Il2CppObject* outputHandle;  // 0x18
     int16_t defaultAttribute;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.WindowsConsoleDriver");
+        return klass;
+    }
+    Il2CppObject* ReadKey(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    static bool IsModifierKey(int16_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsModifierKey", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static Il2CppObject* GetStdHandle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetStdHandle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static bool GetConsoleScreenBufferInfo(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetConsoleScreenBufferInfo", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool ReadConsoleInput(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadConsoleInput", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2, a3);
+    }
     uint8_t _tail_0x22[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_WindowsConsoleDriver) == 0x28, "sizeof(System_WindowsConsoleDriver)");
+static_assert(offsetof(System_WindowsConsoleDriver, inputHandle) == 0x10, "System_WindowsConsoleDriver.inputHandle");
+static_assert(offsetof(System_WindowsConsoleDriver, outputHandle) == 0x18, "System_WindowsConsoleDriver.outputHandle");
+static_assert(offsetof(System_WindowsConsoleDriver, defaultAttribute) == 0x20, "System_WindowsConsoleDriver.defaultAttribute");
 
 }  // namespace pha::game

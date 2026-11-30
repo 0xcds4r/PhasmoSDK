@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,19 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DG_Tweening_DOTweenAnimation;
+struct DOTweenAnimation;
 struct Door;
 struct InteractEffects;
-struct UnityEngine_MeshRenderer;
+struct Noise;
 
+#pragma pack(push, 1)
 struct WashingMachine : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_MeshRenderer* emissionRend;  // 0x20
+    Il2CppObject* emissionRend;  // 0x20
     ::pha::game::Door* door;  // 0x28
-    ::pha::game::InteractEffects* effects;  // 0x30
-    Il2CppArray<::pha::game::DG_Tweening_DOTweenAnimation*>* tweenSequence;  // 0x38
+    ::pha::game::Noise* toggleNoise;  // 0x30
+    Il2CppObject* interactSounds;  // 0x38
+    ::pha::game::InteractEffects* effects;  // 0x40
+    ::pha::game::DOTweenAnimation* tweenSequence;  // 0x48
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("WashingMachine");
         return klass;
+    }
+    void Use() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void TurnOff() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TurnOff", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DoorClosed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DoorClosed", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
     }
     void Start() {
         static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
@@ -55,40 +80,14 @@ struct WashingMachine : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void DoorClosed() {
-        static const il2cpp::Method method = StaticClass().GetMethod("DoorClosed", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void Use() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Use", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void TurnOn() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnOn", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void TurnOff() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnOff", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(WashingMachine, emissionRend) == 0x20, "WashingMachine.emissionRend");
 static_assert(offsetof(WashingMachine, door) == 0x28, "WashingMachine.door");
-static_assert(offsetof(WashingMachine, effects) == 0x30, "WashingMachine.effects");
-static_assert(offsetof(WashingMachine, tweenSequence) == 0x38, "WashingMachine.tweenSequence");
-static_assert(sizeof(WashingMachine) == 0x40, "sizeof(WashingMachine)");
+static_assert(offsetof(WashingMachine, toggleNoise) == 0x30, "WashingMachine.toggleNoise");
+static_assert(offsetof(WashingMachine, interactSounds) == 0x38, "WashingMachine.interactSounds");
+static_assert(offsetof(WashingMachine, effects) == 0x40, "WashingMachine.effects");
+static_assert(offsetof(WashingMachine, tweenSequence) == 0x48, "WashingMachine.tweenSequence");
 
 }  // namespace pha::game

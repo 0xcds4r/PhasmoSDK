@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,260 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_UIR_Utility : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIR_Utility : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.Utility");
+        return klass;
+    }
+    static void add_GraphicsResourcesRecreate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_GraphicsResourcesRecreate", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_GraphicsResourcesRecreate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_GraphicsResourcesRecreate", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_EngineUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_EngineUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_EngineUpdate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_EngineUpdate", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_FlushPendingResources(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_FlushPendingResources", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_FlushPendingResources(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_FlushPendingResources", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RaiseGraphicsResourcesRecreate(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RaiseGraphicsResourcesRecreate", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void RaiseEngineUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RaiseEngineUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void RaiseFlushPendingResources() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RaiseFlushPendingResources", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* AllocateBuffer(int32_t a0, int32_t a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AllocateBuffer", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static void FreeBuffer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FreeBuffer", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void UpdateBufferRanges(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, int32_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateBufferRanges", 5);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4);
+    }
+    static Il2CppObject* GetVertexDeclaration(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVertexDeclaration", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void DrawRanges(Il2CppObject* a0, Il2CppObject* a1, int32_t a2, Il2CppObject* a3, int32_t a4, Il2CppObject* a5) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DrawRanges", 6);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3, a4, a5);
+    }
+    static void SetPropertyBlock(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPropertyBlock", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetScissorRect(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetScissorRect", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void DisableScissor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisableScissor", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* CreateStencilState(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateStencilState", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void SetStencilState(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetStencilState", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static bool HasMappedBufferRange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasMappedBufferRange", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>();
+    }
+    static uint32_t InsertCPUFence() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InsertCPUFence", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>();
+    }
+    static bool CPUFencePassed(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CPUFencePassed", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void WaitForCPUFencePassed(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitForCPUFencePassed", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SyncRenderThread() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SyncRenderThread", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static Il2CppObject* GetActiveViewport() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetActiveViewport", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void ProfileDrawChainBegin() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProfileDrawChainBegin", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void ProfileDrawChainEnd() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ProfileDrawChainEnd", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void NotifyOfUIREvents(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NotifyOfUIREvents", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* GetUnityProjectionMatrix() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUnityProjectionMatrix", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* GetVertexDeclaration_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVertexDeclaration_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void SetPropertyBlock_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPropertyBlock_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void SetScissorRect_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetScissorRect_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static Il2CppObject* CreateStencilState_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateStencilState_Injected", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static void GetActiveViewport_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetActiveViewport_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void GetUnityProjectionMatrix_Injected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUnityProjectionMatrix_Injected", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_Utility) == 0x10, "sizeof(UnityEngine_UIElements_UIR_Utility)");
+
 
 }  // namespace pha::game

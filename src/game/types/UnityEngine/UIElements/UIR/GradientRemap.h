@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,10 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/RectInt.h"
-#include "game/types/UnityEngine/UIElements/TextureId.h"
-#include "game/types/UnityEngine/UIElements/UIR/LinkedPoolItem_GradientRemap_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -31,15 +28,33 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_UIElements_UIR_GradientRemap : ::pha::game::UnityEngine_UIElements_UIR_LinkedPoolItem_GradientRemap_ {
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_UIR_GradientRemap : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x8];
     int32_t origIndex;  // 0x18
     int32_t destIndex;  // 0x1c
-    ::pha::game::UnityEngine_RectInt location;  // 0x20
-    ::pha::game::UnityEngine_UIElements_UIR_GradientRemap* next;  // 0x30
-    ::pha::game::UnityEngine_UIElements_TextureId atlas;  // 0x38
-    uint8_t _tail_0x3c[0x4];
+    Il2CppObject* location;  // 0x20
+    uint8_t _pad_0x28[0x8];
+    Il2CppObject* next;  // 0x30
+    Il2CppObject* atlas;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.UIR.GradientRemap");
+        return klass;
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_UIR_GradientRemap) == 0x40, "sizeof(UnityEngine_UIElements_UIR_GradientRemap)");
+static_assert(offsetof(UnityEngine_UIElements_UIR_GradientRemap, origIndex) == 0x18, "UnityEngine_UIElements_UIR_GradientRemap.origIndex");
+static_assert(offsetof(UnityEngine_UIElements_UIR_GradientRemap, destIndex) == 0x1c, "UnityEngine_UIElements_UIR_GradientRemap.destIndex");
+static_assert(offsetof(UnityEngine_UIElements_UIR_GradientRemap, location) == 0x20, "UnityEngine_UIElements_UIR_GradientRemap.location");
+static_assert(offsetof(UnityEngine_UIElements_UIR_GradientRemap, next) == 0x30, "UnityEngine_UIElements_UIR_GradientRemap.next");
+static_assert(offsetof(UnityEngine_UIElements_UIR_GradientRemap, atlas) == 0x38, "UnityEngine_UIElements_UIR_GradientRemap.atlas");
 
 }  // namespace pha::game

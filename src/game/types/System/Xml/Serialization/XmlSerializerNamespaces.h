@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,65 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Hashtable;
-
-struct alignas(8) System_Xml_Serialization_XmlSerializerNamespaces : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Hashtable* namespaces;  // 0x10
+#pragma pack(push, 1)
+struct System_Xml_Serialization_XmlSerializerNamespaces : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* namespaces;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.XmlSerializerNamespaces");
+        return klass;
+    }
+    void Add(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddInternal(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddInternal", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* ToArray() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToArray", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t get_Count() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Count", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    Il2CppObject* get_NamespaceList() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NamespaceList", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Namespaces() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Namespaces", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Namespaces(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Namespaces", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_XmlSerializerNamespaces) == 0x18, "sizeof(System_Xml_Serialization_XmlSerializerNamespaces)");
+static_assert(offsetof(System_Xml_Serialization_XmlSerializerNamespaces, namespaces) == 0x10, "System_Xml_Serialization_XmlSerializerNamespaces.namespaces");
 
 }  // namespace pha::game

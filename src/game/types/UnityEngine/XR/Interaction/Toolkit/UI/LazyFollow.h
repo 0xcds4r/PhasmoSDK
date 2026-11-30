@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,11 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_XR_Interaction_Toolkit_Utilities_Tweenables_SmartTweenableVariables_SmartFollowQuaternionTweenableVariable;
-struct UnityEngine_XR_Interaction_Toolkit_Utilities_Tweenables_SmartTweenableVariables_SmartFollowVector3TweenableVariable;
-struct Unity_XR_CoreUtils_Bindings_BindingsGroup;
-
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow : ::pha::unity::MonoBehaviour {
-    ::pha::unity::Transform* m_Target;  // 0x20
-    ::pha::unity::Vector3 m_TargetOffset;  // 0x28
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow : ::pha::unity::MonoBehaviour {
+    Il2CppObject* m_Target;  // 0x20
+    Il2CppObject* m_TargetOffset;  // 0x28
+    uint8_t _pad_0x30[0x4];
     bool m_FollowInLocalSpace;  // 0x34
     bool m_ApplyTargetInLocalSpace;  // 0x35
     uint8_t _pad_0x36[0x2];
@@ -41,22 +40,340 @@ struct alignas(8) UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow : ::pha::unit
     float m_MovementSpeedVariancePercentage;  // 0x3c
     bool m_SnapOnEnable;  // 0x40
     uint8_t _pad_0x41[0x3];
-    int32_t m_PositionFollowMode;  // 0x44
+    ::pha::game::LazyFollow_PositionFollowMode m_PositionFollowMode;  // 0x44
     float m_MinDistanceAllowed;  // 0x48
     float m_MaxDistanceAllowed;  // 0x4c
     float m_TimeUntilThresholdReachesMaxDistance;  // 0x50
-    int32_t m_RotationFollowMode;  // 0x54
+    ::pha::game::LazyFollow_RotationFollowMode m_RotationFollowMode;  // 0x54
     float m_MinAngleAllowed;  // 0x58
     float m_MaxAngleAllowed;  // 0x5c
     float m_TimeUntilThresholdReachesMaxAngle;  // 0x60
     float m_LowerMovementSpeed;  // 0x64
     float m_UpperMovementSpeed;  // 0x68
     uint8_t _pad_0x6c[0x4];
-    ::pha::game::Unity_XR_CoreUtils_Bindings_BindingsGroup* m_BindingsGroup;  // 0x70
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_Tweenables_SmartTweenableVariables_SmartFollowVector3TweenableVariable* m_Vector3TweenableVariable;  // 0x78
-    ::pha::game::UnityEngine_XR_Interaction_Toolkit_Utilities_Tweenables_SmartTweenableVariables_SmartFollowQuaternionTweenableVariable* m_QuaternionTweenableVariable;  // 0x80
+    Il2CppObject* m_BindingsGroup;  // 0x70
+    Il2CppObject* m_Vector3TweenableVariable;  // 0x78
+    Il2CppObject* m_QuaternionTweenableVariable;  // 0x80
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.UI.LazyFollow");
+        return klass;
+    }
+    Il2CppObject* get_target() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_target", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_target(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_target", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_targetOffset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_targetOffset", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_targetOffset(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_targetOffset", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_followInLocalSpace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_followInLocalSpace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_followInLocalSpace(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_followInLocalSpace", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_applyTargetInLocalSpace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_applyTargetInLocalSpace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_applyTargetInLocalSpace(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_applyTargetInLocalSpace", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_movementSpeed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_movementSpeed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_movementSpeed(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_movementSpeed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_movementSpeedVariancePercentage() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_movementSpeedVariancePercentage", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_movementSpeedVariancePercentage(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_movementSpeedVariancePercentage", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_snapOnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_snapOnEnable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_snapOnEnable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_snapOnEnable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::LazyFollow_PositionFollowMode get_positionFollowMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_positionFollowMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::LazyFollow_PositionFollowMode>(this);
+    }
+    void set_positionFollowMode(::pha::game::LazyFollow_PositionFollowMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_positionFollowMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_minDistanceAllowed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minDistanceAllowed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_minDistanceAllowed(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_minDistanceAllowed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_maxDistanceAllowed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxDistanceAllowed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_maxDistanceAllowed(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxDistanceAllowed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_timeUntilThresholdReachesMaxDistance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_timeUntilThresholdReachesMaxDistance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_timeUntilThresholdReachesMaxDistance(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_timeUntilThresholdReachesMaxDistance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::LazyFollow_RotationFollowMode get_rotationFollowMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_rotationFollowMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::LazyFollow_RotationFollowMode>(this);
+    }
+    void set_rotationFollowMode(::pha::game::LazyFollow_RotationFollowMode a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_rotationFollowMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_minAngleAllowed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_minAngleAllowed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_minAngleAllowed(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_minAngleAllowed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_maxAngleAllowed() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_maxAngleAllowed", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_maxAngleAllowed(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_maxAngleAllowed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    float get_timeUntilThresholdReachesMaxAngle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_timeUntilThresholdReachesMaxAngle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void set_timeUntilThresholdReachesMaxAngle(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_timeUntilThresholdReachesMaxAngle", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void LateUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("LateUpdate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdatePosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePosition", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateRotation", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool TryGetThresholdTargetPosition(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetThresholdTargetPosition", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    bool TryGetThresholdTargetRotation(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryGetThresholdTargetRotation", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void ValidateFollowMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ValidateFollowMode", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void UpdateUpperAndLowerSpeedBounds() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateUpperAndLowerSpeedBounds", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow) == 0x88, "sizeof(UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow)");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow, m_Target) == 0x20, "UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow.m_Target");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow, m_TargetOffset) == 0x28, "UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow.m_TargetOffset");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow, m_FollowInLocalSpace) == 0x34, "UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow.m_FollowInLocalSpace");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow, m_ApplyTargetInLocalSpace) == 0x35, "UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow.m_ApplyTargetInLocalSpace");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow, m_MovementSpeed) == 0x38, "UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow.m_MovementSpeed");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow, m_MovementSpeedVariancePercentage) == 0x3c, "UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow.m_MovementSpeedVariancePercentage");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow, m_SnapOnEnable) == 0x40, "UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow.m_SnapOnEnable");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow, m_PositionFollowMode) == 0x44, "UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow.m_PositionFollowMode");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow, m_MinDistanceAllowed) == 0x48, "UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow.m_MinDistanceAllowed");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow, m_MaxDistanceAllowed) == 0x4c, "UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow.m_MaxDistanceAllowed");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow, m_TimeUntilThresholdReachesMaxDistance) == 0x50, "UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow.m_TimeUntilThresholdReachesMaxDistance");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow, m_RotationFollowMode) == 0x54, "UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow.m_RotationFollowMode");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow, m_MinAngleAllowed) == 0x58, "UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow.m_MinAngleAllowed");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow, m_MaxAngleAllowed) == 0x5c, "UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow.m_MaxAngleAllowed");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow, m_TimeUntilThresholdReachesMaxAngle) == 0x60, "UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow.m_TimeUntilThresholdReachesMaxAngle");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow, m_LowerMovementSpeed) == 0x64, "UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow.m_LowerMovementSpeed");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow, m_UpperMovementSpeed) == 0x68, "UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow.m_UpperMovementSpeed");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow, m_BindingsGroup) == 0x70, "UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow.m_BindingsGroup");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow, m_Vector3TweenableVariable) == 0x78, "UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow.m_Vector3TweenableVariable");
+static_assert(offsetof(UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow, m_QuaternionTweenableVariable) == 0x80, "UnityEngine_XR_Interaction_Toolkit_UI_LazyFollow.m_QuaternionTweenableVariable");
 
 }  // namespace pha::game

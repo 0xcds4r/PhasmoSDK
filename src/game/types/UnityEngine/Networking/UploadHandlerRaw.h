@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -21,7 +22,6 @@
 #include "unity/Types.h"
 
 #include "game/types/UnityEngine/Networking/UploadHandler.h"
-#include "game/types/Unity/Collections/NativeArray_byte_.h"
 
 namespace pha::game {
 
@@ -30,10 +30,30 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_Networking_UploadHandlerRaw : ::pha::game::UnityEngine_Networking_UploadHandler {
-    ::pha::game::Unity_Collections_NativeArray_byte_ m_Payload;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_Networking_UploadHandlerRaw : ::pha::game::UnityEngine_Networking_UploadHandler {
+    Il2CppObject* m_Payload;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Networking.UploadHandlerRaw");
+        return klass;
+    }
+    static Il2CppObject* Create(Il2CppObject* a0, Il2CppObject* a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    void Dispose() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Dispose", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Networking_UploadHandlerRaw) == 0x28, "sizeof(UnityEngine_Networking_UploadHandlerRaw)");
+static_assert(offsetof(UnityEngine_Networking_UploadHandlerRaw, m_Payload) == 0x18, "UnityEngine_Networking_UploadHandlerRaw.m_Payload");
 
 }  // namespace pha::game

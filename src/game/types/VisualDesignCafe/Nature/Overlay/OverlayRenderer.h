@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/VisualDesignCafe/Nature/Rendering/InstanceRenderer_OverlayRenderer_OverlayDrawCall_.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,14 +28,79 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_Mesh;
+struct OverlayRenderer_OverlayDrawCall;
 
-struct alignas(8) VisualDesignCafe_Nature_Overlay_OverlayRenderer : ::pha::game::VisualDesignCafe_Nature_Rendering_InstanceRenderer_OverlayRenderer_OverlayDrawCall_ {
-    ::pha::game::UnityEngine_Mesh* _sphereCollider;  // 0x60
-    ::pha::game::UnityEngine_Mesh* _boxCollider;  // 0x68
-    ::pha::game::UnityEngine_Mesh* _capsuleCollider;  // 0x70
+#pragma pack(push, 1)
+struct VisualDesignCafe_Nature_Overlay_OverlayRenderer : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x50];
+    Il2CppObject* _sphereCollider;  // 0x60
+    Il2CppObject* _boxCollider;  // 0x68
+    Il2CppObject* _capsuleCollider;  // 0x70
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("VisualDesignCafe.Nature.Overlay.OverlayRenderer");
+        return klass;
+    }
+    void OnBlit(Il2CppObject* a0, float a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnBlit", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnRender(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRender", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void OnRenderBatch(::pha::game::OverlayRenderer_OverlayDrawCall* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnRenderBatch", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddInstance(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddInstance", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddMeshFromCollider(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddMeshFromCollider", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddMesh(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddMesh", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
+    int32_t ResolvePass(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResolvePass", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    Il2CppObject* GetPrimitiveMesh(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPrimitiveMesh", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(VisualDesignCafe_Nature_Overlay_OverlayRenderer) == 0x78, "sizeof(VisualDesignCafe_Nature_Overlay_OverlayRenderer)");
+static_assert(offsetof(VisualDesignCafe_Nature_Overlay_OverlayRenderer, _sphereCollider) == 0x60, "VisualDesignCafe_Nature_Overlay_OverlayRenderer._sphereCollider");
+static_assert(offsetof(VisualDesignCafe_Nature_Overlay_OverlayRenderer, _boxCollider) == 0x68, "VisualDesignCafe_Nature_Overlay_OverlayRenderer._boxCollider");
+static_assert(offsetof(VisualDesignCafe_Nature_Overlay_OverlayRenderer, _capsuleCollider) == 0x70, "VisualDesignCafe_Nature_Overlay_OverlayRenderer._capsuleCollider");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,67 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) GameAnalyticsSDK_Events_GA_SpecialEvents : ::pha::unity::MonoBehaviour {
+#pragma pack(push, 1)
+struct GameAnalyticsSDK_Events_GA_SpecialEvents : ::pha::unity::MonoBehaviour {
     int32_t _frameCountCrit;  // 0x20
     float _lastUpdateCrit;  // 0x24
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("GameAnalyticsSDK.Events.GA_SpecialEvents");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnApplicationPause(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnApplicationPause", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* SubmitFPSRoutine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SubmitFPSRoutine", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* CheckCriticalFPSRoutine() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckCriticalFPSRoutine", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Update() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void SubmitFPS() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SubmitFPS", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    void CheckCriticalFPS() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckCriticalFPS", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(GameAnalyticsSDK_Events_GA_SpecialEvents) == 0x28, "sizeof(GameAnalyticsSDK_Events_GA_SpecialEvents)");
+static_assert(offsetof(GameAnalyticsSDK_Events_GA_SpecialEvents, _frameCountCrit) == 0x20, "GameAnalyticsSDK_Events_GA_SpecialEvents._frameCountCrit");
+static_assert(offsetof(GameAnalyticsSDK_Events_GA_SpecialEvents, _lastUpdateCrit) == 0x24, "GameAnalyticsSDK_Events_GA_SpecialEvents._lastUpdateCrit");
 
 }  // namespace pha::game

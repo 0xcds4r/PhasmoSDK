@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,23 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Type;
-
-struct alignas(8) ES3Types_ES3Type_enum : ::pha::game::ES3Types_ES3Type {
-    ::pha::game::System_Type* underlyingType;  // 0x30
+#pragma pack(push, 1)
+struct ES3Types_ES3Type_enum : ::pha::game::ES3Types_ES3Type {
+    Il2CppObject* underlyingType;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ES3Types.ES3Type_enum");
+        return klass;
+    }
+    void Write(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Write", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ES3Types_ES3Type_enum) == 0x38, "sizeof(ES3Types_ES3Type_enum)");
+static_assert(offsetof(ES3Types_ES3Type_enum, underlyingType) == 0x30, "ES3Types_ES3Type_enum.underlyingType");
 
 }  // namespace pha::game

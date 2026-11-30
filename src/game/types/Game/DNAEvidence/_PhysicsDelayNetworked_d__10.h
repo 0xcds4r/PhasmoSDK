@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,17 +28,26 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct DNAEvidence;
-
-struct alignas(8) DNAEvidence__PhysicsDelayNetworked_d__10 : ::pha::il2cpp::Il2CppObject {
-    int32_t __1__state;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    Il2CppObject* __2__current;  // 0x18
-    ::pha::game::DNAEvidence* __4__this;  // 0x20
+#pragma pack(push, 1)
+struct DNAEvidence__PhysicsDelayNetworked_d__10 : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x18];
     int32_t bone;  // 0x28
     int32_t roomID;  // 0x2c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("DNAEvidence._PhysicsDelayNetworked_d__10");
+        return klass;
+    }
+    bool MoveNext() {
+        static const il2cpp::Method method = StaticClass().GetMethod("MoveNext", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(DNAEvidence__PhysicsDelayNetworked_d__10) == 0x30, "sizeof(DNAEvidence__PhysicsDelayNetworked_d__10)");
+static_assert(offsetof(DNAEvidence__PhysicsDelayNetworked_d__10, bone) == 0x28, "DNAEvidence__PhysicsDelayNetworked_d__10.bone");
+static_assert(offsetof(DNAEvidence__PhysicsDelayNetworked_d__10, roomID) == 0x2c, "DNAEvidence__PhysicsDelayNetworked_d__10.roomID");
 
 }  // namespace pha::game

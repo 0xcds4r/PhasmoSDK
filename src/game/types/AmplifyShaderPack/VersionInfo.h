@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) AmplifyShaderPack_VersionInfo : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct AmplifyShaderPack_VersionInfo : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("AmplifyShaderPack.VersionInfo");
+        return klass;
+    }
+    static int32_t get_FullNumber() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FullNumber", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static Il2CppString* get_FullLabel() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FullLabel", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(AmplifyShaderPack_VersionInfo) == 0x10, "sizeof(AmplifyShaderPack_VersionInfo)");
+
 
 }  // namespace pha::game

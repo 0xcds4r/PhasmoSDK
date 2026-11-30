@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,26 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct TMPro_TextMeshProUGUI;
-struct UnityEngine_Sprite;
-struct UnityEngine_UI_Image;
-struct Unlock;
+struct CosmeticItemDB;
 
+#pragma pack(push, 1)
 struct UnlockUI : ::pha::unity::MonoBehaviour {
-    ::pha::game::UnityEngine_UI_Image* itemImage;  // 0x20
-    ::pha::game::UnityEngine_UI_Image* polaroidImage;  // 0x28
-    ::pha::game::TMPro_TextMeshProUGUI* rewardText;  // 0x30
-    ::pha::game::UnityEngine_Sprite* polaroidSprite;  // 0x38
+    Il2CppObject* itemImage;  // 0x20
+    Il2CppObject* polaroidImage;  // 0x28
+    Il2CppObject* rewardText;  // 0x30
+    Il2CppObject* polaroidSprite;  // 0x38
+    Il2CppObject* field_40;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("UnlockUI");
         return klass;
     }
-    void SetUnlock(::pha::game::Unlock* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetUnlock", 1);
+    void SetUnlock(::pha::game::CosmeticItemDB* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetUnlock", 2);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this, a0, a1);
     }
     void ResetUnlock() {
         static const il2cpp::Method method = StaticClass().GetMethod("ResetUnlock", 0);
@@ -56,11 +56,12 @@ struct UnlockUI : ::pha::unity::MonoBehaviour {
         method.Invoke<void>(this);
     }
 };
+#pragma pack(pop)
 
 static_assert(offsetof(UnlockUI, itemImage) == 0x20, "UnlockUI.itemImage");
 static_assert(offsetof(UnlockUI, polaroidImage) == 0x28, "UnlockUI.polaroidImage");
 static_assert(offsetof(UnlockUI, rewardText) == 0x30, "UnlockUI.rewardText");
 static_assert(offsetof(UnlockUI, polaroidSprite) == 0x38, "UnlockUI.polaroidSprite");
-static_assert(sizeof(UnlockUI) == 0x40, "sizeof(UnlockUI)");
+static_assert(offsetof(UnlockUI, field_40) == 0x40, "UnlockUI.field_40");
 
 }  // namespace pha::game

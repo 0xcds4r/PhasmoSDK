@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,35 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Text_RegularExpressions_RegexRunner;
-
-struct alignas(8) System_Text_RegularExpressions_ExclusiveReference : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Text_RegularExpressions_RegexRunner* _ref;  // 0x10
-    ::pha::game::System_Text_RegularExpressions_RegexRunner* _obj;  // 0x18
+#pragma pack(push, 1)
+struct System_Text_RegularExpressions_ExclusiveReference : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _ref;  // 0x10
+    Il2CppObject* _obj;  // 0x18
     int32_t _locked;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.RegularExpressions.ExclusiveReference");
+        return klass;
+    }
+    Il2CppObject* Get() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Get", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Release(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Release", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
     uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_RegularExpressions_ExclusiveReference) == 0x28, "sizeof(System_Text_RegularExpressions_ExclusiveReference)");
+static_assert(offsetof(System_Text_RegularExpressions_ExclusiveReference, _ref) == 0x10, "System_Text_RegularExpressions_ExclusiveReference._ref");
+static_assert(offsetof(System_Text_RegularExpressions_ExclusiveReference, _obj) == 0x18, "System_Text_RegularExpressions_ExclusiveReference._obj");
+static_assert(offsetof(System_Text_RegularExpressions_ExclusiveReference, _locked) == 0x20, "System_Text_RegularExpressions_ExclusiveReference._locked");
 
 }  // namespace pha::game

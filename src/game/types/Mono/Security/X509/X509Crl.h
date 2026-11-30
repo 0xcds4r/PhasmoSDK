@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTime.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,23 +28,89 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Security_X509_X509ExtensionCollection;
-struct System_Collections_ArrayList;
+struct X509Crl_X509CrlEntry;
 
-struct alignas(8) Mono_Security_X509_X509Crl : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* issuer;  // 0x10
+#pragma pack(push, 1)
+struct Mono_Security_X509_X509Crl : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* issuer;  // 0x10
     uint8_t version;  // 0x18
     uint8_t _pad_0x19[0x7];
-    ::pha::game::System_DateTime thisUpdate;  // 0x20
-    ::pha::game::System_DateTime nextUpdate;  // 0x28
-    ::pha::game::System_Collections_ArrayList* entries;  // 0x30
-    ::pha::il2cpp::Il2CppString* signatureOID;  // 0x38
-    Il2CppArray<uint8_t>* signature;  // 0x40
-    ::pha::game::Mono_Security_X509_X509ExtensionCollection* extensions;  // 0x48
-    Il2CppArray<uint8_t>* encoded;  // 0x50
-    Il2CppArray<uint8_t>* hash_value;  // 0x58
+    Il2CppObject* thisUpdate;  // 0x20
+    Il2CppObject* nextUpdate;  // 0x28
+    Il2CppObject* entries;  // 0x30
+    Il2CppString* signatureOID;  // 0x38
+    uint8_t signature;  // 0x40
+    uint8_t _pad_0x41[0x7];
+    Il2CppObject* extensions;  // 0x48
+    uint8_t encoded;  // 0x50
+    uint8_t _pad_0x51[0x7];
+    uint8_t hash_value;  // 0x58
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.X509.X509Crl");
+        return klass;
+    }
+    void Parse(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Parse", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Extensions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Extensions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t get_Hash() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Hash", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppString* get_IssuerName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IssuerName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_NextUpdate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_NextUpdate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Compare(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compare", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    ::pha::game::X509Crl_X509CrlEntry* GetCrlEntry(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetCrlEntry", {"System.Byte"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::X509Crl_X509CrlEntry*>(this, a0);
+    }
+    uint8_t _tail_0x59[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Security_X509_X509Crl) == 0x60, "sizeof(Mono_Security_X509_X509Crl)");
+static_assert(offsetof(Mono_Security_X509_X509Crl, issuer) == 0x10, "Mono_Security_X509_X509Crl.issuer");
+static_assert(offsetof(Mono_Security_X509_X509Crl, version) == 0x18, "Mono_Security_X509_X509Crl.version");
+static_assert(offsetof(Mono_Security_X509_X509Crl, thisUpdate) == 0x20, "Mono_Security_X509_X509Crl.thisUpdate");
+static_assert(offsetof(Mono_Security_X509_X509Crl, nextUpdate) == 0x28, "Mono_Security_X509_X509Crl.nextUpdate");
+static_assert(offsetof(Mono_Security_X509_X509Crl, entries) == 0x30, "Mono_Security_X509_X509Crl.entries");
+static_assert(offsetof(Mono_Security_X509_X509Crl, signatureOID) == 0x38, "Mono_Security_X509_X509Crl.signatureOID");
+static_assert(offsetof(Mono_Security_X509_X509Crl, signature) == 0x40, "Mono_Security_X509_X509Crl.signature");
+static_assert(offsetof(Mono_Security_X509_X509Crl, extensions) == 0x48, "Mono_Security_X509_X509Crl.extensions");
+static_assert(offsetof(Mono_Security_X509_X509Crl, encoded) == 0x50, "Mono_Security_X509_X509Crl.encoded");
+static_assert(offsetof(Mono_Security_X509_X509Crl, hash_value) == 0x58, "Mono_Security_X509_X509Crl.hash_value");
 
 }  // namespace pha::game

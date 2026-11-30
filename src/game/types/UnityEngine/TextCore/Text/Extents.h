@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,11 +28,25 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_TextCore_Text_Extents {
-    ::pha::unity::Vector2 min;  // 0x0
-    ::pha::unity::Vector2 max;  // 0x8
+    Il2CppObject* min;  // 0x0
+    Il2CppObject* max;  // 0x8
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.TextCore.Text.Extents");
+        return klass;
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_TextCore_Text_Extents) == 0x10, "sizeof(UnityEngine_TextCore_Text_Extents)");
+static_assert(offsetof(UnityEngine_TextCore_Text_Extents, min) == 0x0, "UnityEngine_TextCore_Text_Extents.min");
+static_assert(offsetof(UnityEngine_TextCore_Text_Extents, max) == 0x8, "UnityEngine_TextCore_Text_Extents.max");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,62 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_XPath_XPathException : ::pha::game::System_SystemException {
-    ::pha::il2cpp::Il2CppString* res;  // 0x90
-    Il2CppArray<::pha::il2cpp::Il2CppString*>* args;  // 0x98
-    ::pha::il2cpp::Il2CppString* message;  // 0xa0
+#pragma pack(push, 1)
+struct System_Xml_XPath_XPathException : ::pha::game::System_SystemException {
+    Il2CppString* res;  // 0x90
+    Il2CppString* args;  // 0x98
+    Il2CppString* message;  // 0xa0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.XPath.XPathException");
+        return klass;
+    }
+    void GetObjectData(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetObjectData", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    static Il2CppObject* Create(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* Create(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1);
+    }
+    static Il2CppObject* Create(Il2CppString* a0, Il2CppString* a1, Il2CppString* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Create", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static Il2CppString* CreateMessage(Il2CppString* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateMessage", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppString*>(a0, a1);
+    }
+    Il2CppString* get_Message() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Message", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_XPath_XPathException) == 0xa8, "sizeof(System_Xml_XPath_XPathException)");
+static_assert(offsetof(System_Xml_XPath_XPathException, res) == 0x90, "System_Xml_XPath_XPathException.res");
+static_assert(offsetof(System_Xml_XPath_XPathException, args) == 0x98, "System_Xml_XPath_XPathException.args");
+static_assert(offsetof(System_Xml_XPath_XPathException, message) == 0xa0, "System_Xml_XPath_XPathException.message");
 
 }  // namespace pha::game

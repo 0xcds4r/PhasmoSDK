@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,13 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Action_string_;
-
-struct alignas(8) Unity_Services_Core_ExternalUserIdProperty : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Action_string_* UserIdChanged;  // 0x10
-    ::pha::il2cpp::Il2CppString* m_UserId;  // 0x18
+#pragma pack(push, 1)
+struct Unity_Services_Core_ExternalUserIdProperty : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* UserIdChanged;  // 0x10
+    Il2CppString* m_UserId;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Core.ExternalUserIdProperty");
+        return klass;
+    }
+    void add_UserIdChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_UserIdChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_UserIdChanged(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_UserIdChanged", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_UserId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UserId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_UserId(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UserId", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Core_ExternalUserIdProperty) == 0x20, "sizeof(Unity_Services_Core_ExternalUserIdProperty)");
+static_assert(offsetof(Unity_Services_Core_ExternalUserIdProperty, UserIdChanged) == 0x10, "Unity_Services_Core_ExternalUserIdProperty.UserIdChanged");
+static_assert(offsetof(Unity_Services_Core_ExternalUserIdProperty, m_UserId) == 0x18, "Unity_Services_Core_ExternalUserIdProperty.m_UserId");
 
 }  // namespace pha::game

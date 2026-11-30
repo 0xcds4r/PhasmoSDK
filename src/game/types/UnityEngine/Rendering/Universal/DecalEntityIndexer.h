@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,8 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/DecalEntityIndexer/DecalEntityItem.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,14 +30,67 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_DecalEntityIndexer_DecalEntityItem_;
-struct System_Collections_Generic_Queue_int_;
-
-struct alignas(8) UnityEngine_Rendering_Universal_DecalEntityIndexer : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_DecalEntityIndexer_DecalEntityItem_* m_Entities;  // 0x10
-    ::pha::game::System_Collections_Generic_Queue_int_* m_FreeIndices;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_Rendering_Universal_DecalEntityIndexer : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_Entities;  // 0x10
+    Il2CppObject* m_FreeIndices;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.Universal.DecalEntityIndexer");
+        return klass;
+    }
+    bool IsValid(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsValid", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    Il2CppObject* CreateDecalEntity(int32_t a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateDecalEntity", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    void DestroyDecalEntity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DestroyDecalEntity", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::DecalEntityIndexer_DecalEntityItem GetItem(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetItem", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::DecalEntityIndexer_DecalEntityItem>(this, a0);
+    }
+    void UpdateIndex(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateIndex", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RemapChunkIndices(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemapChunkIndices", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_Universal_DecalEntityIndexer) == 0x20, "sizeof(UnityEngine_Rendering_Universal_DecalEntityIndexer)");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalEntityIndexer, m_Entities) == 0x10, "UnityEngine_Rendering_Universal_DecalEntityIndexer.m_Entities");
+static_assert(offsetof(UnityEngine_Rendering_Universal_DecalEntityIndexer, m_FreeIndices) == 0x18, "UnityEngine_Rendering_Universal_DecalEntityIndexer.m_FreeIndices");
 
 }  // namespace pha::game

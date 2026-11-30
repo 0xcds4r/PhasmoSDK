@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,37 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_Stack_NCommand_;
-
-struct alignas(8) ExitGames_Client_Photon_NCommandPool : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_Stack_NCommand_* pool;  // 0x10
+#pragma pack(push, 1)
+struct ExitGames_Client_Photon_NCommandPool : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* pool;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("ExitGames.Client.Photon.NCommandPool");
+        return klass;
+    }
+    Il2CppObject* Acquire(Il2CppObject* a0, uint8_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Acquire", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    Il2CppObject* Acquire(Il2CppObject* a0, uint8_t a1, Il2CppObject* a2, uint8_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Acquire", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2, a3);
+    }
+    void Release(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Release", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(ExitGames_Client_Photon_NCommandPool) == 0x18, "sizeof(ExitGames_Client_Photon_NCommandPool)");
+static_assert(offsetof(ExitGames_Client_Photon_NCommandPool, pool) == 0x10, "ExitGames_Client_Photon_NCommandPool.pool");
 
 }  // namespace pha::game

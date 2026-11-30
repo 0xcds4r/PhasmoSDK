@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,9 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTime.h"
-#include "game/types/System/TimeSpan.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -30,23 +28,108 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Security_Cryptography_OidCollection;
-struct System_Security_Cryptography_X509Certificates_X509Certificate2Collection;
-struct System_Security_Cryptography_X509Certificates_X509CertificateCollection;
-
-struct alignas(8) System_Security_Cryptography_X509Certificates_X509ChainPolicy : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Security_Cryptography_OidCollection* apps;  // 0x10
-    ::pha::game::System_Security_Cryptography_OidCollection* cert;  // 0x18
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509CertificateCollection* store;  // 0x20
-    ::pha::game::System_Security_Cryptography_X509Certificates_X509Certificate2Collection* store2;  // 0x28
-    int32_t rflag;  // 0x30
-    int32_t mode;  // 0x34
-    ::pha::game::System_TimeSpan timeout;  // 0x38
-    int32_t vflags;  // 0x40
-    uint8_t _pad_0x44[0x4];
-    ::pha::game::System_DateTime vtime;  // 0x48
+#pragma pack(push, 1)
+struct System_Security_Cryptography_X509Certificates_X509ChainPolicy : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* apps;  // 0x10
+    Il2CppObject* cert;  // 0x18
+    Il2CppObject* store;  // 0x20
+    Il2CppObject* store2;  // 0x28
+    Il2CppObject* rflag;  // 0x30
+    Il2CppObject* mode() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x34, sizeof(value)); return value; }
+    Il2CppObject* timeout;  // 0x38
+    Il2CppObject* vflags;  // 0x40
+    Il2CppObject* vtime;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Security.Cryptography.X509Certificates.X509ChainPolicy");
+        return klass;
+    }
+    Il2CppObject* get_ExtraStore() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ExtraStore", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ExtraStore(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ExtraStore", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_RevocationFlag() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RevocationFlag", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_RevocationFlag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RevocationFlag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_RevocationMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RevocationMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_RevocationMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_RevocationMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_UrlRetrievalTimeout(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UrlRetrievalTimeout", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_VerificationFlags() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_VerificationFlags", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_VerificationFlags(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_VerificationFlags", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_VerificationTime() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_VerificationTime", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Security_Cryptography_X509Certificates_X509ChainPolicy) == 0x50, "sizeof(System_Security_Cryptography_X509Certificates_X509ChainPolicy)");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509ChainPolicy, apps) == 0x10, "System_Security_Cryptography_X509Certificates_X509ChainPolicy.apps");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509ChainPolicy, cert) == 0x18, "System_Security_Cryptography_X509Certificates_X509ChainPolicy.cert");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509ChainPolicy, store) == 0x20, "System_Security_Cryptography_X509Certificates_X509ChainPolicy.store");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509ChainPolicy, store2) == 0x28, "System_Security_Cryptography_X509Certificates_X509ChainPolicy.store2");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509ChainPolicy, rflag) == 0x30, "System_Security_Cryptography_X509Certificates_X509ChainPolicy.rflag");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509ChainPolicy, timeout) == 0x38, "System_Security_Cryptography_X509Certificates_X509ChainPolicy.timeout");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509ChainPolicy, vflags) == 0x40, "System_Security_Cryptography_X509Certificates_X509ChainPolicy.vflags");
+static_assert(offsetof(System_Security_Cryptography_X509Certificates_X509ChainPolicy, vtime) == 0x48, "System_Security_Cryptography_X509Certificates_X509ChainPolicy.vtime");
 
 }  // namespace pha::game

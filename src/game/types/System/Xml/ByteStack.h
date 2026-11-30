@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,14 +28,38 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Xml_ByteStack : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<uint8_t>* stack;  // 0x10
+#pragma pack(push, 1)
+struct System_Xml_ByteStack : ::pha::il2cpp::Il2CppObject {
+    uint8_t stack;  // 0x10
+    uint8_t _pad_0x11[0x7];
     int32_t growthRate;  // 0x18
     int32_t top;  // 0x1c
     int32_t size;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.ByteStack");
+        return klass;
+    }
+    void Push(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Push", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t Pop() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Pop", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
     uint8_t _tail_0x24[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_ByteStack) == 0x28, "sizeof(System_Xml_ByteStack)");
+static_assert(offsetof(System_Xml_ByteStack, stack) == 0x10, "System_Xml_ByteStack.stack");
+static_assert(offsetof(System_Xml_ByteStack, growthRate) == 0x18, "System_Xml_ByteStack.growthRate");
+static_assert(offsetof(System_Xml_ByteStack, top) == 0x1c, "System_Xml_ByteStack.top");
+static_assert(offsetof(System_Xml_ByteStack, size) == 0x20, "System_Xml_ByteStack.size");
 
 }  // namespace pha::game

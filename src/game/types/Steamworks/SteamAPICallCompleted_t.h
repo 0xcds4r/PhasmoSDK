@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Steamworks/SteamAPICall_t.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,12 +28,20 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Steamworks_SteamAPICallCompleted_t : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Steamworks_SteamAPICall_t m_hAsyncCall;  // 0x10
-    int32_t m_iCallback;  // 0x18
-    uint32_t m_cubParam;  // 0x1c
+#pragma pack(push, 1)
+struct Steamworks_SteamAPICallCompleted_t {
+    Il2CppObject* m_hAsyncCall;  // 0x0
+    int32_t m_iCallback;  // 0x8
+    uint32_t m_cubParam;  // 0xc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Steamworks.SteamAPICallCompleted_t");
+        return klass;
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Steamworks_SteamAPICallCompleted_t) == 0x20, "sizeof(Steamworks_SteamAPICallCompleted_t)");
+static_assert(offsetof(Steamworks_SteamAPICallCompleted_t, m_hAsyncCall) == 0x0, "Steamworks_SteamAPICallCompleted_t.m_hAsyncCall");
+static_assert(offsetof(Steamworks_SteamAPICallCompleted_t, m_iCallback) == 0x8, "Steamworks_SteamAPICallCompleted_t.m_iCallback");
+static_assert(offsetof(Steamworks_SteamAPICallCompleted_t, m_cubParam) == 0xc, "Steamworks_SteamAPICallCompleted_t.m_cubParam");
 
 }  // namespace pha::game

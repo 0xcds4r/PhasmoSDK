@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/TMPro/GlyphValueRecord_Legacy.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,18 +28,85 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) TMPro_KerningPair : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct TMPro_KerningPair : ::pha::il2cpp::Il2CppObject {
     uint32_t m_FirstGlyph;  // 0x10
-    uint8_t _pad_0x14[0x4];
-    ::pha::game::TMPro_GlyphValueRecord_Legacy m_FirstGlyphAdjustments;  // 0x18
-    uint32_t m_SecondGlyph;  // 0x28
-    uint8_t _pad_0x2c[0x4];
-    ::pha::game::TMPro_GlyphValueRecord_Legacy m_SecondGlyphAdjustments;  // 0x30
-    float xOffset;  // 0x40
-    bool m_IgnoreSpacingAdjustments;  // 0x44
-    uint8_t _tail_0x45[0x3];
+    Il2CppObject* m_FirstGlyphAdjustments;  // 0x14
+    uint8_t _pad_0x1c[0x8];
+    uint32_t m_SecondGlyph;  // 0x24
+    Il2CppObject* m_SecondGlyphAdjustments;  // 0x28
+    uint8_t _pad_0x30[0x8];
+    float xOffset;  // 0x38
+    bool m_IgnoreSpacingAdjustments;  // 0x3c
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.KerningPair");
+        return klass;
+    }
+    uint32_t get_firstGlyph() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_firstGlyph", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_firstGlyph(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_firstGlyph", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_firstGlyphAdjustments() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_firstGlyphAdjustments", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint32_t get_secondGlyph() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_secondGlyph", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    void set_secondGlyph(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_secondGlyph", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_secondGlyphAdjustments() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_secondGlyphAdjustments", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_ignoreSpacingAdjustments() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ignoreSpacingAdjustments", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void ConvertLegacyKerningData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ConvertLegacyKerningData", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    uint8_t _tail_0x3d[0x3];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_KerningPair) == 0x48, "sizeof(TMPro_KerningPair)");
+static_assert(offsetof(TMPro_KerningPair, m_FirstGlyph) == 0x10, "TMPro_KerningPair.m_FirstGlyph");
+static_assert(offsetof(TMPro_KerningPair, m_FirstGlyphAdjustments) == 0x14, "TMPro_KerningPair.m_FirstGlyphAdjustments");
+static_assert(offsetof(TMPro_KerningPair, m_SecondGlyph) == 0x24, "TMPro_KerningPair.m_SecondGlyph");
+static_assert(offsetof(TMPro_KerningPair, m_SecondGlyphAdjustments) == 0x28, "TMPro_KerningPair.m_SecondGlyphAdjustments");
+static_assert(offsetof(TMPro_KerningPair, xOffset) == 0x38, "TMPro_KerningPair.xOffset");
+static_assert(offsetof(TMPro_KerningPair, m_IgnoreSpacingAdjustments) == 0x3c, "TMPro_KerningPair.m_IgnoreSpacingAdjustments");
 
 }  // namespace pha::game

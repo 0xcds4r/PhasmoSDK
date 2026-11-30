@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,92 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_HashSet_int_;
-struct System_Collections_Generic_List_ICanvasElement_;
-
-struct alignas(8) TMPro_TMP_UpdateRegistry : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_ICanvasElement_* m_LayoutRebuildQueue;  // 0x10
-    ::pha::game::System_Collections_Generic_HashSet_int_* m_LayoutQueueLookup;  // 0x18
-    ::pha::game::System_Collections_Generic_List_ICanvasElement_* m_GraphicRebuildQueue;  // 0x20
-    ::pha::game::System_Collections_Generic_HashSet_int_* m_GraphicQueueLookup;  // 0x28
+#pragma pack(push, 1)
+struct TMPro_TMP_UpdateRegistry : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_LayoutRebuildQueue;  // 0x10
+    Il2CppObject* m_LayoutQueueLookup;  // 0x18
+    Il2CppObject* m_GraphicRebuildQueue;  // 0x20
+    Il2CppObject* m_GraphicQueueLookup;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.TMP_UpdateRegistry");
+        return klass;
+    }
+    static Il2CppObject* get_instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void RegisterCanvasElementForLayoutRebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterCanvasElementForLayoutRebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    bool InternalRegisterCanvasElementForLayoutRebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalRegisterCanvasElementForLayoutRebuild", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    static void RegisterCanvasElementForGraphicRebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RegisterCanvasElementForGraphicRebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    bool InternalRegisterCanvasElementForGraphicRebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalRegisterCanvasElementForGraphicRebuild", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void PerformUpdateForCanvasRendererObjects() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerformUpdateForCanvasRendererObjects", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PerformUpdateForMeshRendererObjects() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerformUpdateForMeshRendererObjects", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void UnRegisterCanvasElementForRebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnRegisterCanvasElementForRebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void InternalUnRegisterCanvasElementForLayoutRebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalUnRegisterCanvasElementForLayoutRebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void InternalUnRegisterCanvasElementForGraphicRebuild(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InternalUnRegisterCanvasElementForGraphicRebuild", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(TMPro_TMP_UpdateRegistry) == 0x30, "sizeof(TMPro_TMP_UpdateRegistry)");
+static_assert(offsetof(TMPro_TMP_UpdateRegistry, m_LayoutRebuildQueue) == 0x10, "TMPro_TMP_UpdateRegistry.m_LayoutRebuildQueue");
+static_assert(offsetof(TMPro_TMP_UpdateRegistry, m_LayoutQueueLookup) == 0x18, "TMPro_TMP_UpdateRegistry.m_LayoutQueueLookup");
+static_assert(offsetof(TMPro_TMP_UpdateRegistry, m_GraphicRebuildQueue) == 0x20, "TMPro_TMP_UpdateRegistry.m_GraphicRebuildQueue");
+static_assert(offsetof(TMPro_TMP_UpdateRegistry, m_GraphicQueueLookup) == 0x28, "TMPro_TMP_UpdateRegistry.m_GraphicQueueLookup");
 
 }  // namespace pha::game

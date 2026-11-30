@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,43 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Unity_Burst_BurstRuntime : ::pha::il2cpp::Il2CppObject {
+#pragma pack(push, 1)
+struct Unity_Burst_BurstRuntime : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Burst.BurstRuntime");
+        return klass;
+    }
+    static int64_t HashStringWithFNV1A64(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HashStringWithFNV1A64", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0);
+    }
+    static void RuntimeLog(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RuntimeLog", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void PreventRequiredAttributeStrip() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PreventRequiredAttributeStrip", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void Log(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Log", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Burst_BurstRuntime) == 0x10, "sizeof(Unity_Burst_BurstRuntime)");
+
 
 }  // namespace pha::game

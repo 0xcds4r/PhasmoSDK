@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,24 +28,243 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Mono_Security_X509_X509CertificateCollection;
-struct System_Collections_ArrayList;
-struct System_Security_Cryptography_RandomNumberGenerator;
+struct PKCS7_ContentInfo;
+struct PKCS7_EncryptedData;
+struct PKCS8_PrivateKeyInfo;
 
-struct alignas(8) Mono_Security_X509_PKCS12 : ::pha::il2cpp::Il2CppObject {
-    Il2CppArray<uint8_t>* _password;  // 0x10
-    ::pha::game::System_Collections_ArrayList* _keyBags;  // 0x18
-    ::pha::game::System_Collections_ArrayList* _secretBags;  // 0x20
-    ::pha::game::Mono_Security_X509_X509CertificateCollection* _certs;  // 0x28
+#pragma pack(push, 1)
+struct Mono_Security_X509_PKCS12 : ::pha::il2cpp::Il2CppObject {
+    uint8_t _password;  // 0x10
+    uint8_t _pad_0x11[0x7];
+    Il2CppObject* _keyBags;  // 0x18
+    Il2CppObject* _secretBags;  // 0x20
+    Il2CppObject* _certs;  // 0x28
     bool _keyBagsChanged;  // 0x30
     bool _secretBagsChanged;  // 0x31
     bool _certsChanged;  // 0x32
     uint8_t _pad_0x33[0x1];
     int32_t _iterations;  // 0x34
-    ::pha::game::System_Collections_ArrayList* _safeBags;  // 0x38
-    ::pha::game::System_Security_Cryptography_RandomNumberGenerator* _rng;  // 0x40
+    Il2CppObject* _safeBags;  // 0x38
+    Il2CppObject* _rng;  // 0x40
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Mono.Security.X509.PKCS12");
+        return klass;
+    }
+    void Decode(uint8_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Decode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Finalize() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Finalize", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_Password(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Password", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_IterationCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IterationCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_IterationCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IterationCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Keys() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Keys", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_Certificates() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Certificates", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_RNG() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_RNG", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool Compare(uint8_t a0, uint8_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Compare", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    Il2CppObject* GetSymmetricAlgorithm(Il2CppString* a0, uint8_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSymmetricAlgorithm", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1, a2);
+    }
+    uint8_t Decrypt(Il2CppString* a0, uint8_t a1, int32_t a2, uint8_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Decrypt", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1, a2, a3);
+    }
+    uint8_t Decrypt(::pha::game::PKCS7_EncryptedData* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Decrypt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0);
+    }
+    uint8_t Encrypt(Il2CppString* a0, uint8_t a1, int32_t a2, uint8_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Encrypt", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1, a2, a3);
+    }
+    Il2CppObject* GetExistingParameters(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetExistingParameters", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    void AddPrivateKey(::pha::game::PKCS8_PrivateKeyInfo* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPrivateKey", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void ReadSafeBag(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ReadSafeBag", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Pkcs8ShroudedKeyBagSafeBag(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Pkcs8ShroudedKeyBagSafeBag", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    Il2CppObject* CertificateSafeBag(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CertificateSafeBag", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    uint8_t MAC(uint8_t a0, uint8_t a1, int32_t a2, uint8_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("MAC", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this, a0, a1, a2, a3);
+    }
+    uint8_t GetBytes() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBytes", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    ::pha::game::PKCS7_ContentInfo* EncryptedContentInfo(Il2CppObject* a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("EncryptedContentInfo", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::PKCS7_ContentInfo*>(this, a0, a1);
+    }
+    void AddCertificate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddCertificate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddCertificate(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddCertificate", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void RemoveCertificate(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveCertificate", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveCertificate(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveCertificate", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    bool CompareAsymmetricAlgorithm(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompareAsymmetricAlgorithm", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void AddPkcs8ShroudedKeyBag(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPkcs8ShroudedKeyBag", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppObject* Clone() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clone", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    static int32_t get_MaximumPasswordLength() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MaximumPasswordLength", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Mono_Security_X509_PKCS12) == 0x48, "sizeof(Mono_Security_X509_PKCS12)");
+static_assert(offsetof(Mono_Security_X509_PKCS12, _password) == 0x10, "Mono_Security_X509_PKCS12._password");
+static_assert(offsetof(Mono_Security_X509_PKCS12, _keyBags) == 0x18, "Mono_Security_X509_PKCS12._keyBags");
+static_assert(offsetof(Mono_Security_X509_PKCS12, _secretBags) == 0x20, "Mono_Security_X509_PKCS12._secretBags");
+static_assert(offsetof(Mono_Security_X509_PKCS12, _certs) == 0x28, "Mono_Security_X509_PKCS12._certs");
+static_assert(offsetof(Mono_Security_X509_PKCS12, _keyBagsChanged) == 0x30, "Mono_Security_X509_PKCS12._keyBagsChanged");
+static_assert(offsetof(Mono_Security_X509_PKCS12, _secretBagsChanged) == 0x31, "Mono_Security_X509_PKCS12._secretBagsChanged");
+static_assert(offsetof(Mono_Security_X509_PKCS12, _certsChanged) == 0x32, "Mono_Security_X509_PKCS12._certsChanged");
+static_assert(offsetof(Mono_Security_X509_PKCS12, _iterations) == 0x34, "Mono_Security_X509_PKCS12._iterations");
+static_assert(offsetof(Mono_Security_X509_PKCS12, _safeBags) == 0x38, "Mono_Security_X509_PKCS12._safeBags");
+static_assert(offsetof(Mono_Security_X509_PKCS12, _rng) == 0x40, "Mono_Security_X509_PKCS12._rng");
 
 }  // namespace pha::game

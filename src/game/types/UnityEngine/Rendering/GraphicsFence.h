@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,12 +28,56 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_Rendering_GraphicsFence {
-    intptr_t m_Ptr;  // 0x0
+    Il2CppObject* m_Ptr;  // 0x0
     int32_t m_Version;  // 0x8
-    int32_t m_FenceType;  // 0xc
+    Il2CppObject* m_FenceType;  // 0xc
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.GraphicsFence");
+        return klass;
+    }
+    void InitPostAllocation() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitPostAllocation", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    bool IsFencePending() {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsFencePending", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Validate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Validate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t GetPlatformNotSupportedVersion() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPlatformNotSupportedVersion", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static int32_t GetVersionNumber(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetVersionNumber", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    uint8_t _tail_0x14[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Rendering_GraphicsFence) == 0x10, "sizeof(UnityEngine_Rendering_GraphicsFence)");
+static_assert(offsetof(UnityEngine_Rendering_GraphicsFence, m_Ptr) == 0x0, "UnityEngine_Rendering_GraphicsFence.m_Ptr");
+static_assert(offsetof(UnityEngine_Rendering_GraphicsFence, m_Version) == 0x8, "UnityEngine_Rendering_GraphicsFence.m_Version");
+static_assert(offsetof(UnityEngine_Rendering_GraphicsFence, m_FenceType) == 0xc, "UnityEngine_Rendering_GraphicsFence.m_FenceType");
 
 }  // namespace pha::game

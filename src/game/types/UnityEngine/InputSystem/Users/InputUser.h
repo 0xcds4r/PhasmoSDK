@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,6 +21,9 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
+#include "game/types/InputControlScheme/MatchResult.h"
+#include "game/types/InputUser/ControlSchemeChangeSyntax.h"
+
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -27,10 +31,471 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+#pragma pack(push, 1)
 struct UnityEngine_InputSystem_Users_InputUser {
     uint32_t m_Id;  // 0x0
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Users.InputUser");
+        return klass;
+    }
+    bool get_valid() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_valid", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    int32_t get_index() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_index", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    uint32_t get_id() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_id", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint32_t>(this);
+    }
+    Il2CppObject* get_platformUserAccountHandle() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_platformUserAccountHandle", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppString* get_platformUserAccountName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_platformUserAccountName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_platformUserAccountId() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_platformUserAccountId", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_pairedDevices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_pairedDevices", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_lostDevices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_lostDevices", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_actions() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_actions", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_controlScheme() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_controlScheme", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    ::pha::game::InputControlScheme_MatchResult get_controlSchemeMatch() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_controlSchemeMatch", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::InputControlScheme_MatchResult>(this);
+    }
+    bool get_hasMissingRequiredDevices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_hasMissingRequiredDevices", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    static Il2CppObject* get_all() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_all", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void add_onChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onChange", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_onChange(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onChange", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_onUnpairedDeviceUsed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onUnpairedDeviceUsed", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_onUnpairedDeviceUsed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onUnpairedDeviceUsed", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void add_onPrefilterUnpairedDeviceActivity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_onPrefilterUnpairedDeviceActivity", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void remove_onPrefilterUnpairedDeviceActivity(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_onPrefilterUnpairedDeviceActivity", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static int32_t get_listenForUnpairedDeviceActivity() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_listenForUnpairedDeviceActivity", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static void set_listenForUnpairedDeviceActivity(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_listenForUnpairedDeviceActivity", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void AssociateActionsWithUser(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AssociateActionsWithUser", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::InputUser_ControlSchemeChangeSyntax ActivateControlScheme(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("ActivateControlScheme", {"System.String"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::InputUser_ControlSchemeChangeSyntax>(this, a0);
+    }
+    bool TryFindControlScheme(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryFindControlScheme", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0, a1);
+    }
+    void FindControlScheme(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindControlScheme", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void ActivateControlSchemeInternal(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ActivateControlSchemeInternal", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void UnpairDevice(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnpairDevice", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UnpairDevices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnpairDevices", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void RemoveLostDevicesForUser(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveLostDevicesForUser", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    void UnpairDevicesAndRemoveUser() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnpairDevicesAndRemoveUser", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static Il2CppObject* GetUnpairedInputDevices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUnpairedInputDevices", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static int32_t GetUnpairedInputDevices(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetUnpairedInputDevices", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static Il2CppObject* FindUserPairedToDevice(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindUserPairedToDevice", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* FindUserByAccount(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindUserByAccount", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0);
+    }
+    static Il2CppObject* CreateUserWithoutPairedDevices() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateUserWithoutPairedDevices", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static Il2CppObject* PerformPairingWithDevice(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PerformPairingWithDevice", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2);
+    }
+    static bool InitiateUserAccountSelection(int32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitiateUserAccountSelection", 3);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1, a2);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("Equals", {"System.Object"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    static bool op_Equality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Equality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static bool op_Inequality(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("op_Inequality", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0, a1);
+    }
+    static int32_t AddUser() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddUser", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>();
+    }
+    static void RemoveUser(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveUser", 1);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0);
+    }
+    static void Notify(int32_t a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Notify", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static int32_t TryFindUserIndex(uint32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("TryFindUserIndex", {"System.UInt32"});
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0);
+    }
+    static void AddDeviceToUser(int32_t a0, Il2CppObject* a1, bool a2, bool a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddDeviceToUser", 4);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2, a3);
+    }
+    static void RemoveDeviceFromUser(int32_t a0, Il2CppObject* a1, bool a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveDeviceFromUser", 3);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1, a2);
+    }
+    static void UpdateControlSchemeMatch(int32_t a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateControlSchemeMatch", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int64_t UpdatePlatformUserAccount(int32_t a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdatePlatformUserAccount", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0, a1);
+    }
+    static int64_t QueryPairedPlatformUserAccount(Il2CppObject* a0, Il2CppObject* a1, Il2CppString* a2, Il2CppString* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("QueryPairedPlatformUserAccount", 4);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int64_t>(a0, a1, a2, a3);
+    }
+    static bool InitiateUserAccountSelectionAtPlatformLevel(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitiateUserAccountSelectionAtPlatformLevel", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<bool>(a0);
+    }
+    static void OnActionChange(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnActionChange", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static void OnDeviceChange(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDeviceChange", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static int32_t FindLostDevice(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("FindLostDevice", 2);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1);
+    }
+    static void OnEvent(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEvent", 2);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>(a0, a1);
+    }
+    static Il2CppObject* SaveAndResetState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SaveAndResetState", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    static void HookIntoActionChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HookIntoActionChange", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void UnhookFromActionChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnhookFromActionChange", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void HookIntoDeviceChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HookIntoDeviceChange", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void UnhookFromDeviceChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnhookFromDeviceChange", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void HookIntoEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HookIntoEvents", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void UnhookFromDeviceStateChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UnhookFromDeviceStateChange", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void DisposeAndResetGlobalState() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisposeAndResetGlobalState", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void ResetGlobals() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ResetGlobals", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_InputSystem_Users_InputUser) == 0x4, "sizeof(UnityEngine_InputSystem_Users_InputUser)");
+static_assert(offsetof(UnityEngine_InputSystem_Users_InputUser, m_Id) == 0x0, "UnityEngine_InputSystem_Users_InputUser.m_Id");
 
 }  // namespace pha::game

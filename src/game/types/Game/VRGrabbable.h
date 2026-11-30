@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,7 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/XR/Interaction/Toolkit/XRGrabInteractable.h"
+#include "game/types/UnityEngine/XR/Interaction/Toolkit/Interactables/XRGrabInteractable.h"
 
 namespace pha::game {
 
@@ -29,42 +30,91 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
+struct Equipment;
 struct GameController;
-struct MainManager;
 struct PhotonObjectInteract;
+struct VRBeltGrabbable;
 
-struct VRGrabbable : ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRGrabInteractable {
-    ::pha::game::PhotonObjectInteract* photonInteract;  // 0x370
-    ::pha::unity::Transform* highlightOverride;  // 0x378
-    ::pha::unity::Transform* leftGrabOfset;  // 0x380
-    ::pha::unity::Transform* rightGrabOffset;  // 0x388
-    bool forceKinematicOffOnDetatch;  // 0x390
-    bool hasRecentlyDropped;  // 0x391
-    uint8_t _pad_0x392[0x2];
-    float maxHeldDistance;  // 0x394
-    ::pha::game::GameController* gameController;  // 0x398
-    ::pha::game::MainManager* mainManager;  // 0x3a0
-    int32_t initialMovementType;  // 0x3a8
+#pragma pack(push, 1)
+struct VRGrabbable : ::pha::game::UnityEngine_XR_Interaction_Toolkit_Interactables_XRGrabInteractable {
+    ::pha::game::VRBeltGrabbable* beltGrabbable;  // 0x3c8
+    Il2CppObject* field_3d0;  // 0x3d0
+    Il2CppObject* field_3d8;  // 0x3d8
+    ::pha::game::PhotonObjectInteract* photonInteract;  // 0x3e0
+    Il2CppObject* leftPositionOffset;  // 0x3e8
+    uint8_t _pad_0x3f0[0x4];
+    Il2CppObject* leftRotationOffset;  // 0x3f4
+    uint8_t _pad_0x3fc[0x4];
+    bool overrideGrabOffset;  // 0x400
+    uint8_t _pad_0x401[0x7];
+    Il2CppObject* leftGrabOfset;  // 0x408
+    Il2CppObject* rightGrabOffset;  // 0x410
+    bool adjustHandRotation;  // 0x418
+    uint8_t _pad_0x419[0x3];
+    Il2CppObject* adjustedHandRotationRight;  // 0x41c
+    uint8_t _pad_0x424[0x4];
+    Il2CppObject* adjustedHandRotationLeft;  // 0x428
+    uint8_t _pad_0x430[0x4];
+    Il2CppObject* field_434;  // 0x434
+    uint8_t _pad_0x43c[0x8];
+    bool forceKinematicOffOnDetatch;  // 0x444
+    uint8_t _pad_0x445[0x3];
+    float maxHeldDistance;  // 0x448
+    bool actAsProp;  // 0x44c
+    bool field_44d;  // 0x44d
+    bool field_44e;  // 0x44e
+    bool field_44f;  // 0x44f
+    bool field_450;  // 0x450
+    uint8_t _pad_0x451[0x7];
+    ::pha::game::GameController* gameController;  // 0x458
+    Il2CppObject* field_460;  // 0x460
+    ::pha::game::Equipment* field_468;  // 0x468
+    ::pha::game::XRBaseInteractable_MovementType initialMovementType;  // 0x470
+    bool field_474;  // 0x474
+    uint8_t _pad_0x475[0x3];
+    float field_478;  // 0x478
+    float field_47c;  // 0x47c
+    bool field_480;  // 0x480
+    bool field_481;  // 0x481
+    bool field_482;  // 0x482
+    bool field_483;  // 0x483
+    bool field_484;  // 0x484
+    uint8_t _pad_0x485[0x3];
+    float field_488;  // 0x488
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VRGrabbable");
         return klass;
     }
-    void Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+    void Reset() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void Update() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Update", 0);
+    void NetworkedUnGrab(bool a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NetworkedUnGrab", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnHoverEntered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnHoverEntered", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void SetMovementType(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetMovementType", 1);
+    void set_IgnoreUpdatingAnim(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IgnoreUpdatingAnim", 1);
         if (!method) {
             return;
         }
@@ -77,20 +127,6 @@ struct VRGrabbable : ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRGrabInter
         }
         method.Invoke<void>(this);
     }
-    void TeleportToHand() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TeleportToHand", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SetupRigidbodyDrop(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetupRigidbodyDrop", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     bool IsSelectableBy(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("IsSelectableBy", 1);
         if (!method) {
@@ -98,22 +134,8 @@ struct VRGrabbable : ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRGrabInter
         }
         return method.Invoke<bool>(this, a0);
     }
-    bool CanGrab(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CanGrab", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
-    void OnActivated(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnActivated", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    bool CanUse() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CanUse", 0);
+    bool get_IgnoreUpdatingAnim() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IgnoreUpdatingAnim", 0);
         if (!method) {
             return {};
         }
@@ -126,19 +148,26 @@ struct VRGrabbable : ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRGrabInter
         }
         method.Invoke<void>(this, a0);
     }
-    void OnSelectEntering(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnSelectEntering", 1);
+    bool get_IsTwoHanded() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsTwoHanded", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void SetupRigidbodyDrop(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetupRigidbodyDrop", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void OnSelectEntered(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnSelectEntered", 1);
+    void NetworkedGrab(bool a0, bool a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NetworkedGrab", 3);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this, a0, a1, a2);
     }
     void OnSelectExited(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("OnSelectExited", 1);
@@ -147,54 +176,119 @@ struct VRGrabbable : ::pha::game::UnityEngine_XR_Interaction_Toolkit_XRGrabInter
         }
         method.Invoke<void>(this, a0);
     }
-    void ResetDroppedStatus() {
-        static const il2cpp::Method method = StaticClass().GetMethod("ResetDroppedStatus", 0);
+    void OnHoverExited(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnHoverExited", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetLeftHandOffsets(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetLeftHandOffsets", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void NetworkedGrab(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("NetworkedGrab", 1);
+    void OnSelectEntered(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSelectEntered", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    void NetworkedUnGrab(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("NetworkedUnGrab", 1);
+    void OnActivated(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnActivated", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
     }
-    Il2CppObject* OwnershipDelay() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OwnershipDelay", 0);
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_IsTwoHanded(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsTwoHanded", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Tick() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Tick", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnSelectEntering(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnSelectEntering", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SetMovementType(::pha::game::XRBaseInteractable_MovementType a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetMovementType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsHoverableBy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsHoverableBy", 1);
         if (!method) {
             return {};
         }
-        return method.Invoke<Il2CppObject*>(this);
+        return method.Invoke<bool>(this, a0);
     }
-    void Reset() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Reset", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    uint8_t _tail_0x3ac[0x4];
+    uint8_t _tail_0x48c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(VRGrabbable, photonInteract) == 0x370, "VRGrabbable.photonInteract");
-static_assert(offsetof(VRGrabbable, highlightOverride) == 0x378, "VRGrabbable.highlightOverride");
-static_assert(offsetof(VRGrabbable, leftGrabOfset) == 0x380, "VRGrabbable.leftGrabOfset");
-static_assert(offsetof(VRGrabbable, rightGrabOffset) == 0x388, "VRGrabbable.rightGrabOffset");
-static_assert(offsetof(VRGrabbable, forceKinematicOffOnDetatch) == 0x390, "VRGrabbable.forceKinematicOffOnDetatch");
-static_assert(offsetof(VRGrabbable, hasRecentlyDropped) == 0x391, "VRGrabbable.hasRecentlyDropped");
-static_assert(offsetof(VRGrabbable, maxHeldDistance) == 0x394, "VRGrabbable.maxHeldDistance");
-static_assert(offsetof(VRGrabbable, gameController) == 0x398, "VRGrabbable.gameController");
-static_assert(offsetof(VRGrabbable, mainManager) == 0x3a0, "VRGrabbable.mainManager");
-static_assert(offsetof(VRGrabbable, initialMovementType) == 0x3a8, "VRGrabbable.initialMovementType");
-static_assert(sizeof(VRGrabbable) == 0x3b0, "sizeof(VRGrabbable)");
+static_assert(offsetof(VRGrabbable, beltGrabbable) == 0x3c8, "VRGrabbable.beltGrabbable");
+static_assert(offsetof(VRGrabbable, field_3d0) == 0x3d0, "VRGrabbable.field_3d0");
+static_assert(offsetof(VRGrabbable, field_3d8) == 0x3d8, "VRGrabbable.field_3d8");
+static_assert(offsetof(VRGrabbable, photonInteract) == 0x3e0, "VRGrabbable.photonInteract");
+static_assert(offsetof(VRGrabbable, leftPositionOffset) == 0x3e8, "VRGrabbable.leftPositionOffset");
+static_assert(offsetof(VRGrabbable, leftRotationOffset) == 0x3f4, "VRGrabbable.leftRotationOffset");
+static_assert(offsetof(VRGrabbable, overrideGrabOffset) == 0x400, "VRGrabbable.overrideGrabOffset");
+static_assert(offsetof(VRGrabbable, leftGrabOfset) == 0x408, "VRGrabbable.leftGrabOfset");
+static_assert(offsetof(VRGrabbable, rightGrabOffset) == 0x410, "VRGrabbable.rightGrabOffset");
+static_assert(offsetof(VRGrabbable, adjustHandRotation) == 0x418, "VRGrabbable.adjustHandRotation");
+static_assert(offsetof(VRGrabbable, adjustedHandRotationRight) == 0x41c, "VRGrabbable.adjustedHandRotationRight");
+static_assert(offsetof(VRGrabbable, adjustedHandRotationLeft) == 0x428, "VRGrabbable.adjustedHandRotationLeft");
+static_assert(offsetof(VRGrabbable, field_434) == 0x434, "VRGrabbable.field_434");
+static_assert(offsetof(VRGrabbable, forceKinematicOffOnDetatch) == 0x444, "VRGrabbable.forceKinematicOffOnDetatch");
+static_assert(offsetof(VRGrabbable, maxHeldDistance) == 0x448, "VRGrabbable.maxHeldDistance");
+static_assert(offsetof(VRGrabbable, actAsProp) == 0x44c, "VRGrabbable.actAsProp");
+static_assert(offsetof(VRGrabbable, field_44d) == 0x44d, "VRGrabbable.field_44d");
+static_assert(offsetof(VRGrabbable, field_44e) == 0x44e, "VRGrabbable.field_44e");
+static_assert(offsetof(VRGrabbable, field_44f) == 0x44f, "VRGrabbable.field_44f");
+static_assert(offsetof(VRGrabbable, field_450) == 0x450, "VRGrabbable.field_450");
+static_assert(offsetof(VRGrabbable, gameController) == 0x458, "VRGrabbable.gameController");
+static_assert(offsetof(VRGrabbable, field_460) == 0x460, "VRGrabbable.field_460");
+static_assert(offsetof(VRGrabbable, field_468) == 0x468, "VRGrabbable.field_468");
+static_assert(offsetof(VRGrabbable, initialMovementType) == 0x470, "VRGrabbable.initialMovementType");
+static_assert(offsetof(VRGrabbable, field_474) == 0x474, "VRGrabbable.field_474");
+static_assert(offsetof(VRGrabbable, field_478) == 0x478, "VRGrabbable.field_478");
+static_assert(offsetof(VRGrabbable, field_47c) == 0x47c, "VRGrabbable.field_47c");
+static_assert(offsetof(VRGrabbable, field_480) == 0x480, "VRGrabbable.field_480");
+static_assert(offsetof(VRGrabbable, field_481) == 0x481, "VRGrabbable.field_481");
+static_assert(offsetof(VRGrabbable, field_482) == 0x482, "VRGrabbable.field_482");
+static_assert(offsetof(VRGrabbable, field_483) == 0x483, "VRGrabbable.field_483");
+static_assert(offsetof(VRGrabbable, field_484) == 0x484, "VRGrabbable.field_484");
+static_assert(offsetof(VRGrabbable, field_488) == 0x488, "VRGrabbable.field_488");
 
 }  // namespace pha::game

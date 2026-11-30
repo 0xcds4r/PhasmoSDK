@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,65 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_List_BaseInvokableCall_;
-
-struct alignas(8) UnityEngine_Events_InvokableCallList : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_BaseInvokableCall_* m_PersistentCalls;  // 0x10
-    ::pha::game::System_Collections_Generic_List_BaseInvokableCall_* m_RuntimeCalls;  // 0x18
-    ::pha::game::System_Collections_Generic_List_BaseInvokableCall_* m_ExecutingCalls;  // 0x20
+#pragma pack(push, 1)
+struct UnityEngine_Events_InvokableCallList : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_PersistentCalls;  // 0x10
+    Il2CppObject* m_RuntimeCalls;  // 0x18
+    Il2CppObject* m_ExecutingCalls;  // 0x20
     bool m_NeedsUpdate;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Events.InvokableCallList");
+        return klass;
+    }
+    void AddPersistentInvokableCall(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPersistentInvokableCall", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void AddListener(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddListener", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveListener(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveListener", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void ClearPersistent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClearPersistent", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* PrepareInvoke() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrepareInvoke", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
     uint8_t _tail_0x29[0x7];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_Events_InvokableCallList) == 0x30, "sizeof(UnityEngine_Events_InvokableCallList)");
+static_assert(offsetof(UnityEngine_Events_InvokableCallList, m_PersistentCalls) == 0x10, "UnityEngine_Events_InvokableCallList.m_PersistentCalls");
+static_assert(offsetof(UnityEngine_Events_InvokableCallList, m_RuntimeCalls) == 0x18, "UnityEngine_Events_InvokableCallList.m_RuntimeCalls");
+static_assert(offsetof(UnityEngine_Events_InvokableCallList, m_ExecutingCalls) == 0x20, "UnityEngine_Events_InvokableCallList.m_ExecutingCalls");
+static_assert(offsetof(UnityEngine_Events_InvokableCallList, m_NeedsUpdate) == 0x28, "UnityEngine_Events_InvokableCallList.m_NeedsUpdate");
 
 }  // namespace pha::game

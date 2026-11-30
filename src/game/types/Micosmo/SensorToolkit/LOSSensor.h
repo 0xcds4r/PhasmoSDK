@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/Micosmo/SensorToolkit/ScalingFunction.h"
 #include "game/types/Micosmo/SensorToolkit/Sensor.h"
 
 namespace pha::game {
@@ -30,51 +30,213 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Micosmo_SensorToolkit_ObservableSensor;
-struct Micosmo_SensorToolkit_PulseRoutine;
-struct System_Action;
-struct System_Collections_Generic_Dictionary_GameObject__LOSTest3D_;
-struct System_Collections_Generic_HashSet_GameObject_;
-struct System_Collections_Generic_List_Collider_;
-struct System_Collections_Generic_List_ILOSResult_;
-struct System_Collections_Generic_List_Signal_;
+struct u__d3b__d28__d25__d1d__d1c__d3b__d36__d33__d32_;
 
-struct alignas(8) Micosmo_SensorToolkit_LOSSensor : ::pha::game::Micosmo_SensorToolkit_Sensor {
-    ::pha::game::Micosmo_SensorToolkit_ObservableSensor* inputSensor;  // 0xc0
-    ::pha::game::Micosmo_SensorToolkit_PulseRoutine* pulseRoutine;  // 0xc8
-    ::pha::unity::LayerMask BlocksLineOfSight;  // 0xd0
-    bool IgnoreTriggerColliders;  // 0xd4
-    uint8_t _pad_0xd5[0x3];
-    int32_t PointSamplingMethod;  // 0xd8
-    bool TestLOSTargetsOnly;  // 0xdc
-    uint8_t _pad_0xdd[0x3];
-    int32_t NumberOfRays;  // 0xe0
-    float MinimumVisibility;  // 0xe4
-    bool MovingAverageEnabled;  // 0xe8
+#pragma pack(push, 1)
+struct Micosmo_SensorToolkit_LOSSensor : ::pha::game::Micosmo_SensorToolkit_Sensor {
+    Il2CppObject* inputSensor;  // 0xc0
+    Il2CppObject* pulseRoutine;  // 0xc8
+    Il2CppObject* field_d0;  // 0xd0
+    bool field_d4() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xd4, sizeof(value)); return value; }
+    Il2CppObject* field_d8;  // 0xd8
+    bool field_dc() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xdc, sizeof(value)); return value; }
+    int32_t field_e0;  // 0xe0
+    float field_e4;  // 0xe4
+    bool field_e8;  // 0xe8
     uint8_t _pad_0xe9[0x3];
-    int32_t MovingAverageWindowSize;  // 0xec
-    bool LimitDistance;  // 0xf0
+    int32_t field_ec;  // 0xec
+    bool field_f0;  // 0xf0
     uint8_t _pad_0xf1[0x3];
-    float MaxDistance;  // 0xf4
-    ::pha::game::Micosmo_SensorToolkit_ScalingFunction VisibilityByDistance;  // 0xf8
-    bool LimitViewAngle;  // 0x108
+    float field_f4;  // 0xf4
+    Il2CppObject* field_f8;  // 0xf8
+    uint8_t _pad_0x100[0x8];
+    bool field_108;  // 0x108
     uint8_t _pad_0x109[0x3];
-    float MaxHorizAngle;  // 0x10c
-    ::pha::game::Micosmo_SensorToolkit_ScalingFunction VisibilityByHorizAngle;  // 0x110
-    float MaxVertAngle;  // 0x120
+    float field_10c;  // 0x10c
+    Il2CppObject* field_110;  // 0x110
+    uint8_t _pad_0x118[0x8];
+    float field_120;  // 0x120
     uint8_t _pad_0x124[0x4];
-    ::pha::game::Micosmo_SensorToolkit_ScalingFunction VisibilityByVertAngle;  // 0x128
-    int32_t FOVConstraintMethod;  // 0x138
-    uint8_t _pad_0x13c[0x4];
-    ::pha::game::System_Action* OnPulsed;  // 0x140
-    ::pha::game::System_Collections_Generic_HashSet_GameObject_* ShowRayCastDebug;  // 0x148
-    ::pha::game::System_Collections_Generic_List_ILOSResult_* resultsList;  // 0x150
-    ::pha::game::System_Collections_Generic_List_Collider_* clist;  // 0x158
-    ::pha::game::System_Collections_Generic_Dictionary_GameObject__LOSTest3D_* losTests;  // 0x160
-    ::pha::game::System_Collections_Generic_Dictionary_GameObject__LOSTest3D_* prevLosTests;  // 0x168
-    ::pha::game::System_Collections_Generic_List_Signal_* workList;  // 0x170
+    Il2CppObject* field_128;  // 0x128
+    uint8_t _pad_0x130[0x8];
+    Il2CppObject* field_138;  // 0x138
+    Il2CppObject* field_140;  // 0x140
+    Il2CppObject* field_148;  // 0x148
+    Il2CppObject* field_150;  // 0x150
+    Il2CppObject* field_158;  // 0x158
+    Il2CppObject* field_160;  // 0x160
+    Il2CppObject* field_168;  // 0x168
+    Il2CppObject* field_170;  // 0x170
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Micosmo.SensorToolkit.LOSSensor");
+        return klass;
+    }
+    void Clear() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Clear", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::PulseRoutine_u__d26__d1e__d28__d24__d29__d3b__d37__d2c__d31_ get_PulseMode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PulseMode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::PulseRoutine_u__d26__d1e__d28__d24__d29__d3b__d37__d2c__d31_>(this);
+    }
+    void remove_OnPulsed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_OnPulsed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_PulseMode(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PulseMode", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_InputSensor(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_InputSensor", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::u__d3b__d28__d25__d1d__d1c__d3b__d36__d33__d32_* GetResult(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetResult", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d3b__d28__d25__d1d__d1c__d3b__d36__d33__d32_*>(this, a0);
+    }
+    void OnDrawGizmosSelected() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDrawGizmosSelected", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::u__d3b__d28__d25__d1d__d1c__d3b__d36__d33__d32_* TestSignal(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("TestSignal", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d3b__d28__d25__d1d__d1c__d3b__d36__d33__d32_*>(this, a0);
+    }
+    float get_PulseInterval() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PulseInterval", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this);
+    }
+    void OnValidate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnValidate", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    Il2CppObject* GetAllResults() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetAllResults", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_InputSensor() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InputSensor", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void OnDisable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void add_OnPulsed(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_OnPulsed", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void PulseAll() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PulseAll", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void set_PulseInterval(float a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PulseInterval", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_PulseUpdateFunction(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_PulseUpdateFunction", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnEnable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnEnable", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::PulseRoutine_u__d2c__d30__d32__d35__d31__d1c__d29__d24__d29_ get_PulseUpdateFunction() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_PulseUpdateFunction", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::PulseRoutine_u__d2c__d30__d32__d35__d31__d1c__d29__d24__d29_>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Micosmo_SensorToolkit_LOSSensor) == 0x178, "sizeof(Micosmo_SensorToolkit_LOSSensor)");
+static_assert(offsetof(Micosmo_SensorToolkit_LOSSensor, inputSensor) == 0xc0, "Micosmo_SensorToolkit_LOSSensor.inputSensor");
+static_assert(offsetof(Micosmo_SensorToolkit_LOSSensor, pulseRoutine) == 0xc8, "Micosmo_SensorToolkit_LOSSensor.pulseRoutine");
+static_assert(offsetof(Micosmo_SensorToolkit_LOSSensor, field_d0) == 0xd0, "Micosmo_SensorToolkit_LOSSensor.field_d0");
+static_assert(offsetof(Micosmo_SensorToolkit_LOSSensor, field_d8) == 0xd8, "Micosmo_SensorToolkit_LOSSensor.field_d8");
+static_assert(offsetof(Micosmo_SensorToolkit_LOSSensor, field_e0) == 0xe0, "Micosmo_SensorToolkit_LOSSensor.field_e0");
+static_assert(offsetof(Micosmo_SensorToolkit_LOSSensor, field_e4) == 0xe4, "Micosmo_SensorToolkit_LOSSensor.field_e4");
+static_assert(offsetof(Micosmo_SensorToolkit_LOSSensor, field_e8) == 0xe8, "Micosmo_SensorToolkit_LOSSensor.field_e8");
+static_assert(offsetof(Micosmo_SensorToolkit_LOSSensor, field_ec) == 0xec, "Micosmo_SensorToolkit_LOSSensor.field_ec");
+static_assert(offsetof(Micosmo_SensorToolkit_LOSSensor, field_f0) == 0xf0, "Micosmo_SensorToolkit_LOSSensor.field_f0");
+static_assert(offsetof(Micosmo_SensorToolkit_LOSSensor, field_f4) == 0xf4, "Micosmo_SensorToolkit_LOSSensor.field_f4");
+static_assert(offsetof(Micosmo_SensorToolkit_LOSSensor, field_f8) == 0xf8, "Micosmo_SensorToolkit_LOSSensor.field_f8");
+static_assert(offsetof(Micosmo_SensorToolkit_LOSSensor, field_108) == 0x108, "Micosmo_SensorToolkit_LOSSensor.field_108");
+static_assert(offsetof(Micosmo_SensorToolkit_LOSSensor, field_10c) == 0x10c, "Micosmo_SensorToolkit_LOSSensor.field_10c");
+static_assert(offsetof(Micosmo_SensorToolkit_LOSSensor, field_110) == 0x110, "Micosmo_SensorToolkit_LOSSensor.field_110");
+static_assert(offsetof(Micosmo_SensorToolkit_LOSSensor, field_120) == 0x120, "Micosmo_SensorToolkit_LOSSensor.field_120");
+static_assert(offsetof(Micosmo_SensorToolkit_LOSSensor, field_128) == 0x128, "Micosmo_SensorToolkit_LOSSensor.field_128");
+static_assert(offsetof(Micosmo_SensorToolkit_LOSSensor, field_138) == 0x138, "Micosmo_SensorToolkit_LOSSensor.field_138");
+static_assert(offsetof(Micosmo_SensorToolkit_LOSSensor, field_140) == 0x140, "Micosmo_SensorToolkit_LOSSensor.field_140");
+static_assert(offsetof(Micosmo_SensorToolkit_LOSSensor, field_148) == 0x148, "Micosmo_SensorToolkit_LOSSensor.field_148");
+static_assert(offsetof(Micosmo_SensorToolkit_LOSSensor, field_150) == 0x150, "Micosmo_SensorToolkit_LOSSensor.field_150");
+static_assert(offsetof(Micosmo_SensorToolkit_LOSSensor, field_158) == 0x158, "Micosmo_SensorToolkit_LOSSensor.field_158");
+static_assert(offsetof(Micosmo_SensorToolkit_LOSSensor, field_160) == 0x160, "Micosmo_SensorToolkit_LOSSensor.field_160");
+static_assert(offsetof(Micosmo_SensorToolkit_LOSSensor, field_168) == 0x168, "Micosmo_SensorToolkit_LOSSensor.field_168");
+static_assert(offsetof(Micosmo_SensorToolkit_LOSSensor, field_170) == 0x170, "Micosmo_SensorToolkit_LOSSensor.field_170");
 
 }  // namespace pha::game

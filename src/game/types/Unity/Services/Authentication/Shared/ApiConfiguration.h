@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,21 +28,116 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_IDictionary_string__string_;
-
-struct alignas(8) Unity_Services_Authentication_Shared_ApiConfiguration : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_IDictionary_string__string_* _DefaultHeaders_k__BackingField;  // 0x10
-    int32_t _Timeout_k__BackingField;  // 0x18
-    uint8_t _pad_0x1c[0x4];
-    ::pha::il2cpp::Il2CppString* _UserAgent_k__BackingField;  // 0x20
-    ::pha::il2cpp::Il2CppString* _AccessToken_k__BackingField;  // 0x28
-    ::pha::il2cpp::Il2CppString* _basePath;  // 0x30
-    ::pha::game::System_Collections_Generic_IDictionary_string__string_* _apiKey;  // 0x38
-    ::pha::game::System_Collections_Generic_IDictionary_string__string_* _apiKeyPrefix;  // 0x40
-    ::pha::il2cpp::Il2CppString* _dateTimeFormat;  // 0x48
-    ::pha::il2cpp::Il2CppString* _tempFolderPath;  // 0x50
+#pragma pack(push, 1)
+struct Unity_Services_Authentication_Shared_ApiConfiguration : ::pha::il2cpp::Il2CppObject {
+    uint8_t _pad_0x10[0x20];
+    Il2CppString* _basePath;  // 0x30
+    Il2CppObject* _apiKey;  // 0x38
+    Il2CppObject* _apiKeyPrefix;  // 0x40
+    Il2CppString* _dateTimeFormat;  // 0x48
+    Il2CppString* _tempFolderPath;  // 0x50
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Unity.Services.Authentication.Shared.ApiConfiguration");
+        return klass;
+    }
+    Il2CppString* get_BasePath() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_BasePath", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_BasePath(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_BasePath", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_DefaultHeaders() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DefaultHeaders", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_DefaultHeaders(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_DefaultHeaders", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_Timeout() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Timeout", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_Timeout(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Timeout", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_UserAgent() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_UserAgent", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_UserAgent(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_UserAgent", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_AccessToken() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AccessToken", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_AccessToken(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_AccessToken", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_DateTimeFormat() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DateTimeFormat", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_ApiKeyPrefix(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ApiKeyPrefix", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void set_ApiKey(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ApiKey", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Unity_Services_Authentication_Shared_ApiConfiguration) == 0x58, "sizeof(Unity_Services_Authentication_Shared_ApiConfiguration)");
+static_assert(offsetof(Unity_Services_Authentication_Shared_ApiConfiguration, _basePath) == 0x30, "Unity_Services_Authentication_Shared_ApiConfiguration._basePath");
+static_assert(offsetof(Unity_Services_Authentication_Shared_ApiConfiguration, _apiKey) == 0x38, "Unity_Services_Authentication_Shared_ApiConfiguration._apiKey");
+static_assert(offsetof(Unity_Services_Authentication_Shared_ApiConfiguration, _apiKeyPrefix) == 0x40, "Unity_Services_Authentication_Shared_ApiConfiguration._apiKeyPrefix");
+static_assert(offsetof(Unity_Services_Authentication_Shared_ApiConfiguration, _dateTimeFormat) == 0x48, "Unity_Services_Authentication_Shared_ApiConfiguration._dateTimeFormat");
+static_assert(offsetof(Unity_Services_Authentication_Shared_ApiConfiguration, _tempFolderPath) == 0x50, "Unity_Services_Authentication_Shared_ApiConfiguration._tempFolderPath");
 
 }  // namespace pha::game

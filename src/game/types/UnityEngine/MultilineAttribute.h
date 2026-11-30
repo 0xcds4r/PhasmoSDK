@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,11 +30,17 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_MultilineAttribute : ::pha::game::UnityEngine_PropertyAttribute {
-    int32_t lines;  // 0x10
-    uint8_t _tail_0x14[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_MultilineAttribute : ::pha::game::UnityEngine_PropertyAttribute {
+    int32_t lines;  // 0x18
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.MultilineAttribute");
+        return klass;
+    }
+    uint8_t _tail_0x1c[0x4];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_MultilineAttribute) == 0x18, "sizeof(UnityEngine_MultilineAttribute)");
+static_assert(offsetof(UnityEngine_MultilineAttribute, lines) == 0x18, "UnityEngine_MultilineAttribute.lines");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,58 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Linq_NamespaceResolver_NamespaceDeclaration;
+struct NamespaceResolver_NamespaceDeclaration;
 
+#pragma pack(push, 1)
 struct System_Xml_Linq_NamespaceResolver {
     int32_t _scope;  // 0x0
     uint8_t _pad_0x4[0x4];
-    ::pha::game::System_Xml_Linq_NamespaceResolver_NamespaceDeclaration* _declaration;  // 0x8
-    ::pha::game::System_Xml_Linq_NamespaceResolver_NamespaceDeclaration* _rover;  // 0x10
+    ::pha::game::NamespaceResolver_NamespaceDeclaration* _declaration;  // 0x8
+    ::pha::game::NamespaceResolver_NamespaceDeclaration* _rover;  // 0x10
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Linq.NamespaceResolver");
+        return klass;
+    }
+    void PushScope() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PushScope", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void PopScope() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PopScope", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void Add(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Add", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void AddFirst(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddFirst", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    Il2CppString* GetPrefixOfNamespace(Il2CppObject* a0, bool a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPrefixOfNamespace", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Linq_NamespaceResolver) == 0x18, "sizeof(System_Xml_Linq_NamespaceResolver)");
+static_assert(offsetof(System_Xml_Linq_NamespaceResolver, _scope) == 0x0, "System_Xml_Linq_NamespaceResolver._scope");
+static_assert(offsetof(System_Xml_Linq_NamespaceResolver, _declaration) == 0x8, "System_Xml_Linq_NamespaceResolver._declaration");
+static_assert(offsetof(System_Xml_Linq_NamespaceResolver, _rover) == 0x10, "System_Xml_Linq_NamespaceResolver._rover");
 
 }  // namespace pha::game

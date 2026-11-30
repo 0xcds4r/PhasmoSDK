@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,13 +30,161 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) System_Text_UnicodeEncoding : ::pha::game::System_Text_Encoding {
+#pragma pack(push, 1)
+struct System_Text_UnicodeEncoding : ::pha::game::System_Text_Encoding {
     bool isThrowException;  // 0x38
     bool bigEndian;  // 0x39
     bool byteOrderMark;  // 0x3a
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Text.UnicodeEncoding");
+        return klass;
+    }
+    void SetDefaultFallbacks() {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetDefaultFallbacks", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    int32_t GetByteCount(char16_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetByteCount", {"System.Char", "System.Int32", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    int32_t GetByteCount(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetByteCount", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetByteCount(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetByteCount", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t GetBytes(Il2CppString* a0, int32_t a1, int32_t a2, uint8_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetBytes", {"System.String", "System.Int32", "System.Int32", "System.Byte", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    int32_t GetBytes(char16_t a0, int32_t a1, int32_t a2, uint8_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetBytes", {"System.Char", "System.Int32", "System.Int32", "System.Byte", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    int32_t GetBytes(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetBytes", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3);
+    }
+    int32_t GetCharCount(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetCharCount", {"System.Byte", "System.Int32", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2);
+    }
+    int32_t GetCharCount(Il2CppObject* a0, int32_t a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCharCount", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1);
+    }
+    int32_t GetChars(uint8_t a0, int32_t a1, int32_t a2, char16_t a3, int32_t a4) {
+        static const il2cpp::Method method = StaticClass().GetMethodExact("GetChars", {"System.Byte", "System.Int32", "System.Int32", "System.Char", "System.Int32"});
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3, a4);
+    }
+    int32_t GetChars(Il2CppObject* a0, int32_t a1, Il2CppObject* a2, int32_t a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetChars", 4);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0, a1, a2, a3);
+    }
+    Il2CppString* GetString(uint8_t a0, int32_t a1, int32_t a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetString", 3);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0, a1, a2);
+    }
+    Il2CppObject* GetEncoder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetEncoder", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* GetDecoder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetDecoder", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    uint8_t GetPreamble() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPreamble", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<uint8_t>(this);
+    }
+    Il2CppObject* get_Preamble() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Preamble", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    int32_t GetMaxByteCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMaxByteCount", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int32_t GetMaxCharCount(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetMaxCharCount", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
     uint8_t _tail_0x3b[0x5];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Text_UnicodeEncoding) == 0x40, "sizeof(System_Text_UnicodeEncoding)");
+static_assert(offsetof(System_Text_UnicodeEncoding, isThrowException) == 0x38, "System_Text_UnicodeEncoding.isThrowException");
+static_assert(offsetof(System_Text_UnicodeEncoding, bigEndian) == 0x39, "System_Text_UnicodeEncoding.bigEndian");
+static_assert(offsetof(System_Text_UnicodeEncoding, byteOrderMark) == 0x3a, "System_Text_UnicodeEncoding.byteOrderMark");
 
 }  // namespace pha::game

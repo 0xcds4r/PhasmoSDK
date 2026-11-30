@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,12 +30,44 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_WeakReference;
-
-struct alignas(8) System_Runtime_Remoting_ClientIdentity : ::pha::game::System_Runtime_Remoting_Identity {
-    ::pha::game::System_WeakReference* _proxyReference;  // 0x48
+#pragma pack(push, 1)
+struct System_Runtime_Remoting_ClientIdentity : ::pha::game::System_Runtime_Remoting_Identity {
+    Il2CppObject* _proxyReference;  // 0x48
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Runtime.Remoting.ClientIdentity");
+        return klass;
+    }
+    Il2CppObject* get_ClientProxy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ClientProxy", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ClientProxy(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ClientProxy", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* CreateObjRef(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateObjRef", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0);
+    }
+    Il2CppString* get_TargetUri() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TargetUri", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Runtime_Remoting_ClientIdentity) == 0x50, "sizeof(System_Runtime_Remoting_ClientIdentity)");
+static_assert(offsetof(System_Runtime_Remoting_ClientIdentity, _proxyReference) == 0x48, "System_Runtime_Remoting_ClientIdentity._proxyReference");
 
 }  // namespace pha::game

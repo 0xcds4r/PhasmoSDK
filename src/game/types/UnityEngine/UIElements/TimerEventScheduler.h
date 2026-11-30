@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,20 +28,79 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Collections_Generic_HashSet_ScheduledItem_;
-struct System_Collections_Generic_List_ScheduledItem_;
-
-struct alignas(8) UnityEngine_UIElements_TimerEventScheduler : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Collections_Generic_List_ScheduledItem_* m_ScheduledItems;  // 0x10
+#pragma pack(push, 1)
+struct UnityEngine_UIElements_TimerEventScheduler : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* m_ScheduledItems;  // 0x10
     bool m_TransactionMode;  // 0x18
     uint8_t _pad_0x19[0x7];
-    ::pha::game::System_Collections_Generic_List_ScheduledItem_* m_ScheduleTransactions;  // 0x20
-    ::pha::game::System_Collections_Generic_HashSet_ScheduledItem_* m_UnscheduleTransactions;  // 0x28
+    Il2CppObject* m_ScheduleTransactions;  // 0x20
+    Il2CppObject* m_UnscheduleTransactions;  // 0x28
     bool disableThrottling;  // 0x30
     uint8_t _pad_0x31[0x3];
     int32_t m_LastUpdatedIndex;  // 0x34
+    int64_t frameCount;  // 0x38
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.TimerEventScheduler");
+        return klass;
+    }
+    void Schedule(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Schedule", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool RemovedScheduledItemAt(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemovedScheduledItemAt", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void Unschedule(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Unschedule", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool PrivateUnSchedule(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrivateUnSchedule", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int64_t get_FrameCount() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_FrameCount", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this);
+    }
+    void set_FrameCount(int64_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_FrameCount", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void UpdateScheduledEvents() {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateScheduledEvents", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_UIElements_TimerEventScheduler) == 0x38, "sizeof(UnityEngine_UIElements_TimerEventScheduler)");
+static_assert(offsetof(UnityEngine_UIElements_TimerEventScheduler, m_ScheduledItems) == 0x10, "UnityEngine_UIElements_TimerEventScheduler.m_ScheduledItems");
+static_assert(offsetof(UnityEngine_UIElements_TimerEventScheduler, m_TransactionMode) == 0x18, "UnityEngine_UIElements_TimerEventScheduler.m_TransactionMode");
+static_assert(offsetof(UnityEngine_UIElements_TimerEventScheduler, m_ScheduleTransactions) == 0x20, "UnityEngine_UIElements_TimerEventScheduler.m_ScheduleTransactions");
+static_assert(offsetof(UnityEngine_UIElements_TimerEventScheduler, m_UnscheduleTransactions) == 0x28, "UnityEngine_UIElements_TimerEventScheduler.m_UnscheduleTransactions");
+static_assert(offsetof(UnityEngine_UIElements_TimerEventScheduler, disableThrottling) == 0x30, "UnityEngine_UIElements_TimerEventScheduler.disableThrottling");
+static_assert(offsetof(UnityEngine_UIElements_TimerEventScheduler, m_LastUpdatedIndex) == 0x34, "UnityEngine_UIElements_TimerEventScheduler.m_LastUpdatedIndex");
+static_assert(offsetof(UnityEngine_UIElements_TimerEventScheduler, frameCount) == 0x38, "UnityEngine_UIElements_TimerEventScheduler.frameCount");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,18 +30,131 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct UnityEngine_XR_Management_XRManagerSettings;
-
-struct alignas(8) UnityEngine_XR_Management_XRGeneralSettings : ::pha::game::UnityEngine_ScriptableObject {
-    ::pha::game::UnityEngine_XR_Management_XRManagerSettings* m_LoaderManagerInstance;  // 0x18
+#pragma pack(push, 1)
+struct UnityEngine_XR_Management_XRGeneralSettings : ::pha::game::UnityEngine_ScriptableObject {
+    Il2CppObject* m_LoaderManagerInstance;  // 0x18
     bool m_InitManagerOnStart;  // 0x20
     uint8_t _pad_0x21[0x7];
-    ::pha::game::UnityEngine_XR_Management_XRManagerSettings* m_XRManager;  // 0x28
+    Il2CppObject* m_XRManager;  // 0x28
     bool m_ProviderIntialized;  // 0x30
     bool m_ProviderStarted;  // 0x31
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Management.XRGeneralSettings");
+        return klass;
+    }
+    Il2CppObject* get_Manager() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Manager", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Manager(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Manager", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    static Il2CppObject* get_Instance() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>();
+    }
+    Il2CppObject* get_AssignedSettings() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_AssignedSettings", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    bool get_InitManagerOnStart() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_InitManagerOnStart", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void Quit() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Quit", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    static void AttemptInitializeXRSDKOnLoad() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AttemptInitializeXRSDKOnLoad", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    static void AttemptStartXRSDKOnBeforeSplashScreen() {
+        static const il2cpp::Method method = StaticClass().GetMethod("AttemptStartXRSDKOnBeforeSplashScreen", 0);
+        if (!method) {
+            return;
+        }
+        method.InvokeStatic<void>();
+    }
+    void InitXRSDK() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitXRSDK", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StartXRSDK() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartXRSDK", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopXRSDK() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopXRSDK", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void DeInitXRSDK() {
+        static const il2cpp::Method method = StaticClass().GetMethod("DeInitXRSDK", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
     uint8_t _tail_0x32[0x6];
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Management_XRGeneralSettings) == 0x38, "sizeof(UnityEngine_XR_Management_XRGeneralSettings)");
+static_assert(offsetof(UnityEngine_XR_Management_XRGeneralSettings, m_LoaderManagerInstance) == 0x18, "UnityEngine_XR_Management_XRGeneralSettings.m_LoaderManagerInstance");
+static_assert(offsetof(UnityEngine_XR_Management_XRGeneralSettings, m_InitManagerOnStart) == 0x20, "UnityEngine_XR_Management_XRGeneralSettings.m_InitManagerOnStart");
+static_assert(offsetof(UnityEngine_XR_Management_XRGeneralSettings, m_XRManager) == 0x28, "UnityEngine_XR_Management_XRGeneralSettings.m_XRManager");
+static_assert(offsetof(UnityEngine_XR_Management_XRGeneralSettings, m_ProviderIntialized) == 0x30, "UnityEngine_XR_Management_XRGeneralSettings.m_ProviderIntialized");
+static_assert(offsetof(UnityEngine_XR_Management_XRGeneralSettings, m_ProviderStarted) == 0x31, "UnityEngine_XR_Management_XRGeneralSettings.m_ProviderStarted");
 
 }  // namespace pha::game

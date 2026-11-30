@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,22 +30,86 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_EventHandler;
-struct System_EventHandler_RuntimeFailureEventArgs_;
-struct System_EventHandler_SamplesReadyEventArgs_;
-
+#pragma pack(push, 1)
 struct Recognissimo_SpeechSource : ::pha::game::Recognissimo_SpeechProcessorDependency {
-    int32_t _SampleRate_k__BackingField;  // 0x50
+    int32_t field_50;  // 0x50
     uint8_t _pad_0x54[0x4];
-    ::pha::game::System_EventHandler_SamplesReadyEventArgs_* SamplesReady;  // 0x58
-    ::pha::game::System_EventHandler* Dried;  // 0x60
-    ::pha::game::System_EventHandler_RuntimeFailureEventArgs_* RuntimeFailure;  // 0x68
+    Il2CppObject* field_58;  // 0x58
+    Il2CppObject* field_60;  // 0x60
+    Il2CppObject* field_68;  // 0x68
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Recognissimo.SpeechSource");
+        return klass;
+    }
+    int32_t get_SampleRate() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_SampleRate", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void add_SamplesReady(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_SamplesReady", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_SamplesReady(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_SamplesReady", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_Dried(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_Dried", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_Dried(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_Dried", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void add_RuntimeFailure(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("add_RuntimeFailure", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void remove_RuntimeFailure(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("remove_RuntimeFailure", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void StartProducing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StartProducing", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void StopProducing() {
+        static const il2cpp::Method method = StaticClass().GetMethod("StopProducing", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(offsetof(Recognissimo_SpeechSource, _SampleRate_k__BackingField) == 0x50, "Recognissimo_SpeechSource._SampleRate_k__BackingField");
-static_assert(offsetof(Recognissimo_SpeechSource, SamplesReady) == 0x58, "Recognissimo_SpeechSource.SamplesReady");
-static_assert(offsetof(Recognissimo_SpeechSource, Dried) == 0x60, "Recognissimo_SpeechSource.Dried");
-static_assert(offsetof(Recognissimo_SpeechSource, RuntimeFailure) == 0x68, "Recognissimo_SpeechSource.RuntimeFailure");
-static_assert(sizeof(Recognissimo_SpeechSource) == 0x70, "sizeof(Recognissimo_SpeechSource)");
+static_assert(offsetof(Recognissimo_SpeechSource, field_50) == 0x50, "Recognissimo_SpeechSource.field_50");
+static_assert(offsetof(Recognissimo_SpeechSource, field_58) == 0x58, "Recognissimo_SpeechSource.field_58");
+static_assert(offsetof(Recognissimo_SpeechSource, field_60) == 0x60, "Recognissimo_SpeechSource.field_60");
+static_assert(offsetof(Recognissimo_SpeechSource, field_68) == 0x68, "Recognissimo_SpeechSource.field_68");
 
 }  // namespace pha::game

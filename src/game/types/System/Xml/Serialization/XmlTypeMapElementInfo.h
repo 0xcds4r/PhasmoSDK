@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,27 +28,234 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Xml_Serialization_TypeData;
-struct System_Xml_Serialization_XmlTypeMapMember;
-struct System_Xml_Serialization_XmlTypeMapping;
-
-struct alignas(8) System_Xml_Serialization_XmlTypeMapElementInfo : ::pha::il2cpp::Il2CppObject {
-    ::pha::il2cpp::Il2CppString* _elementName;  // 0x10
-    ::pha::il2cpp::Il2CppString* _namespace;  // 0x18
-    int32_t _form;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    ::pha::game::System_Xml_Serialization_XmlTypeMapMember* _member;  // 0x28
+#pragma pack(push, 1)
+struct System_Xml_Serialization_XmlTypeMapElementInfo : ::pha::il2cpp::Il2CppObject {
+    Il2CppString* _elementName;  // 0x10
+    Il2CppString* _namespace;  // 0x18
+    Il2CppObject* _form;  // 0x20
+    Il2CppObject* _member;  // 0x28
     Il2CppObject* _choiceValue;  // 0x30
     bool _isNullable;  // 0x38
     uint8_t _pad_0x39[0x3];
     int32_t _nestingLevel;  // 0x3c
-    ::pha::game::System_Xml_Serialization_XmlTypeMapping* _mappedType;  // 0x40
-    ::pha::game::System_Xml_Serialization_TypeData* _type;  // 0x48
+    Il2CppObject* _mappedType;  // 0x40
+    Il2CppObject* _type;  // 0x48
     bool _wrappedElement;  // 0x50
     uint8_t _pad_0x51[0x3];
     int32_t _explicitOrder;  // 0x54
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("System.Xml.Serialization.XmlTypeMapElementInfo");
+        return klass;
+    }
+    Il2CppObject* get_TypeData() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_TypeData", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    Il2CppObject* get_ChoiceValue() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ChoiceValue", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_ChoiceValue(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ChoiceValue", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_ElementName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ElementName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_ElementName(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ElementName", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_Namespace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Namespace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void set_Namespace(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Namespace", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppString* get_DataTypeNamespace() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DataTypeNamespace", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppString* get_DataTypeName() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_DataTypeName", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    Il2CppObject* get_Form() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Form", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_Form(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_Form", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_MappedType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MappedType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_MappedType(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_MappedType", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsNullable() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsNullable", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsNullable(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsNullable", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* get_Member() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_Member", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
+    }
+    void set_NestingLevel(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_NestingLevel", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_MultiReferenceType() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_MultiReferenceType", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    bool get_WrappedElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_WrappedElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_WrappedElement(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_WrappedElement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsTextElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsTextElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsTextElement(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsTextElement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsUnnamedAnyElement() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsUnnamedAnyElement", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void set_IsUnnamedAnyElement(bool a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_IsUnnamedAnyElement", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t get_ExplicitOrder() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_ExplicitOrder", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
+    void set_ExplicitOrder(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("set_ExplicitOrder", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool Equals(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Equals", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t GetHashCode() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHashCode", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(System_Xml_Serialization_XmlTypeMapElementInfo) == 0x58, "sizeof(System_Xml_Serialization_XmlTypeMapElementInfo)");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapElementInfo, _elementName) == 0x10, "System_Xml_Serialization_XmlTypeMapElementInfo._elementName");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapElementInfo, _namespace) == 0x18, "System_Xml_Serialization_XmlTypeMapElementInfo._namespace");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapElementInfo, _form) == 0x20, "System_Xml_Serialization_XmlTypeMapElementInfo._form");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapElementInfo, _member) == 0x28, "System_Xml_Serialization_XmlTypeMapElementInfo._member");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapElementInfo, _choiceValue) == 0x30, "System_Xml_Serialization_XmlTypeMapElementInfo._choiceValue");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapElementInfo, _isNullable) == 0x38, "System_Xml_Serialization_XmlTypeMapElementInfo._isNullable");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapElementInfo, _nestingLevel) == 0x3c, "System_Xml_Serialization_XmlTypeMapElementInfo._nestingLevel");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapElementInfo, _mappedType) == 0x40, "System_Xml_Serialization_XmlTypeMapElementInfo._mappedType");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapElementInfo, _type) == 0x48, "System_Xml_Serialization_XmlTypeMapElementInfo._type");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapElementInfo, _wrappedElement) == 0x50, "System_Xml_Serialization_XmlTypeMapElementInfo._wrappedElement");
+static_assert(offsetof(System_Xml_Serialization_XmlTypeMapElementInfo, _explicitOrder) == 0x54, "System_Xml_Serialization_XmlTypeMapElementInfo._explicitOrder");
 
 }  // namespace pha::game

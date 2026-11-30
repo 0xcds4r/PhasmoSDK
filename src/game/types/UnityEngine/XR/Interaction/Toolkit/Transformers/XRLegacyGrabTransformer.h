@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,7 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/UnityEngine/Pose.h"
 #include "game/types/UnityEngine/XR/Interaction/Toolkit/Transformers/XRBaseGrabTransformer.h"
 
 namespace pha::game {
@@ -30,12 +30,36 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) UnityEngine_XR_Interaction_Toolkit_Transformers_XRLegacyGrabTransformer : ::pha::game::UnityEngine_XR_Interaction_Toolkit_Transformers_XRBaseGrabTransformer {
-    ::pha::unity::Rigidbody* m_Rigidbody;  // 0x20
-    ::pha::game::UnityEngine_Pose m_OffsetPose;  // 0x28
-    uint8_t _tail_0x44[0x4];
+#pragma pack(push, 1)
+struct UnityEngine_XR_Interaction_Toolkit_Transformers_XRLegacyGrabTransformer : ::pha::game::UnityEngine_XR_Interaction_Toolkit_Transformers_XRBaseGrabTransformer {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.XR.Interaction.Toolkit.Transformers.XRLegacyGrabTransformer");
+        return klass;
+    }
+    void OnLink(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnLink", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnGrabCountChanged(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnGrabCountChanged", 3);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2);
+    }
+    void Process(Il2CppObject* a0, ::pha::game::XRInteractionUpdateOrder_UpdatePhase a1, Il2CppObject* a2, Il2CppObject* a3) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Process", 4);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1, a2, a3);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRLegacyGrabTransformer) == 0x48, "sizeof(UnityEngine_XR_Interaction_Toolkit_Transformers_XRLegacyGrabTransformer)");
+
 
 }  // namespace pha::game

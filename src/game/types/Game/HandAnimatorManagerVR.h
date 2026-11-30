@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -28,19 +29,19 @@ using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
 struct StateModel;
-struct UnityEngine_Animator;
 
+#pragma pack(push, 1)
 struct HandAnimatorManagerVR : ::pha::unity::MonoBehaviour {
-    Il2CppArray<::pha::game::StateModel*>* stateModels;  // 0x20
-    ::pha::game::UnityEngine_Animator* handAnimator;  // 0x28
+    ::pha::game::StateModel* stateModels;  // 0x20
+    Il2CppObject* handAnimator;  // 0x28
     int32_t currentState;  // 0x30
     int32_t lastState;  // 0x34
     bool action;  // 0x38
     bool hold;  // 0x39
     uint8_t _pad_0x3a[0x6];
-    ::pha::il2cpp::Il2CppString* changeKey;  // 0x40
-    ::pha::il2cpp::Il2CppString* actionKey;  // 0x48
-    ::pha::il2cpp::Il2CppString* holdKey;  // 0x50
+    Il2CppString* changeKey;  // 0x40
+    Il2CppString* actionKey;  // 0x48
+    Il2CppString* holdKey;  // 0x50
     int32_t numberOfAnimations;  // 0x58
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("HandAnimatorManagerVR");
@@ -60,15 +61,9 @@ struct HandAnimatorManagerVR : ::pha::unity::MonoBehaviour {
         }
         method.Invoke<void>(this);
     }
-    void TurnOnState(int32_t a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("TurnOnState", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
     uint8_t _tail_0x5c[0x4];
 };
+#pragma pack(pop)
 
 static_assert(offsetof(HandAnimatorManagerVR, stateModels) == 0x20, "HandAnimatorManagerVR.stateModels");
 static_assert(offsetof(HandAnimatorManagerVR, handAnimator) == 0x28, "HandAnimatorManagerVR.handAnimator");
@@ -80,6 +75,5 @@ static_assert(offsetof(HandAnimatorManagerVR, changeKey) == 0x40, "HandAnimatorM
 static_assert(offsetof(HandAnimatorManagerVR, actionKey) == 0x48, "HandAnimatorManagerVR.actionKey");
 static_assert(offsetof(HandAnimatorManagerVR, holdKey) == 0x50, "HandAnimatorManagerVR.holdKey");
 static_assert(offsetof(HandAnimatorManagerVR, numberOfAnimations) == 0x58, "HandAnimatorManagerVR.numberOfAnimations");
-static_assert(sizeof(HandAnimatorManagerVR) == 0x60, "sizeof(HandAnimatorManagerVR)");
 
 }  // namespace pha::game

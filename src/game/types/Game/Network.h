@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -29,306 +30,64 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Lavender_Progression_LevelSystem;
-struct Network_InviteSystem;
-struct Network_MicrophoneEvent;
-struct Network_NetworkEvent;
+struct LocalPCPlayer;
+struct LocalPlayer;
+struct LocalVRPlayer;
 struct Network_PlayerSpot;
-struct Photon_Realtime_Player;
+struct PCPlayer;
+struct Player;
 struct StoreItem;
-struct StoreSDKManager_PlatformInvite;
-struct System_Collections_Generic_HashSet_string_;
-struct System_Collections_Generic_List_Network_PlayerSpot_;
-struct UnityEngine_Events_UnityEvent;
-struct UnityEngine_Events_UnityEvent_Color__int_;
+struct VRPlayer;
+struct u__d2d__d2a__d24__d24__d2b__d31__d38__d3a__d22_;
 
+#pragma pack(push, 1)
 struct Network : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
-    uint8_t _pad_0x28[0x8];
-    ::pha::game::System_Collections_Generic_List_Network_PlayerSpot_* playersData;  // 0x30
-    Il2CppArray<::pha::unity::Color*>* playerColors;  // 0x38
-    Il2CppArray<::pha::unity::Color*>* defaultPlayerColors;  // 0x40
-    ::pha::game::UnityEngine_Events_UnityEvent* JoinedLobby;  // 0x48
-    ::pha::game::UnityEngine_Events_UnityEvent* JoinedRoom;  // 0x50
-    ::pha::game::UnityEngine_Events_UnityEvent* LeftRoom;  // 0x58
-    ::pha::game::UnityEngine_Events_UnityEvent* Disconnected;  // 0x60
-    ::pha::game::Network_MicrophoneEvent* OnMicrophoneChanged;  // 0x68
-    ::pha::game::Network_NetworkEvent* OnMasterClientSwitchedEvent;  // 0x70
-    ::pha::game::Network_NetworkEvent* OnPlayerEnteredRoomEvent;  // 0x78
-    ::pha::game::Network_NetworkEvent* OnPlayerLeftRoomEvent;  // 0x80
-    ::pha::game::Network_NetworkEvent* OnPlayerSpotAssigned;  // 0x88
-    ::pha::game::UnityEngine_Events_UnityEvent* OnLocalPlayerSpawned;  // 0x90
-    ::pha::game::UnityEngine_Events_UnityEvent* OnSeasonalEventCompleted;  // 0x98
-    ::pha::game::UnityEngine_Events_UnityEvent_Color__int_* OnPlayerColorChanged;  // 0xa0
-    ::pha::game::Lavender_Progression_LevelSystem* m_levelSystem;  // 0xa8
-    bool isChangingScenes;  // 0xb0
-    uint8_t _pad_0xb1[0x7];
-    ::pha::il2cpp::Il2CppString* lastOnlineRoomName;  // 0xb8
-    ::pha::game::System_Collections_Generic_HashSet_string_* recentKickedFromRooms;  // 0xc0
-    bool failedToConnectToVivox;  // 0xc8
-    bool isAttemptingVivoxLogin;  // 0xc9
-    uint8_t _pad_0xca[0x6];
-    ::pha::game::Network_InviteSystem* inviteSystem;  // 0xd0
-    bool isChangingRegion;  // 0xd8
+    ::pha::game::Player* field_28;  // 0x28
+    ::pha::game::LocalPlayer* field_30;  // 0x30
+    Il2CppObject* playersData;  // 0x38
+    Il2CppObject* playerColors;  // 0x40
+    Il2CppObject* defaultPlayerColors;  // 0x48
+    Il2CppObject* JoinedLobby;  // 0x50
+    Il2CppObject* JoinedRoom;  // 0x58
+    Il2CppObject* LeftRoom;  // 0x60
+    Il2CppObject* Disconnected;  // 0x68
+    Il2CppObject* field_70;  // 0x70
+    Il2CppObject* field_78;  // 0x78
+    Il2CppObject* field_80;  // 0x80
+    Il2CppObject* field_88;  // 0x88
+    Il2CppObject* field_90;  // 0x90
+    Il2CppObject* OnLocalPlayerSpawned;  // 0x98
+    Il2CppObject* OnSeasonalEventCompleted;  // 0xa0
+    Il2CppObject* OnPlayerColorChanged;  // 0xa8
+    Il2CppObject* field_b0;  // 0xb0
+    Il2CppObject* field_b8;  // 0xb8
+    Il2CppObject* field_c0;  // 0xc0
+    Il2CppObject* field_c8;  // 0xc8
+    Il2CppObject* field_d0;  // 0xd0
+    bool field_d8;  // 0xd8
     uint8_t _pad_0xd9[0x7];
-    ::pha::il2cpp::Il2CppString* changeToRegionOnDisconnect;  // 0xe0
+    Il2CppString* field_e0;  // 0xe0
+    Il2CppObject* recentKickedFromRooms;  // 0xe8
+    bool field_f0;  // 0xf0
+    bool field_f1;  // 0xf1
+    bool field_f2;  // 0xf2
+    uint8_t _pad_0xf3[0x5];
+    Il2CppObject* field_f8;  // 0xf8
+    bool field_100;  // 0x100
+    uint8_t _pad_0x101[0x7];
+    Il2CppString* field_108;  // 0x108
+    Il2CppObject* field_110;  // 0x110
+    bool field_118;  // 0x118
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Network");
         return klass;
     }
-    static ::pha::game::Network* GetStatic__instance() {
-        return StaticClass().GetStaticField<::pha::game::Network*>("_instance");
-    }
-    void AddRoomToKickedFromList(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddRoomToKickedFromList", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    bool HasBeenKickedFromRoom(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("HasBeenKickedFromRoom", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
-    void Awake() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    Il2CppObject* Start() {
-        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void OnSceneLoaded(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnSceneLoaded", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    Il2CppString* GetPlayerObjectName() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetPlayerObjectName", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    Il2CppString* GetCurrentRoomInfoAsConnectionString() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentRoomInfoAsConnectionString", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppString*>(this);
-    }
-    void PlayerColorChanged(Il2CppObject* a0, int32_t a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("PlayerColorChanged", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void SpawnLocalPlayer(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SpawnLocalPlayer", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void TryPrestigePlayer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("TryPrestigePlayer", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void SpawnNetworkedPlayer(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SpawnNetworkedPlayer", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SpawnNetworkedPlayer(Il2CppObject* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SpawnNetworkedPlayer", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void PrestigePlayer() {
-        static const il2cpp::Method method = StaticClass().GetMethod("PrestigePlayer", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void AddPlayerSpot(::pha::game::Network_PlayerSpot* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AddPlayerSpot", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void SetSpotPlayer(::pha::game::Photon_Realtime_Player* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetSpotPlayer", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    Il2CppObject* SetSpotPlayerDelay(::pha::game::Photon_Realtime_Player* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetSpotPlayerDelay", 2);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0, a1);
-    }
-    int32_t GetTotalInLobby(::pha::game::StoreItem* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetTotalInLobby", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<int32_t>(this, a0);
-    }
-    bool HasAnyPlayerBroughtItems() {
-        static const il2cpp::Method method = StaticClass().GetMethod("HasAnyPlayerBroughtItems", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this);
-    }
-    void RemoveAllPlayersEquipment() {
-        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAllPlayersEquipment", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    ::pha::game::Network_PlayerSpot* GetSpotPlayerFromPhotonPlayer(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetSpotPlayerFromPhotonPlayer", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::Network_PlayerSpot*>(this, a0);
-    }
-    ::pha::game::Network_PlayerSpot* GetLocalPlayerSpot() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetLocalPlayerSpot", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::Network_PlayerSpot*>(this);
-    }
-    ::pha::game::Network_PlayerSpot* GetHostPlayerSpot() {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetHostPlayerSpot", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<::pha::game::Network_PlayerSpot*>(this);
-    }
-    int32_t GetIndexOfPlayer(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("GetIndexOfPlayer", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<int32_t>(this, a0);
-    }
-    float GetPlayerVolume(::pha::game::Photon_Realtime_Player* a0) {
+    float GetPlayerVolume(::pha::game::Player* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("GetPlayerVolume", 1);
         if (!method) {
             return {};
         }
         return method.Invoke<float>(this, a0);
-    }
-    Il2CppObject* WaitForVivoxConnection() {
-        static const il2cpp::Method method = StaticClass().GetMethod("WaitForVivoxConnection", 0);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this);
-    }
-    void AttemptToConnectToServerFromInvite(Il2CppString* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AttemptToConnectToServerFromInvite", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    Il2CppObject* AttemptToConnectToServerFromInviteCoroutine(Il2CppString* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AttemptToConnectToServerFromInviteCoroutine", 2);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0, a1);
-    }
-    void AttemptToConnectToServer(Il2CppString* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AttemptToConnectToServer", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    Il2CppObject* DoConnectAsync(Il2CppString* a0, Il2CppObject* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("DoConnectAsync", 2);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0, a1);
-    }
-    bool DisconnectAndChangeRegion(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("DisconnectAndChangeRegion", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
-    bool IsChangingRegion(Il2CppString** a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("IsChangingRegion", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<bool>(this, a0);
-    }
-    void CompleteRegionChange() {
-        static const il2cpp::Method method = StaticClass().GetMethod("CompleteRegionChange", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnUserBlockListChanged() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnUserBlockListChanged", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void AuthoriseMultiplayerFeatures(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("AuthoriseMultiplayerFeatures", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    Il2CppObject* ConsoleTryEnterMultiplayer(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("ConsoleTryEnterMultiplayer", 1);
-        if (!method) {
-            return {};
-        }
-        return method.Invoke<Il2CppObject*>(this, a0);
-    }
-    void SetPendingAcceptedFriendRoomInvite(::pha::game::StoreSDKManager_PlatformInvite* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("SetPendingAcceptedFriendRoomInvite", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
     }
     void NotifyOfWakeFromSuspend(bool a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("NotifyOfWakeFromSuspend", 1);
@@ -337,15 +96,78 @@ struct Network : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         }
         method.Invoke<void>(this, a0);
     }
-    void OnConnectedToMaster() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnConnectedToMaster", 0);
+    void AuthoriseMultiplayerFeatures(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AuthoriseMultiplayerFeatures", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    int32_t GetTotalInLobby(::pha::game::StoreItem* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetTotalInLobby", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    void SetSpotPlayer(::pha::game::Player* a0, ::pha::game::Player* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetSpotPlayer", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    ::pha::game::u__d2d__d2a__d24__d24__d2b__d31__d38__d3a__d22_* get_levelSystem() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_levelSystem", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::u__d2d__d2a__d24__d24__d2b__d31__d38__d3a__d22_*>(this);
+    }
+    int32_t GetIndexOfPlayer(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetIndexOfPlayer", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    ::pha::game::VRPlayer* get_localVRPlayer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_localVRPlayer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::VRPlayer*>(this);
+    }
+    void AddRoomToKickedFromList(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddRoomToKickedFromList", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void RemoveAllPlayersEquipment() {
+        static const il2cpp::Method method = StaticClass().GetMethod("RemoveAllPlayersEquipment", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void StartVivoxLoginAsync() {
-        static const il2cpp::Method method = StaticClass().GetMethod("StartVivoxLoginAsync", 0);
+    void AttemptToConnectToServerFromInvite(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AttemptToConnectToServerFromInvite", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    ::pha::game::Player* GetPlayerFromPhotonPlayer(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetPlayerFromPhotonPlayer", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Player*>(this, a0);
+    }
+    void TryPrestigePlayer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("TryPrestigePlayer", 0);
         if (!method) {
             return;
         }
@@ -358,19 +180,19 @@ struct Network : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         }
         method.Invoke<void>(this);
     }
-    void OnCreatedRoom() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnCreatedRoom", 0);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this);
-    }
-    void OnRoomOccupancyChanged(bool a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnRoomOccupancyChanged", 1);
+    void OnCustomAuthenticationFailed(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCustomAuthenticationFailed", 1);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this);
     }
     void OnJoinedRoom() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnJoinedRoom", 0);
@@ -379,50 +201,29 @@ struct Network : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         }
         method.Invoke<void>(this);
     }
-    void OnJoinRoomSuccess() {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinRoomSuccess", 0);
+    void CheckPlayer(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CheckPlayer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void Awake() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Awake", 0);
         if (!method) {
             return;
         }
         method.Invoke<void>(this);
     }
-    void OnJoinRoomFailed(int16_t a0, Il2CppString* a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinRoomFailed", 2);
+    void SpawnNetworkedPlayer(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SpawnNetworkedPlayer", 2);
         if (!method) {
             return;
         }
         method.Invoke<void>(this, a0, a1);
     }
-    void OnMasterClientSwitched(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnMasterClientSwitched", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnPhotonEvent(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPhotonEvent", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnPlayerEnteredRoomVerified(::pha::game::StoreSDKManager_OnEnterRoomState a0, int32_t a1) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerEnteredRoomVerified", 2);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0, a1);
-    }
-    void OnPlayerEnteredRoom(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerEnteredRoom", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
-    }
-    void OnPlayerLeftRoom(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerLeftRoom", 1);
+    void OnDisconnected(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDisconnected", 1);
         if (!method) {
             return;
         }
@@ -435,6 +236,125 @@ struct Network : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         }
         method.Invoke<void>(this);
     }
+    void OnMasterClientSwitched(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnMasterClientSwitched", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void OnJoinRoomFailed(int16_t a0, Il2CppString* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnJoinRoomFailed", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void PrestigeLegacyPlayer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrestigeLegacyPlayer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void CompleteRegionChange() {
+        static const il2cpp::Method method = StaticClass().GetMethod("CompleteRegionChange", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::LocalVRPlayer* get_nonNetworkedVRPlayer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_nonNetworkedVRPlayer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::LocalVRPlayer*>(this);
+    }
+    ::pha::game::Network_PlayerSpot* GetSpotPlayerFromPhotonPlayer(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetSpotPlayerFromPhotonPlayer", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Network_PlayerSpot*>(this, a0);
+    }
+    void ClientLoadedAdditiveScene(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ClientLoadedAdditiveScene", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    void SpawnLocalPlayer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SpawnLocalPlayer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    ::pha::game::LocalPCPlayer* get_nonNetworkedPCPlayer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_nonNetworkedPCPlayer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::LocalPCPlayer*>(this);
+    }
+    Il2CppString* GetCurrentRoomInfoAsConnectionString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetCurrentRoomInfoAsConnectionString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
+    void OnConnectedToMaster() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnConnectedToMaster", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    ::pha::game::Network_PlayerSpot* GetLocalPlayerSpot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetLocalPlayerSpot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Network_PlayerSpot*>(this);
+    }
+    bool DisconnectAndChangeRegion(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("DisconnectAndChangeRegion", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    ::pha::game::Network_PlayerSpot* GetHostPlayerSpot() {
+        static const il2cpp::Method method = StaticClass().GetMethod("GetHostPlayerSpot", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::Network_PlayerSpot*>(this);
+    }
+    ::pha::game::PCPlayer* get_localPCPlayer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_localPCPlayer", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<::pha::game::PCPlayer*>(this);
+    }
+    void OnPlayerEnteredRoom(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerEnteredRoom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool IsChangingRegion(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("IsChangingRegion", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
     void OnLeftRoom() {
         static const il2cpp::Method method = StaticClass().GetMethod("OnLeftRoom", 0);
         if (!method) {
@@ -442,26 +362,19 @@ struct Network : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         }
         method.Invoke<void>(this);
     }
-    void OnDisconnected(Il2CppObject* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnDisconnected", 1);
+    void OnDestroy() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnDestroy", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
-    void OnCustomAuthenticationFailed(Il2CppString* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("OnCustomAuthenticationFailed", 1);
+    void OnCreatedRoom() {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnCreatedRoom", 0);
         if (!method) {
             return;
         }
-        method.Invoke<void>(this, a0);
-    }
-    void CheckPlayer(::pha::game::Photon_Realtime_Player* a0) {
-        static const il2cpp::Method method = StaticClass().GetMethod("CheckPlayer", 1);
-        if (!method) {
-            return;
-        }
-        method.Invoke<void>(this, a0);
+        method.Invoke<void>(this);
     }
     static ::pha::game::Network* get_Instance() {
         static const il2cpp::Method method = StaticClass().GetMethod("get_Instance", 0);
@@ -470,39 +383,126 @@ struct Network : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
         }
         return method.InvokeStatic<::pha::game::Network*>();
     }
-    Il2CppObject* get_levelSystem() {
-        static const il2cpp::Method method = StaticClass().GetMethod("get_levelSystem", 0);
+    void OnPlayerLeftRoom(::pha::game::Player* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("OnPlayerLeftRoom", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool HasBeenKickedFromRoom(Il2CppString* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasBeenKickedFromRoom", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    void PrestigePlayer() {
+        static const il2cpp::Method method = StaticClass().GetMethod("PrestigePlayer", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void AttemptToConnectToServer(Il2CppString* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AttemptToConnectToServer", 2);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0, a1);
+    }
+    void SpawnNetworkedPlayer(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SpawnNetworkedPlayer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    Il2CppObject* WaitForVivoxConnection() {
+        static const il2cpp::Method method = StaticClass().GetMethod("WaitForVivoxConnection", 0);
         if (!method) {
             return {};
         }
         return method.Invoke<Il2CppObject*>(this);
     }
+    void InitializeLoadingStatesForCurrentMap() {
+        static const il2cpp::Method method = StaticClass().GetMethod("InitializeLoadingStatesForCurrentMap", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
+    void SetPendingAcceptedFriendRoomInvite(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("SetPendingAcceptedFriendRoomInvite", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool HasAnyPlayerBroughtItems() {
+        static const il2cpp::Method method = StaticClass().GetMethod("HasAnyPlayerBroughtItems", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void UpdateVoiceBlockForPlayer(::pha::game::Network_PlayerSpot* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("UpdateVoiceBlockForPlayer", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    bool get_IsLevelSystemInitialized() {
+        static const il2cpp::Method method = StaticClass().GetMethod("get_IsLevelSystemInitialized", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this);
+    }
+    void AddPlayerSpot(::pha::game::Network_PlayerSpot* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("AddPlayerSpot", 1);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this, a0);
+    }
+    uint8_t _tail_0x119[0x7];
 };
+#pragma pack(pop)
 
-static_assert(offsetof(Network, playersData) == 0x30, "Network.playersData");
-static_assert(offsetof(Network, playerColors) == 0x38, "Network.playerColors");
-static_assert(offsetof(Network, defaultPlayerColors) == 0x40, "Network.defaultPlayerColors");
-static_assert(offsetof(Network, JoinedLobby) == 0x48, "Network.JoinedLobby");
-static_assert(offsetof(Network, JoinedRoom) == 0x50, "Network.JoinedRoom");
-static_assert(offsetof(Network, LeftRoom) == 0x58, "Network.LeftRoom");
-static_assert(offsetof(Network, Disconnected) == 0x60, "Network.Disconnected");
-static_assert(offsetof(Network, OnMicrophoneChanged) == 0x68, "Network.OnMicrophoneChanged");
-static_assert(offsetof(Network, OnMasterClientSwitchedEvent) == 0x70, "Network.OnMasterClientSwitchedEvent");
-static_assert(offsetof(Network, OnPlayerEnteredRoomEvent) == 0x78, "Network.OnPlayerEnteredRoomEvent");
-static_assert(offsetof(Network, OnPlayerLeftRoomEvent) == 0x80, "Network.OnPlayerLeftRoomEvent");
-static_assert(offsetof(Network, OnPlayerSpotAssigned) == 0x88, "Network.OnPlayerSpotAssigned");
-static_assert(offsetof(Network, OnLocalPlayerSpawned) == 0x90, "Network.OnLocalPlayerSpawned");
-static_assert(offsetof(Network, OnSeasonalEventCompleted) == 0x98, "Network.OnSeasonalEventCompleted");
-static_assert(offsetof(Network, OnPlayerColorChanged) == 0xa0, "Network.OnPlayerColorChanged");
-static_assert(offsetof(Network, m_levelSystem) == 0xa8, "Network.m_levelSystem");
-static_assert(offsetof(Network, isChangingScenes) == 0xb0, "Network.isChangingScenes");
-static_assert(offsetof(Network, lastOnlineRoomName) == 0xb8, "Network.lastOnlineRoomName");
-static_assert(offsetof(Network, recentKickedFromRooms) == 0xc0, "Network.recentKickedFromRooms");
-static_assert(offsetof(Network, failedToConnectToVivox) == 0xc8, "Network.failedToConnectToVivox");
-static_assert(offsetof(Network, isAttemptingVivoxLogin) == 0xc9, "Network.isAttemptingVivoxLogin");
-static_assert(offsetof(Network, inviteSystem) == 0xd0, "Network.inviteSystem");
-static_assert(offsetof(Network, isChangingRegion) == 0xd8, "Network.isChangingRegion");
-static_assert(offsetof(Network, changeToRegionOnDisconnect) == 0xe0, "Network.changeToRegionOnDisconnect");
-static_assert(sizeof(Network) == 0xe8, "sizeof(Network)");
+static_assert(offsetof(Network, field_28) == 0x28, "Network.field_28");
+static_assert(offsetof(Network, field_30) == 0x30, "Network.field_30");
+static_assert(offsetof(Network, playersData) == 0x38, "Network.playersData");
+static_assert(offsetof(Network, playerColors) == 0x40, "Network.playerColors");
+static_assert(offsetof(Network, defaultPlayerColors) == 0x48, "Network.defaultPlayerColors");
+static_assert(offsetof(Network, JoinedLobby) == 0x50, "Network.JoinedLobby");
+static_assert(offsetof(Network, JoinedRoom) == 0x58, "Network.JoinedRoom");
+static_assert(offsetof(Network, LeftRoom) == 0x60, "Network.LeftRoom");
+static_assert(offsetof(Network, Disconnected) == 0x68, "Network.Disconnected");
+static_assert(offsetof(Network, field_70) == 0x70, "Network.field_70");
+static_assert(offsetof(Network, field_78) == 0x78, "Network.field_78");
+static_assert(offsetof(Network, field_80) == 0x80, "Network.field_80");
+static_assert(offsetof(Network, field_88) == 0x88, "Network.field_88");
+static_assert(offsetof(Network, field_90) == 0x90, "Network.field_90");
+static_assert(offsetof(Network, OnLocalPlayerSpawned) == 0x98, "Network.OnLocalPlayerSpawned");
+static_assert(offsetof(Network, OnSeasonalEventCompleted) == 0xa0, "Network.OnSeasonalEventCompleted");
+static_assert(offsetof(Network, OnPlayerColorChanged) == 0xa8, "Network.OnPlayerColorChanged");
+static_assert(offsetof(Network, field_b0) == 0xb0, "Network.field_b0");
+static_assert(offsetof(Network, field_b8) == 0xb8, "Network.field_b8");
+static_assert(offsetof(Network, field_c0) == 0xc0, "Network.field_c0");
+static_assert(offsetof(Network, field_c8) == 0xc8, "Network.field_c8");
+static_assert(offsetof(Network, field_d0) == 0xd0, "Network.field_d0");
+static_assert(offsetof(Network, field_d8) == 0xd8, "Network.field_d8");
+static_assert(offsetof(Network, field_e0) == 0xe0, "Network.field_e0");
+static_assert(offsetof(Network, recentKickedFromRooms) == 0xe8, "Network.recentKickedFromRooms");
+static_assert(offsetof(Network, field_f0) == 0xf0, "Network.field_f0");
+static_assert(offsetof(Network, field_f1) == 0xf1, "Network.field_f1");
+static_assert(offsetof(Network, field_f2) == 0xf2, "Network.field_f2");
+static_assert(offsetof(Network, field_f8) == 0xf8, "Network.field_f8");
+static_assert(offsetof(Network, field_100) == 0x100, "Network.field_100");
+static_assert(offsetof(Network, field_108) == 0x108, "Network.field_108");
+static_assert(offsetof(Network, field_110) == 0x110, "Network.field_110");
+static_assert(offsetof(Network, field_118) == 0x118, "Network.field_118");
 
 }  // namespace pha::game

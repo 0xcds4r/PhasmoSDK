@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,9 +28,46 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct alignas(8) Interop_NtDll : ::pha::il2cpp::Il2CppObject {
-};
+struct Interop_NtDll_IO_STATUS_BLOCK;
+struct Interop_NtDll_OBJECT_ATTRIBUTES;
 
-static_assert(sizeof(Interop_NtDll) == 0x10, "sizeof(Interop_NtDll)");
+#pragma pack(push, 1)
+struct Interop_NtDll : ::pha::il2cpp::Il2CppObject {
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Interop.NtDll");
+        return klass;
+    }
+    static int32_t NtCreateFile(Il2CppObject* a0, ::pha::game::Interop_NtDll_DesiredAccess a1, ::pha::game::Interop_NtDll_OBJECT_ATTRIBUTES* a2, ::pha::game::Interop_NtDll_IO_STATUS_BLOCK* a3, Il2CppObject* a4, Il2CppObject* a5, Il2CppObject* a6, ::pha::game::Interop_NtDll_CreateDisposition a7, ::pha::game::Interop_NtDll_CreateOptions a8, Il2CppObject* a9, uint32_t a10) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NtCreateFile", 11);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
+    }
+    static Il2CppObject* CreateFile(Il2CppObject* a0, Il2CppObject* a1, ::pha::game::Interop_NtDll_CreateDisposition a2, ::pha::game::Interop_NtDll_DesiredAccess a3, Il2CppObject* a4, Il2CppObject* a5, ::pha::game::Interop_NtDll_CreateOptions a6, ::pha::game::Interop_NtDll_ObjectAttributes a7) {
+        static const il2cpp::Method method = StaticClass().GetMethod("CreateFile", 8);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<Il2CppObject*>(a0, a1, a2, a3, a4, a5, a6, a7);
+    }
+    static int32_t NtQueryDirectoryFile(Il2CppObject* a0, Il2CppObject* a1, Il2CppObject* a2, Il2CppObject* a3, ::pha::game::Interop_NtDll_IO_STATUS_BLOCK* a4, Il2CppObject* a5, uint32_t a6, ::pha::game::Interop_NtDll_FILE_INFORMATION_CLASS a7, ::pha::game::Interop_BOOLEAN a8, Il2CppObject* a9, ::pha::game::Interop_BOOLEAN a10) {
+        static const il2cpp::Method method = StaticClass().GetMethod("NtQueryDirectoryFile", 11);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<int32_t>(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
+    }
+    static uint32_t RtlNtStatusToDosError(int32_t a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("RtlNtStatusToDosError", 1);
+        if (!method) {
+            return {};
+        }
+        return method.InvokeStatic<uint32_t>(a0);
+    }
+};
+#pragma pack(pop)
+
+
 
 }  // namespace pha::game

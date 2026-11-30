@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -20,8 +21,6 @@
 #include "unity/Transform.h"
 #include "unity/Types.h"
 
-#include "game/types/System/DateTime.h"
-
 namespace pha::game {
 
 using il2cpp::Il2CppArray;
@@ -29,16 +28,29 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct System_Diagnostics_StackFrame;
-
-struct alignas(8) UnityWebSocketSharp_LogData : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::System_Diagnostics_StackFrame* _caller;  // 0x10
-    ::pha::game::System_DateTime _date;  // 0x18
-    int32_t _level;  // 0x20
-    uint8_t _pad_0x24[0x4];
-    ::pha::il2cpp::Il2CppString* _message;  // 0x28
+#pragma pack(push, 1)
+struct UnityWebSocketSharp_LogData : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _caller;  // 0x10
+    Il2CppObject* _date;  // 0x18
+    Il2CppObject* _level;  // 0x20
+    Il2CppString* _message;  // 0x28
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("UnityWebSocketSharp.LogData");
+        return klass;
+    }
+    Il2CppString* ToString() {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 0);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(UnityWebSocketSharp_LogData) == 0x30, "sizeof(UnityWebSocketSharp_LogData)");
+static_assert(offsetof(UnityWebSocketSharp_LogData, _caller) == 0x10, "UnityWebSocketSharp_LogData._caller");
+static_assert(offsetof(UnityWebSocketSharp_LogData, _date) == 0x18, "UnityWebSocketSharp_LogData._date");
+static_assert(offsetof(UnityWebSocketSharp_LogData, _level) == 0x20, "UnityWebSocketSharp_LogData._level");
+static_assert(offsetof(UnityWebSocketSharp_LogData, _message) == 0x28, "UnityWebSocketSharp_LogData._message");
 
 }  // namespace pha::game

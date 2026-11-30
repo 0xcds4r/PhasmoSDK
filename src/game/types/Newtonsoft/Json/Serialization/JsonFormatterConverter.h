@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,16 +28,62 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct Newtonsoft_Json_Serialization_JsonISerializableContract;
-struct Newtonsoft_Json_Serialization_JsonProperty;
-struct Newtonsoft_Json_Serialization_JsonSerializerInternalReader;
-
-struct alignas(8) Newtonsoft_Json_Serialization_JsonFormatterConverter : ::pha::il2cpp::Il2CppObject {
-    ::pha::game::Newtonsoft_Json_Serialization_JsonSerializerInternalReader* _reader;  // 0x10
-    ::pha::game::Newtonsoft_Json_Serialization_JsonISerializableContract* _contract;  // 0x18
-    ::pha::game::Newtonsoft_Json_Serialization_JsonProperty* _member;  // 0x20
+#pragma pack(push, 1)
+struct Newtonsoft_Json_Serialization_JsonFormatterConverter : ::pha::il2cpp::Il2CppObject {
+    Il2CppObject* _reader;  // 0x10
+    Il2CppObject* _contract;  // 0x18
+    Il2CppObject* _member;  // 0x20
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("Newtonsoft.Json.Serialization.JsonFormatterConverter");
+        return klass;
+    }
+    Il2CppObject* Convert(Il2CppObject* a0, Il2CppObject* a1) {
+        static const il2cpp::Method method = StaticClass().GetMethod("Convert", 2);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppObject*>(this, a0, a1);
+    }
+    bool ToBoolean(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToBoolean", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<bool>(this, a0);
+    }
+    int32_t ToInt32(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToInt32", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int32_t>(this, a0);
+    }
+    int64_t ToInt64(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToInt64", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<int64_t>(this, a0);
+    }
+    float ToSingle(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToSingle", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<float>(this, a0);
+    }
+    Il2CppString* ToString(Il2CppObject* a0) {
+        static const il2cpp::Method method = StaticClass().GetMethod("ToString", 1);
+        if (!method) {
+            return {};
+        }
+        return method.Invoke<Il2CppString*>(this, a0);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(Newtonsoft_Json_Serialization_JsonFormatterConverter) == 0x28, "sizeof(Newtonsoft_Json_Serialization_JsonFormatterConverter)");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonFormatterConverter, _reader) == 0x10, "Newtonsoft_Json_Serialization_JsonFormatterConverter._reader");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonFormatterConverter, _contract) == 0x18, "Newtonsoft_Json_Serialization_JsonFormatterConverter._contract");
+static_assert(offsetof(Newtonsoft_Json_Serialization_JsonFormatterConverter, _member) == 0x20, "Newtonsoft_Json_Serialization_JsonFormatterConverter._member");
 
 }  // namespace pha::game

@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 #include "game/GameEnums.h"
 #include "il2cpp/Array.h"
@@ -27,15 +28,28 @@ using il2cpp::Il2CppClass;
 using il2cpp::Il2CppObject;
 using il2cpp::Il2CppString;
 
-struct MeshCombineStudio_MeshCombiner;
-
-struct alignas(8) MeshCombineStudio_CombineRuntime : ::pha::unity::MonoBehaviour {
-    ::pha::game::MeshCombineStudio_MeshCombiner* meshCombiner;  // 0x20
+#pragma pack(push, 1)
+struct MeshCombineStudio_CombineRuntime : ::pha::unity::MonoBehaviour {
+    Il2CppObject* meshCombiner;  // 0x20
     bool useSearchConditions;  // 0x28
     uint8_t _pad_0x29[0x7];
-    Il2CppArray<::pha::unity::GameObject*>* gos;  // 0x30
+    Il2CppObject* gos;  // 0x30
+    static il2cpp::Class StaticClass() {
+        static const il2cpp::Class klass = il2cpp::Class::Find("MeshCombineStudio.CombineRuntime");
+        return klass;
+    }
+    void Start() {
+        static const il2cpp::Method method = StaticClass().GetMethod("Start", 0);
+        if (!method) {
+            return;
+        }
+        method.Invoke<void>(this);
+    }
 };
+#pragma pack(pop)
 
-static_assert(sizeof(MeshCombineStudio_CombineRuntime) == 0x38, "sizeof(MeshCombineStudio_CombineRuntime)");
+static_assert(offsetof(MeshCombineStudio_CombineRuntime, meshCombiner) == 0x20, "MeshCombineStudio_CombineRuntime.meshCombiner");
+static_assert(offsetof(MeshCombineStudio_CombineRuntime, useSearchConditions) == 0x28, "MeshCombineStudio_CombineRuntime.useSearchConditions");
+static_assert(offsetof(MeshCombineStudio_CombineRuntime, gos) == 0x30, "MeshCombineStudio_CombineRuntime.gos");
 
 }  // namespace pha::game
