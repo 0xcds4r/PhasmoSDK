@@ -115,6 +115,43 @@ own `Player.log` until it says `Loaded Level: Main Menu` (and only after this
 launch started, so a stale log is ignored). Hooking Present or the window
 procedure during the loading screen leaves the game stuck at `Initializing`.
 
+### Injection methods, quietest first
+
+| method | what the game can see |
+| --- | --- |
+| nothing (external `/proc` reads) | nothing at all - see below |
+| **LD_PRELOAD of a Linux library** | no Windows module: ld.so maps it before `main`, it never enters the PEB, no `LoadLibrary`, no remote thread |
+| APC into a game thread + PEB unlink | no remote thread, module unlinked from the loader lists, name buffers wiped |
+| `CreateRemoteThread(LoadLibraryA)` | a new thread, a PEB entry, a kernel32 call, the file on disk |
+
+The Linux preload is the quietest option that still puts code inside the
+process. Build and run:
+
+```
+./run.sh --preload
+```
+
+or, the persistent way that keeps Steam's launch context and leaves the game
+files untouched: Steam -> Phasmophobia -> Properties -> Launch options:
+
+```
+LD_PRELOAD=/home/alex/Projects/PhasmoSDK/build-native/libphasmosdk_preload.so %command%
+```
+
+It logs to `/tmp/phasmosdk-preload.log` and confirms it is inside the game:
+
+```
+preload: loaded into 1307232
+preload: pid 1307232, game assembly: not mapped yet
+```
+
+(The library is loaded before Wine maps the PE image, which is exactly why the
+Windows side has nothing to notice.)
+
+Neither method changes anything on the server. Detection in this game is
+behavioural - impossible knowledge, stats - so no injection trick makes cheating
+"safe"; the only genuinely invisible mode is the read-only external one.
+
 ### Reading state without injecting a DLL
 
 `tools/external_read.py` reads the game from outside. Under Proton the game is

@@ -18,6 +18,7 @@ __pycache__/
 # Build output
 build/
 build-win/
+build-native/
 out/
 bin/
 obj/

@@ -7,6 +7,8 @@
 #   ./run.sh --no-launch  inject into an already running game
 #   ./run.sh --build      only build the plugin and injector
 #   ./run.sh --log        only tail the log
+#   ./run.sh --preload    run the game with the Linux preload library
+#                        (no Windows module inside the process at all)
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -25,6 +27,7 @@ for arg in "$@"; do
         --no-launch) MODE=inject ;;
         --build) MODE=build ;;
         --log) MODE=log ;;
+        --preload) MODE=preload ;;
         -h|--help) sed -n '2,9p' "$0"; exit 0 ;;
         *) echo "unknown option: $arg" >&2; exit 2 ;;
     esac
@@ -169,6 +172,27 @@ inject() {
     "$proton" run "$BUILD/phasmo-injector.exe" "$dll_win"
 }
 
+# The quietest way in: a Linux library mapped by ld.so before the process
+# starts. The Windows loader never sees it - no PE module, no PEB entry, no
+# LoadLibrary call, no remote thread - and the game files are untouched.
+preload() {
+    local proton
+    proton="$(find_proton)" || { echo "Proton not found" >&2; exit 1; }
+    cc -shared -fPIC -O2 -o "$ROOT/build-native/libphasmosdk_preload.so" \
+        "$ROOT/native/preload.c" -ldl || exit 1
+    echo "preload library: $ROOT/build-native/libphasmosdk_preload.so"
+    export LD_PRELOAD="$ROOT/build-native/libphasmosdk_preload.so"
+    export STEAM_COMPAT_CLIENT_INSTALL_PATH="$STEAM"
+    export STEAM_COMPAT_DATA_PATH="$COMPAT"
+    export SteamAppId=739630
+    export SteamGameId=739630
+    echo "launching Phasmophobia with the preload"
+    "$proton" run "$GAME/Phasmophobia.exe" >/dev/null 2>&1 &
+    sleep 5
+    echo "preload log: /tmp/phasmosdk-preload.log"
+    tail -n 20 -f /tmp/phasmosdk-preload.log
+}
+
 tail_log() {
     touch "$LOG" 2>/dev/null || true
     echo "log: $LOG"
@@ -178,6 +202,7 @@ tail_log() {
 case "$MODE" in
     build) build ;;
     log) tail_log ;;
+    preload) preload ;;
     inject) inject; tail_log ;;
     run)
         build
