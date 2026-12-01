@@ -20,6 +20,7 @@
 #include <fcntl.h>
 #include <stdarg.h>
 #include <stdint.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -261,6 +262,7 @@ typedef struct {
     void *world_to_screen;
     void *get_bone_transform;
     void *get_main_managed;
+    void *get_rotation;
     void *get_pixel_width;
     void *get_pixel_height;
 } Methods;
@@ -379,6 +381,7 @@ static int resolve_il2cpp(void) {
     g_methods.get_bone_transform = method_pointer(animator, "GetBoneTransform", 1);
     // Must be the _Injected form: the managed getters need a thread state and
     // crashed the game, exactly like ServerManager.StartGame did.
+    g_methods.get_rotation = method_pointer(transform, "get_rotation_Injected", 2);
     g_methods.get_pixel_width = method_pointer(camera, "get_pixelWidth_Injected", 1);
     g_methods.get_pixel_height = method_pointer(camera, "get_pixelHeight_Injected", 1);
     bridge_log("bridge: pixel getters %p %p", g_methods.get_pixel_width,
@@ -495,6 +498,58 @@ static double now_seconds(void) {
     return (double)ts.tv_sec + (double)ts.tv_nsec / 1e9;
 }
 
+// --- manual projection ------------------------------------------------------
+// The camera handle cannot be obtained without attaching to il2cpp (which
+// freezes this build), so the view is rebuilt from the player's own transform:
+// position, rotation, a fixed eye height and a field of view.
+
+static float g_fov_degrees = 90.0f;
+static int g_fov_loaded = 0;
+
+static void load_fov(void) {
+    if (g_fov_loaded) {
+        return;
+    }
+    g_fov_loaded = 1;
+    const char *value = getenv("PHASMO_VK_FOV");
+    if (value != NULL) {
+        const float parsed = (float)atof(value);
+        if (parsed > 20.0f && parsed < 170.0f) {
+            g_fov_degrees = parsed;
+        }
+    }
+}
+
+static void rotate_by_quaternion(const float q[4], const float v[3], float out[3]) {
+    // v' = v + 2 * cross(q.xyz, cross(q.xyz, v) + q.w * v)
+    const float qx = q[0], qy = q[1], qz = q[2], qw = q[3];
+    const float tx = 2.0f * (qy * v[2] - qz * v[1]);
+    const float ty = 2.0f * (qz * v[0] - qx * v[2]);
+    const float tz = 2.0f * (qx * v[1] - qy * v[0]);
+    out[0] = v[0] + qw * tx + (qy * tz - qz * ty);
+    out[1] = v[1] + qw * ty + (qz * tx - qx * tz);
+    out[2] = v[2] + qw * tz + (qx * ty - qy * tx);
+}
+
+static int project_view(const float eye[3], const float right[3], const float up[3],
+                        const float forward[3], float tan_half, float aspect, float width,
+                        float height, const float point[3], float *screen_x, float *screen_y) {
+    const float dx = point[0] - eye[0];
+    const float dy = point[1] - eye[1];
+    const float dz = point[2] - eye[2];
+    const float x = dx * right[0] + dy * right[1] + dz * right[2];
+    const float y = dx * up[0] + dy * up[1] + dz * up[2];
+    const float z = dx * forward[0] + dy * forward[1] + dz * forward[2];
+    if (z <= 0.05f) {
+        return 0;
+    }
+    const float ndc_x = (x / z) / (tan_half * aspect);
+    const float ndc_y = (y / z) / tan_half;
+    *screen_x = (ndc_x * 0.5f + 0.5f) * width;
+    *screen_y = (1.0f - (ndc_y * 0.5f + 0.5f)) * height;
+    return 1;
+}
+
 // Fills out[] with screen-space segments: x1,y1,x2,y2 per bone pair.
 int bridge_skeleton(float *out, int max_segments, float screen_width, float screen_height) {
     if (!g_resolved || g_target == 0 || g_methods.get_bone_transform == NULL ||
@@ -510,21 +565,55 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
     if (animator == 0) {
         return 0;
     }
-    const uint64_t camera = read_pointer((uintptr_t)g_camera + 0x10);
+    load_fov();
+    // Player view: position, rotation, fixed eye height.
+    const uint64_t player_transform =
+        g_player != 0 ? win_call1(g_methods.get_transform, g_player) : 0;
+    if (player_transform == 0 || g_methods.get_rotation == NULL) {
+        return 0;
+    }
+    float feet[3] = {0.0f, 0.0f, 0.0f};
+    win_call2(g_methods.get_position, read_pointer((uintptr_t)player_transform + 0x10),
+              (uint64_t)(uintptr_t)feet);
+    float rotation[4] = {0.0f, 0.0f, 0.0f, 1.0f};
+    win_call2(g_methods.get_rotation, read_pointer((uintptr_t)player_transform + 0x10),
+              (uint64_t)(uintptr_t)rotation);
 
-    float pixel_width = 0.0f;
-    float pixel_height = 0.0f;
-    // The game may render at a higher resolution than the window (upscaling),
-    // so WorldToScreenPoint's pixels are scaled back to the swapchain size.
-    float scale_x = 1.0f;
-    float scale_y = 1.0f;
-    if (g_methods.get_pixel_width != NULL && g_methods.get_pixel_height != NULL &&
-        screen_width > 0.0f && screen_height > 0.0f) {
-        pixel_width = (float)(int32_t)win_call1(g_methods.get_pixel_width, camera);
-        pixel_height = (float)(int32_t)win_call1(g_methods.get_pixel_height, camera);
-        if (pixel_width > 1.0f && pixel_height > 1.0f) {
-            scale_x = screen_width / pixel_width;
-            scale_y = screen_height / pixel_height;
+    const float eye[3] = {feet[0], feet[1] + 1.6f, feet[2]};
+    float forward[3] = {0.0f, 0.0f, 1.0f};
+    float up[3] = {0.0f, 1.0f, 0.0f};
+    rotate_by_quaternion(rotation, (const float[3]){0.0f, 0.0f, 1.0f}, forward);
+    rotate_by_quaternion(rotation, (const float[3]){0.0f, 1.0f, 0.0f}, up);
+    float right[3] = {
+        up[1] * forward[2] - up[2] * forward[1],
+        up[2] * forward[0] - up[0] * forward[2],
+        up[0] * forward[1] - up[1] * forward[0],
+    };
+    const float right_length =
+        sqrtf(right[0] * right[0] + right[1] * right[1] + right[2] * right[2]);
+    if (right_length < 0.001f) {
+        return 0;
+    }
+    right[0] /= right_length;
+    right[1] /= right_length;
+    right[2] /= right_length;
+
+    const float tan_half = tanf(g_fov_degrees * 3.14159265f / 360.0f);
+    const float aspect = screen_height > 0.0f ? screen_width / screen_height : 1.0f;
+
+    // Self check: a point straight ahead must land in the middle of the screen.
+    static double last_check = 0.0;
+    const double now_check = now_seconds();
+    if (now_check - last_check > 3.0) {
+        last_check = now_check;
+        const float ahead[3] = {eye[0] + forward[0] * 5.0f, eye[1] + forward[1] * 5.0f,
+                                eye[2] + forward[2] * 5.0f};
+        float sx = 0.0f;
+        float sy = 0.0f;
+        if (project_view(eye, right, up, forward, tan_half, aspect, screen_width, screen_height,
+                         ahead, &sx, &sy)) {
+            bridge_log("view: centre %.0f,%.0f (expect %.0f,%.0f) fov %.0f", sx, sy,
+                       screen_width * 0.5f, screen_height * 0.5f, g_fov_degrees);
         }
     }
 
@@ -545,17 +634,17 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
             const uint64_t bone_native = read_pointer((uintptr_t)bone + 0x10);
             float world[3] = {0.0f, 0.0f, 0.0f};
             win_call2(g_methods.get_position, bone_native, (uint64_t)(uintptr_t)world);
-            float projected[3] = {0.0f, 0.0f, 0.0f};
-            win_call4(g_methods.world_to_screen, camera, (uint64_t)(uintptr_t)world, 0,
-                      (uint64_t)(uintptr_t)projected);
-            if (projected[2] <= 0.0f) {
+            float projected_x = 0.0f;
+            float projected_y = 0.0f;
+            if (!project_view(eye, right, up, forward, tan_half, aspect, screen_width,
+                              screen_height, world, &projected_x, &projected_y)) {
                 valid = 0;
                 break;
             }
-            last_raw_x = projected[0];
-            last_raw_y = projected[1];
-            segment[endpoint * 2] = projected[0] * scale_x;
-            segment[endpoint * 2 + 1] = projected[1] * scale_y;
+            last_raw_x = projected_x;
+            last_raw_y = projected_y;
+            segment[endpoint * 2] = projected_x;
+            segment[endpoint * 2 + 1] = projected_y;
         }
         if (!valid) {
             continue;
@@ -565,10 +654,8 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
         const double now = now_seconds();
         if (now - last_log > 2.0) {
             last_log = now;
-            bridge_log("project: raw %.0f,%.0f scaled %.1f,%.1f scale %.3f,%.3f (cam %.0fx%.0f "
-                       "extent %.0fx%.0f) joints %d",
-                       last_raw_x, last_raw_y, segment[0], segment[1], scale_x, scale_y,
-                       pixel_width, pixel_height, screen_width, screen_height, written);
+            bridge_log("project: %.0f,%.0f (extent %.0fx%.0f) joints %d", last_raw_x,
+                       last_raw_y, screen_width, screen_height, written);
             if (++logged > 6) {
                 // keep logging, the budget is just to show the format once
             }
