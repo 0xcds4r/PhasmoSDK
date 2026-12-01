@@ -9,6 +9,7 @@
 #   ./run.sh --log        only tail the log
 #   ./run.sh --preload    run the game with the Linux preload library
 #                        (no Windows module inside the process at all)
+#   ./run.sh --vk         same, plus the Vulkan layer that sees every frame
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -28,6 +29,7 @@ for arg in "$@"; do
         --build) MODE=build ;;
         --log) MODE=log ;;
         --preload) MODE=preload ;;
+        --vk) MODE=vk ;;
         -h|--help) sed -n '2,9p' "$0"; exit 0 ;;
         *) echo "unknown option: $arg" >&2; exit 2 ;;
     esac
@@ -193,6 +195,28 @@ preload() {
     tail -n 20 -f /tmp/phasmosdk-preload.log
 }
 
+# Vulkan layer: libvulkan loads it inside the game (DXVK included), so every
+# vkQueuePresentKHR goes through us without touching a single game file.
+vk_layer() {
+    local proton
+    proton="$(find_proton)" || { echo "Proton not found" >&2; exit 1; }
+    cc -shared -fPIC -O2 -o "$ROOT/build-native/libphasmovk_overlay.so" \
+        "$ROOT/native/vkoverlay.c" -ldl || exit 1
+    cp "$ROOT/native/VK_LAYER_PHASMO_overlay.x86_64.json" "$ROOT/build-native/"
+    export LD_PRELOAD="$ROOT/build-native/libphasmosdk_preload.so"
+    export VK_LAYER_PATH="$ROOT/build-native"
+    export VK_INSTANCE_LAYERS="VK_LAYER_PHASMO_overlay"
+    export PHASMO_VK_OVERLAY=1
+    export STEAM_COMPAT_CLIENT_INSTALL_PATH="$STEAM"
+    export STEAM_COMPAT_DATA_PATH="$COMPAT"
+    export SteamAppId=739630
+    export SteamGameId=739630
+    echo "frame log: /tmp/phasmosdk-vk.log"
+    "$proton" run "$GAME/Phasmophobia.exe" >/dev/null 2>&1 &
+    sleep 5
+    tail -n 20 -f /tmp/phasmosdk-vk.log
+}
+
 tail_log() {
     touch "$LOG" 2>/dev/null || true
     echo "log: $LOG"
@@ -203,6 +227,7 @@ case "$MODE" in
     build) build ;;
     log) tail_log ;;
     preload) preload ;;
+    vk) vk_layer ;;
     inject) inject; tail_log ;;
     run)
         build

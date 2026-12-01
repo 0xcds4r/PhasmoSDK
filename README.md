@@ -124,6 +124,17 @@ procedure during the loading screen leaves the game stuck at `Initializing`.
 | APC into a game thread + PEB unlink | no remote thread, module unlinked from the loader lists, name buffers wiped |
 | `CreateRemoteThread(LoadLibraryA)` | a new thread, a PEB entry, a kernel32 call, the file on disk |
 
+There is one more level below that: a **Vulkan layer**. libvulkan loads it
+inside the game process (DXVK included), so every frame that is presented passes
+through `vkQueuePresentKHR` - again no Windows module, no code patch, no game
+file touched:
+
+```
+./run.sh --vk        # frame log at /tmp/phasmosdk-vk.log
+overlay: device created 0x555555e11320, present=0x7fb067b2bad0
+overlay: 375 presents (75.0 fps)
+```
+
 The Linux preload is the quietest option that still puts code inside the
 process. Build and run:
 
