@@ -269,7 +269,9 @@ static int resolve_il2cpp(void) {
 
     g_methods.get_transform = method_pointer(component, "get_transform", 0);
     g_methods.get_position = method_pointer(transform, "get_position_Injected", 2);
-    g_methods.get_main = method_pointer(camera, "get_main", 0);
+    // get_main is managed code and needs a thread state; the injected variant
+    // is a plain icall and returns the real camera without one.
+    g_methods.get_main = method_pointer(camera, "get_main_Injected", 0);
     // (IntPtr _unity_self, in Vector3 world, int eye, out Vector3 screen)
     g_methods.world_to_screen = method_pointer(camera, "WorldToScreenPoint_Injected", 4);
 
