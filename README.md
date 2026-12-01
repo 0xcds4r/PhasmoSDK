@@ -110,6 +110,26 @@ its own script thread:
 * `F8` hides/shows the overlay; the `phasmosdk.draw` marker file next to the
   log enables it without relaunching.
 
+Injection waits for the game, not for its process: `run.sh` polls the game's
+own `Player.log` until it says `Loaded Level: Main Menu` (and only after this
+launch started, so a stale log is ignored). Hooking Present or the window
+procedure during the loading screen leaves the game stuck at `Initializing`.
+
+### Naming unknown fields from behaviour
+
+`phasmosdk.watch` next to the log turns the overlay into a naming aid. Every
+change of a primitive field of the local player is logged with its offset and
+type:
+
+```
+watch: Player+0x2a bool false -> true
+watch: Player+0x98 int 100 -> 87
+```
+
+Play normally, then read the log: a bool that flips when you die is `isDead`, an
+int that drops near the ghost is sanity. `FieldWatch` only reads primitives, so
+it cannot dereference anything by accident.
+
 ## Repository layout
 
 ```
@@ -363,6 +383,22 @@ Two benchmark harnesses back the numbers:
 * `tools/simulate_deobfuscation.py` hides the surviving names and re-runs the
   matcher, which turns thousands of known answers into a recall test
   (currently 53,901 method cases).
+
+Runtime extraction does not help here. Checked on the installed build:
+`global-metadata.dat` holds only obfuscated identifiers, the string heap has no
+surviving copies of renamed members (matches like `localPlayer` belong to other,
+readable classes such as `localPlayerBadges`), and Beebyte rewrote the serialized
+assets as well - `sharedassets0.assets` contains Malayalam identifiers and no
+`*.cs` MonoScript names at all, so neither `MonoScript` nor `UnityEvent` method
+names leak the originals. What is left is the reference build: its structure
+survived obfuscation, and that is what the matcher exploits.
+
+### Behavioural naming
+
+`src/diagnostics/FieldWatch.*` and the plugin's `phasmosdk.watch` marker close
+the gap for the fields the matcher refuses to guess: log what changes, then
+name the offset. This is how `Player.field_2a` and friends get identified
+without a false guess in the generated headers.
 
 Method recall is inherently low: the update changed signatures in the classes
 that matter and two same-shaped methods cannot be told apart once their names

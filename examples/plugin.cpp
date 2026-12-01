@@ -16,6 +16,7 @@
 #include <imgui.h>
 
 #include "Sdk.h"
+#include "diagnostics/FieldWatch.h"
 #include "game/Game.h"
 #include "il2cpp/Api.h"
 #include "il2cpp/String.h"
@@ -160,8 +161,21 @@ void UpdateHud() {
                   player->isDyingLocally ? ", dying" : "");
     next.player = state;
 
-    std::lock_guard<std::mutex> lock(g_hud_mutex);
-    g_hud = next;
+    {
+        std::lock_guard<std::mutex> lock(g_hud_mutex);
+        g_hud = next;
+    }
+
+    // `phasmosdk.watch` turns the overlay into a naming aid: every change of a
+    // primitive Player field is logged with its offset, so an unknown
+    // `field_2a` gets identified by what it does.
+    if (FileMarker("phasmosdk.watch")) {
+        pha::diagnostics::WatchFields(
+            "Player", player->klass, player,
+            [](const std::string& line) { Log("%s", line.c_str()); });
+    } else {
+        pha::diagnostics::ResetWatch();
+    }
 }
 
 void DrawHud() {

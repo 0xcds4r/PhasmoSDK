@@ -15,6 +15,7 @@ GAME="$STEAM/steamapps/common/Phasmophobia"
 COMPAT="$STEAM/steamapps/compatdata/739630"
 BUILD="$ROOT/build-win"
 LOG="$COMPAT/pfx/drive_c/users/steamuser/phasmosdk.log"
+PLAYER_LOG="$COMPAT/pfx/drive_c/users/steamuser/AppData/LocalLow/Kinetic Games/Phasmophobia/Player.log"
 
 DRAW=0
 MODE=run
@@ -107,6 +108,7 @@ launch() {
 
     echo "launching Phasmophobia through Steam"
     export PHA_DRAW="$DRAW"
+    LAUNCH_TS=$(date +%s)
     steam -applaunch 739630 >/dev/null 2>&1 || true
 
     echo -n "waiting for Phasmophobia.exe"
@@ -120,6 +122,35 @@ launch() {
     done
     echo " timeout"
     exit 1
+}
+
+# Injects only after the game finished booting: il2cpp and the managed
+# assemblies exist much earlier, but a plugin that hooks Present or the window
+# procedure during the loading screen leaves the game stuck at "Initializing".
+# "Loaded Level: Main Menu" is written by the game itself once the menu scene
+# is running, which is the first moment injection is harmless.
+wait_for_ready() {
+    LAUNCH_TS=${LAUNCH_TS:-0}
+    local deadline=$((SECONDS + 240))
+    echo -n "waiting for the game to finish initialising"
+    while (( SECONDS < deadline )); do
+        if ! game_pid >/dev/null; then
+            echo " game exited"
+            exit 1
+        fi
+        # The mtime check rejects the previous session's log: Unity rewrites
+        # Player.log on startup, so an old file must not count.
+        if [[ -f "$PLAYER_LOG" ]] && (( $(stat -c %Y "$PLAYER_LOG") >= LAUNCH_TS )) &&
+            grep -q "Loaded Level: Main Menu" "$PLAYER_LOG"; then
+            echo " ok"
+            sleep 3  # let the menu finish settling
+            return 0
+        fi
+        echo -n "."
+        sleep 2
+    done
+    echo " timeout"
+    return 1
 }
 
 inject() {
@@ -151,8 +182,11 @@ case "$MODE" in
     run)
         build
         launch
-        # Give the il2cpp runtime time to come up before injecting.
-        sleep 20
+        if ! wait_for_ready; then
+            echo "game did not reach the main menu; inject later with: "\
+                 "$0 --no-launch" >&2
+            exit 1
+        fi
         inject
         tail_log
         ;;
