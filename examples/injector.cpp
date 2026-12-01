@@ -425,7 +425,15 @@ int main(int argc, char** argv) {
     }
 
     LogLine("module base %p", reinterpret_cast<void*>(static_cast<uintptr_t>(module)));
-    const bool hidden = UnlinkModule(process, reinterpret_cast<void*>(module));
+    // Unlinking is opt-in: zeroing DllBase/names in the loader entry leaves the
+    // hash-table entry pointing at a corrupted record, and the next LoadLibrary
+    // inside the game (audio, networking) then stalls or crashes. Verified: a
+    // no-op DLL injected with unlinking disabled never broke the game.
+    char hidden_env[8] = {};
+    const bool want_unlink = GetEnvironmentVariableA("PHASMO_UNLINK", hidden_env,
+                                                     sizeof(hidden_env)) > 0 &&
+                             hidden_env[0] == '1';
+    const bool hidden = want_unlink && UnlinkModule(process, reinterpret_cast<void*>(module));
     VirtualFreeEx(process, remote, 0, MEM_RELEASE);
 
     LogLine("injected into pid %lu, loader entry unlinked: %s", pid, hidden ? "yes" : "no");
