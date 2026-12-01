@@ -303,7 +303,8 @@ static int instruction_length(const uint8_t *code) {
     }
 
     // opcodes with a modrm operand
-    const int has_modrm = opcode == 0x83 || opcode == 0x81 || opcode == 0x89 ||
+    const int has_modrm = opcode == 0x80 || opcode == 0x82 || opcode == 0xC6 ||
+                          opcode == 0x83 || opcode == 0x81 || opcode == 0x89 ||
                           opcode == 0x8B || opcode == 0x8D || opcode == 0x01 ||
                           opcode == 0x03 || opcode == 0x29 || opcode == 0x2B ||
                           opcode == 0xC7 || opcode == 0x39 || opcode == 0x3B ||
@@ -325,7 +326,7 @@ static int instruction_length(const uint8_t *code) {
     } else if (mod == 0 && rm == 5) {
         offset += 4;
     }
-    if (opcode == 0x83) {
+    if (opcode == 0x83 || opcode == 0x80 || opcode == 0x82 || opcode == 0xC6) {
         offset += 1;
     } else if (opcode == 0x81 || opcode == 0xC7) {
         offset += 4;
