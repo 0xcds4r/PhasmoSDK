@@ -124,7 +124,7 @@ and nothing is loaded into the game:
 ```
 $ tools/external_read.py --watch
 Network: klass=0x31bb6a20 static_fields=0x682ac660
-player=0x77bc8e00 room=Outside dead=0 dying=0
+player=0x77bc8e00 room=Outside dead=0 dying=0 ghost=Obake (Russell Buckley)
 ```
 
 It resolves a class without the il2cpp API:
@@ -139,7 +139,12 @@ It resolves a class without the il2cpp API:
    `src/game/types/Game/*.h`.
 
 The first resolution costs a full scan (a few seconds, 3.5 GB in this build);
-afterwards a snapshot is a handful of reads. Positions are not available this
+afterwards a snapshot is a handful of reads. The ghost comes from `LevelController.currentGhost -> GhostAI.ghostInfo ->
+GhostInfo` (the identity struct is embedded by value: type enum at +0x28, its
+twin override at +0x2C, the ghost's name at +0x48), so `--ghost` prints what the
+game knows even before any evidence is collected.
+
+Positions are not available this
 way: they live in Unity's native `Transform`, not in managed memory.
 
 ### Naming unknown fields from behaviour

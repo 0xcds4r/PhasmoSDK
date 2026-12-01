@@ -45,6 +45,15 @@ PLAYER_IS_DYING = 0x29
 PLAYER_CURRENT_ROOM = 0x48
 ROOM_NAME = 0x80
 
+LEVEL_CURRENT_GHOST = 0x40
+GHOST_AI_INFO = 0x38
+# GhostInfo embeds the identity struct by value: type enum at +0x28, its twin
+# override at +0x2C, the ghost's name string at +0x48 (0x28 + 0x20).
+GHOST_IDENTITY = 0x28
+GHOST_TYPE_PRIMARY = 0x00
+GHOST_TYPE_SECONDARY = 0x04
+GHOST_NAME = 0x20
+
 IL2CPP_STRING_LENGTH = 0x10
 IL2CPP_STRING_CHARS = 0x14
 
@@ -245,6 +254,40 @@ def scan_for_string(memory: Memory, text: str) -> int:
     return 0
 
 
+GHOST_NAMES = [
+    "Spirit", "Wraith", "Phantom", "Poltergeist", "Banshee", "Jinn", "Mare", "Revenant",
+    "Shade", "Demon", "Yurei", "Oni", "Yokai", "Hantu", "Goryo", "Myling", "Onryo",
+    "The Twins", "Raiju", "Obake", "Mimic", "Moroi", "Deogen", "Thaye", "None",
+    "Gallu", "Dayan", "Obambo", "Kormos", "Aswang", "Deildegast",
+]
+
+
+def ghost_name(index: int) -> str:
+    return GHOST_NAMES[index] if 0 <= index < len(GHOST_NAMES) else f"#{index}"
+
+
+def ghost_of(memory: Memory, level_static_fields: int) -> str:
+    """The ghost of the running contract, read from LevelController."""
+    level = memory.u64(level_static_fields)
+    if level == 0:
+        return "no contract (LevelController is not alive)"
+    ghost_ai = memory.u64(level + LEVEL_CURRENT_GHOST)
+    if ghost_ai == 0:
+        return "no ghost instance yet"
+    info = memory.u64(ghost_ai + GHOST_AI_INFO)
+    if info == 0:
+        return "GhostAI has no GhostInfo yet"
+    identity = info + GHOST_IDENTITY
+    primary = memory.u32(identity + GHOST_TYPE_PRIMARY)
+    secondary = memory.u32(identity + GHOST_TYPE_SECONDARY)
+    name = string_value(memory, memory.u64(identity + GHOST_NAME))
+
+    kind = ghost_name(primary)
+    if secondary != primary:
+        kind = f"{kind} / {ghost_name(secondary)}"
+    return f"{kind} ({name})" if name else kind
+
+
 def string_value(memory: Memory, pointer: int) -> str:
     if pointer == 0:
         return ""
@@ -277,6 +320,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--watch", action="store_true", help="print once a second")
     parser.add_argument("--find", metavar="CLASS", help="resolve a class and print its address")
+    parser.add_argument("--ghost", action="store_true", help="print the ghost of the contract")
     parser.add_argument("--pid", type=int, help="game pid (default: auto-detect)")
     args = parser.parse_args()
 
@@ -288,6 +332,11 @@ def main() -> int:
         pass
 
     try:
+        if args.ghost:
+            _klass, level_static_fields = resolve_class(memory, "LevelController")
+            print(ghost_of(memory, level_static_fields))
+            return 0
+
         if args.find:
             klass, static_fields = resolve_class(memory, args.find)
             print(f"{args.find}: klass={klass:#x} static_fields={static_fields:#x}")
@@ -299,6 +348,8 @@ def main() -> int:
         _klass, static_fields = resolve_class(memory, "Network")
         print(f"Network: klass={_klass:#x} static_fields={static_fields:#x}")
 
+        _, level_static_fields = resolve_class(memory, "LevelController")
+
         while True:
             info = snapshot(memory, static_fields)
             if info["state"] != "ok":
@@ -306,7 +357,8 @@ def main() -> int:
             else:
                 print(
                     f'player={info["player"]:#x} room={info["room"] or "<none>"} '
-                    f'dead={info["dead"]} dying={info["dying"]}'
+                    f'dead={info["dead"]} dying={info["dying"]} '
+                    f'ghost={ghost_of(memory, level_static_fields)}'
                 )
             if not args.watch:
                 break
