@@ -347,16 +347,9 @@ void bridge_poll(void) {
     float position[3] = {0.0f, 0.0f, 0.0f};
     win_call2(g_methods.get_position, transform_native, (uint64_t)(uintptr_t)position);
 
-    if (!g_camera_picked) {
-        static double last_pick = 0.0;
-        static int attempts = 0;
-        const double now_pick = now_seconds();
-        if (attempts < 6 && now_pick - last_pick > 5.0) {
-            last_pick = now_pick;
-            ++attempts;
-            pick_player_camera();
-        }
-    }
+    // The Camera scan crashed the game: a klass match can land on non-object
+    // data and get_transform on such a "candidate" faults. Disabled until the
+    // candidates are validated without calling into them.
     if (g_camera == NULL) {
         g_camera = (void *)win_call0(g_methods.get_main);
     }
