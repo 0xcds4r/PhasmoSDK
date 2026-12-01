@@ -263,6 +263,7 @@ typedef struct {
     void *get_bone_transform;
     void *get_main_managed;
     void *get_rotation;
+    void *gameobject_get_transform;
     void *get_pixel_width;
     void *get_pixel_height;
 } Methods;
@@ -382,6 +383,12 @@ static int resolve_il2cpp(void) {
     // Must be the _Injected form: the managed getters need a thread state and
     // crashed the game, exactly like ServerManager.StartGame did.
     g_methods.get_rotation = method_pointer(transform, "get_rotation_Injected", 2);
+    void *game_object = (void *)win_call3(g_exports.class_from_name,
+                                          (uint64_t)(uintptr_t)core_image,
+                                          (uint64_t)(uintptr_t)"UnityEngine",
+                                          (uint64_t)(uintptr_t)"GameObject");
+    g_methods.gameobject_get_transform =
+        method_pointer(game_object, "get_transform_Injected", 1);
     g_methods.get_pixel_width = method_pointer(camera, "get_pixelWidth_Injected", 1);
     g_methods.get_pixel_height = method_pointer(camera, "get_pixelHeight_Injected", 1);
     bridge_log("bridge: pixel getters %p %p", g_methods.get_pixel_width,
@@ -566,20 +573,34 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
         return 0;
     }
     load_fov();
-    // Player view: position, rotation, fixed eye height.
+    // The player's own transform only carries the body yaw; the pitch lives on
+    // the head object (Player+0x38), whose transform is the view.
     const uint64_t player_transform =
         g_player != 0 ? win_call1(g_methods.get_transform, g_player) : 0;
     if (player_transform == 0 || g_methods.get_rotation == NULL) {
         return 0;
     }
-    float feet[3] = {0.0f, 0.0f, 0.0f};
-    win_call2(g_methods.get_position, read_pointer((uintptr_t)player_transform + 0x10),
-              (uint64_t)(uintptr_t)feet);
+    uint64_t view_transform = player_transform;
+    const uint64_t head_object = g_player != 0 ? read_pointer(g_player + 0x38) : 0;
+    if (head_object != 0 && g_methods.gameobject_get_transform != NULL) {
+        const uint64_t head_native = read_pointer(head_object + 0x10);
+        const uint64_t head_transform =
+            head_native != 0
+                ? win_call1(g_methods.gameobject_get_transform, head_native)
+                : 0;
+        if (head_transform != 0) {
+            view_transform = head_transform;
+        }
+    }
+    float eye[3] = {0.0f, 0.0f, 0.0f};
+    win_call2(g_methods.get_position, read_pointer((uintptr_t)view_transform + 0x10),
+              (uint64_t)(uintptr_t)eye);
     float rotation[4] = {0.0f, 0.0f, 0.0f, 1.0f};
-    win_call2(g_methods.get_rotation, read_pointer((uintptr_t)player_transform + 0x10),
+    win_call2(g_methods.get_rotation, read_pointer((uintptr_t)view_transform + 0x10),
               (uint64_t)(uintptr_t)rotation);
-
-    const float eye[3] = {feet[0], feet[1] + 1.6f, feet[2]};
+    if (view_transform == player_transform) {
+        eye[1] += 1.6f;  // no head transform: approximate the eye height
+    }
     float forward[3] = {0.0f, 0.0f, 1.0f};
     float up[3] = {0.0f, 1.0f, 0.0f};
     rotate_by_quaternion(rotation, (const float[3]){0.0f, 0.0f, 1.0f}, forward);
