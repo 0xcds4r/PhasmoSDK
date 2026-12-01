@@ -220,6 +220,7 @@ static pthread_mutex_t g_hud_mutex = PTHREAD_MUTEX_INITIALIZER;
 static unsigned long long g_bridge_target = 0;
 static float g_segments[21][4];
 static int g_segment_count = 0;
+static int g_bone_count = 0;
 static unsigned long long g_bridge_ghost = 0;
 
 static void hud_set_line(int index, const char *text) {
@@ -491,7 +492,7 @@ static void update_bridge(void) {
     static int started = -1;
     if (started < 0) {
         const char *value = getenv("PHASMO_VK_BRIDGE");
-        started = (value != NULL && value[0] == '1') ? 1 : 0;
+        started = (value == NULL || value[0] != '0') ? 1 : 0;  // on by default
         if (!started) {
             return;
         }
@@ -541,9 +542,9 @@ static void update_bridge(void) {
         }
     }
 
-    // Track the player as well as the ghost: the player object exists in the
-    // lobby and verifies the projection path before a contract starts.
-    if (target != 0) {
+    // Only touch il2cpp once the ghost exists. Doing it for the player as soon
+    // as the lobby loads made the game hang on the "Initializing..." screen.
+    if (ghost != 0) {
         bridge_set_target(target);
         bridge_poll();
         float segments[21][4] = {};
@@ -551,7 +552,9 @@ static void update_bridge(void) {
         pthread_mutex_lock(&g_hud_mutex);
         memcpy(g_segments, segments, sizeof(segments));
         g_segment_count = count;
+        g_bone_count = count;
         pthread_mutex_unlock(&g_hud_mutex);
+        hud_set_linef(4, "Bones: %d", count);
     }
 }
 
@@ -594,7 +597,8 @@ static void canvas_line(int x0, int y0, int x1, int y1, uint8_t r, uint8_t g, ui
 // copy per point keeps the rest of the frame untouched (a full-region copy
 // would overwrite the scene, since buffer->image copies cannot blend).
 #define BONE_DOT 7
-static int prepare_skeleton_points(int *xs, int *ys, int max_points, uint32_t swapchain_height) {
+static int prepare_skeleton_points(int *xs, int *ys, int max_points, uint32_t swapchain_width,
+                                   uint32_t swapchain_height) {
     float segments[21][4];
     int count = 0;
     pthread_mutex_lock(&g_hud_mutex);
@@ -610,8 +614,8 @@ static int prepare_skeleton_points(int *xs, int *ys, int max_points, uint32_t sw
         for (int endpoint = 0; endpoint < 2 && points < max_points; ++endpoint) {
             const int x = (int)segments[i][endpoint * 2];
             const int y = (int)((float)swapchain_height - segments[i][endpoint * 2 + 1]);
-            if (x < BONE_DOT || y < BONE_DOT || x >= CANVAS_WIDTH - BONE_DOT ||
-                y >= CANVAS_HEIGHT - BONE_DOT) {
+            if (x < BONE_DOT || y < BONE_DOT || x >= (int)swapchain_width - BONE_DOT ||
+                y >= (int)swapchain_height - BONE_DOT) {
                 continue;
             }
             int duplicate = 0;
@@ -750,7 +754,21 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
     // Skeleton: one small copy per joint.
     int bone_x[48];
     int bone_y[48];
-    const int bone_count = prepare_skeleton_points(bone_x, bone_y, 48, chain->extent.height);
+    const int bone_count = prepare_skeleton_points(bone_x, bone_y, 48, chain->extent.width,
+                                                   chain->extent.height);
+    if (bone_count > 0 && g_device.FlushMappedMemoryRanges != NULL) {
+        VkMappedMemoryRange canvas_range = {
+            .sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,
+            .memory = g_device.canvas_memory,
+            .offset = 0,
+            .size = VK_WHOLE_SIZE,
+        };
+        g_device.FlushMappedMemoryRanges(g_device.device, 1, &canvas_range);
+    }
+    static int bone_trace = 0;
+    if (bone_count > 0 && bone_trace++ < 3) {
+        log_line("bones: %d points, first %d,%d", bone_count, bone_x[0], bone_y[0]);
+    }
     for (int i = 0; i < bone_count; ++i) {
         VkBufferImageCopy bone_region = {
             .bufferOffset = (VkDeviceSize)(((bone_y[i] - BONE_DOT / 2) * CANVAS_WIDTH +
