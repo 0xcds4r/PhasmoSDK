@@ -720,8 +720,32 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
     right[2] /= right_length;
 
 
+    // The hook fires for every camera (UI, shadow, reflections...), so the
+    // captured one is only trusted while its transform sits at the player's
+    // head. Checked twice a second, cheap enough.
+    static double last_camera_check = 0.0;
+    static int camera_is_player = 1;
+    const double now_camera = now_seconds();
+    if (camera_hook_value != 0 && now_camera - last_camera_check > 0.5) {
+        last_camera_check = now_camera;
+        float camera_position[3] = {0.0f, 0.0f, 0.0f};
+        const uint64_t camera_transform =
+            win_call1(g_methods.get_transform, (uint64_t)camera_hook_value);
+        if (camera_transform != 0) {
+            win_call2(g_methods.get_position, read_pointer((uintptr_t)camera_transform + 0x10),
+                      (uint64_t)(uintptr_t)camera_position);
+            const float dx = camera_position[0] - eye[0];
+            const float dy = camera_position[1] - eye[1];
+            const float dz = camera_position[2] - eye[2];
+            camera_is_player = (dx * dx + dy * dy + dz * dz) < 9.0f;
+        } else {
+            camera_is_player = 0;
+        }
+    }
+
     // The hooked camera is exact; the hand written view stays as a fallback.
-    const int have_camera = camera_hook_value != 0 && g_methods.world_to_screen != NULL;
+    const int have_camera =
+        camera_hook_value != 0 && camera_is_player && g_methods.world_to_screen != NULL;
     uint64_t camera_native = 0;
     float camera_scale_x = 1.0f;
     float camera_scale_y = 1.0f;
