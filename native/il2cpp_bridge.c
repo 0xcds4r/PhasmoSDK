@@ -254,6 +254,7 @@ typedef struct {
     void *get_main;
     void *world_to_screen;
     void *get_bone_transform;
+    void *get_main_managed;
     void *get_pixel_width;
     void *get_pixel_height;
 } Methods;
@@ -280,6 +281,7 @@ static volatile unsigned long long g_target = 0;
 static volatile unsigned long long g_camera_override = 0;
 static volatile unsigned long long g_player = 0;
 static void *g_camera_class = NULL;
+static int g_attached = 0;
 static int g_camera_picked = 0;
 static volatile int g_have_screen = 0;
 static float g_screen[3] = {0.0f, 0.0f, 0.0f};
@@ -351,9 +353,8 @@ static int resolve_il2cpp(void) {
 
     g_methods.get_transform = method_pointer(component, "get_transform", 0);
     g_methods.get_position = method_pointer(transform, "get_position_Injected", 2);
-    // get_main is managed code and needs a thread state; the injected variant
-    // is a plain icall and returns the real camera without one.
-    g_methods.get_main = method_pointer(camera, "get_main_Injected", 0);
+    g_methods.get_main = method_pointer(camera, "get_main", 0);
+    g_methods.get_main_managed = g_methods.get_main;
     // (IntPtr _unity_self, in Vector3 world, int eye, out Vector3 screen)
     g_methods.world_to_screen = method_pointer(camera, "WorldToScreenPoint_Injected", 4);
 
@@ -424,17 +425,18 @@ void bridge_poll(void) {
     float position[3] = {0.0f, 0.0f, 0.0f};
     win_call2(g_methods.get_position, transform_native, (uint64_t)(uintptr_t)position);
 
-    if (!g_camera_picked) {
-        static double last_pick = 0.0;
-        static int attempts = 0;
-        const double now_pick = now_seconds();
-        if (attempts < 3 && now_pick - last_pick > 5.0) {
-            last_pick = now_pick;
-            ++attempts;
-            pick_player_camera();
+    // Attach once, now that a contract is running: the boot hang happened when
+    // this was done during loading. With a thread state the managed getters
+    // (Camera.main) return real values, which the icall variants did not.
+    if (!g_attached && g_domain != 0 && g_exports.thread_attach != NULL) {
+        win_call1(g_exports.thread_attach, g_domain);
+        g_attached = 1;
+        bridge_log("bridge: attached to domain %p (contract running)", (void *)g_domain);
+        if (g_methods.get_main_managed != NULL) {
+            g_methods.get_main = g_methods.get_main_managed;
         }
     }
-    if (g_camera == NULL) {
+    if (g_camera == NULL || (++g_camera_ticks % 20) == 0) {
         g_camera = (void *)win_call0(g_methods.get_main);
     }
     if (g_camera == NULL) {
