@@ -28,7 +28,9 @@
 #include <vulkan/vulkan.h>
 
 #define LAYER_NAME "VK_LAYER_PHASMO_overlay"
-#define MAX_CHAINS 4
+// The game creates a new swapchain on every scene change; the old ones stay in
+// the list until their handle is reused, so the ring must be large.
+#define MAX_CHAINS 64
 #define MAX_IMAGES 8
 
 // --- logging ----------------------------------------------------------------
@@ -67,6 +69,7 @@ typedef struct {
     PFN_vkDestroyCommandPool DestroyCommandPool;
     PFN_vkCreateSwapchainKHR CreateSwapchainKHR;
     PFN_vkGetSwapchainImagesKHR GetSwapchainImagesKHR;
+    PFN_vkDestroySwapchainKHR DestroySwapchainKHR;
     PFN_vkGetDeviceQueue GetDeviceQueue;
     PFN_vkCreateBuffer CreateBuffer;
     PFN_vkGetBufferMemoryRequirements GetBufferMemoryRequirements;
@@ -828,8 +831,9 @@ static VKAPI_ATTR VkResult VKAPI_CALL overlay_CreateSwapchainKHR(
     VkSwapchainCreateInfoKHR patched = *create_info;
     patched.imageUsage |= VK_IMAGE_USAGE_TRANSFER_DST_BIT;
     VkResult result = g_device.CreateSwapchainKHR(device, &patched, allocator, swapchain);
-    if (result == VK_SUCCESS && g_chain_count < MAX_CHAINS) {
-        Chain *chain = &g_chains[g_chain_count++];
+    if (result == VK_SUCCESS) {
+        Chain *chain = &g_chains[g_chain_count % MAX_CHAINS];
+        ++g_chain_count;
         memset(chain, 0, sizeof(*chain));
         chain->handle = *swapchain;
         chain->format = create_info->imageFormat;
@@ -840,6 +844,18 @@ static VKAPI_ATTR VkResult VKAPI_CALL overlay_CreateSwapchainKHR(
                  (int)create_info->imageFormat);
     }
     return result;
+}
+
+static VKAPI_ATTR void VKAPI_CALL overlay_DestroySwapchainKHR(VkDevice device,
+                                                              VkSwapchainKHR swapchain,
+                                                              const VkAllocationCallbacks *allocator) {
+    Chain *chain = find_chain(swapchain);
+    if (chain != NULL) {
+        memset(chain, 0, sizeof(*chain));
+    }
+    if (g_device.DestroySwapchainKHR != NULL) {
+        g_device.DestroySwapchainKHR(device, swapchain, allocator);
+    }
 }
 
 static VKAPI_ATTR VkResult VKAPI_CALL overlay_GetSwapchainImagesKHR(VkDevice device,
@@ -910,6 +926,9 @@ static VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL overlay_GetDeviceProcAddr(VkDevi
     if (strcmp(name, "vkGetSwapchainImagesKHR") == 0) {
         return (PFN_vkVoidFunction)overlay_GetSwapchainImagesKHR;
     }
+    if (strcmp(name, "vkDestroySwapchainKHR") == 0) {
+        return (PFN_vkVoidFunction)overlay_DestroySwapchainKHR;
+    }
     if (strcmp(name, "vkGetDeviceQueue") == 0) {
         return (PFN_vkVoidFunction)overlay_GetDeviceQueue;
     }
@@ -977,6 +996,7 @@ static VKAPI_ATTR VkResult VKAPI_CALL overlay_CreateDevice(VkPhysicalDevice phys
     g_device.field = (PFN_vk##name)next_device_proc(*device, "vk" #name)
     RESOLVE(CreateSwapchainKHR, CreateSwapchainKHR);
     RESOLVE(GetSwapchainImagesKHR, GetSwapchainImagesKHR);
+    RESOLVE(DestroySwapchainKHR, DestroySwapchainKHR);
     RESOLVE(GetDeviceQueue, GetDeviceQueue);
     RESOLVE(CreateBuffer, CreateBuffer);
     RESOLVE(GetBufferMemoryRequirements, GetBufferMemoryRequirements);
