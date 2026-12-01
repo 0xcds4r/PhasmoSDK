@@ -164,6 +164,12 @@ static int looks_like_object(uintptr_t candidate, void *klass) {
     if (native == 0 || !in_region(native, 0, 0) || !readable(native, 8)) {
         return 0;
     }
+    // The native object starts with a vtable pointer into an executable module
+    // (UnityPlayer). Random data almost never satisfies all of this.
+    const uintptr_t vtable = read_pointer(native);
+    if (vtable == 0 || !in_region(vtable, 1, 0) || !readable(vtable, 16)) {
+        return 0;
+    }
     return 1;
 }
 
@@ -425,9 +431,19 @@ void bridge_poll(void) {
     float position[3] = {0.0f, 0.0f, 0.0f};
     win_call2(g_methods.get_position, transform_native, (uint64_t)(uintptr_t)position);
 
-    // Attaching the presenting thread hangs this build even inside a contract
-    // (verified: it froze right after the attach log), so managed getters are
-    // off the table and only icalls may be used.
+    // Attaching the presenting thread hangs this build even inside a contract,
+    // so managed getters are off the table. The camera is found by a stricter
+    // scan instead (vtable checks), at most twice.
+    if (!g_camera_picked) {
+        static double last_pick = 0.0;
+        static int attempts = 0;
+        const double now_pick = now_seconds();
+        if (attempts < 2 && now_pick - last_pick > 3.0) {
+            last_pick = now_pick;
+            ++attempts;
+            pick_player_camera();
+        }
+    }
     if (g_camera == NULL || (++g_camera_ticks % 20) == 0) {
         g_camera = (void *)win_call0(g_methods.get_main);
     }
@@ -640,6 +656,8 @@ static void pick_player_camera(void) {
         if (!looks_like_object(candidates[i], g_camera_class)) {
             continue;
         }
+        bridge_log("camera try %p (native %p)", (void *)candidates[i],
+                   (void *)read_pointer(candidates[i] + 0x10));
         const uint64_t transform = win_call1(g_methods.get_transform, candidates[i]);
         if (transform == 0 || !in_region((uintptr_t)transform, 0, 0)) {
             continue;
