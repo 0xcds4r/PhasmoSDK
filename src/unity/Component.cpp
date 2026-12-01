@@ -71,7 +71,13 @@ Object* Component::GetComponent(il2cpp::Class type) const {
     if (!method || reflection == nullptr) {
         return nullptr;
     }
-    return reinterpret_cast<Object*>(method.Invoke<Il2CppObject*>(const_cast<Component*>(this), reflection));
+    // Unity raises managed exceptions here (missing type, wrong thread). A
+    // direct methodPointer call would abort the process, so the call goes
+    // through il2cpp_runtime_invoke with the exception captured.
+    void* arguments[] = {&reflection};
+    Il2CppObject* exception = nullptr;
+    Il2CppObject* result = method.InvokeRaw(const_cast<Component*>(this), arguments, &exception);
+    return exception != nullptr ? nullptr : reinterpret_cast<Object*>(result);
 }
 
 Object* Component::GetComponentInChildren(il2cpp::Class type) const {
@@ -89,7 +95,10 @@ Object* Component::GetComponentInParent(il2cpp::Class type) const {
     if (!method || reflection == nullptr) {
         return nullptr;
     }
-    return reinterpret_cast<Object*>(method.Invoke<Il2CppObject*>(const_cast<Component*>(this), reflection));
+    void* arguments[] = {&reflection};
+    Il2CppObject* exception = nullptr;
+    Il2CppObject* result = method.InvokeRaw(const_cast<Component*>(this), arguments, &exception);
+    return exception != nullptr ? nullptr : reinterpret_cast<Object*>(result);
 }
 
 il2cpp::ArrayView<Il2CppObject*> Component::GetComponents(il2cpp::Class type) const {
