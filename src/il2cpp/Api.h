@@ -75,6 +75,9 @@ bool IsReady();
 // before invoking game methods from a thread the game did not create.
 void ThreadAttach();
 
+// Detaches the calling thread again (paired with ThreadAttach).
+void ThreadDetach();
+
 // True when the build exports the domain/thread-attach API. Without it,
 // managed code must only be touched from the game's own threads.
 bool HasThreadApi();

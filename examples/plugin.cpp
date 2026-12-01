@@ -458,7 +458,11 @@ void Worker() {
 #if defined(_WIN32)
     if (!OverlayEnabled()) {
         Log("overlay disabled (set PHA_DRAW=1 or create %USERPROFILE%\\phasmosdk.draw)");
-        return;
+        // The thread stays attached: exiting while attached leaves the runtime
+        // with a stale thread state, which later stalls a scene load.
+        for (;;) {
+            Sleep(1000);
+        }
     }
     if (!pha::platform::InstallD3D11Overlay(&DrawHud, &LogSink)) {
         Log("overlay unavailable: no Direct3D 11 swap chain to hook");

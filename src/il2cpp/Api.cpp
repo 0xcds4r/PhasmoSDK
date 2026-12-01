@@ -193,6 +193,20 @@ bool HasThreadApi() {
     return g_bindings.domain_get != nullptr && g_bindings.thread_attach != nullptr;
 }
 
+void ThreadDetach() {
+#if PHA_WINDOWS
+    static thread_local bool attached = false;
+    (void)attached;
+    if (g_bindings.thread_detach == nullptr) {
+        return;
+    }
+    void* domain = Domain();
+    if (domain != nullptr) {
+        g_bindings.thread_detach(domain);
+    }
+#endif
+}
+
 void* Domain() {
 #if PHA_WINDOWS
     static void* domain = nullptr;
