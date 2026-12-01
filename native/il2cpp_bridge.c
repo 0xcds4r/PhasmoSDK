@@ -594,11 +594,7 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
     float up[3] = {0.0f, 1.0f, 0.0f};
     rotate_by_quaternion(rotation, (const float[3]){0.0f, 0.0f, 1.0f}, forward);
     rotate_by_quaternion(rotation, (const float[3]){0.0f, 1.0f, 0.0f}, up);
-    // The head socket's rotation carries pitch with the opposite sign to the
-    // view (yaw is correct: horizontal tracking works). Flip only the vertical
-    // component and rebuild an orthonormal basis: yaw is preserved.
-    forward[1] = -forward[1];
-    up[1] = -up[1];
+
     float right[3] = {
         up[1] * forward[2] - up[2] * forward[1],
         up[2] * forward[0] - up[0] * forward[2],
@@ -612,13 +608,7 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
     right[0] /= right_length;
     right[1] /= right_length;
     right[2] /= right_length;
-    // up = forward x right keeps the basis orthonormal after the flip
-    const float fx = forward[1] * right[2] - forward[2] * right[1];
-    const float fy = forward[2] * right[0] - forward[0] * right[2];
-    const float fz = forward[0] * right[1] - forward[1] * right[0];
-    up[0] = fx;
-    up[1] = fy;
-    up[2] = fz;
+
 
     const float tan_half = tanf(g_fov_degrees * 3.14159265f / 360.0f);
     const float aspect = screen_height > 0.0f ? screen_width / screen_height : 1.0f;
