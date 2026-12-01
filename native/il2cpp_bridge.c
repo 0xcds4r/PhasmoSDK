@@ -21,6 +21,7 @@
 #include <stdarg.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
 #include <time.h>
@@ -410,6 +411,100 @@ int bridge_skeleton(float *out, int max_segments) {
         ++written;
     }
     return written;
+}
+
+// Scans writable memory for the first managed object whose class pointer is
+// `klass` and which owns a live native object (a MonoBehaviour instance).
+static uintptr_t find_instance_of(void *klass) {
+    if (g_mem < 0 || klass == NULL) {
+        return 0;
+    }
+    uint8_t *buffer = malloc(32u * 1024u * 1024u);
+    if (buffer == NULL) {
+        return 0;
+    }
+    uintptr_t found = 0;
+    FILE *maps = fopen("/proc/self/maps", "r");
+    if (maps != NULL) {
+        char line[512];
+        while (found == 0 && fgets(line, sizeof(line), maps) != NULL) {
+            unsigned long start = 0;
+            unsigned long end = 0;
+            char perms[8] = "";
+            if (sscanf(line, "%lx-%lx %7s", &start, &end, perms) != 3) {
+                continue;
+            }
+            if (strchr(perms, 'w') == NULL) {
+                continue;
+            }
+            for (uintptr_t position = start; position < end;) {
+                const size_t size = (end - position) < (32u * 1024u * 1024u)
+                                        ? (size_t)(end - position)
+                                        : (32u * 1024u * 1024u);
+                if (!read_mem(position, buffer, size)) {
+                    break;
+                }
+                const uint64_t wanted = (uint64_t)(uintptr_t)klass;
+                for (size_t offset = 0; offset + 8 <= size; offset += 8) {
+                    uint64_t value = 0;
+                    memcpy(&value, buffer + offset, sizeof(value));
+                    if (value != wanted) {
+                        continue;
+                    }
+                    const uintptr_t candidate = position + offset;
+                    // A live component has a native pointer at +0x10.
+                    if (read_pointer(candidate + 0x10) != 0) {
+                        found = candidate;
+                        break;
+                    }
+                }
+                position += size;
+            }
+        }
+        fclose(maps);
+    }
+    free(buffer);
+    return found;
+}
+
+// Starts a contract from the menu: ServerManager.StartGame(), the same call the
+// host makes when everyone votes. Returns 1 when the call was issued.
+int bridge_start_contract(void) {
+    if (g_mem < 0) {
+        g_mem = open("/proc/self/mem", O_RDONLY);
+    }
+    if (!g_resolved) {
+        return 0;
+    }
+    void *assembly = (void *)win_call2(g_exports.domain_assembly_open, 0,
+                                       (uint64_t)(uintptr_t)"Assembly-CSharp.dll");
+    void *image = assembly != NULL
+                      ? (void *)win_call1(g_exports.assembly_get_image, (uint64_t)(uintptr_t)assembly)
+                      : NULL;
+    if (image == NULL) {
+        bridge_log("autostart: no Assembly-CSharp image");
+        return 0;
+    }
+    void *klass = (void *)win_call3(g_exports.class_from_name, (uint64_t)(uintptr_t)image,
+                                    (uint64_t)(uintptr_t)"",
+                                    (uint64_t)(uintptr_t)"ServerManager");
+    if (klass == NULL) {
+        bridge_log("autostart: ServerManager class not found");
+        return 0;
+    }
+    const uintptr_t instance = find_instance_of(klass);
+    bridge_log("autostart: ServerManager %p instance %p", klass, (void *)instance);
+    if (instance == 0) {
+        return 0;
+    }
+    void *start_game = method_pointer(klass, "StartGame", 0);
+    if (start_game == NULL) {
+        bridge_log("autostart: StartGame not found");
+        return 0;
+    }
+    win_call1(start_game, instance);
+    bridge_log("autostart: StartGame called");
+    return 1;
 }
 
 void bridge_set_target(unsigned long long object) { g_target = object; }

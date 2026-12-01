@@ -528,6 +528,16 @@ static void update_bridge(void) {
         return;
     }
 
+    static int autostart = -1;
+    if (autostart < 0) {
+        autostart = getenv("PHASMO_VK_AUTOSTART") != NULL ? 1 : 0;
+        if (autostart) {
+            log_line("autostart: requested");
+            bridge_poll();  // resolves il2cpp first
+            bridge_start_contract();
+        }
+    }
+
     // Track the player as well as the ghost: the player object exists in the
     // lobby and verifies the projection path before a contract starts.
     if (target != 0) {

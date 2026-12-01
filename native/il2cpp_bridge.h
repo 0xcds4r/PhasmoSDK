@@ -7,6 +7,9 @@ void bridge_poll(void);
 
 void bridge_set_target(unsigned long long object);
 
+// Calls ServerManager.StartGame() to start a contract from the menu.
+int bridge_start_contract(void);
+
 // Screen-space skeleton segments (x1,y1,x2,y2) for the tracked ghost.
 int bridge_skeleton(float *out, int max_segments);
 int bridge_visible(void);
