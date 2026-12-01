@@ -784,9 +784,22 @@ static int install_camera_hook(void) {
     if (camera_hook_trampoline != NULL) {
         return 1;
     }
-    void *render = method_pointer(g_camera_class, "Render", 0);
+    // Camera.Render is not called by the SRP (URP renders the pipeline), so a
+    // few entry points are tried in order; all of them take the camera in rcx.
+    static const char *kTargets[] = {"get_pixelWidth", "get_pixelHeight", "Render",
+                                     "get_depth", "get_fieldOfView"};
+    void *render = NULL;
+    const char *target_name = NULL;
+    for (size_t i = 0; i < sizeof(kTargets) / sizeof(kTargets[0]); ++i) {
+        void *candidate = method_pointer(g_camera_class, kTargets[i], 0);
+        if (candidate != NULL) {
+            render = candidate;
+            target_name = kTargets[i];
+            break;
+        }
+    }
     if (render == NULL) {
-        bridge_log("hook: Camera.Render not found");
+        bridge_log("hook: no camera method found to hook");
         return 0;
     }
 
@@ -837,8 +850,8 @@ static int install_camera_hook(void) {
     __builtin___clear_cache((char *)target, (char *)target + 12);
 
     camera_hook_trampoline = trampoline;
-    bridge_log("hook: Camera.Render %p patched (%d bytes), trampoline %p", render, length,
-               trampoline);
+    bridge_log("hook: Camera.%s %p patched (%d bytes), trampoline %p", target_name, render,
+               length, trampoline);
     return 1;
 }
 
