@@ -13,11 +13,15 @@
 
 #include <stdarg.h>
 #include <stdbool.h>
+#include <pthread.h>
+#include <unistd.h>
 #include <stdlib.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
+
+#include "gamestate.h"
 
 #include <vulkan/vk_layer.h>
 #include <vulkan/vulkan.h>
@@ -45,40 +49,6 @@ static double now_seconds(void) {
     struct timespec ts;
     clock_gettime(CLOCK_MONOTONIC, &ts);
     return (double)ts.tv_sec + (double)ts.tv_nsec / 1e9;
-}
-
-// --- tiny 5x7 font, only the glyphs the overlay needs -----------------------
-
-typedef struct {
-    char character;
-    uint8_t rows[7];
-} Glyph;
-
-static const Glyph kGlyphs[] = {
-    {' ', {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}},
-    {'0', {0x0E, 0x11, 0x13, 0x15, 0x19, 0x11, 0x0E}},
-    {'1', {0x04, 0x0C, 0x04, 0x04, 0x04, 0x04, 0x0E}},
-    {'2', {0x0E, 0x11, 0x01, 0x02, 0x04, 0x08, 0x1F}},
-    {'3', {0x1F, 0x02, 0x04, 0x02, 0x01, 0x11, 0x0E}},
-    {'4', {0x02, 0x06, 0x0A, 0x12, 0x1F, 0x02, 0x02}},
-    {'5', {0x1F, 0x10, 0x1E, 0x01, 0x01, 0x11, 0x0E}},
-    {'6', {0x06, 0x08, 0x10, 0x1E, 0x11, 0x11, 0x0E}},
-    {'7', {0x1F, 0x01, 0x02, 0x04, 0x08, 0x08, 0x08}},
-    {'8', {0x0E, 0x11, 0x11, 0x0E, 0x11, 0x11, 0x0E}},
-    {'9', {0x0E, 0x11, 0x11, 0x0F, 0x01, 0x02, 0x0C}},
-    {'F', {0x1F, 0x10, 0x10, 0x1E, 0x10, 0x10, 0x10}},
-    {'P', {0x1E, 0x11, 0x11, 0x1E, 0x10, 0x10, 0x10}},
-    {'S', {0x0F, 0x10, 0x10, 0x0E, 0x01, 0x01, 0x1E}},
-    {':', {0x00, 0x04, 0x04, 0x00, 0x04, 0x04, 0x00}},
-};
-
-static const Glyph *find_glyph(char character) {
-    for (size_t i = 0; i < sizeof(kGlyphs) / sizeof(kGlyphs[0]); ++i) {
-        if (kGlyphs[i].character == character) {
-            return &kGlyphs[i];
-        }
-    }
-    return &kGlyphs[0];
 }
 
 // --- device state -----------------------------------------------------------
@@ -155,18 +125,6 @@ static double g_last_report = 0.0;
 static unsigned long g_presents = 0;
 static unsigned g_fps = 0;
 
-// --- overlay geometry -------------------------------------------------------
-
-#define OVERLAY_SCALE 3
-#define OVERLAY_PADDING 9
-#define OVERLAY_CHARS 8
-#define GLYPH_WIDTH 5
-#define GLYPH_HEIGHT 7
-#define TEXT_CHARS 6  // "FPS 75"
-
-static const int kOverlayWidth = TEXT_CHARS * (GLYPH_WIDTH + 1) * OVERLAY_SCALE + OVERLAY_PADDING * 2;
-static const int kOverlayHeight = GLYPH_HEIGHT * OVERLAY_SCALE + OVERLAY_PADDING * 2;
-
 // --- layer chaining ---------------------------------------------------------
 
 static VkLayerInstanceCreateInfo *instance_chain_info(const VkInstanceCreateInfo *info) {
@@ -189,53 +147,165 @@ static VkLayerDeviceCreateInfo *device_chain_info(const VkDeviceCreateInfo *info
     return chain;
 }
 
-// --- drawing ----------------------------------------------------------------
+// --- text ---------------------------------------------------------------
 
-static uint32_t family_for_queue(VkQueue queue);
+#include "font8x8_basic.h"
+
+#define TEXT_SCALE 2
+#define GLYPH_PX 8
+#define LINE_HEIGHT (GLYPH_PX * TEXT_SCALE + 2)
+#define PANEL_PADDING 8
+#define PANEL_MAX_WIDTH 640
+#define PANEL_MAX_HEIGHT 160
 
 static void put_pixel(int x, int y, uint8_t r, uint8_t g, uint8_t b) {
-    if (x < 0 || y < 0 || x >= kOverlayWidth || y >= kOverlayHeight) {
+    if (x < 0 || y < 0 || x >= PANEL_MAX_WIDTH || y >= PANEL_MAX_HEIGHT) {
         return;
     }
-    uint8_t *pixel = g_device.pixels + ((size_t)y * kOverlayWidth + x) * 4;
+    uint8_t *pixel = g_device.pixels + ((size_t)y * PANEL_MAX_WIDTH + x) * 4;
     pixel[0] = r;
     pixel[1] = g;
     pixel[2] = b;
     pixel[3] = 255;
 }
 
-static void rasterize_text(int fps) {
-    char text[16];
-    snprintf(text, sizeof(text), "FPS %2d", fps % 100);
+static int text_width(const char *text) {
+    return (int)strlen(text) * GLYPH_PX * TEXT_SCALE;
+}
 
-    // Background (opaque dark) and a one pixel border.
-    for (int y = 0; y < kOverlayHeight; ++y) {
-        for (int x = 0; x < kOverlayWidth; ++x) {
-            const int border = (x == 0 || y == 0 || x == kOverlayWidth - 1 ||
-                                y == kOverlayHeight - 1);
-            put_pixel(x, y, border ? 90 : 12, border ? 90 : 14, border ? 90 : 18);
-        }
-    }
-
-    // Text: bright green, scaled up by OVERLAY_SCALE.
-    for (int index = 0; index < TEXT_CHARS; ++index) {
-        const Glyph *glyph = find_glyph(text[index]);
-        const int origin_x = OVERLAY_PADDING + index * (GLYPH_WIDTH + 1) * OVERLAY_SCALE;
-        const int origin_y = OVERLAY_PADDING;
-        for (int row = 0; row < GLYPH_HEIGHT; ++row) {
-            for (int column = 0; column < GLYPH_WIDTH; ++column) {
-                if ((glyph->rows[row] & (1 << (GLYPH_WIDTH - 1 - column))) == 0) {
+static void draw_text(int origin_x, int origin_y, const char *text, uint8_t r, uint8_t g,
+                      uint8_t b) {
+    int x = origin_x;
+    for (const char *cursor = text; *cursor != 0; ++cursor) {
+        const unsigned char character = (unsigned char)*cursor;
+        const char *glyph = font8x8_basic[character < 128 ? character : '?'];
+        for (int row = 0; row < GLYPH_PX; ++row) {
+            for (int column = 0; column < GLYPH_PX; ++column) {
+                if ((glyph[row] & (1 << column)) == 0) {
                     continue;
                 }
-                for (int dy = 0; dy < OVERLAY_SCALE; ++dy) {
-                    for (int dx = 0; dx < OVERLAY_SCALE; ++dx) {
-                        put_pixel(origin_x + column * OVERLAY_SCALE + dx,
-                                  origin_y + row * OVERLAY_SCALE + dy, 120, 255, 140);
+                for (int dy = 0; dy < TEXT_SCALE; ++dy) {
+                    for (int dx = 0; dx < TEXT_SCALE; ++dx) {
+                        put_pixel(x + column * TEXT_SCALE + dx, origin_y + row * TEXT_SCALE + dy,
+                                  r, g, b);
                     }
                 }
             }
         }
+        x += GLYPH_PX * TEXT_SCALE;
     }
+}
+
+// --- HUD content ------------------------------------------------------------
+
+#define HUD_MAX_LINES 6
+#define HUD_LINE_LENGTH 96
+
+static char g_hud_lines[HUD_MAX_LINES][HUD_LINE_LENGTH];
+static int g_hud_line_count = 0;
+static pthread_mutex_t g_hud_mutex = PTHREAD_MUTEX_INITIALIZER;
+
+static void hud_set_line(int index, const char *text) {
+    if (index < 0 || index >= HUD_MAX_LINES) {
+        return;
+    }
+    pthread_mutex_lock(&g_hud_mutex);
+    snprintf(g_hud_lines[index], HUD_LINE_LENGTH, "%s", text);
+    if (index + 1 > g_hud_line_count) {
+        g_hud_line_count = index + 1;
+    }
+    pthread_mutex_unlock(&g_hud_mutex);
+}
+
+static void hud_set_linef(int index, const char *format, ...) {
+    char buffer[HUD_LINE_LENGTH];
+    va_list args;
+    va_start(args, format);
+    vsnprintf(buffer, sizeof(buffer), format, args);
+    va_end(args);
+    hud_set_line(index, buffer);
+}
+
+// --- background state reader ------------------------------------------------
+
+static void *state_thread(void *argument) {
+    (void)argument;
+    gamestate_init();
+    int retry_in = 0;
+    for (;;) {
+        GameState state;
+        gamestate_poll(&state);
+        if (!state.ready && retry_in-- <= 0) {
+            // The level controller only exists inside a contract; keep looking
+            // until it shows up, but do not scan every second.
+            gamestate_tick();
+            retry_in = 5;
+        }
+        hud_set_linef(1, "Room: %s", state.have_player ? state.player_room : "-");
+        hud_set_linef(2, "Ghost: %s", state.have_ghost ? state.ghost : "-");
+        hud_set_linef(3, "Ghost room: %s%s", state.have_ghost ? state.ghost_room : "-",
+                      state.hunting ? "  HUNTING" : "");
+        sleep(1);
+    }
+    return NULL;
+}
+
+static void start_state_thread(void) {
+    static int started = 0;
+    if (started) {
+        return;
+    }
+    started = 1;
+    hud_set_line(1, "Room: ...");
+    hud_set_line(2, "Ghost: ...");
+    hud_set_line(3, "Ghost room: ...");
+    pthread_t thread;
+    if (pthread_create(&thread, NULL, state_thread, NULL) == 0) {
+        pthread_detach(thread);
+    }
+}
+
+// --- drawing ----------------------------------------------------------------
+
+static uint32_t family_for_queue(VkQueue queue);
+
+// Fills the panel for the current lines and returns its size.
+static void rasterize_panel(int *width, int *height) {
+    char lines[HUD_MAX_LINES][HUD_LINE_LENGTH];
+    int count = 0;
+    pthread_mutex_lock(&g_hud_mutex);
+    count = g_hud_line_count;
+    memcpy(lines, g_hud_lines, sizeof(lines));
+    pthread_mutex_unlock(&g_hud_mutex);
+
+    int panel_width = 0;
+    for (int i = 0; i < count; ++i) {
+        const int line_width = text_width(lines[i]);
+        if (line_width > panel_width) {
+            panel_width = line_width;
+        }
+    }
+    panel_width += PANEL_PADDING * 2;
+    int panel_height = count * LINE_HEIGHT + PANEL_PADDING * 2;
+    if (panel_width > PANEL_MAX_WIDTH) {
+        panel_width = PANEL_MAX_WIDTH;
+    }
+    if (panel_height > PANEL_MAX_HEIGHT) {
+        panel_height = PANEL_MAX_HEIGHT;
+    }
+
+    for (int y = 0; y < panel_height; ++y) {
+        for (int x = 0; x < panel_width; ++x) {
+            const int border = (x == 0 || y == 0 || x == panel_width - 1 ||
+                                y == panel_height - 1);
+            put_pixel(x, y, border ? 90 : 10, border ? 90 : 12, border ? 90 : 16);
+        }
+    }
+    for (int i = 0; i < count; ++i) {
+        draw_text(PANEL_PADDING, PANEL_PADDING + i * LINE_HEIGHT, lines[i], 120, 255, 140);
+    }
+    *width = panel_width;
+    *height = panel_height;
 }
 
 static void destroy_resources(void) {
@@ -271,7 +341,7 @@ static bool create_resources(void) {
 
     VkBufferCreateInfo buffer_info = {
         .sType = VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO,
-        .size = (VkDeviceSize)kOverlayWidth * kOverlayHeight * 4,
+        .size = (VkDeviceSize)PANEL_MAX_WIDTH * PANEL_MAX_HEIGHT * 4,
         .usage = VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
         .sharingMode = VK_SHARING_MODE_EXCLUSIVE,
     };
@@ -347,8 +417,8 @@ static bool create_resources(void) {
     if (g_device.CreateFence(g_device.device, &fence_info, NULL, &g_device.fence) != VK_SUCCESS) {
         return false;
     }
-    log_line("overlay: resources ready (%dx%d, family %u, mem type %u)", kOverlayWidth,
-             kOverlayHeight, g_device.queue_family, type_index);
+    log_line("overlay: resources ready (%dx%d buffer, family %u, mem type %u)",
+             PANEL_MAX_WIDTH, PANEL_MAX_HEIGHT, g_device.queue_family, type_index);
     return true;
 }
 
@@ -370,6 +440,7 @@ static bool tracing(void) {
 }
 
 static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int fps) {
+    start_state_thread();
     static int trace_budget = 20;
     const bool trace = tracing() && trace_budget-- > 0;
     if (trace) {
@@ -414,7 +485,10 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         return;
     }
 
-    rasterize_text(fps);
+    int panel_width = 0;
+    int panel_height = 0;
+    hud_set_linef(0, "FPS %d", fps > 0 ? fps : 0);
+    rasterize_panel(&panel_width, &panel_height);
     if (g_device.FlushMappedMemoryRanges != NULL) {
         VkMappedMemoryRange mapped = {
             .sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,
@@ -454,11 +528,13 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
 
     VkBufferImageCopy region = {
         .bufferOffset = 0,
-        .bufferRowLength = 0,
+        // Rows in the staging buffer are PANEL_MAX_WIDTH wide; without this
+        // the copy would read them as panel_width and smear the text.
+        .bufferRowLength = PANEL_MAX_WIDTH,
         .bufferImageHeight = 0,
         .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
         .imageOffset = {8, 8, 0},
-        .imageExtent = {(uint32_t)kOverlayWidth, (uint32_t)kOverlayHeight, 1},
+        .imageExtent = {(uint32_t)panel_width, (uint32_t)panel_height, 1},
     };
     g_device.CmdCopyBufferToImage(g_device.command, g_device.buffer, image,
                                   VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);

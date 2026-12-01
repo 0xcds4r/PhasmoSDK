@@ -134,13 +134,25 @@ file touched:
 overlay: 74 fps
 ```
 
-and it draws an FPS badge in the top-left corner of the game:
+and it draws a live panel in the top-left corner of the game:
 
 ```
-+--------------+
-| FPS 74       |   <- copied into the swapchain image by the layer
-+--------------+
++---------------------------------+
+| FPS 74                          |
+| Room: Outside                   |
+| Ghost: The Twins (Eva Halstead) |
+| Ghost room: Foyer               |
++---------------------------------+
 ```
+
+The two data lines come from `native/gamestate.c`, which reads the game's own
+memory through `/proc/self/mem` (the layer already runs inside the process, so
+no ptrace and no managed calls): the same class resolution as the external
+reader - a name string in the mapped metadata, an `Il2CppClass` whose `name`
+points at it, then the `static_fields[0].klass` self-check - followed by plain
+field reads at the offsets from `src/game/types/Game/*.h`. A class whose
+singleton is still null (the level controller outside a contract) is retried
+every few seconds.
 
 How the drawing works, since it has to survive a renderer it does not own:
 

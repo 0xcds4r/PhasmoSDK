@@ -1,0 +1,27 @@
+// Game state read from inside the process, without the il2cpp API.
+#pragma once
+
+#include <stddef.h>
+#include <stdint.h>
+
+typedef struct {
+    char player_room[48];
+    char ghost[64];
+    char ghost_room[48];
+    int hunting;
+    int have_player;
+    int have_ghost;
+    int ready;
+} GameState;
+
+// Opens /proc/self/mem and resolves the classes. Expensive (a few seconds, one
+// pass over writable memory); call once from a background thread.
+void gamestate_init(void);
+
+// Cheap refresh of the cached addresses; fills `state` with the current values.
+void gamestate_poll(GameState *state);
+
+// Retries unresolved classes. A class whose static singleton is null (a level
+// controller outside a contract) cannot be confirmed yet, so this has to be
+// called again later. Expensive: call a few seconds apart while unresolved.
+void gamestate_tick(void);

@@ -1,0 +1,340 @@
+// Reads the game's own state from inside the process, without the il2cpp API.
+//
+// The layer is mapped into the game, so /proc/self/mem is enough: no ptrace, no
+// injection, no managed calls. Classes are resolved the same way the external
+// reader does it - a name string in the mapped metadata, an Il2CppClass whose
+// `name` points at it, and the static_fields[0].klass self-check.
+//
+// Everything here is read-only and every pointer is validated before use; a
+// failure yields zeroes, never a crash.
+
+#include "gamestate.h"
+
+#include <ctype.h>
+#include <fcntl.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+
+#define CLASS_NAME_OFFSET 0x10
+#define CLASS_STATIC_FIELDS 0xB8
+
+#define NETWORK_LOCAL_PLAYER 0x28
+#define PLAYER_CURRENT_ROOM 0x48
+#define ROOM_NAME 0x80
+
+#define LEVEL_CURRENT_GHOST 0x40
+#define LEVEL_CURRENT_GHOST_ROOM 0x38
+#define GHOST_AI_INFO 0x38
+#define GHOST_IDENTITY 0x28
+#define GHOST_NAME 0x20
+#define GHOST_AI_HUNTING 0xF1
+
+#define STRING_LENGTH 0x10
+#define STRING_CHARS 0x14
+
+static const char *kGhostNames[] = {
+    "Spirit", "Wraith", "Phantom", "Poltergeist", "Banshee", "Jinn", "Mare", "Revenant",
+    "Shade", "Demon", "Yurei", "Oni", "Yokai", "Hantu", "Goryo", "Myling", "Onryo",
+    "The Twins", "Raiju", "Obake", "Mimic", "Moroi", "Deogen", "Thaye", "None",
+    "Gallu", "Dayan", "Obambo", "Kormos", "Aswang", "Deildegast",
+};
+
+static int g_mem = -1;
+static uintptr_t g_network_static = 0;
+static uintptr_t g_level_static = 0;
+static int g_initialised = 0;
+
+// --- raw memory -------------------------------------------------------------
+
+static int read_mem(uintptr_t address, void *buffer, size_t size) {
+    if (g_mem < 0 || address == 0) {
+        return 0;
+    }
+    const ssize_t read = pread(g_mem, buffer, size, (off_t)address);
+    return read == (ssize_t)size;
+}
+
+static uint64_t read_u64(uintptr_t address) {
+    uint64_t value = 0;
+    read_mem(address, &value, sizeof(value));
+    return value;
+}
+
+static uint32_t read_u32(uintptr_t address) {
+    uint32_t value = 0;
+    read_mem(address, &value, sizeof(value));
+    return value;
+}
+
+static uint8_t read_u8(uintptr_t address) {
+    uint8_t value = 0;
+    read_mem(address, &value, sizeof(value));
+    return value;
+}
+
+// --- maps -------------------------------------------------------------------
+
+typedef struct {
+    uintptr_t start;
+    uintptr_t end;
+    int writable;
+    int metadata;
+} Region;
+
+#define MAX_REGIONS 4096
+static Region g_regions[MAX_REGIONS];
+static int g_region_count = 0;
+
+static void load_maps(void) {
+    FILE *file = fopen("/proc/self/maps", "r");
+    if (file == NULL) {
+        return;
+    }
+    char line[1024];
+    g_region_count = 0;
+    while (fgets(line, sizeof(line), file) != NULL && g_region_count < MAX_REGIONS) {
+        unsigned long start = 0;
+        unsigned long end = 0;
+        char perms[8] = "";
+        if (sscanf(line, "%lx-%lx %7s", &start, &end, perms) != 3) {
+            continue;
+        }
+        Region *region = &g_regions[g_region_count++];
+        region->start = start;
+        region->end = end;
+        region->writable = strchr(perms, 'w') != NULL;
+        region->metadata = strstr(line, "global-metadata.dat") != NULL;
+    }
+    fclose(file);
+}
+
+// --- class resolution -------------------------------------------------------
+
+#define MAX_NAME_ADDRESSES 64
+#define SCAN_CHUNK (32u * 1024u * 1024u)
+
+static uint8_t *g_scan_buffer = NULL;
+
+// Addresses of `text` inside the mapped metadata (all occurrences).
+static int name_addresses(const char *text, uintptr_t *out, int capacity) {
+    const size_t length = strlen(text) + 1;
+    int found = 0;
+    for (int i = 0; i < g_region_count && found < capacity; ++i) {
+        if (!g_regions[i].metadata) {
+            continue;
+        }
+        for (uintptr_t position = g_regions[i].start;
+             position < g_regions[i].end && found < capacity;) {
+            const size_t size = (g_regions[i].end - position) < SCAN_CHUNK
+                                    ? (size_t)(g_regions[i].end - position)
+                                    : SCAN_CHUNK;
+            if (!read_mem(position, g_scan_buffer, size)) {
+                break;
+            }
+            for (size_t offset = 0; offset + length <= size; ++offset) {
+                if (g_scan_buffer[offset] == (uint8_t)text[0] &&
+                    memcmp(g_scan_buffer + offset, text, length) == 0) {
+                    if (found < capacity) {
+                        out[found++] = position + offset;
+                    }
+                }
+            }
+            position += size;
+        }
+    }
+    return found;
+}
+
+// Validates a candidate Il2CppClass: static_fields must exist and hold an
+// object of that very class.
+static int valid_class(uintptr_t klass, uintptr_t *static_fields) {
+    const uintptr_t fields = read_u64(klass + CLASS_STATIC_FIELDS);
+    if (fields == 0) {
+        return 0;
+    }
+    const uintptr_t instance = read_u64(fields);
+    if (instance == 0 || read_u64(instance) != klass) {
+        return 0;
+    }
+    *static_fields = fields;
+    return 1;
+}
+
+static uintptr_t resolve_class_static(const char *name) {
+    uintptr_t addresses[MAX_NAME_ADDRESSES];
+    const int count = name_addresses(name, addresses, MAX_NAME_ADDRESSES);
+    if (count == 0) {
+        return 0;
+    }
+
+    for (int i = 0; i < g_region_count; ++i) {
+        if (!g_regions[i].writable) {
+            continue;
+        }
+        for (uintptr_t position = g_regions[i].start; position < g_regions[i].end;) {
+            const size_t size = (g_regions[i].end - position) < SCAN_CHUNK
+                                    ? (size_t)(g_regions[i].end - position)
+                                    : SCAN_CHUNK;
+            if (!read_mem(position, g_scan_buffer, size)) {
+                break;
+            }
+            const size_t words = size / 8;
+            const uint64_t *values = (const uint64_t *)g_scan_buffer;
+            for (size_t word = 0; word < words; ++word) {
+                for (int j = 0; j < count; ++j) {
+                    if (values[word] != (uint64_t)addresses[j]) {
+                        continue;
+                    }
+                    const uintptr_t field_pointer = position + word * 8;
+                    const uintptr_t klass = field_pointer - CLASS_NAME_OFFSET;
+                    uintptr_t static_fields = 0;
+                    if (valid_class(klass, &static_fields)) {
+                        return static_fields;
+                    }
+                }
+            }
+            position += size;
+        }
+    }
+    return 0;
+}
+
+// --- state ------------------------------------------------------------------
+
+static void read_string(uintptr_t pointer, char *out, size_t capacity) {
+    out[0] = '\0';
+    if (pointer == 0) {
+        return;
+    }
+    const uint32_t length = read_u32(pointer + STRING_LENGTH);
+    if (length == 0 || length > 256) {
+        return;
+    }
+    const size_t bytes = length * 2;
+    if (bytes + 1 > capacity * 2) {
+        return;
+    }
+    uint16_t characters[257];
+    if (!read_mem(pointer + STRING_CHARS, characters, bytes)) {
+        return;
+    }
+    size_t written = 0;
+    for (uint32_t i = 0; i < length && written + 1 < capacity; ++i) {
+        const uint16_t c = characters[i];
+        out[written++] = (c >= 32 && c < 127) ? (char)c : '?';
+    }
+    out[written] = '\0';
+}
+
+static void room_name(uintptr_t room_object, char *out, size_t capacity) {
+    out[0] = '\0';
+    if (room_object == 0) {
+        return;
+    }
+    read_string(read_u64(room_object + ROOM_NAME), out, capacity);
+}
+
+void gamestate_init(void) {
+    if (g_initialised) {
+        return;
+    }
+    g_mem = open("/proc/self/mem", O_RDONLY);
+    if (g_mem < 0) {
+        return;
+    }
+    g_scan_buffer = (uint8_t *)malloc(SCAN_CHUNK);
+    if (g_scan_buffer == NULL) {
+        return;
+    }
+    load_maps();
+    for (int attempt = 0; attempt < 3 && g_network_static == 0; ++attempt) {
+        g_network_static = resolve_class_static("Network");
+        if (g_network_static == 0) {
+            sleep(1);
+        }
+    }
+    for (int attempt = 0; attempt < 3 && g_level_static == 0; ++attempt) {
+        g_level_static = resolve_class_static("LevelController");
+        if (g_level_static == 0) {
+            sleep(1);
+        }
+    }
+    g_initialised = 1;
+}
+
+void gamestate_tick(void) {
+    if (!g_initialised) {
+        return;
+    }
+    if (g_network_static == 0) {
+        g_network_static = resolve_class_static("Network");
+    }
+    if (g_level_static == 0) {
+        g_level_static = resolve_class_static("LevelController");
+    }
+}
+
+void gamestate_poll(GameState *state) {
+    memset(state, 0, sizeof(*state));
+    if (!g_initialised) {
+        return;
+    }
+    snprintf(state->player_room, sizeof(state->player_room), "-");
+    snprintf(state->ghost, sizeof(state->ghost), "-");
+    snprintf(state->ghost_room, sizeof(state->ghost_room), "-");
+
+    uintptr_t player = 0;
+    if (g_network_static != 0) {
+        const uintptr_t network = read_u64(g_network_static);
+        if (network != 0) {
+            player = read_u64(network + NETWORK_LOCAL_PLAYER);
+        }
+    }
+    if (player != 0) {
+        room_name(read_u64(player + PLAYER_CURRENT_ROOM), state->player_room,
+                  sizeof(state->player_room));
+        state->have_player = 1;
+    }
+
+    if (g_level_static == 0) {
+        return;
+    }
+    const uintptr_t level = read_u64(g_level_static);
+    if (level == 0) {
+        return;
+    }
+    room_name(read_u64(level + LEVEL_CURRENT_GHOST_ROOM), state->ghost_room,
+              sizeof(state->ghost_room));
+
+    const uintptr_t ghost_ai = read_u64(level + LEVEL_CURRENT_GHOST);
+    if (ghost_ai == 0) {
+        return;
+    }
+    state->hunting = read_u8(ghost_ai + GHOST_AI_HUNTING) != 0;
+
+    const uintptr_t info = read_u64(ghost_ai + GHOST_AI_INFO);
+    if (info == 0) {
+        return;
+    }
+    const uintptr_t identity = info + GHOST_IDENTITY;
+    const uint32_t primary = read_u32(identity);
+    const uint32_t secondary = read_u32(identity + 4);
+    char name[64];
+    read_string(read_u64(identity + GHOST_NAME), name, sizeof(name));
+
+    const char *type = primary < sizeof(kGhostNames) / sizeof(kGhostNames[0])
+                           ? kGhostNames[primary]
+                           : "?";
+    if (secondary != primary && secondary < sizeof(kGhostNames) / sizeof(kGhostNames[0])) {
+        snprintf(state->ghost, sizeof(state->ghost), "%s/%s", type, kGhostNames[secondary]);
+    } else if (name[0] != '\0') {
+        snprintf(state->ghost, sizeof(state->ghost), "%s (%s)", type, name);
+    } else {
+        snprintf(state->ghost, sizeof(state->ghost), "%s", type);
+    }
+    state->have_ghost = 1;
+    state->ready = 1;
+}
