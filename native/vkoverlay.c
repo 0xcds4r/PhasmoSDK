@@ -528,9 +528,9 @@ static void update_bridge(void) {
         return;
     }
 
-    // Only touch il2cpp when a contract exists: the ghost object is the one
-    // thing that guarantees a loaded, initialised runtime.
-    if (ghost != 0) {
+    // Track the player as well as the ghost: the player object exists in the
+    // lobby and verifies the projection path before a contract starts.
+    if (target != 0) {
         bridge_set_target(target);
         bridge_poll();
         float segments[21][4] = {};
