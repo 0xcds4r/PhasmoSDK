@@ -538,10 +538,17 @@ void bridge_poll(void) {
 
     // Hook Camera.Render once and report the camera it hands us: its transform
     // must sit at the player's head.
+    // Off by default: the inline hook on get_pixelWidth froze the game once the
+    // ghost appeared. PHASMO_VK_HOOK=1 enables it for experiments.
     static int hook_tried = 0;
     if (!hook_tried) {
         hook_tried = 1;
-        install_camera_hook();
+        const char *enable = getenv("PHASMO_VK_HOOK");
+        if (enable != NULL && enable[0] == '1') {
+            install_camera_hook();
+        } else {
+            bridge_log("hook: disabled (PHASMO_VK_HOOK=1 to try it)");
+        }
     }
     static double last_hook_log = 0.0;
     const double now_hook = now_seconds();
