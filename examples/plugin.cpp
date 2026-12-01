@@ -200,16 +200,44 @@ void UpdateHud() {
                 static_cast<const void*>(bone_method.info()));
         }
 
+        // 32 managed calls per tick starve the main thread (audio stutters), so
+        // the skeleton is refreshed every third tick and the camera is cached.
+        static unsigned tick = 0;
+        static pha::unity::Camera* cached_camera = nullptr;
+        static unsigned camera_tick = 0;
         BoneSegment segments[24];
         int count = 0;
+        if ((tick++ % 3) != 0) {
+            std::lock_guard<std::mutex> lock(g_esp_mutex);
+            std::memcpy(segments, g_esp, sizeof(segments));
+            count = g_esp_count;
+        } else {
         pha::game::LevelController* level = nullptr;
         if (level_field != nullptr) {
             pha::il2cpp::api::Get().field_static_get_value(level_field, &level);
         }
         auto* ghost = level != nullptr ? level->currentGhost : nullptr;
-        auto* camera = ghost != nullptr ? pha::unity::Camera::main() : nullptr;
+        // During a scene load the old ghost pointer is stale: calling into it
+        // (or into a destroyed model) is what froze the game when a contract
+        // started. Everything is checked against its class and native pointer.
+        static pha::il2cpp::Il2CppClass* ghost_class = pha::game::GhostAI::StaticClass().raw();
+        if (ghost != nullptr &&
+            (ghost->klass != ghost_class || ghost->m_CachedPtr == nullptr)) {
+            ghost = nullptr;
+        }
+        if (cached_camera == nullptr || (camera_tick++ % 20) == 0) {
+            cached_camera = ghost != nullptr ? pha::unity::Camera::main() : nullptr;
+        }
+        auto* camera = cached_camera;
         auto* model = ghost != nullptr ? ghost->field_60 : nullptr;
+        if (model != nullptr && model->m_CachedPtr == nullptr) {
+            model = nullptr;
+        }
         auto* animator = model != nullptr ? model->anim : nullptr;
+        if (animator != nullptr &&
+            reinterpret_cast<const pha::unity::Object*>(animator)->m_CachedPtr == nullptr) {
+            animator = nullptr;
+        }
 
         if (camera != nullptr && animator != nullptr && bone_method) {
             const int pair_count = static_cast<int>(sizeof(kBonePairs) / sizeof(kBonePairs[0]));
@@ -244,6 +272,7 @@ void UpdateHud() {
         std::lock_guard<std::mutex> lock(g_esp_mutex);
         std::memcpy(g_esp, segments, sizeof(segments));
         g_esp_count = count;
+        }
     }
 
     // `phasmosdk.watch` turns the overlay into a naming aid: every change of a
