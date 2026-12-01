@@ -539,14 +539,37 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
     if (player_transform == 0 || g_methods.get_rotation == NULL) {
         return 0;
     }
+    float player_position[3] = {0.0f, 0.0f, 0.0f};
+    win_call2(g_methods.get_position, read_pointer((uintptr_t)player_transform + 0x10),
+              (uint64_t)(uintptr_t)player_position);
     uint64_t view_transform = player_transform;
     // The head object route is disabled: even a structurally verified pointer
     // passed to GameObject.get_transform_Injected killed the game the moment
     // the player reached the house. The body transform plus a fixed eye height
     // is used instead - it renders reliably, at the cost of ignoring pitch.
-    const uint64_t head_object = 0;
-    (void)head_object;
-    (void)g_methods.gameobject_get_transform;
+    // Player+0x50 is declared as a Transform in the metadata and can be read
+    // directly, with no call into the runtime. If it is the head/camera rig it
+    // carries the pitch, which the body transform lacks.
+    const uint64_t candidate_transform = g_player != 0 ? read_pointer(g_player + 0x50) : 0;
+    if (candidate_transform != 0 && in_region(candidate_transform, 0, 0) &&
+        readable(candidate_transform, 0x18)) {
+        const uint64_t klass = read_pointer(candidate_transform);
+        const uint64_t native = read_pointer(candidate_transform + 0x10);
+        if (klass != 0 && in_region(klass, 0, 0) && native != 0 && in_region(native, 0, 0) &&
+            readable(native, 8)) {
+            view_transform = candidate_transform;
+            static double last_view_log = 0.0;
+            const double now_view = now_seconds();
+            if (now_view - last_view_log > 3.0) {
+                last_view_log = now_view;
+                float probe[3] = {0.0f, 0.0f, 0.0f};
+                win_call2(g_methods.get_position, native, (uint64_t)(uintptr_t)probe);
+                bridge_log("view transform %p at %.2f %.2f %.2f (player %.2f %.2f %.2f)",
+                           (void *)candidate_transform, probe[0], probe[1], probe[2],
+                           player_position[0], player_position[1], player_position[2]);
+            }
+        }
+    }
 
     float eye[3] = {0.0f, 0.0f, 0.0f};
     win_call2(g_methods.get_position, read_pointer((uintptr_t)view_transform + 0x10),
