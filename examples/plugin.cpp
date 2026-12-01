@@ -187,19 +187,21 @@ void UpdateHud() {
 
     // --- ghost skeleton -----------------------------------------------------
     {
-        // Unity API only: FindObjectOfType + GetComponent, no static field
-        // probing and no raw offsets.
+        static pha::il2cpp::FieldInfo* level_field = nullptr;
         static pha::il2cpp::Method bone_method;
-        static pha::il2cpp::Class animator_class;
-        static bool lookups_done = false;
-        if (!lookups_done) {
-            lookups_done = true;
-            animator_class = pha::il2cpp::Class::Find("UnityEngine.Animator");
+        static bool bone_lookup = false;
+        if (!bone_lookup) {
+            bone_lookup = true;
+            auto level_class = pha::game::LevelController::StaticClass();
+            level_field = level_class.FindStaticFieldOfType(level_class);
+            auto animator_class = pha::il2cpp::Class::Find("UnityEngine.Animator");
             bone_method = animator_class.GetMethod("GetBoneTransform", 1);
-            Log("esp: Animator %p, GetBoneTransform %p", animator_class.raw(),
+            Log("esp: level field %p, GetBoneTransform %p", static_cast<void*>(level_field),
                 static_cast<const void*>(bone_method.info()));
         }
 
+        // 32 managed calls per tick starve the main thread (audio stutters), so
+        // the skeleton is refreshed every third tick and the camera is cached.
         static unsigned tick = 0;
         static pha::unity::Camera* cached_camera = nullptr;
         static unsigned camera_tick = 0;
@@ -210,14 +212,32 @@ void UpdateHud() {
             std::memcpy(segments, g_esp, sizeof(segments));
             count = g_esp_count;
         } else {
-        auto* ghost = pha::unity::FindObjectOfType<pha::game::GhostAI>();
+        pha::game::LevelController* level = nullptr;
+        if (level_field != nullptr) {
+            pha::il2cpp::api::Get().field_static_get_value(level_field, &level);
+        }
+        auto* ghost = level != nullptr ? level->currentGhost : nullptr;
+        // During a scene load the old ghost pointer is stale: calling into it
+        // (or into a destroyed model) is what froze the game when a contract
+        // started. Everything is checked against its class and native pointer.
+        static pha::il2cpp::Il2CppClass* ghost_class = pha::game::GhostAI::StaticClass().raw();
+        if (ghost != nullptr &&
+            (ghost->klass != ghost_class || ghost->m_CachedPtr == nullptr)) {
+            ghost = nullptr;
+        }
         if (cached_camera == nullptr || (camera_tick++ % 20) == 0) {
             cached_camera = ghost != nullptr ? pha::unity::Camera::main() : nullptr;
         }
         auto* camera = cached_camera;
-        auto* animator = ghost != nullptr && animator_class
-                             ? ghost->GetComponent(animator_class)
-                             : nullptr;
+        auto* model = ghost != nullptr ? ghost->field_60 : nullptr;
+        if (model != nullptr && model->m_CachedPtr == nullptr) {
+            model = nullptr;
+        }
+        auto* animator = model != nullptr ? model->anim : nullptr;
+        if (animator != nullptr &&
+            reinterpret_cast<const pha::unity::Object*>(animator)->m_CachedPtr == nullptr) {
+            animator = nullptr;
+        }
 
         if (camera != nullptr && animator != nullptr && bone_method) {
             const int pair_count = static_cast<int>(sizeof(kBonePairs) / sizeof(kBonePairs[0]));
