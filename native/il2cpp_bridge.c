@@ -540,32 +540,21 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
         return 0;
     }
     uint64_t view_transform = player_transform;
-    // The head object must be a real managed object before any call is made on
-    // it: passing a bogus native pointer to get_transform Injected crashed the
-    // game the moment the player reached the house.
-    const uint64_t head_object = g_player != 0 ? read_pointer(g_player + 0x38) : 0;
-    if (head_object != 0 && g_methods.gameobject_get_transform != NULL &&
-        in_region(head_object, 0, 0) && readable(head_object, 0x18)) {
-        const uint64_t head_klass = read_pointer(head_object);
-        const uint64_t head_native = read_pointer(head_object + 0x10);
-        if (head_klass != 0 && in_region(head_klass, 0, 0) && head_native != 0 &&
-            in_region(head_native, 0, 0) && readable(head_native, 8)) {
-            const uint64_t head_transform =
-                win_call1(g_methods.gameobject_get_transform, head_native);
-            if (head_transform != 0 && in_region((uintptr_t)head_transform, 0, 0)) {
-                view_transform = head_transform;
-            }
-        }
-    }
+    // The head object route is disabled: even a structurally verified pointer
+    // passed to GameObject.get_transform_Injected killed the game the moment
+    // the player reached the house. The body transform plus a fixed eye height
+    // is used instead - it renders reliably, at the cost of ignoring pitch.
+    const uint64_t head_object = 0;
+    (void)head_object;
+    (void)g_methods.gameobject_get_transform;
+
     float eye[3] = {0.0f, 0.0f, 0.0f};
     win_call2(g_methods.get_position, read_pointer((uintptr_t)view_transform + 0x10),
               (uint64_t)(uintptr_t)eye);
     float rotation[4] = {0.0f, 0.0f, 0.0f, 1.0f};
     win_call2(g_methods.get_rotation, read_pointer((uintptr_t)view_transform + 0x10),
               (uint64_t)(uintptr_t)rotation);
-    if (view_transform == player_transform) {
-        eye[1] += 1.6f;  // no head transform: approximate the eye height
-    }
+    eye[1] += 1.6f;  // fixed eye height
     float forward[3] = {0.0f, 0.0f, 1.0f};
     float up[3] = {0.0f, 1.0f, 0.0f};
     rotate_by_quaternion(rotation, (const float[3]){0.0f, 0.0f, 1.0f}, forward);
