@@ -175,6 +175,12 @@ bool Init(std::string_view module_name) {
         return false;
     }
 
+    // Attach before touching any assembly: the probing below calls into the
+    // runtime (il2cpp_class_from_name), and doing that from an unattached
+    // thread corrupts the runtime - the damage shows up later as a scene that
+    // never loads. PhasmoHook attaches first for the same reason.
+    ThreadAttach();
+
     g_assembly_image_offset = ResolveAssemblyImageOffset();
     g_ready = true;
     return true;
