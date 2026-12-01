@@ -142,7 +142,9 @@ The first resolution costs a full scan (a few seconds, 3.5 GB in this build);
 afterwards a snapshot is a handful of reads. The ghost comes from `LevelController.currentGhost -> GhostAI.ghostInfo ->
 GhostInfo` (the identity struct is embedded by value: type enum at +0x28, its
 twin override at +0x2C, the ghost's name at +0x48), so `--ghost` prints what the
-game knows even before any evidence is collected.
+game knows even before any evidence is collected, including the room the ghost
+currently occupies (`LevelController.currentGhostRoom`) and whether it is
+hunting (`GhostAI.isHunting`).
 
 Positions are not available this
 way: they live in Unity's native `Transform`, not in managed memory.

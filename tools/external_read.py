@@ -46,6 +46,8 @@ PLAYER_CURRENT_ROOM = 0x48
 ROOM_NAME = 0x80
 
 LEVEL_CURRENT_GHOST = 0x40
+LEVEL_CURRENT_GHOST_ROOM = 0x38
+GHOST_AI_HUNTING = 0xF1
 GHOST_AI_INFO = 0x38
 # GhostInfo embeds the identity struct by value: type enum at +0x28, its twin
 # override at +0x2C, the ghost's name string at +0x48 (0x28 + 0x20).
@@ -285,7 +287,19 @@ def ghost_of(memory: Memory, level_static_fields: int) -> str:
     kind = ghost_name(primary)
     if secondary != primary:
         kind = f"{kind} / {ghost_name(secondary)}"
-    return f"{kind} ({name})" if name else kind
+    if name:
+        kind = f"{kind} ({name})"
+
+    # The room the ghost currently occupies is tracked by LevelController, and
+    # the hunting flag is a plain bool on GhostAI.
+    room_pointer = memory.u64(level + LEVEL_CURRENT_GHOST_ROOM)
+    if room_pointer != 0:
+        room = string_value(memory, memory.u64(room_pointer + ROOM_NAME))
+        if room:
+            kind += f" in {room}"
+    if memory.u8(ghost_ai + GHOST_AI_HUNTING) != 0:
+        kind += ", HUNTING"
+    return kind
 
 
 def string_value(memory: Memory, pointer: int) -> str:
