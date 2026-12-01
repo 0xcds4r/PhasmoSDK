@@ -3,6 +3,7 @@
 #include <utility>
 
 #include "il2cpp/Api.h"
+#include "il2cpp/Class.h"
 
 namespace pha::unity {
 namespace {
@@ -26,6 +27,26 @@ bool CallInjectedSet(const il2cpp::Class& klass, const char* name, void* self,
 il2cpp::Class Transform::StaticClass() {
     static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Transform");
     return klass;
+}
+
+bool Transform::TryGetPosition(Vector3* out) const {
+    static const il2cpp::Method method = StaticClass().GetMethod("get_position", 0);
+    if (out == nullptr || !method) {
+        return false;
+    }
+    Il2CppObject* exception = nullptr;
+    Il2CppObject* boxed = method.InvokeRaw(const_cast<Transform*>(this), nullptr, &exception);
+    if (boxed == nullptr || exception != nullptr) {
+        return false;
+    }
+    const auto* data = static_cast<const float*>(il2cpp::Class::Of(boxed).UnboxedData(boxed));
+    if (data == nullptr) {
+        return false;
+    }
+    out->x = data[0];
+    out->y = data[1];
+    out->z = data[2];
+    return true;
 }
 
 Vector3 Transform::position() const {

@@ -85,6 +85,12 @@ public:
         }
     }
 
+    // Invokes through il2cpp_runtime_invoke: managed exceptions are stored in
+    // `exception` instead of unwinding into the caller, which would abort the
+    // process because our frames have no managed handler. Value-type results
+    // come back boxed; use the typed Invoke() when the call cannot throw.
+    Il2CppObject* InvokeRaw(void* instance, void** params, Il2CppObject** exception) const;
+
     // Calls the slot taken from the object's vtable instead of `methodPointer`
     // (used for interface/virtual dispatch after a metadata lookup).
     template <typename R, typename... Args>

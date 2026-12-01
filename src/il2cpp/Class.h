@@ -52,6 +52,11 @@ public:
     FieldInfo* FieldAt(size_t index) const;
     FieldInfo* GetField(const char* name) const;
 
+    // First static field whose declared type is `type`. Obfuscated code often
+    // keeps a singleton in a private static field with an unreadable name; the
+    // type is the only stable part.
+    FieldInfo* FindStaticFieldOfType(const Class& type) const;
+
     // Payload of a value type instance (after klass/monitor header).
     void* UnboxedData(const Il2CppObject* object) const;
 

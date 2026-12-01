@@ -24,6 +24,16 @@ Transform* Component::GetTransform() const {
                   : nullptr;
 }
 
+Transform* Component::TryGetTransform() const {
+    static const il2cpp::Method method = StaticClass().GetMethod("get_transform", 0);
+    if (!method) {
+        return nullptr;
+    }
+    Il2CppObject* exception = nullptr;
+    Il2CppObject* result = method.InvokeRaw(const_cast<Component*>(this), nullptr, &exception);
+    return exception != nullptr ? nullptr : reinterpret_cast<Transform*>(result);
+}
+
 GameObject* Component::GetGameObject() const {
     static const il2cpp::Method method = StaticClass().GetMethod("get_gameObject", 0);
     return method ? reinterpret_cast<GameObject*>(method.Invoke<Il2CppObject*>(const_cast<Component*>(this)))

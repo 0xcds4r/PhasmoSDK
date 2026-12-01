@@ -15,6 +15,7 @@ add_library(PhasmoSDK STATIC
     src/unity/Camera.cpp
     src/unity/Component.cpp
     src/unity/Components.cpp
+    src/unity/GUI.cpp
     src/unity/GameObject.cpp
     src/unity/Object.cpp
     src/unity/Physics.cpp
@@ -47,12 +48,19 @@ target_link_libraries(PhasmoSDKExample PRIVATE PhasmoSDK)
 # Build them with the mingw toolchain (see run.sh).
 option(PHA_BUILD_PLUGIN "Build the injected plugin and injector (Windows)" OFF)
 if(PHA_BUILD_PLUGIN)
+    set(IMGUI_DIR ${CMAKE_CURRENT_SOURCE_DIR}/third_party/imgui)
     add_library(PhasmoSDKPlugin SHARED
         examples/plugin.cpp
-        src/platform/Hook.cpp
-        src/unity/GUI.cpp
+        src/platform/D3D11Overlay.cpp
+        ${IMGUI_DIR}/imgui.cpp
+        ${IMGUI_DIR}/imgui_draw.cpp
+        ${IMGUI_DIR}/imgui_tables.cpp
+        ${IMGUI_DIR}/imgui_widgets.cpp
+        ${IMGUI_DIR}/backends/imgui_impl_dx11.cpp
+        ${IMGUI_DIR}/backends/imgui_impl_win32.cpp
     )
-    target_link_libraries(PhasmoSDKPlugin PRIVATE PhasmoSDK)
+    target_include_directories(PhasmoSDKPlugin PRIVATE ${IMGUI_DIR} ${IMGUI_DIR}/backends)
+    target_link_libraries(PhasmoSDKPlugin PRIVATE PhasmoSDK d3d11 dxgi d3dcompiler dwmapi)
     set_target_properties(PhasmoSDKPlugin PROPERTIES PREFIX "" OUTPUT_NAME "PhasmoSDKPlugin")
 
     add_executable(phasmo-injector examples/injector.cpp)

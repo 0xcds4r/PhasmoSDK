@@ -91,7 +91,12 @@ Object* Object::FindObjectOfType(il2cpp::Class type) {
     if (!method || reflection == nullptr) {
         return nullptr;
     }
-    return reinterpret_cast<Object*>(method.InvokeStatic<Il2CppObject*>(reflection));
+    // Unity validates the call and raises managed exceptions (wrong thread,
+    // wrong type); a direct methodPointer call would abort instead.
+    void* arguments[] = {&reflection};
+    Il2CppObject* exception = nullptr;
+    Il2CppObject* result = method.InvokeRaw(nullptr, arguments, &exception);
+    return exception != nullptr ? nullptr : reinterpret_cast<Object*>(result);
 }
 
 Object* Object::FindFirstObjectByType(il2cpp::Class type) {
@@ -100,7 +105,10 @@ Object* Object::FindFirstObjectByType(il2cpp::Class type) {
     if (!method || reflection == nullptr) {
         return nullptr;
     }
-    return reinterpret_cast<Object*>(method.InvokeStatic<Il2CppObject*>(reflection));
+    void* arguments[] = {&reflection};
+    Il2CppObject* exception = nullptr;
+    Il2CppObject* result = method.InvokeRaw(nullptr, arguments, &exception);
+    return exception != nullptr ? nullptr : reinterpret_cast<Object*>(result);
 }
 
 il2cpp::ArrayView<Il2CppObject*> Object::FindObjectsOfType(il2cpp::Class type) {

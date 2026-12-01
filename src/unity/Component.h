@@ -20,6 +20,9 @@ public:
     static il2cpp::Class StaticClass();
 
     Transform* GetTransform() const;
+    // Exception-safe variant: returns nullptr when the managed getter refuses
+    // (e.g. called from a thread the game does not own).
+    Transform* TryGetTransform() const;
     GameObject* GetGameObject() const;
 
     il2cpp::String GetTag() const;

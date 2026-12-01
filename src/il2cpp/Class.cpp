@@ -151,7 +151,21 @@ Method Class::MethodAt(size_t index) const {
 }
 
 Method Class::GetMethod(const char* name, int argc) const {
-    if (m_klass == nullptr || name == nullptr || m_klass->_1.methods == nullptr) {
+    if (m_klass == nullptr || name == nullptr) {
+        return {};
+    }
+    // The runtime's own lookup is authoritative and skips entries that are
+    // not plain MethodInfo pointers (generated/injected methods live in a
+    // separate table in recent metadata versions, and walking the raw array
+    // across them dereferences code addresses).
+    const auto& api = api::Get();
+    if (api.class_get_method_from_name != nullptr && argc >= 0) {
+        if (MethodInfo* info = api.class_get_method_from_name(m_klass, name, argc)) {
+            return Method(info);
+        }
+        return {};
+    }
+    if (m_klass->_1.methods == nullptr) {
         return {};
     }
     for (uint16_t i = 0; i < m_klass->_2.method_count; ++i) {
@@ -171,7 +185,18 @@ Method Class::GetMethod(const char* name, int argc) const {
 }
 
 Method Class::GetMethod(std::string_view name, int argc) const {
-    if (m_klass == nullptr || m_klass->_1.methods == nullptr) {
+    if (m_klass == nullptr) {
+        return {};
+    }
+    const auto& api = api::Get();
+    if (api.class_get_method_from_name != nullptr && argc >= 0) {
+        std::string owned(name);
+        if (MethodInfo* info = api.class_get_method_from_name(m_klass, owned.c_str(), argc)) {
+            return Method(info);
+        }
+        return {};
+    }
+    if (m_klass->_1.methods == nullptr) {
         return {};
     }
     for (uint16_t i = 0; i < m_klass->_2.method_count; ++i) {
@@ -188,6 +213,50 @@ Method Class::GetMethod(std::string_view name, int argc) const {
         return Method(info);
     }
     return {};
+}
+
+FieldInfo* Class::FindStaticFieldOfType(const Class& type) const {
+    const auto& api = api::Get();
+    if (m_klass == nullptr || !type) {
+        return nullptr;
+    }
+    // Field types are matched by name: in recent metadata versions a class
+    // Il2CppType stores a TypeDefinitionIndex in `data`, not the Il2CppClass*,
+    // so pointer comparison misses every field of a non-generic class.
+    const std::string expected = type.FullName();
+    auto matches = [&](const Il2CppType* field_type) {
+        if (field_type == nullptr) {
+            return false;
+        }
+        if (field_type->data.dummy == type.raw()) {
+            return true;
+        }
+        if (api.type_get_name == nullptr) {
+            return false;
+        }
+        const char* name = api.type_get_name(field_type);
+        return name != nullptr && expected == name;
+    };
+
+    if (api.class_get_fields != nullptr) {
+        void* iterator = nullptr;
+        while (FieldInfo* field = api.class_get_fields(m_klass, &iterator)) {
+            // FIELD_ATTRIBUTE_STATIC = 0x0010
+            if (field->type != nullptr && (field->type->attrs() & 0x0010) != 0 &&
+                matches(field->type)) {
+                return field;
+            }
+        }
+        return nullptr;
+    }
+    for (size_t i = 0; i < FieldCount(); ++i) {
+        FieldInfo* field = FieldAt(i);
+        if (field != nullptr && field->type != nullptr &&
+            (field->type->attrs() & 0x0010) != 0 && matches(field->type)) {
+            return field;
+        }
+    }
+    return nullptr;
 }
 
 Method Class::GetMethodExact(

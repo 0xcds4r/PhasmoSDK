@@ -129,6 +129,10 @@ bool Init(std::string_view module_name) {
 
     Bind(module, "il2cpp_get_corlib", g_bindings.get_corlib, false);
 
+    Bind(module, "il2cpp_domain_get", g_bindings.domain_get, false);
+    Bind(module, "il2cpp_thread_attach", g_bindings.thread_attach, false);
+    Bind(module, "il2cpp_thread_detach", g_bindings.thread_detach, false);
+
     Bind(module, "il2cpp_domain_assembly_open", g_bindings.domain_assembly_open);
     Bind(module, "il2cpp_domain_get_assemblies", g_bindings.domain_get_assemblies);
 
@@ -146,6 +150,11 @@ bool Init(std::string_view module_name) {
     Bind(module, "il2cpp_object_new", g_bindings.object_new);
 
     Bind(module, "il2cpp_class_get_method_from_name", g_bindings.class_get_method_from_name);
+    Bind(module, "il2cpp_class_get_methods", g_bindings.class_get_methods, false);
+    Bind(module, "il2cpp_class_get_fields", g_bindings.class_get_fields, false);
+    Bind(module, "il2cpp_runtime_invoke", g_bindings.runtime_invoke, false);
+    Bind(module, "il2cpp_object_get_class", g_bindings.object_get_class, false);
+    Bind(module, "il2cpp_class_get_name", g_bindings.class_get_name, false);
     Bind(module, "il2cpp_class_get_field_from_name", g_bindings.class_get_field_from_name);
     Bind(module, "il2cpp_field_static_get_value", g_bindings.field_static_get_value, false);
     Bind(module, "il2cpp_field_static_set_value", g_bindings.field_static_set_value, false);
@@ -173,6 +182,41 @@ bool Init(std::string_view module_name) {
 }
 
 bool IsReady() { return g_ready; }
+
+bool HasThreadApi() {
+    return g_bindings.domain_get != nullptr && g_bindings.thread_attach != nullptr;
+}
+
+void* Domain() {
+#if PHA_WINDOWS
+    static void* domain = nullptr;
+    if (domain != nullptr) {
+        return domain;
+    }
+    if (g_bindings.domain_get == nullptr) {
+        return nullptr;
+    }
+    domain = g_bindings.domain_get();
+    return domain;
+#else
+    return nullptr;
+#endif
+}
+
+void ThreadAttach() {
+#if PHA_WINDOWS
+    static thread_local bool attached = false;
+    if (attached || g_bindings.thread_attach == nullptr) {
+        return;
+    }
+    void* domain = Domain();
+    if (domain == nullptr) {
+        return;
+    }
+    g_bindings.thread_attach(domain);
+    attached = true;
+#endif
+}
 
 const Bindings& Get() { return g_bindings; }
 

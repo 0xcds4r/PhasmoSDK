@@ -15,6 +15,10 @@ public:
     static il2cpp::Class StaticClass();
 
     Vector3 position() const;
+    // Same as position() but survives a refused call: the getter goes through
+    // il2cpp_runtime_invoke and a managed exception returns false. Use it from
+    // threads the game did not create.
+    bool TryGetPosition(Vector3* out) const;
     bool SetPosition(const Vector3& value);
 
     Quaternion rotation() const;

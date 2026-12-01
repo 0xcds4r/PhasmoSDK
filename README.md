@@ -67,6 +67,49 @@ surface: game classes, inherited Unity API, enums, static fields, engine
 wrappers (`Renderer`, `Rigidbody`, `Animator`, `Light`, `TMP_Text`,
 `ParticleSystem`, `LineRenderer`), `Physics` queries and `Time`.
 
+## Running inside the game (Linux / Proton)
+
+`run.sh` cross-compiles a Windows plugin and injector with mingw, launches the
+game through Steam/Proton and injects the plugin:
+
+```
+./run.sh              # build, launch, inject, tail the log
+./run.sh --draw       # same, plus the in-game overlay
+./run.sh --no-launch  # inject into a running game
+./run.sh --build      # only build build-win/
+./run.sh --log        # tail %USERPROFILE%\phasmosdk.log
+```
+
+The overlay is drawn by hooking `IDXGISwapChain::Present` (vtable slot 8) and
+rendering with ImGui into the back buffer right before the original Present.
+Nothing in the game is patched and the engine keeps rendering normally:
+
+```
+PhasmoSDK  |  78 fps
+position  -3.03  0.75  -3.94
+room      <none>
+player    alive
+```
+
+Where the data comes from matters, because Unity only allows object lookup on
+its own script thread:
+
+* **No `FindObjectOfType`.** That call throws off-thread, and a managed throw
+  from a `methodPointer` call has no handler and kills the process. The plugin
+  reads the game's own singleton instead: `Network`'s private static instance
+  field (found by type, since its name is obfuscated), then
+  `Network.localPlayer`.
+* **Every managed call is exception-safe.** `Method::InvokeRaw` routes through
+  `il2cpp_runtime_invoke` and returns the exception object instead of
+  unwinding into our frames. `Transform::TryGetPosition` and
+  `Component::TryGetTransform` use it, so a refused call yields `-` on the
+  overlay rather than a crash.
+* **The main-thread tick is a window timer.** The plugin subclasses the game
+  window's `WndProc` and asks for `WM_TIMER` every 50 ms, which runs on the
+  thread that owns the window. That is where positions are read.
+* `F8` hides/shows the overlay; the `phasmosdk.draw` marker file next to the
+  log enables it without relaunching.
+
 ## Repository layout
 
 ```

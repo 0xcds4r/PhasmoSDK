@@ -29,12 +29,48 @@ for arg in "$@"; do
     esac
 done
 
-find_proton() {
+# Wine names the process after the exe (truncated to 15 chars), which is far
+# more reliable than matching the full command line: "Phasmophobia.exe" also
+# appears in unrelated command lines (Steam wrappers, this script's own args).
+game_pid() {
+    local proc comm
+    for proc in /proc/[0-9]*; do
+        read -r comm < "$proc/comm" 2>/dev/null || continue
+        case "$comm" in
+            Phasmophobia*) echo "${proc#/proc/}"; return 0 ;;
+        esac
+    done
+    return 1
+}
+
+# The injector must run under exactly the same Proton as the game: different
+# builds ship different wineserver binaries and mixing them fails with
+# "wine client error: version mismatch".
+proton_for_game() {
+    local pid
+    pid="$(game_pid)"
+    while [[ -n "${pid:-}" && "$pid" -gt 1 ]]; do
+        local cmd first
+        cmd="$(tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null || true)"
+        for token in $cmd; do
+            case "$token" in
+                */proton)
+                    if [[ -x "$token" ]]; then
+                        echo "$token"
+                        return 0
+                    fi
+                    ;;
+            esac
+        done
+        pid="$(awk '{print $4}' "/proc/$pid/stat" 2>/dev/null)"
+    done
+
+    # Fallback: Steam's default tool for this app.
     local candidate
     for candidate in \
-        "$STEAM"/compatibilitytools.d/*/proton \
         "$STEAM"/steamapps/common/Proton\ -\ Experimental/proton \
-        "$STEAM"/steamapps/common/Proton\ Hotfix/proton; do
+        "$STEAM"/steamapps/common/Proton\ Hotfix/proton \
+        "$STEAM"/compatibilitytools.d/*/proton; do
         if [[ -x "$candidate" ]]; then
             echo "$candidate"
             return 0
@@ -57,7 +93,7 @@ build() {
 
 launch() {
     [[ -x "$GAME/Phasmophobia.exe" ]] || { echo "game not found: $GAME" >&2; exit 1; }
-    if pgrep -f "Phasmophobia.exe" >/dev/null; then
+    if game_pid >/dev/null; then
         echo "game already running, injecting into it"
         return 0
     fi
@@ -75,7 +111,7 @@ launch() {
 
     echo -n "waiting for Phasmophobia.exe"
     for _ in $(seq 1 120); do
-        if pgrep -f "Phasmophobia.exe" >/dev/null; then
+        if game_pid >/dev/null; then
             echo " ok"
             return 0
         fi
@@ -88,7 +124,8 @@ launch() {
 
 inject() {
     local proton dll_win
-    proton="$(find_proton)" || { echo "Proton not found" >&2; exit 1; }
+    proton="$(proton_for_game)" || { echo "Proton not found" >&2; exit 1; }
+    echo "using Proton: $proton"
     dll_win="Z:$(printf '%s' "$BUILD/PhasmoSDKPlugin.dll" | sed 's|/|\\|g')"
 
     export STEAM_COMPAT_CLIENT_INSTALL_PATH="$STEAM"
@@ -111,5 +148,12 @@ case "$MODE" in
     build) build ;;
     log) tail_log ;;
     inject) inject; tail_log ;;
-    run) build; launch; sleep 2; inject; tail_log ;;
+    run)
+        build
+        launch
+        # Give the il2cpp runtime time to come up before injecting.
+        sleep 20
+        inject
+        tail_log
+        ;;
 esac

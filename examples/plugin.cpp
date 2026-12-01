@@ -1,20 +1,26 @@
-// Injected plugin: initialises the SDK inside Phasmophobia and writes a log.
+// Injected plugin: initialises the SDK inside Phasmophobia, writes a log and
+// draws an ImGui overlay on top of the game.
 //
-// Loaded by examples/injector.cpp after the game starts. Everything runs on a
-// worker thread: the SDK resolves classes and reads fields/offsets, which is
-// safe from a background thread as long as we do not call engine APIs that
-// expect the main thread. The optional overlay is drawn from an OnGUI hook,
-// which *is* the main thread.
+// Drawing happens in a hook of IDXGISwapChain::Present, not in Unity's OnGUI:
+// Present is called once per frame on a thread that can be attached to il2cpp,
+// so the overlay does not depend on a live MonoBehaviour and never patches
+// managed code. The game's own rendering is untouched: we draw into the back
+// buffer right before the original Present.
+#include <atomic>
+#include <cstring>
 #include <cstdint>
 #include <cstdio>
 #include <mutex>
 #include <string>
 
+#include <imgui.h>
+
 #include "Sdk.h"
 #include "game/Game.h"
+#include "il2cpp/Api.h"
 #include "il2cpp/String.h"
-#include "platform/Hook.h"
-#include "unity/GUI.h"
+#include "platform/D3D11Overlay.h"
+#include "unity/Application.h"
 #include "unity/Transform.h"
 
 #if defined(_WIN32)
@@ -26,6 +32,7 @@ namespace {
 std::mutex g_log_mutex;
 
 #if defined(_WIN32)
+
 std::string LogPath() {
     char buffer[MAX_PATH] = {};
     if (GetEnvironmentVariableA("USERPROFILE", buffer, MAX_PATH) > 0) {
@@ -49,143 +56,251 @@ void Log(const char* format, ...) {
     std::fprintf(file, "\n");
     std::fclose(file);
 }
+
+void LogSink(const char* message) { Log("%s", message); }
+
 #else
+
 void Log(const char*, ...) {}
+void LogSink(const char*) {}
+
 #endif
 
-// Text shown by the overlay, updated by the worker thread.
-std::mutex g_overlay_mutex;
-std::string g_overlay = "PhasmoSDK: starting...";
-
-void SetOverlay(const std::string& text) {
-    std::lock_guard<std::mutex> lock(g_overlay_mutex);
-    g_overlay = text;
-}
-
-std::string GetOverlay() {
-    std::lock_guard<std::mutex> lock(g_overlay_mutex);
-    return g_overlay;
-}
-
-using OnGuiFn = void (*)(void* self);
-
-void OnGuiDetour(void* /*self*/) {
-    const std::string text = GetOverlay();
-    // Top-left corner, 20px tall rows.
-    pha::unity::GUI::Label(pha::unity::Rect{10.0f, 10.0f, 900.0f, 20.0f}, text);
-}
-
-// Tries to hook the OnGUI of a live object. Hooking is destructive: the game's
-// own overlay is replaced by ours, which is acceptable for a debug tool.
-bool InstallOverlayHook() {
-    struct Candidate {
-        const char* class_name;
-        const char* method_name;
-        OnGuiFn detour;
-    };
-    // Classes that declare a parameterless OnGUI in this build.
-    static const Candidate kCandidates[] = {
-        {"NetworkStats", "OnGUI", &OnGuiDetour},
-        {"UI_Debug_DebugOverlay", "OnGUI", &OnGuiDetour},
-        {"DebugInputBindings", "OnGUI", &OnGuiDetour},
-    };
-
-    for (const Candidate& candidate : kCandidates) {
-        pha::il2cpp::Class klass = pha::il2cpp::Class::Find(candidate.class_name);
-        if (!klass) {
-            continue;
-        }
-        // The method must exist and the class must have at least one instance,
-        // otherwise its OnGUI never runs.
-        pha::il2cpp::Method method = klass.GetMethod(candidate.method_name, 0);
-        if (!method) {
-            continue;
-        }
-        auto instances = pha::unity::Object::FindObjectsOfType(klass);
-        if (!instances || instances.Size() == 0) {
-            continue;
-        }
-        void* target = reinterpret_cast<void*>(
-            const_cast<pha::il2cpp::Il2CppMethodPointer*>(&method.info()->methodPointer)[0]);
-        if (pha::platform::InstallTrampolineFreeHook(target, reinterpret_cast<void*>(candidate.detour))) {
-            Log("overlay hook installed on %s.OnGUI (%p)", candidate.class_name, target);
-            return true;
-        }
-        Log("could not hook %s.OnGUI (%p)", candidate.class_name, target);
+// Marker files let the overlay be reconfigured without relaunching the game.
+bool FileMarker(const char* name) {
+#if defined(_WIN32)
+    char profile[MAX_PATH] = {};
+    std::string path = std::string("C:\\") + name;
+    if (GetEnvironmentVariableA("USERPROFILE", profile, MAX_PATH) > 0) {
+        path = std::string(profile) + "\\" + name;
     }
+    return GetFileAttributesA(path.c_str()) != INVALID_FILE_ATTRIBUTES;
+#else
+    (void)name;
     return false;
+#endif
 }
+
+bool OverlayEnabled() {
+#if defined(_WIN32)
+    char draw[8] = {};
+    if (GetEnvironmentVariableA("PHA_DRAW", draw, sizeof(draw)) > 0 && draw[0] == '1') {
+        return true;
+    }
+#endif
+    return FileMarker("phasmosdk.draw");
+}
+
+// State shown by the overlay. Written on the render thread, read on the same
+// thread, but guarded anyway in case the worker thread ever touches it.
+struct Hud {
+    std::string position;
+    std::string room;
+    std::string player;
+};
+
+std::mutex g_hud_mutex;
+Hud g_hud;
+bool g_visible = true;
+float g_fps = 0.0f;
+
+// Runs on the game's main thread (window timer). Only plain memory reads: the
+// game's own singleton is reached through Network's static instance field, so
+// no managed call is needed and nothing can throw.
+void UpdateHud() {
+    static bool logged = false;
+    auto network_class = pha::game::Network::StaticClass();
+    static pha::il2cpp::FieldInfo* instance_field =
+        network_class.FindStaticFieldOfType(network_class);
+
+    Hud next;
+    if (instance_field == nullptr) {
+        next.player = "Network.instance not found";
+        std::lock_guard<std::mutex> lock(g_hud_mutex);
+        g_hud = next;
+        return;
+    }
+
+    pha::game::Network* network = nullptr;
+    pha::il2cpp::api::Get().field_static_get_value(instance_field, &network);
+    auto* player = network != nullptr ? network->field_28 : nullptr;
+
+    if (player == nullptr) {
+        next.player = network != nullptr ? "waiting for the local player" : "waiting for Network";
+        std::lock_guard<std::mutex> lock(g_hud_mutex);
+        g_hud = next;
+        return;
+    }
+    if (!logged) {
+        logged = true;
+        Log("overlay: local player %p", static_cast<void*>(player));
+    }
+
+    // The transform getters are managed calls, so they go through the
+    // exception-safe path: a refused call must not take the process down.
+    const pha::unity::Transform* transform = player->TryGetTransform();
+    pha::unity::Vector3 position;
+    if (transform != nullptr && transform->TryGetPosition(&position)) {
+        char line[128] = {};
+        std::snprintf(line, sizeof(line), "position  %.2f  %.2f  %.2f", position.x, position.y,
+                      position.z);
+        next.position = line;
+    } else {
+        next.position = "position  -";
+    }
+
+    if (player->currentRoom != nullptr && player->currentRoom->roomName != nullptr) {
+        next.room = "room      " + pha::il2cpp::String(player->currentRoom->roomName).ToUtf8();
+    } else {
+        next.room = "room      <none>";
+    }
+
+    char state[96] = {};
+    std::snprintf(state, sizeof(state), "player    %s%s", player->isDead ? "dead" : "alive",
+                  player->isDyingLocally ? ", dying" : "");
+    next.player = state;
+
+    std::lock_guard<std::mutex> lock(g_hud_mutex);
+    g_hud = next;
+}
+
+void DrawHud() {
+    static bool first_frame = true;
+    if (first_frame) {
+        first_frame = false;
+        Log("overlay: first frame drawn");
+    }
+    static bool toggle_down = false;
+    const bool down = (GetAsyncKeyState(VK_F8) & 0x8000) != 0;
+    if (down && !toggle_down) {
+        g_visible = !g_visible;
+        Log("overlay %s (F8)", g_visible ? "shown" : "hidden");
+    }
+    toggle_down = down;
+
+    // Present is per frame, which is exactly what an FPS counter needs.
+    static unsigned long long window_start = GetTickCount64();
+    static unsigned frames = 0;
+    frames++;
+    const unsigned long long now = GetTickCount64();
+    if (now - window_start >= 1000) {
+        g_fps = frames * 1000.0f / static_cast<float>(now - window_start);
+        frames = 0;
+        window_start = now;
+    }
+
+    // The overlay window only exists after the first rendered frame, so the
+    // main-thread tick is installed here rather than by the worker.
+    static bool tick_installed = false;
+    if (!tick_installed) {
+        tick_installed = pha::platform::InstallMainThreadTick(50, &UpdateHud);
+        if (tick_installed) {
+            Log("overlay: managed domain %p", pha::il2cpp::api::Domain());
+        }
+    }
+
+
+    if (!g_visible) {
+        return;
+    }
+
+    Hud hud;
+    {
+        std::lock_guard<std::mutex> lock(g_hud_mutex);
+        hud = g_hud;
+    }
+
+    char header[128] = {};
+    std::snprintf(header, sizeof(header), "PhasmoSDK  |  %.0f fps", g_fps);
+
+    const char* lines[] = {
+        header,
+        hud.position.empty() ? "position  -" : hud.position.c_str(),
+        hud.room.empty() ? "room      -" : hud.room.c_str(),
+        hud.player.empty() ? "player    -" : hud.player.c_str(),
+    };
+    constexpr int kLineCount = static_cast<int>(sizeof(lines) / sizeof(lines[0]));
+    constexpr float kLineHeight = 24.0f;
+    constexpr float kPadding = 10.0f;
+
+    const ImVec2 origin(16.0f, 14.0f);
+    float width = 0.0f;
+    for (const char* line : lines) {
+        const float line_width = ImGui::CalcTextSize(line).x;
+        if (line_width > width) {
+            width = line_width;
+        }
+    }
+
+    ImDrawList* draw = ImGui::GetForegroundDrawList();
+    draw->AddRectFilled(ImVec2(origin.x - kPadding, origin.y - kPadding),
+                        ImVec2(origin.x + width + kPadding,
+                               origin.y + kLineCount * kLineHeight + kPadding - 6.0f),
+                        IM_COL32(8, 10, 12, 160), 8.0f);
+    for (int i = 0; i < kLineCount; ++i) {
+        draw->AddText(ImVec2(origin.x, origin.y + i * kLineHeight),
+                      i == 0 ? IM_COL32(120, 255, 140, 255) : IM_COL32(235, 235, 235, 255),
+                      lines[i]);
+    }
+}
+
 
 void Worker() {
     Log("plugin loaded, waiting for GameAssembly.dll");
     while (GetModuleHandleA("GameAssembly.dll") == nullptr) {
         Sleep(200);
     }
-    Log("GameAssembly.dll found, initialising SDK");
-    if (!pha::Sdk::Initialize()) {
+
+    Log("GameAssembly.dll found, waiting for the il2cpp runtime");
+    // GameAssembly.dll is mapped long before il2cpp_init finishes; calling into
+    // the runtime too early takes the game down. Give it time, then retry.
+    bool initialised = false;
+    for (int attempt = 0; attempt < 60; ++attempt) {
+        Sleep(1000);
+        if (pha::Sdk::Initialize()) {
+            initialised = true;
+            break;
+        }
+    }
+    if (!initialised) {
         Log("Sdk::Initialize failed");
         return;
     }
+
     const pha::Sdk::Version version = pha::Sdk::GetVersion();
     Log("Phasmophobia %s | Unity %s | build %s", version.game.c_str(), version.unity.c_str(),
         version.build_guid.c_str());
-    if (!pha::Sdk::Validate()) {
+
+    // The injection can land before the game's assemblies are loaded, so the
+    // class lookups fail for a moment. Retry instead of giving up.
+    bool validated = false;
+    for (int attempt = 0; attempt < 120; ++attempt) {
+        if (pha::Sdk::Validate()) {
+            validated = true;
+            break;
+        }
+        Sleep(500);
+    }
+    if (!validated) {
         Log("Sdk::Validate failed: build does not match the generated SDK");
         return;
     }
-    Log("SDK validated");
+    Log("SDK validated (il2cpp thread API: %s)",
+        pha::il2cpp::api::HasThreadApi() ? "yes" : "no");
 
-    auto overlay_enabled = [] {
-        char draw[8] = {};
-        if (GetEnvironmentVariableA("PHA_DRAW", draw, sizeof(draw)) > 0 && draw[0] == '1') {
-            return true;
-        }
-        // A marker file toggles the overlay without relaunching the game.
-        char profile[MAX_PATH] = {};
-        std::string marker = "C:\\phasmosdk.draw";
-        if (GetEnvironmentVariableA("USERPROFILE", profile, MAX_PATH) > 0) {
-            marker = std::string(profile) + "\\phasmosdk.draw";
-        }
-        return GetFileAttributesA(marker.c_str()) != INVALID_FILE_ATTRIBUTES;
-    };
-
-    if (!overlay_enabled()) {
-        Log("overlay disabled (set PHA_DRAW=1 or create %%USERPROFILE%%\\phasmosdk.draw)");
+#if defined(_WIN32)
+    if (!OverlayEnabled()) {
+        Log("overlay disabled (set PHA_DRAW=1 or create %USERPROFILE%\\phasmosdk.draw)");
+        return;
     }
-
-    for (unsigned frame = 0;; ++frame) {
-        if ((frame % 5) == 0 && overlay_enabled()) {
-            if (InstallOverlayHook()) {
-                break;
-            }
-        }
-        Sleep(1000);
+    if (!pha::platform::InstallD3D11Overlay(&DrawHud, &LogSink)) {
+        Log("overlay unavailable: no Direct3D 11 swap chain to hook");
+        return;
     }
-
-    for (;;) {
-        auto* player = pha::unity::FindObjectOfType<pha::game::Player>();
-        if (player == nullptr) {
-            SetOverlay("PhasmoSDK: waiting for player");
-            Sleep(1000);
-            continue;
-        }
-        const pha::unity::Transform* transform = player->GetTransform();
-        const pha::unity::Vector3 position = transform != nullptr ? transform->position()
-                                                                  : pha::unity::Vector3{};
-        std::string room = "?";
-        if (player->currentRoom != nullptr) {
-            room = player->currentRoom->roomName != nullptr
-                       ? pha::il2cpp::String(player->currentRoom->roomName).ToUtf8()
-                       : "?";
-        }
-        char line[256] = {};
-        std::snprintf(line, sizeof(line), "PhasmoSDK | fps-pos %.2f %.2f %.2f | room %s | dead %d",
-                      position.x, position.y, position.z, room.c_str(),
-                      static_cast<int>(player->isDead));
-        SetOverlay(line);
-        Log("%s", line);
-        Sleep(1000);
-    }
+    Log("overlay installed; F8 hides/shows it");
+#else
+    Log("overlay is Windows-only");
+#endif
 }
 
 }  // namespace

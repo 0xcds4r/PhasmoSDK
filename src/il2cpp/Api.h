@@ -1,16 +1,14 @@
 // IL2CPP C API bindings.
 //
-// The game exports the standard il2cpp_* surface from GameAssembly.dll, but
-// this particular build does NOT export il2cpp_domain_get() /
-// il2cpp_thread_attach(). Both are avoidable:
+// il2cpp_domain_assembly_open() and il2cpp_domain_get_assemblies() ignore
+// their domain argument (verified by decompiling the exports: the first
+// tail-calls Assembly::LoadFromName(name)), so nullptr can be passed and the
+// SDK works without a domain.
 //
-//   * il2cpp_domain_assembly_open() ignores its domain argument (verified by
-//     decompiling the export: it tail-calls Assembly::LoadFromName(name)), so
-//     nullptr can be passed.
-//   * il2cpp_domain_get_assemblies() likewise ignores the domain argument.
-//
-// See .decompiled/dump/decomp/ for the decompiled exports that established
-// this.
+// Threads other than the game's own (our worker, or the render thread a Present
+// hook runs on) must be attached before touching managed code:
+// ThreadAttach() does that when the build exports the domain API, and is a
+// no-op otherwise.
 #pragma once
 
 #include <cstdint>
@@ -23,6 +21,10 @@ namespace pha::il2cpp::api {
 // Raw function pointer surface, resolved by name from the game module.
 struct Bindings {
     const Il2CppImage* (*get_corlib)() = nullptr;
+
+    void* (*domain_get)() = nullptr;
+    void* (*thread_attach)(void* domain) = nullptr;
+    void (*thread_detach)(void* domain) = nullptr;
 
     Il2CppAssembly* (*domain_assembly_open)(void* domain, const char* name) = nullptr;
     Il2CppAssembly** (*domain_get_assemblies)(void* domain, size_t* count) = nullptr;
@@ -41,6 +43,12 @@ struct Bindings {
     Il2CppObject* (*object_new)(Il2CppClass* klass) = nullptr;
 
     MethodInfo* (*class_get_method_from_name)(Il2CppClass* klass, const char* name, int argc) = nullptr;
+    MethodInfo* (*class_get_methods)(Il2CppClass* klass, void** iterator) = nullptr;
+    FieldInfo* (*class_get_fields)(Il2CppClass* klass, void** iterator) = nullptr;
+    Il2CppObject* (*runtime_invoke)(const MethodInfo* method, void* object, void** params,
+                                    Il2CppObject** exception) = nullptr;
+    Il2CppClass* (*object_get_class)(Il2CppObject* object) = nullptr;
+    const char* (*class_get_name)(const Il2CppClass* klass) = nullptr;
     FieldInfo* (*class_get_field_from_name)(Il2CppClass* klass, const char* name) = nullptr;
     void (*field_static_get_value)(FieldInfo* field, void* output) = nullptr;
     void (*field_static_set_value)(FieldInfo* field, void* value) = nullptr;
@@ -62,6 +70,17 @@ struct Bindings {
 // `module_name` is the DLL the game proxies through ("GameAssembly.dll").
 bool Init(std::string_view module_name = "GameAssembly.dll");
 bool IsReady();
+
+// Attaches the calling thread to the managed runtime (idempotent). Call it
+// before invoking game methods from a thread the game did not create.
+void ThreadAttach();
+
+// True when the build exports the domain/thread-attach API. Without it,
+// managed code must only be touched from the game's own threads.
+bool HasThreadApi();
+
+// The managed domain, or nullptr when the runtime is not up yet.
+void* Domain();
 
 const Bindings& Get();
 
