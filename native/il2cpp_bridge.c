@@ -425,17 +425,9 @@ void bridge_poll(void) {
     float position[3] = {0.0f, 0.0f, 0.0f};
     win_call2(g_methods.get_position, transform_native, (uint64_t)(uintptr_t)position);
 
-    // Attach once, now that a contract is running: the boot hang happened when
-    // this was done during loading. With a thread state the managed getters
-    // (Camera.main) return real values, which the icall variants did not.
-    if (!g_attached && g_domain != 0 && g_exports.thread_attach != NULL) {
-        win_call1(g_exports.thread_attach, g_domain);
-        g_attached = 1;
-        bridge_log("bridge: attached to domain %p (contract running)", (void *)g_domain);
-        if (g_methods.get_main_managed != NULL) {
-            g_methods.get_main = g_methods.get_main_managed;
-        }
-    }
+    // Attaching the presenting thread hangs this build even inside a contract
+    // (verified: it froze right after the attach log), so managed getters are
+    // off the table and only icalls may be used.
     if (g_camera == NULL || (++g_camera_ticks % 20) == 0) {
         g_camera = (void *)win_call0(g_methods.get_main);
     }
