@@ -156,12 +156,25 @@ void UpdateHud() {
         Log("overlay: local player %p", static_cast<void*>(player));
     }
 
+    // Game state from plain memory reads, no managed calls: the level singleton
+    // only exists inside a contract, and the room is nulled while a scene
+    // loads. Anything else is the menu/lobby.
+    static pha::il2cpp::FieldInfo* level_field = nullptr;
+    if (level_field == nullptr) {
+        auto level_class = pha::game::LevelController::StaticClass();
+        level_field = level_class.FindStaticFieldOfType(level_class);
+    }
+    pha::game::LevelController* level = nullptr;
+    if (level_field != nullptr) {
+        pha::il2cpp::api::Get().field_static_get_value(level_field, &level);
+    }
+
     // While a scene loads the player has no room and the game main thread is
     // inside its loading loop: calling managed methods from the window timer at
     // that point deadlocks it ("Initializing..." forever). Only plain field
     // reads happen until the level is in.
     if (player->currentRoom == nullptr) {
-        next.player = "loading...";
+        next.player = level != nullptr ? "loading level..." : "in menu/lobby";
         std::lock_guard<std::mutex> lock(g_hud_mutex);
         g_hud = next;
         return;
@@ -222,15 +235,6 @@ void UpdateHud() {
         // FindObjectOfType + GetComponent crash this build right after
         // injection even through il2cpp_runtime_invoke, so the typed fields are
         // used again: they only read memory and have never taken the game down.
-        static pha::il2cpp::FieldInfo* level_field = nullptr;
-        if (level_field == nullptr) {
-            auto level_class = pha::game::LevelController::StaticClass();
-            level_field = level_class.FindStaticFieldOfType(level_class);
-        }
-        pha::game::LevelController* level = nullptr;
-        if (level_field != nullptr) {
-            pha::il2cpp::api::Get().field_static_get_value(level_field, &level);
-        }
         auto* ghost = level != nullptr ? level->currentGhost : nullptr;
         static pha::il2cpp::Il2CppClass* ghost_class = pha::game::GhostAI::StaticClass().raw();
         if (ghost != nullptr &&
