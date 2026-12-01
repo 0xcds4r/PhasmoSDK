@@ -516,7 +516,7 @@ static int project_view(const float eye[3], const float right[3], const float up
 // Fills out[] with screen-space segments: x1,y1,x2,y2 per bone pair.
 int bridge_skeleton(float *out, int max_segments, float screen_width, float screen_height) {
     if (!g_resolved || g_target == 0 || g_methods.get_bone_transform == NULL ||
-        g_methods.world_to_screen == NULL || g_camera == NULL) {
+        g_methods.get_rotation == NULL) {
         return 0;
     }
     // GhostAI -> GhostModel -> Animator
