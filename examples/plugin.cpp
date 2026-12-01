@@ -208,14 +208,37 @@ void UpdateHud() {
             std::memcpy(segments, g_esp, sizeof(segments));
             count = g_esp_count;
         } else {
-        auto* ghost = pha::unity::FindObjectOfType<pha::game::GhostAI>();
+        // FindObjectOfType + GetComponent crash this build right after
+        // injection even through il2cpp_runtime_invoke, so the typed fields are
+        // used again: they only read memory and have never taken the game down.
+        static pha::il2cpp::FieldInfo* level_field = nullptr;
+        if (level_field == nullptr) {
+            auto level_class = pha::game::LevelController::StaticClass();
+            level_field = level_class.FindStaticFieldOfType(level_class);
+        }
+        pha::game::LevelController* level = nullptr;
+        if (level_field != nullptr) {
+            pha::il2cpp::api::Get().field_static_get_value(level_field, &level);
+        }
+        auto* ghost = level != nullptr ? level->currentGhost : nullptr;
+        static pha::il2cpp::Il2CppClass* ghost_class = pha::game::GhostAI::StaticClass().raw();
+        if (ghost != nullptr &&
+            (ghost->klass != ghost_class || ghost->m_CachedPtr == nullptr)) {
+            ghost = nullptr;
+        }
         if (cached_camera == nullptr || (camera_tick++ % 20) == 0) {
             cached_camera = ghost != nullptr ? pha::unity::Camera::main() : nullptr;
         }
         auto* camera = cached_camera;
-        auto* animator = ghost != nullptr && animator_class
-                             ? ghost->GetComponent(animator_class)
-                             : nullptr;
+        auto* model = ghost != nullptr ? ghost->field_60 : nullptr;
+        if (model != nullptr && model->m_CachedPtr == nullptr) {
+            model = nullptr;
+        }
+        auto* animator = model != nullptr ? model->anim : nullptr;
+        if (animator != nullptr &&
+            reinterpret_cast<const pha::unity::Object*>(animator)->m_CachedPtr == nullptr) {
+            animator = nullptr;
+        }
 
         if (camera != nullptr && animator != nullptr && bone_method) {
             const int pair_count = static_cast<int>(sizeof(kBonePairs) / sizeof(kBonePairs[0]));
