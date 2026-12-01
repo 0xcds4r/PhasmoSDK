@@ -720,6 +720,25 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
     right[2] /= right_length;
 
 
+    // The hooked camera is exact; the hand written view stays as a fallback.
+    const int have_camera = camera_hook_value != 0 && g_methods.world_to_screen != NULL;
+    uint64_t camera_native = 0;
+    float camera_scale_x = 1.0f;
+    float camera_scale_y = 1.0f;
+    if (have_camera) {
+        camera_native = read_pointer((uintptr_t)camera_hook_value + 0x10);
+        if (g_methods.get_pixel_width != NULL && g_methods.get_pixel_height != NULL) {
+            const float pixel_width =
+                (float)(int32_t)win_call1(g_methods.get_pixel_width, camera_native);
+            const float pixel_height =
+                (float)(int32_t)win_call1(g_methods.get_pixel_height, camera_native);
+            if (pixel_width > 1.0f && pixel_height > 1.0f) {
+                camera_scale_x = screen_width / pixel_width;
+                camera_scale_y = screen_height / pixel_height;
+            }
+        }
+    }
+
     const float tan_half = tanf(g_fov_degrees * 3.14159265f / 360.0f);
     const float aspect = screen_height > 0.0f ? screen_width / screen_height : 1.0f;
 
@@ -758,8 +777,18 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
             win_call2(g_methods.get_position, bone_native, (uint64_t)(uintptr_t)world);
             float projected_x = 0.0f;
             float projected_y = 0.0f;
-            if (!project_view(eye, right, up, forward, tan_half, aspect, screen_width,
-                              screen_height, world, &projected_x, &projected_y)) {
+            if (have_camera && camera_native != 0) {
+                float projected[3] = {0.0f, 0.0f, 0.0f};
+                win_call4(g_methods.world_to_screen, camera_native, (uint64_t)(uintptr_t)world,
+                          0, (uint64_t)(uintptr_t)projected);
+                if (projected[2] <= 0.0f) {
+                    valid = 0;
+                    break;
+                }
+                projected_x = projected[0] * camera_scale_x;
+                projected_y = screen_height - projected[1] * camera_scale_y;
+            } else if (!project_view(eye, right, up, forward, tan_half, aspect, screen_width,
+                                     screen_height, world, &projected_x, &projected_y)) {
                 valid = 0;
                 break;
             }
