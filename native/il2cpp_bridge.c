@@ -383,16 +383,17 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
     }
     const uint64_t camera = read_pointer((uintptr_t)g_camera + 0x10);
 
+    float pixel_width = 0.0f;
+    float pixel_height = 0.0f;
     // The game may render at a higher resolution than the window (upscaling),
     // so WorldToScreenPoint's pixels are scaled back to the swapchain size.
     float scale_x = 1.0f;
     float scale_y = 1.0f;
     if (g_methods.get_pixel_width != NULL && g_methods.get_pixel_height != NULL &&
         screen_width > 0.0f && screen_height > 0.0f) {
-        const float pixel_width = (float)win_call1(g_methods.get_pixel_width,
-                                                   (uint64_t)(uintptr_t)g_camera);
-        const float pixel_height = (float)win_call1(g_methods.get_pixel_height,
-                                                    (uint64_t)(uintptr_t)g_camera);
+        pixel_width = (float)win_call1(g_methods.get_pixel_width, (uint64_t)(uintptr_t)g_camera);
+        pixel_height = (float)win_call1(g_methods.get_pixel_height,
+                                        (uint64_t)(uintptr_t)g_camera);
         if (pixel_width > 1.0f && pixel_height > 1.0f) {
             scale_x = screen_width / pixel_width;
             scale_y = screen_height / pixel_height;
@@ -401,6 +402,8 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
 
     const size_t pair_count = sizeof(kBonePairs) / sizeof(kBonePairs[0]);
     int written = 0;
+    float last_raw_x = 0.0f;
+    float last_raw_y = 0.0f;
     for (size_t i = 0; i < pair_count && written < max_segments; ++i) {
         float segment[4] = {0.0f, 0.0f, 0.0f, 0.0f};
         int valid = 1;
@@ -421,11 +424,26 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
                 valid = 0;
                 break;
             }
+            last_raw_x = projected[0];
+            last_raw_y = projected[1];
             segment[endpoint * 2] = projected[0] * scale_x;
             segment[endpoint * 2 + 1] = projected[1] * scale_y;
         }
         if (!valid) {
             continue;
+        }
+        static double last_log = 0.0;
+        static int logged = 0;
+        const double now = now_seconds();
+        if (now - last_log > 2.0) {
+            last_log = now;
+            bridge_log("project: raw %.0f,%.0f scaled %.1f,%.1f scale %.3f,%.3f (cam %.0fx%.0f "
+                       "extent %.0fx%.0f) joints %d",
+                       last_raw_x, last_raw_y, segment[0], segment[1], scale_x, scale_y,
+                       pixel_width, pixel_height, screen_width, screen_height, written);
+            if (++logged > 6) {
+                // keep logging, the budget is just to show the format once
+            }
         }
         memcpy(out + written * 4, segment, sizeof(segment));
         ++written;
