@@ -293,6 +293,7 @@ void gamestate_poll(GameState *state) {
             player = read_u64(network + NETWORK_LOCAL_PLAYER);
         }
     }
+    state->player_object = (unsigned long long)player;
     if (player != 0) {
         room_name(read_u64(player + PLAYER_CURRENT_ROOM), state->player_room,
                   sizeof(state->player_room));
@@ -336,5 +337,6 @@ void gamestate_poll(GameState *state) {
         snprintf(state->ghost, sizeof(state->ghost), "%s", type);
     }
     state->have_ghost = 1;
+    state->ghost_object = (unsigned long long)ghost_ai;
     state->ready = 1;
 }

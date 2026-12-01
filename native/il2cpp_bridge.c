@@ -69,6 +69,12 @@ static uint32_t read_u32(uintptr_t address) {
     return value;
 }
 
+static uint64_t read_pointer(uintptr_t address) {
+    uint64_t value = 0;
+    read_mem(address, &value, sizeof(value));
+    return value;
+}
+
 static uint16_t read_u16(uintptr_t address) {
     uint16_t value = 0;
     read_mem(address, &value, sizeof(value));
@@ -165,22 +171,23 @@ typedef struct {
 
 static Methods g_methods;
 static void *g_camera = NULL;
-static unsigned long g_camera_frame = 0;
+static unsigned long g_camera_ticks = 0;
+static int g_resolved = 0;
 
-int bridge_init(void) {
-    if (g_ready) {
-        return 1;
-    }
-    bridge_log("bridge: init called");
+// Written by the bridge thread, read by the presenting thread.
+static volatile unsigned long long g_target = 0;
+static volatile int g_have_screen = 0;
+static float g_screen[3] = {0.0f, 0.0f, 0.0f};
+static float g_world[3] = {0.0f, 0.0f, 0.0f};
+
+static int resolve_il2cpp(void) {
     g_mem = open("/proc/self/mem", O_RDONLY);
-    bridge_log("bridge: mem fd %d", g_mem);
     g_module = find_module_base("GameAssembly.dll");
     if (g_mem < 0 || g_module == 0) {
         bridge_log("bridge: GameAssembly.dll not found (base %p)", (void *)g_module);
         return 0;
     }
 
-    bridge_log("bridge: start, module %p", (void *)g_module);
     g_exports.domain_get = (void *)(g_module + export_rva("il2cpp_domain_get"));
     g_exports.thread_attach = (void *)(g_module + export_rva("il2cpp_thread_attach"));
     g_exports.domain_assembly_open =
@@ -190,10 +197,6 @@ int bridge_init(void) {
     g_exports.class_get_method_from_name =
         (void *)(g_module + export_rva("il2cpp_class_get_method_from_name"));
 
-    bridge_log("bridge: exports domain %p attach %p open %p image %p class %p method %p",
-               g_exports.domain_get, g_exports.thread_attach, g_exports.domain_assembly_open,
-               g_exports.assembly_get_image, g_exports.class_from_name,
-               g_exports.class_get_method_from_name);
     if (g_exports.domain_get == NULL || g_exports.thread_attach == NULL ||
         g_exports.domain_assembly_open == NULL || g_exports.assembly_get_image == NULL ||
         g_exports.class_from_name == NULL || g_exports.class_get_method_from_name == NULL) {
@@ -201,24 +204,22 @@ int bridge_init(void) {
         return 0;
     }
 
-    bridge_log("bridge: calling domain_get");
     const uint64_t domain = win_call0(g_exports.domain_get);
-    bridge_log("bridge: domain %p", (void *)domain);
-    if (domain != 0) {
-        win_call1(g_exports.thread_attach, domain);
+    if (domain == 0) {
+        bridge_log("bridge: no domain");
+        return 0;
     }
+    win_call1(g_exports.thread_attach, domain);
+    bridge_log("bridge: attached to domain %p", (void *)domain);
 
     void *core = (void *)win_call2(g_exports.domain_assembly_open, 0,
                                    (uint64_t)(uintptr_t)"UnityEngine.CoreModule.dll");
-    if (core == NULL) {
-        core = (void *)win_call2(g_exports.domain_assembly_open, 0,
-                                 (uint64_t)(uintptr_t)"UnityEngine.dll");
-    }
-    void *core_image = core != NULL ? (void *)win_call1(g_exports.assembly_get_image,
-                                                       (uint64_t)(uintptr_t)core)
-                                    : NULL;
-    bridge_log("bridge: domain %p core image %p", (void *)domain, core_image);
+    void *core_image = core != NULL
+                           ? (void *)win_call1(g_exports.assembly_get_image,
+                                               (uint64_t)(uintptr_t)core)
+                           : NULL;
     if (core_image == NULL) {
+        bridge_log("bridge: no UnityEngine.CoreModule image");
         return 0;
     }
 
@@ -231,65 +232,122 @@ int bridge_init(void) {
     void *camera = (void *)win_call3(g_exports.class_from_name, (uint64_t)(uintptr_t)core_image,
                                      (uint64_t)(uintptr_t)"UnityEngine",
                                      (uint64_t)(uintptr_t)"Camera");
-    bridge_log("bridge: classes component %p transform %p camera %p", component, transform,
-               camera);
     if (component == NULL || transform == NULL || camera == NULL) {
+        bridge_log("bridge: classes missing %p %p %p", component, transform, camera);
         return 0;
     }
 
     g_methods.get_transform = method_pointer(component, "get_transform", 0);
     g_methods.get_position = method_pointer(transform, "get_position_Injected", 2);
     g_methods.get_main = method_pointer(camera, "get_main", 0);
-    g_methods.world_to_screen = method_pointer(camera, "WorldToScreenPoint_Injected", 3);
+    // (IntPtr _unity_self, in Vector3 world, int eye, out Vector3 screen)
+    g_methods.world_to_screen = method_pointer(camera, "WorldToScreenPoint_Injected", 4);
     bridge_log("bridge: methods transform %p position %p main %p project %p",
                g_methods.get_transform, g_methods.get_position, g_methods.get_main,
                g_methods.world_to_screen);
-
     if (g_methods.get_transform == NULL || g_methods.get_position == NULL ||
         g_methods.get_main == NULL || g_methods.world_to_screen == NULL) {
         return 0;
     }
-    g_ready = 1;
-    bridge_log("bridge: ready");
+    g_resolved = 1;
     return 1;
 }
 
-int bridge_ready(void) { return g_ready; }
-
-int bridge_ghost_screen(void *ghost, float *screen_x, float *screen_y, float *world) {
-    if (!g_ready || ghost == NULL) {
-        return 0;
+// Runs on a thread created by kernel32!CreateThread, so the managed runtime can
+// attach it (a raw pthread from this library has no TEB).
+static void bridge_thread_body(void) {
+    if (!resolve_il2cpp()) {
+        return;
     }
-    const uint64_t transform = win_call1(g_methods.get_transform, (uint64_t)(uintptr_t)ghost);
-    if (transform == 0) {
-        return 0;
+    for (;;) {
+        const unsigned long long target = g_target;
+        if (target == 0) {
+            usleep(100000);
+            continue;
+        }
+        const uint64_t transform =
+            win_call1(g_methods.get_transform, (uint64_t)(uintptr_t)target);
+        if (transform == 0) {
+            usleep(100000);
+            continue;
+        }
+        // The _Injected variants take the native pointer, not the managed object.
+        const uint64_t transform_native = read_pointer((uintptr_t)transform + 0x10);
+        float position[3] = {0.0f, 0.0f, 0.0f};
+        win_call2(g_methods.get_position, transform_native, (uint64_t)(uintptr_t)position);
+
+        if (g_camera == NULL || (++g_camera_ticks % 20) == 0) {
+            g_camera = (void *)win_call0(g_methods.get_main);
+        }
+        if (g_camera != NULL) {
+            float projected[3] = {0.0f, 0.0f, 0.0f};
+            const uint64_t camera_native = read_pointer((uintptr_t)g_camera + 0x10);
+            win_call4(g_methods.world_to_screen, camera_native,
+                      (uint64_t)(uintptr_t)position, 0 /* MonoOrStereoscopicEye.Mono */,
+                      (uint64_t)(uintptr_t)projected);
+            g_screen[0] = projected[0];
+            g_screen[1] = projected[1];
+            g_screen[2] = projected[2];
+            g_world[0] = position[0];
+            g_world[1] = position[1];
+            g_world[2] = position[2];
+            g_have_screen = 1;
+            static int probes = 0;
+            if (probes++ < 5) {
+                bridge_log("bridge: world %.2f %.2f %.2f -> screen %.0f %.0f", position[0],
+                           position[1], position[2], projected[0], projected[1]);
+            }
+        }
+        usleep(100000);
     }
+}
 
-    float position[3] = {0.0f, 0.0f, 0.0f};
-    win_call2(g_methods.get_position, transform, (uint64_t)(uintptr_t)position);
-
-    // Camera.main walks the scene; refreshing it once a second is plenty.
-    if (g_camera == NULL || (++g_camera_frame % 60) == 0) {
-        g_camera = (void *)win_call0(g_methods.get_main);
+void bridge_start(void) {
+    static int started = 0;
+    if (started) {
+        return;
     }
-    if (g_camera == NULL) {
-        return 0;
+    started = 1;
+    bridge_log("bridge: start requested");
+
+    if (g_mem < 0) {
+        g_mem = open("/proc/self/mem", O_RDONLY);
     }
+    const uintptr_t kernel32 = find_module_base("kernel32.dll");
+    bridge_log("bridge: kernel32 base %p", (void *)kernel32);
+    if (kernel32 == 0) {
+        bridge_log("bridge: kernel32 not found");
+        return;
+    }
+    g_module = kernel32;
+    const uint32_t create_thread_rva = export_rva("CreateThread");
+    if (create_thread_rva == 0) {
+        bridge_log("bridge: CreateThread export not found");
+        return;
+    }
+    void *create_thread = (void *)(kernel32 + create_thread_rva);
 
-    float projected[3] = {0.0f, 0.0f, 0.0f};
-    win_call3(g_methods.world_to_screen, (uint64_t)(uintptr_t)g_camera,
-              (uint64_t)(uintptr_t)position, (uint64_t)(uintptr_t)projected);
+    bridge_log("bridge: CreateThread at %p, entry %p", create_thread, (void *)win_thread_entry);
+    win_thread_target = (void *)&bridge_thread_body;
+    const uint64_t handle = win_call6(create_thread, 0, 0, (uint64_t)(uintptr_t)win_thread_entry, 0,
+                                      0, 0);
+    bridge_log("bridge: CreateThread -> %p", (void *)handle);
+}
 
+void bridge_set_target(unsigned long long object) { g_target = object; }
+
+int bridge_visible(void) { return g_have_screen; }
+
+void bridge_get_screen(float *screen_x, float *screen_y, float *world) {
     if (screen_x != NULL) {
-        *screen_x = projected[0];
+        *screen_x = g_screen[0];
     }
     if (screen_y != NULL) {
-        *screen_y = projected[1];
+        *screen_y = g_screen[1];
     }
     if (world != NULL) {
-        world[0] = position[0];
-        world[1] = position[1];
-        world[2] = position[2];
+        world[0] = g_world[0];
+        world[1] = g_world[1];
+        world[2] = g_world[2];
     }
-    return 1;
 }

@@ -73,4 +73,48 @@ win_call4:
     ret
     .size win_call4, .-win_call4
 
+// uint64_t win_call6(void *fn, a, b, c, d, e, f)
+// Microsoft x64 passes arguments 5 and 6 on the stack, after 32 bytes of
+// shadow space.
+    .globl win_call6
+    .type win_call6, @function
+win_call6:
+    push %rbp
+    mov %rsp, %rbp
+    mov %rdi, %rax
+    sub $0x40, %rsp
+    mov %r9, 0x20(%rsp)      // e
+    mov 16(%rbp), %r10       // f (7th SysV argument)
+    mov %r10, 0x28(%rsp)
+    mov %r8, %r9             // d
+    mov %rcx, %r8            // c
+    mov %rsi, %rcx           // a
+    call *%rax
+    leave
+    ret
+    .size win_call6, .-win_call6
+
+// Entry point for a thread created with kernel32!CreateThread: the Windows
+// loader calls it with the Microsoft convention, then it calls the SysV
+// function stored in win_thread_target.
+    .globl win_thread_entry
+    .type win_thread_entry, @function
+win_thread_entry:
+    mov %rcx, %rdi
+    mov win_thread_target@GOTPCREL(%rip), %rax
+    mov (%rax), %rax
+    sub $8, %rsp
+    call *%rax
+    add $8, %rsp
+    xor %eax, %eax
+    ret
+    .size win_thread_entry, .-win_thread_entry
+
+    .data
+    .globl win_thread_target
+    .type win_thread_target, @object
+    .size win_thread_target, 8
+win_thread_target:
+    .quad 0
+
     .section .note.GNU-stack,"",@progbits

@@ -22,6 +22,7 @@
 #include <time.h>
 
 #include "gamestate.h"
+#include "il2cpp_bridge.h"
 
 #include <vulkan/vk_layer.h>
 #include <vulkan/vulkan.h>
@@ -205,6 +206,9 @@ static char g_hud_lines[HUD_MAX_LINES][HUD_LINE_LENGTH];
 static int g_hud_line_count = 0;
 static pthread_mutex_t g_hud_mutex = PTHREAD_MUTEX_INITIALIZER;
 
+// Object tracked by the il2cpp bridge (ghost when present, otherwise player).
+static unsigned long long g_bridge_target = 0;
+
 static void hud_set_line(int index, const char *text) {
     if (index < 0 || index >= HUD_MAX_LINES) {
         return;
@@ -245,6 +249,9 @@ static void *state_thread(void *argument) {
         hud_set_linef(2, "Ghost: %s", state.have_ghost ? state.ghost : "-");
         hud_set_linef(3, "Ghost room: %s%s", state.have_ghost ? state.ghost_room : "-",
                       state.hunting ? "  HUNTING" : "");
+        pthread_mutex_lock(&g_hud_mutex);
+        g_bridge_target = state.ghost_object != 0 ? state.ghost_object : state.player_object;
+        pthread_mutex_unlock(&g_hud_mutex);
         sleep(1);
     }
     return NULL;
@@ -439,8 +446,30 @@ static bool tracing(void) {
     return enabled == 1;
 }
 
+static void update_bridge(void) {
+    static int started = -1;
+    if (started < 0) {
+        const char *value = getenv("PHASMO_VK_BRIDGE");
+        started = (value != NULL && value[0] == '1') ? 1 : 0;
+        if (!started) {
+            return;
+        }
+        bridge_start();
+    }
+    if (!started) {
+        return;
+    }
+    pthread_mutex_lock(&g_hud_mutex);
+    const unsigned long long target = g_bridge_target;
+    pthread_mutex_unlock(&g_hud_mutex);
+    if (target != 0) {
+        bridge_set_target(target);
+    }
+}
+
 static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int fps) {
     start_state_thread();
+    update_bridge();
     static int trace_budget = 20;
     const bool trace = tracing() && trace_budget-- > 0;
     if (trace) {

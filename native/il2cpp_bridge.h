@@ -1,10 +1,13 @@
 // Calls into the game's il2cpp runtime from the layer.
 #pragma once
 
-// Resolves GameAssembly.dll, its il2cpp exports and the Unity classes needed
-// to turn a ghost object into a screen position. Returns 1 on success.
-int bridge_init(void);
-int bridge_ready(void);
+// Creates a Windows thread (kernel32!CreateThread) that attaches to il2cpp and
+// projects the target object every 100 ms. Must be called from a thread Wine
+// created (the presenting thread), because CreateThread needs a TEB.
+void bridge_start(void);
 
-// True when the ghost object is valid and projected; world may be NULL.
-int bridge_ghost_screen(void *ghost, float *screen_x, float *screen_y, float *world);
+// Object (component) whose world/screen position should be tracked.
+void bridge_set_target(unsigned long long object);
+
+int bridge_visible(void);
+void bridge_get_screen(float *screen_x, float *screen_y, float *world);
