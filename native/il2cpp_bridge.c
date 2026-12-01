@@ -23,8 +23,11 @@
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
+#include <time.h>
 
 #include "winabi.h"
+
+static double now_seconds(void);
 
 static void bridge_log(const char *format, ...) {
     FILE *file = fopen("/tmp/phasmosdk-vk.log", "a");
@@ -264,99 +267,71 @@ static int resolve_il2cpp(void) {
     return 1;
 }
 
-// Runs on a thread created by kernel32!CreateThread, so the managed runtime can
-// attach it (a raw pthread from this library has no TEB).
-static void bridge_thread_body(void) {
-    if (!resolve_il2cpp()) {
+// Everything below runs on the presenting thread, exactly like the hooks in
+// the public Phasmophobia cheat do: attach that thread once (it is a Wine
+// thread with a TEB, created by the game), then call the game's own APIs from
+// the present callback. No foreign thread, no GC surprises: the existing
+// PhasmoHook-Black does precisely this (UnityResolve::ThreadAttach in
+// initializeImGui, game queries in GlobalDraw).
+void bridge_poll(void) {
+    static int attached = 0;
+    if (!attached) {
+        if (!resolve_il2cpp()) {
+            return;
+        }
+        attached = 1;
+    }
+
+    static double last = 0.0;
+    const double now = now_seconds();
+    if (now - last < 0.1) {
         return;
     }
-    for (;;) {
-        const unsigned long long target = g_target;
-        if (target == 0) {
-            usleep(100000);
-            continue;
-        }
-        // The collector must not walk this thread while our native frames are
-        // on its stack, so it is held off for the duration of the batch.
-        if (g_exports.gc_disable != NULL) {
-            win_call0(g_exports.gc_disable);
-        }
-        win_call1(g_exports.thread_attach, g_domain);
-        const uint64_t transform =
-            win_call1(g_methods.get_transform, (uint64_t)(uintptr_t)target);
-        if (transform == 0) {
-            win_call1(g_exports.thread_detach, g_domain);
-            if (g_exports.gc_enable != NULL) {
-                win_call0(g_exports.gc_enable);
-            }
-            usleep(100000);
-            continue;
-        }
-        // The _Injected variants take the native pointer, not the managed object.
-        const uint64_t transform_native = read_pointer((uintptr_t)transform + 0x10);
-        float position[3] = {0.0f, 0.0f, 0.0f};
-        win_call2(g_methods.get_position, transform_native, (uint64_t)(uintptr_t)position);
+    last = now;
 
-        if (g_camera == NULL || (++g_camera_ticks % 20) == 0) {
-            g_camera = (void *)win_call0(g_methods.get_main);
-        }
-        if (g_camera != NULL) {
-            float projected[3] = {0.0f, 0.0f, 0.0f};
-            const uint64_t camera_native = read_pointer((uintptr_t)g_camera + 0x10);
-            win_call4(g_methods.world_to_screen, camera_native,
-                      (uint64_t)(uintptr_t)position, 0 /* MonoOrStereoscopicEye.Mono */,
-                      (uint64_t)(uintptr_t)projected);
-            g_screen[0] = projected[0];
-            g_screen[1] = projected[1];
-            g_screen[2] = projected[2];
-            g_world[0] = position[0];
-            g_world[1] = position[1];
-            g_world[2] = position[2];
-            g_have_screen = 1;
-            static int probes = 0;
-            if (probes++ < 5) {
-                bridge_log("bridge: world %.2f %.2f %.2f -> screen %.0f %.0f", position[0],
-                           position[1], position[2], projected[0], projected[1]);
-            }
-        }
-        win_call1(g_exports.thread_detach, g_domain);
-        if (g_exports.gc_enable != NULL) {
-            win_call0(g_exports.gc_enable);
-        }
-        usleep(100000);
+    const unsigned long long target = g_target;
+    if (target == 0) {
+        return;
+    }
+
+    const uint64_t transform = win_call1(g_methods.get_transform, (uint64_t)(uintptr_t)target);
+    if (transform == 0) {
+        return;
+    }
+    const uint64_t transform_native = read_pointer((uintptr_t)transform + 0x10);
+    float position[3] = {0.0f, 0.0f, 0.0f};
+    win_call2(g_methods.get_position, transform_native, (uint64_t)(uintptr_t)position);
+
+    if (g_camera == NULL || (++g_camera_ticks % 20) == 0) {
+        g_camera = (void *)win_call0(g_methods.get_main);
+    }
+    if (g_camera == NULL) {
+        return;
+    }
+    const uint64_t camera_native = read_pointer((uintptr_t)g_camera + 0x10);
+    float projected[3] = {0.0f, 0.0f, 0.0f};
+    win_call4(g_methods.world_to_screen, camera_native, (uint64_t)(uintptr_t)position,
+              0 /* MonoOrStereoscopicEye.Mono */, (uint64_t)(uintptr_t)projected);
+
+    g_screen[0] = projected[0];
+    g_screen[1] = projected[1];
+    g_screen[2] = projected[2];
+    g_world[0] = position[0];
+    g_world[1] = position[1];
+    g_world[2] = position[2];
+    g_have_screen = 1;
+
+    static int probes = 0;
+    if (probes++ < 5) {
+        bridge_log("bridge: world %.2f %.2f %.2f -> screen %.0f %.0f", position[0], position[1],
+                   position[2], projected[0], projected[1]);
     }
 }
 
-void bridge_start(void) {
-    static int started = 0;
-    if (started) {
-        return;
-    }
-    started = 1;
-    bridge_log("bridge: start requested");
-
-    if (g_mem < 0) {
-        g_mem = open("/proc/self/mem", O_RDONLY);
-    }
-    const uintptr_t kernel32 = find_module_base("kernel32.dll");
-    bridge_log("bridge: kernel32 base %p", (void *)kernel32);
-    if (kernel32 == 0) {
-        bridge_log("bridge: kernel32 not found");
-        return;
-    }
-    g_module = kernel32;
-    const uint32_t create_thread_rva = export_rva("CreateThread");
-    if (create_thread_rva == 0) {
-        bridge_log("bridge: CreateThread export not found");
-        return;
-    }
-    void *create_thread = (void *)(kernel32 + create_thread_rva);
-
-    bridge_log("bridge: CreateThread at %p, entry %p", create_thread, (void *)win_thread_entry);
-    win_thread_target = (void *)&bridge_thread_body;
-    const uint64_t handle = win_call6(create_thread, 0, 0, (uint64_t)(uintptr_t)win_thread_entry, 0,
-                                      0, 0);
-    bridge_log("bridge: CreateThread -> %p", (void *)handle);
+static double now_seconds(void) {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (double)ts.tv_sec + (double)ts.tv_nsec / 1e9;
 }
 
 void bridge_set_target(unsigned long long object) { g_target = object; }

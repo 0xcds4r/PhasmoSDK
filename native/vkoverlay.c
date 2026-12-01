@@ -467,8 +467,8 @@ static void update_bridge(void) {
     // Only touch il2cpp when a contract exists: the ghost object is the one
     // thing that guarantees a loaded, initialised runtime.
     if (ghost != 0) {
-        bridge_start();
         bridge_set_target(target);
+        bridge_poll();
     }
 }
 
