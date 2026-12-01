@@ -223,6 +223,7 @@ static int g_segment_count = 0;
 static int g_bone_count = 0;
 static unsigned long long g_bridge_ghost = 0;
 static unsigned long long g_player_camera = 0;
+static unsigned long long g_player_object = 0;
 
 static void hud_set_line(int index, const char *text) {
     if (index < 0 || index >= HUD_MAX_LINES) {
@@ -268,6 +269,7 @@ static void *state_thread(void *argument) {
         g_bridge_target = state.ghost_object != 0 ? state.ghost_object : state.player_object;
         g_bridge_ghost = state.ghost_object;
         g_player_camera = state.camera;
+        g_player_object = state.player_object;
         pthread_mutex_unlock(&g_hud_mutex);
         sleep(1);
     }
@@ -548,6 +550,12 @@ static void update_bridge(uint32_t screen_width, uint32_t screen_height) {
     // as the lobby loads made the game hang on the "Initializing..." screen.
     if (g_player_camera != 0) {
         bridge_set_camera(g_player_camera);
+    }
+    pthread_mutex_lock(&g_hud_mutex);
+    const unsigned long long player_object = g_player_object;
+    pthread_mutex_unlock(&g_hud_mutex);
+    if (player_object != 0) {
+        bridge_set_player(player_object);
     }
     if (ghost != 0) {
         bridge_set_target(target);

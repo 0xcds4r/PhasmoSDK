@@ -10,6 +10,9 @@ void bridge_set_target(unsigned long long object);
 // Camera object to project with (the player's), instead of Camera.main.
 void bridge_set_camera(unsigned long long camera);
 
+// The local player, used for a camera sanity check.
+void bridge_set_player(unsigned long long player);
+
 // Calls ServerManager.StartGame() to start a contract from the menu.
 int bridge_start_contract(void);
 

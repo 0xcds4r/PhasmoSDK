@@ -199,6 +199,7 @@ static int g_resolved = 0;
 // Written by the bridge thread, read by the presenting thread.
 static volatile unsigned long long g_target = 0;
 static volatile unsigned long long g_camera_override = 0;
+static volatile unsigned long long g_player = 0;
 static volatile int g_have_screen = 0;
 static float g_screen[3] = {0.0f, 0.0f, 0.0f};
 static float g_world[3] = {0.0f, 0.0f, 0.0f};
@@ -364,6 +365,25 @@ void bridge_poll(void) {
     if (probes++ < 5) {
         bridge_log("bridge: world %.2f %.2f %.2f -> screen %.0f %.0f", position[0], position[1],
                    position[2], projected[0], projected[1]);
+    }
+    // Sanity check: the player stands at the camera, so his projection must be
+    // near the screen centre. If it is not, the camera we use is the wrong one.
+    static double last_player_log = 0.0;
+    const double now_for_player = now_seconds();
+    if (g_player != 0 && now_for_player - last_player_log > 2.0) {
+        last_player_log = now_for_player;
+        const uint64_t player_transform = win_call1(g_methods.get_transform, g_player);
+        if (player_transform != 0) {
+            float player_world[3] = {0.0f, 0.0f, 0.0f};
+            win_call2(g_methods.get_position, read_pointer((uintptr_t)player_transform + 0x10),
+                      (uint64_t)(uintptr_t)player_world);
+            float player_screen[3] = {0.0f, 0.0f, 0.0f};
+            win_call4(g_methods.world_to_screen, camera_native,
+                      (uint64_t)(uintptr_t)player_world, 0, (uint64_t)(uintptr_t)player_screen);
+            bridge_log("player: world %.2f %.2f %.2f -> screen %.0f %.0f (centre expected)",
+                       player_world[0], player_world[1], player_world[2], player_screen[0],
+                       player_screen[1]);
+        }
     }
 }
 
@@ -556,6 +576,8 @@ void bridge_set_target(unsigned long long object) { g_target = object; }
 // UnionOf: the player's own camera. Camera.main is not the rendering camera in
 // this build (its projection put the ghost 9000 px off a 1850 px image).
 void bridge_set_camera(unsigned long long camera) { g_camera_override = camera; }
+
+void bridge_set_player(unsigned long long player) { g_player = player; }
 
 int bridge_visible(void) { return g_have_screen; }
 
