@@ -89,6 +89,9 @@ typedef struct {
     VkBuffer buffer;
     VkDeviceMemory memory;
     uint8_t *pixels;
+    VkBuffer canvas;
+    VkDeviceMemory canvas_memory;
+    uint8_t *canvas_pixels;
     VkCommandPool pool;
     VkCommandBuffer command;
     VkFence fence;
@@ -156,6 +159,10 @@ static VkLayerDeviceCreateInfo *device_chain_info(const VkDeviceCreateInfo *info
 #define GLYPH_PX 8
 #define LINE_HEIGHT (GLYPH_PX * TEXT_SCALE + 2)
 #define PANEL_PADDING 8
+// Absolute screen coordinates for the coral: the swapchain is at most 1920x1200
+// here, so the canvas matches that and the copies need no offset math.
+#define CANVAS_WIDTH 1920
+#define CANVAS_HEIGHT 1200
 #define PANEL_MAX_WIDTH 640
 #define PANEL_MAX_HEIGHT 160
 
@@ -208,6 +215,8 @@ static pthread_mutex_t g_hud_mutex = PTHREAD_MUTEX_INITIALIZER;
 
 // Object tracked by the il2cpp bridge (ghost when present, otherwise player).
 static unsigned long long g_bridge_target = 0;
+static float g_segments[21][4];
+static int g_segment_count = 0;
 static unsigned long long g_bridge_ghost = 0;
 
 static void hud_set_line(int index, const char *text) {
@@ -403,6 +412,33 @@ static bool create_resources(void) {
         return false;
     }
 
+    // Second buffer for the skeleton: lines are drawn anywhere on screen, so
+    // the copy region is the bounding box of the projected bones.
+    VkBufferCreateInfo canvas_info = buffer_info;
+    canvas_info.size = (VkDeviceSize)CANVAS_WIDTH * CANVAS_HEIGHT * 4;
+    if (g_device.CreateBuffer(g_device.device, &canvas_info, NULL, &g_device.canvas) != VK_SUCCESS) {
+        return false;
+    }
+    VkMemoryRequirements canvas_requirements = {};
+    g_device.GetBufferMemoryRequirements(g_device.device, g_device.canvas, &canvas_requirements);
+    VkMemoryAllocateInfo canvas_alloc = {
+        .sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO,
+        .allocationSize = canvas_requirements.size,
+        .memoryTypeIndex = type_index,
+    };
+    if (g_device.AllocateMemory(g_device.device, &canvas_alloc, NULL, &g_device.canvas_memory) !=
+        VK_SUCCESS) {
+        return false;
+    }
+    if (g_device.BindBufferMemory(g_device.device, g_device.canvas, g_device.canvas_memory, 0) !=
+        VK_SUCCESS) {
+        return false;
+    }
+    if (g_device.MapMemory(g_device.device, g_device.canvas_memory, 0, VK_WHOLE_SIZE, 0,
+                           (void **)&g_device.canvas_pixels) != VK_SUCCESS) {
+        return false;
+    }
+
     VkCommandPoolCreateInfo pool_info = {
         .sType = VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO,
         .flags = VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT,
@@ -464,12 +500,128 @@ static void update_bridge(void) {
     const unsigned long long ghost = g_bridge_ghost;
     const unsigned long long target = g_bridge_target;
     pthread_mutex_unlock(&g_hud_mutex);
+    // Test mode: synthesise a stick figure so the bone renderer can be checked
+    // without a contract. Same path the real ghost data takes.
+    static int test_mode = -1;
+    if (test_mode < 0) {
+        test_mode = getenv("PHASMO_VK_ESP_TEST") != NULL ? 1 : 0;
+    }
+    if (test_mode) {
+        static const int pairs[][4] = {
+            {960, 300, 960, 380}, {960, 380, 960, 460}, {960, 460, 960, 520},
+            {900, 380, 860, 440}, {860, 440, 840, 500},
+            {1020, 380, 1060, 440}, {1060, 440, 1080, 500},
+            {930, 520, 910, 620}, {910, 620, 900, 700},
+            {990, 520, 1010, 620}, {1010, 620, 1020, 700},
+            {930, 300, 960, 300}, {990, 300, 960, 300},
+        };
+        const int count = (int)(sizeof(pairs) / sizeof(pairs[0]));
+        pthread_mutex_lock(&g_hud_mutex);
+        for (int i = 0; i < count && i < 21; ++i) {
+            g_segments[i][0] = (float)pairs[i][0];
+            g_segments[i][1] = (float)pairs[i][1];
+            g_segments[i][2] = (float)pairs[i][2];
+            g_segments[i][3] = (float)pairs[i][3];
+        }
+        g_segment_count = count;
+        pthread_mutex_unlock(&g_hud_mutex);
+        return;
+    }
+
     // Only touch il2cpp when a contract exists: the ghost object is the one
     // thing that guarantees a loaded, initialised runtime.
     if (ghost != 0) {
         bridge_set_target(target);
         bridge_poll();
+        float segments[21][4] = {};
+        const int count = bridge_skeleton(&segments[0][0], 21);
+        pthread_mutex_lock(&g_hud_mutex);
+        memcpy(g_segments, segments, sizeof(segments));
+        g_segment_count = count;
+        pthread_mutex_unlock(&g_hud_mutex);
     }
+}
+
+static void canvas_plot(int x, int y, uint8_t r, uint8_t g, uint8_t b) {
+    if (x < 0 || y < 0 || x >= CANVAS_WIDTH || y >= CANVAS_HEIGHT) {
+        return;
+    }
+    uint8_t *pixel = g_device.canvas_pixels + ((size_t)y * CANVAS_WIDTH + x) * 4;
+    pixel[0] = r;
+    pixel[1] = g;
+    pixel[2] = b;
+    pixel[3] = 255;
+}
+
+static void canvas_line(int x0, int y0, int x1, int y1, uint8_t r, uint8_t g, uint8_t b) {
+    int dx = x1 > x0 ? x1 - x0 : x0 - x1;
+    int dy = y1 > y0 ? y1 - y0 : y0 - y1;
+    const int sx = x0 < x1 ? 1 : -1;
+    const int sy = y0 < y1 ? 1 : -1;
+    int error = dx - dy;
+    for (;;) {
+        canvas_plot(x0, y0, r, g, b);
+        canvas_plot(x0 + 1, y0, r, g, b);
+        if (x0 == x1 && y0 == y1) {
+            break;
+        }
+        const int doubled = 2 * error;
+        if (doubled > -dy) {
+            error -= dy;
+            x0 += sx;
+        }
+        if (doubled < dx) {
+            error += dx;
+            y0 += sy;
+        }
+    }
+}
+
+// Paints a small square at every projected bone and returns the points. One
+// copy per point keeps the rest of the frame untouched (a full-region copy
+// would overwrite the scene, since buffer->image copies cannot blend).
+#define BONE_DOT 7
+static int prepare_skeleton_points(int *xs, int *ys, int max_points, uint32_t swapchain_height) {
+    float segments[21][4];
+    int count = 0;
+    pthread_mutex_lock(&g_hud_mutex);
+    memcpy(segments, g_segments, sizeof(segments));
+    count = g_segment_count;
+    pthread_mutex_unlock(&g_hud_mutex);
+    if (count <= 0 || g_device.canvas_pixels == NULL) {
+        return 0;
+    }
+
+    int points = 0;
+    for (int i = 0; i < count && points < max_points; ++i) {
+        for (int endpoint = 0; endpoint < 2 && points < max_points; ++endpoint) {
+            const int x = (int)segments[i][endpoint * 2];
+            const int y = (int)((float)swapchain_height - segments[i][endpoint * 2 + 1]);
+            if (x < BONE_DOT || y < BONE_DOT || x >= CANVAS_WIDTH - BONE_DOT ||
+                y >= CANVAS_HEIGHT - BONE_DOT) {
+                continue;
+            }
+            int duplicate = 0;
+            for (int k = 0; k < points; ++k) {
+                if (xs[k] == x && ys[k] == y) {
+                    duplicate = 1;
+                    break;
+                }
+            }
+            if (duplicate) {
+                continue;
+            }
+            for (int dy = -BONE_DOT / 2; dy <= BONE_DOT / 2; ++dy) {
+                for (int dx = -BONE_DOT / 2; dx <= BONE_DOT / 2; ++dx) {
+                    canvas_plot(x + dx, y + dy, 60, 255, 90);
+                }
+            }
+            xs[points] = x;
+            ys[points] = y;
+            ++points;
+        }
+    }
+    return points;
 }
 
 static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int fps) {
@@ -581,6 +733,24 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
     g_device.CmdPipelineBarrier(g_device.command, VK_PIPELINE_STAGE_TRANSFER_BIT,
                                 VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, 0, 0, NULL, 0, NULL, 1,
                                 &to_present);
+
+    // Skeleton: one small copy per joint.
+    int bone_x[48];
+    int bone_y[48];
+    const int bone_count = prepare_skeleton_points(bone_x, bone_y, 48, chain->extent.height);
+    for (int i = 0; i < bone_count; ++i) {
+        VkBufferImageCopy bone_region = {
+            .bufferOffset = (VkDeviceSize)(((bone_y[i] - BONE_DOT / 2) * CANVAS_WIDTH +
+                                            (bone_x[i] - BONE_DOT / 2)) * 4),
+            .bufferRowLength = CANVAS_WIDTH,
+            .bufferImageHeight = 0,
+            .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
+            .imageOffset = {bone_x[i] - BONE_DOT / 2, bone_y[i] - BONE_DOT / 2, 0},
+            .imageExtent = {BONE_DOT, BONE_DOT, 1},
+        };
+        g_device.CmdCopyBufferToImage(g_device.command, g_device.canvas, image,
+                                      VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &bone_region);
+    }
 
     if (g_device.EndCommandBuffer(g_device.command) != VK_SUCCESS) {
         return;

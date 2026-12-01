@@ -173,7 +173,19 @@ typedef struct {
     void *get_position;
     void *get_main;
     void *world_to_screen;
+    void *get_bone_transform;
 } Methods;
+
+// HumanBodyBones pairs drawn as the skeleton, same table the public cheat uses.
+static const int kBonePairs[][2] = {
+    {10, 9},   {9, 8},   {8, 7},   {7, 6},   {6, 3},    // head..hips
+    {17, 18}, {18, 20}, {20, 22},                        // left arm
+    {16, 19}, {19, 21}, {21, 23},                        // right arm
+    {1, 4},   {4, 5},   {5, 13},                         // left leg + toes
+    {2, 7},   {7, 8},   {8, 10},                         // spine chain
+    {14, 15}, {15, 16},                                  // right leg
+    {24, 10}, {25, 10}, {26, 10},                        // eyes + jaw
+};
 
 static Methods g_methods;
 static uint64_t g_domain = 0;
@@ -219,12 +231,11 @@ static int resolve_il2cpp(void) {
         bridge_log("bridge: no domain");
         return 0;
     }
-    // Attach only around the calls: a foreign thread left attached is what the
-    // GC trips over. Each batch attaches, works, detaches.
+    // Deliberately no thread attach: attaching the presenting thread hangs this
+    // build (the Windows plugin hit the same wall). The calls used below are
+    // metadata lookups and native icalls, which read the domain directly.
     g_domain = domain;
-    win_call1(g_exports.thread_attach, domain);
-    bridge_log("bridge: attached to domain %p", (void *)domain);
-    win_call1(g_exports.thread_detach, domain);
+    bridge_log("bridge: domain %p (no thread attach)", (void *)domain);
 
     void *core = (void *)win_call2(g_exports.domain_assembly_open, 0,
                                    (uint64_t)(uintptr_t)"UnityEngine.CoreModule.dll");
@@ -256,6 +267,22 @@ static int resolve_il2cpp(void) {
     g_methods.get_main = method_pointer(camera, "get_main", 0);
     // (IntPtr _unity_self, in Vector3 world, int eye, out Vector3 screen)
     g_methods.world_to_screen = method_pointer(camera, "WorldToScreenPoint_Injected", 4);
+
+    void *animation = (void *)win_call2(g_exports.domain_assembly_open, 0,
+                                        (uint64_t)(uintptr_t)"UnityEngine.AnimationModule.dll");
+    void *animation_image = animation != NULL
+                                ? (void *)win_call1(g_exports.assembly_get_image,
+                                                    (uint64_t)(uintptr_t)animation)
+                                : NULL;
+    void *animator = animation_image != NULL
+                         ? (void *)win_call3(g_exports.class_from_name,
+                                             (uint64_t)(uintptr_t)animation_image,
+                                             (uint64_t)(uintptr_t)"UnityEngine",
+                                             (uint64_t)(uintptr_t)"Animator")
+                         : NULL;
+    g_methods.get_bone_transform = method_pointer(animator, "GetBoneTransform", 1);
+    bridge_log("bridge: animator %p, GetBoneTransform %p", animator,
+               g_methods.get_bone_transform);
     bridge_log("bridge: methods transform %p position %p main %p project %p",
                g_methods.get_transform, g_methods.get_position, g_methods.get_main,
                g_methods.world_to_screen);
@@ -332,6 +359,57 @@ static double now_seconds(void) {
     struct timespec ts;
     clock_gettime(CLOCK_MONOTONIC, &ts);
     return (double)ts.tv_sec + (double)ts.tv_nsec / 1e9;
+}
+
+// Fills out[] with screen-space segments: x1,y1,x2,y2 per bone pair.
+int bridge_skeleton(float *out, int max_segments) {
+    if (!g_resolved || g_target == 0 || g_methods.get_bone_transform == NULL ||
+        g_methods.world_to_screen == NULL || g_camera == NULL) {
+        return 0;
+    }
+    // GhostAI -> GhostModel -> Animator
+    const uint64_t model = read_pointer((uintptr_t)g_target + 0x60);
+    if (model == 0) {
+        return 0;
+    }
+    const uint64_t animator = read_pointer((uintptr_t)model + 0x50);
+    if (animator == 0) {
+        return 0;
+    }
+    const uint64_t camera = read_pointer((uintptr_t)g_camera + 0x10);
+
+    const size_t pair_count = sizeof(kBonePairs) / sizeof(kBonePairs[0]);
+    int written = 0;
+    for (size_t i = 0; i < pair_count && written < max_segments; ++i) {
+        float segment[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+        int valid = 1;
+        for (int endpoint = 0; endpoint < 2; ++endpoint) {
+            const uint64_t bone =
+                win_call2(g_methods.get_bone_transform, animator, (uint64_t)kBonePairs[i][endpoint]);
+            if (bone == 0) {
+                valid = 0;
+                break;
+            }
+            const uint64_t bone_native = read_pointer((uintptr_t)bone + 0x10);
+            float world[3] = {0.0f, 0.0f, 0.0f};
+            win_call2(g_methods.get_position, bone_native, (uint64_t)(uintptr_t)world);
+            float projected[3] = {0.0f, 0.0f, 0.0f};
+            win_call4(g_methods.world_to_screen, camera, (uint64_t)(uintptr_t)world, 0,
+                      (uint64_t)(uintptr_t)projected);
+            if (projected[2] <= 0.0f) {
+                valid = 0;
+                break;
+            }
+            segment[endpoint * 2] = projected[0];
+            segment[endpoint * 2 + 1] = projected[1];
+        }
+        if (!valid) {
+            continue;
+        }
+        memcpy(out + written * 4, segment, sizeof(segment));
+        ++written;
+    }
+    return written;
 }
 
 void bridge_set_target(unsigned long long object) { g_target = object; }
