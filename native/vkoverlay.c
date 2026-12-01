@@ -766,8 +766,11 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         g_device.FlushMappedMemoryRanges(g_device.device, 1, &canvas_range);
     }
     static int bone_trace = 0;
-    if (bone_count > 0 && bone_trace++ < 3) {
-        log_line("bones: %d points, first %d,%d", bone_count, bone_x[0], bone_y[0]);
+    if (bone_trace++ < 5) {
+        log_line("bones: %d points of %d segments, extent %ux%u, canvas %p, first %d,%d",
+                 bone_count, g_segment_count, chain->extent.width, chain->extent.height,
+                 (void *)g_device.canvas_pixels, bone_count > 0 ? bone_x[0] : -1,
+                 bone_count > 0 ? bone_y[0] : -1);
     }
     for (int i = 0; i < bone_count; ++i) {
         VkBufferImageCopy bone_region = {
