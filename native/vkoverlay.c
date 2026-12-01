@@ -137,6 +137,18 @@ typedef struct {
 } Chain;
 
 static Chain g_chains[MAX_CHAINS];
+
+// Queue -> family, so the overlay's command pool is created for the family of
+// the queue it actually submits to. Getting this wrong is undefined behaviour
+// and takes the driver down.
+typedef struct {
+    VkQueue queue;
+    uint32_t family;
+} QueueFamily;
+
+static QueueFamily g_queues[8];
+static int g_queue_count = 0;
+static uint32_t g_pool_family = UINT32_MAX;
 static int g_chain_count = 0;
 
 static double g_last_report = 0.0;
@@ -178,6 +190,8 @@ static VkLayerDeviceCreateInfo *device_chain_info(const VkDeviceCreateInfo *info
 }
 
 // --- drawing ----------------------------------------------------------------
+
+static uint32_t family_for_queue(VkQueue queue);
 
 static void put_pixel(int x, int y, uint8_t r, uint8_t g, uint8_t b) {
     if (x < 0 || y < 0 || x >= kOverlayWidth || y >= kOverlayHeight) {
@@ -318,6 +332,7 @@ static bool create_resources(void) {
     if (g_device.CreateCommandPool(g_device.device, &pool_info, NULL, &g_device.pool) != VK_SUCCESS) {
         return false;
     }
+    g_pool_family = g_device.queue_family;
     VkCommandBufferAllocateInfo command_info = {
         .sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO,
         .commandPool = g_device.pool,
@@ -346,15 +361,43 @@ static Chain *find_chain(VkSwapchainKHR handle) {
     return NULL;
 }
 
+static bool tracing(void) {
+    static int enabled = -1;
+    if (enabled < 0) {
+        enabled = getenv("PHASMO_VK_TRACE") != NULL ? 1 : 0;
+    }
+    return enabled == 1;
+}
+
 static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int fps) {
-    static int trace_budget = 40;
-    const bool trace = trace_budget-- > 0;
+    static int trace_budget = 20;
+    const bool trace = tracing() && trace_budget-- > 0;
     if (trace) {
         log_line("draw: chain=%p index=%u family=%u", (void *)chain, image_index,
                  g_device.queue_family);
     }
-    if (chain == NULL || image_index >= chain->image_count || !create_resources()) {
+    const uint32_t family = family_for_queue(queue);
+    if (chain == NULL || image_index >= chain->image_count) {
         return;
+    }
+    if (family != g_device.queue_family) {
+        // The queue used for presentation belongs to another family than the
+        // ones seen so far: rebuild the pool for it.
+        g_device.queue_family = family;
+        if (g_device.buffer != NULL) {
+            destroy_resources();
+        }
+    }
+    if (!create_resources()) {
+        return;
+    }
+    if (family != g_pool_family) {
+        if (g_device.DestroyCommandPool != NULL && g_device.pool != NULL) {
+            g_device.DestroyCommandPool(g_device.device, g_device.pool, NULL);
+            g_device.pool = NULL;
+            g_device.command = NULL;
+            create_resources();
+        }
     }
     if (g_device.CmdPipelineBarrier == NULL || g_device.CmdCopyBufferToImage == NULL ||
         g_device.QueueSubmit == NULL || g_device.pixels == NULL) {
@@ -441,7 +484,14 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         .commandBufferCount = 1,
         .pCommandBuffers = &g_device.command,
     };
-    if (g_device.QueueSubmit(queue, 1, &submit_info, g_device.fence) != VK_SUCCESS) {
+    if (trace) {
+        log_line("draw: submitting to queue %p cb %p", (void *)queue, (void *)g_device.command);
+    }
+    VkResult submit_result = g_device.QueueSubmit(queue, 1, &submit_info, g_device.fence);
+    if (trace) {
+        log_line("draw: submit returned %d", (int)submit_result);
+    }
+    if (submit_result != VK_SUCCESS) {
         return;
     }
     // Waiting for the fence inside Present deadlocks against the present path
@@ -454,6 +504,15 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
 
 // --- hooks ------------------------------------------------------------------
 
+static uint32_t family_for_queue(VkQueue queue) {
+    for (int i = 0; i < g_queue_count; ++i) {
+        if (g_queues[i].queue == queue) {
+            return g_queues[i].family;
+        }
+    }
+    return g_device.queue_family;
+}
+
 static VKAPI_ATTR void VKAPI_CALL overlay_GetDeviceQueue(VkDevice device, uint32_t family,
                                                          uint32_t index, VkQueue *queue) {
     if (g_device.GetDeviceQueue != NULL) {
@@ -461,6 +520,11 @@ static VKAPI_ATTR void VKAPI_CALL overlay_GetDeviceQueue(VkDevice device, uint32
     }
     if (queue != NULL) {
         g_device.queue = *queue;
+        if (g_queue_count < 8) {
+            g_queues[g_queue_count].queue = *queue;
+            g_queues[g_queue_count].family = family;
+            ++g_queue_count;
+        }
     }
     g_device.queue_family = family;
 }
@@ -519,7 +583,8 @@ static VKAPI_ATTR VkResult VKAPI_CALL overlay_QueuePresentKHR(
     static int draw_enabled = -1;
     static int trace_budget = 4;
     if (draw_enabled < 0) {
-        draw_enabled = getenv("PHASMO_VK_DRAW") != NULL ? 1 : 0;
+        const char *draw = getenv("PHASMO_VK_DRAW");
+        draw_enabled = (draw == NULL || draw[0] != '0') ? 1 : 0;
     }
     if (!draw_enabled) {
         return g_next_present != NULL ? g_next_present(queue, present_info) : VK_SUCCESS;

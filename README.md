@@ -131,9 +131,32 @@ file touched:
 
 ```
 ./run.sh --vk        # frame log at /tmp/phasmosdk-vk.log
-overlay: device created 0x555555e11320, present=0x7fb067b2bad0
-overlay: 375 presents (75.0 fps)
+overlay: 74 fps
 ```
+
+and it draws an FPS badge in the top-left corner of the game:
+
+```
++--------------+
+| FPS 74       |   <- copied into the swapchain image by the layer
++--------------+
+```
+
+How the drawing works, since it has to survive a renderer it does not own:
+
+* `vkCreateSwapchainKHR` is patched to add `VK_IMAGE_USAGE_TRANSFER_DST_BIT` -
+  DXVK asks for colour attachment only, and a copy into the image is illegal
+  without it;
+* a host-visible staging buffer is allocated by trying each memory type the
+  buffer accepts until one can be mapped (`vkGetPhysicalDeviceMemoryProperties`
+  is not reachable through the layer chain);
+* the badge is rasterised on the CPU with an embedded 5x7 font;
+* in `vkQueuePresentKHR` a command buffer records
+  `PRESENT_SRC -> TRANSFER_DST -> copy -> PRESENT_SRC` and submits to the
+  presenting queue;
+* the command pool is created for the **family of the queue passed to Present**.
+  Using the family of whatever queue was seen last worked until the first
+  submit and took the driver down - the game crashed every time.
 
 The Linux preload is the quietest option that still puts code inside the
 process. Build and run:

@@ -52,6 +52,21 @@ game_pid() {
 # The injector must run under exactly the same Proton as the game: different
 # builds ship different wineserver binaries and mixing them fails with
 # "wine client error: version mismatch".
+# Proton to *start* a game with: the one Steam would use for this app.
+default_proton() {
+    local candidate
+    for candidate in \
+        "$STEAM"/steamapps/common/Proton\ -\ Experimental/proton \
+        "$STEAM"/steamapps/common/Proton\ Hotfix/proton \
+        "$STEAM"/compatibilitytools.d/*/proton; do
+        if [[ -x "$candidate" ]]; then
+            echo "$candidate"
+            return 0
+        fi
+    done
+    return 1
+}
+
 proton_for_game() {
     local pid
     pid="$(game_pid)"
@@ -179,7 +194,7 @@ inject() {
 # LoadLibrary call, no remote thread - and the game files are untouched.
 preload() {
     local proton
-    proton="$(find_proton)" || { echo "Proton not found" >&2; exit 1; }
+    proton="$(default_proton)" || { echo "Proton not found" >&2; exit 1; }
     cc -shared -fPIC -O2 -o "$ROOT/build-native/libphasmosdk_preload.so" \
         "$ROOT/native/preload.c" -ldl || exit 1
     echo "preload library: $ROOT/build-native/libphasmosdk_preload.so"
@@ -199,7 +214,7 @@ preload() {
 # vkQueuePresentKHR goes through us without touching a single game file.
 vk_layer() {
     local proton
-    proton="$(find_proton)" || { echo "Proton not found" >&2; exit 1; }
+    proton="$(default_proton)" || { echo "Proton not found" >&2; exit 1; }
     cc -shared -fPIC -O2 -o "$ROOT/build-native/libphasmovk_overlay.so" \
         "$ROOT/native/vkoverlay.c" -ldl || exit 1
     cp "$ROOT/native/VK_LAYER_PHASMO_overlay.x86_64.json" "$ROOT/build-native/"
