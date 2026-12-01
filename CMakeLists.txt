@@ -64,6 +64,13 @@ if(PHA_BUILD_PLUGIN)
     target_link_libraries(PhasmoSDKPlugin PRIVATE PhasmoSDK d3d11 dxgi d3dcompiler dwmapi)
     set_target_properties(PhasmoSDKPlugin PROPERTIES PREFIX "" OUTPUT_NAME "PhasmoSDKPlugin")
 
+    add_library(PhasmoNoop SHARED examples/noop.cpp)
+    target_link_libraries(PhasmoNoop PRIVATE kernel32)
+    set_target_properties(PhasmoNoop PROPERTIES PREFIX "" OUTPUT_NAME "PhasmoNoop")
+    if(MINGW)
+        target_link_options(PhasmoNoop PRIVATE -static -static-libgcc -static-libstdc++)
+    endif()
+
     add_executable(phasmo-injector examples/injector.cpp)
 
     # The injected DLL must not depend on mingw's runtime DLLs: they are not in

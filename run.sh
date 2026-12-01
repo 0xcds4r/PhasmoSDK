@@ -21,10 +21,12 @@ LOG="$COMPAT/pfx/drive_c/users/steamuser/phasmosdk.log"
 PLAYER_LOG="$COMPAT/pfx/drive_c/users/steamuser/AppData/LocalLow/Kinetic Games/Phasmophobia/Player.log"
 
 DRAW=0
+NOOP=0
 MODE=run
 for arg in "$@"; do
     case "$arg" in
         --draw) DRAW=1 ;;
+        --noop) NOOP=1 ;;
         --no-launch) MODE=inject ;;
         --build) MODE=build ;;
         --log) MODE=log ;;
@@ -185,6 +187,9 @@ inject() {
     export SteamGameId=739630
     export PHA_DRAW="$DRAW"
 
+    if [[ "${NOOP:-0}" == "1" ]]; then
+        dll_win="Z:$(printf '%s' "$BUILD/PhasmoNoop.dll" | sed 's|/|\\|g')"
+    fi
     echo "injecting $dll_win"
     "$proton" run "$BUILD/phasmo-injector.exe" "$dll_win"
 }
