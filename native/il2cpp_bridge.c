@@ -402,6 +402,9 @@ static int resolve_il2cpp(void) {
         g_methods.get_main == NULL || g_methods.world_to_screen == NULL) {
         return 0;
     }
+    if (g_region_count == 0) {
+        load_regions();
+    }
     g_resolved = 1;
     return 1;
 }
@@ -537,15 +540,21 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
         return 0;
     }
     uint64_t view_transform = player_transform;
+    // The head object must be a real managed object before any call is made on
+    // it: passing a bogus native pointer to get_transform Injected crashed the
+    // game the moment the player reached the house.
     const uint64_t head_object = g_player != 0 ? read_pointer(g_player + 0x38) : 0;
-    if (head_object != 0 && g_methods.gameobject_get_transform != NULL) {
+    if (head_object != 0 && g_methods.gameobject_get_transform != NULL &&
+        in_region(head_object, 0, 0) && readable(head_object, 0x18)) {
+        const uint64_t head_klass = read_pointer(head_object);
         const uint64_t head_native = read_pointer(head_object + 0x10);
-        const uint64_t head_transform =
-            head_native != 0
-                ? win_call1(g_methods.gameobject_get_transform, head_native)
-                : 0;
-        if (head_transform != 0) {
-            view_transform = head_transform;
+        if (head_klass != 0 && in_region(head_klass, 0, 0) && head_native != 0 &&
+            in_region(head_native, 0, 0) && readable(head_native, 8)) {
+            const uint64_t head_transform =
+                win_call1(g_methods.gameobject_get_transform, head_native);
+            if (head_transform != 0 && in_region((uintptr_t)head_transform, 0, 0)) {
+                view_transform = head_transform;
+            }
         }
     }
     float eye[3] = {0.0f, 0.0f, 0.0f};
