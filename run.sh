@@ -218,7 +218,8 @@ vk_layer() {
     cc -shared -fPIC -O2 -o "$ROOT/build-native/libphasmovk_overlay.so" \
         "$ROOT/native/vkoverlay.c" "$ROOT/native/gamestate.c" \
         "$ROOT/native/il2cpp_bridge.c" "$ROOT/native/winabi.S" \
-        -ldl -lpthread || exit 1
+        "$ROOT/native/camera_hook.S" \
+        -ldl -lpthread -lm || exit 1
     cp "$ROOT/native/VK_LAYER_PHASMO_overlay.x86_64.json" "$ROOT/build-native/"
     export LD_PRELOAD="$ROOT/build-native/libphasmosdk_preload.so"
     export VK_LAYER_PATH="$ROOT/build-native"
