@@ -45,6 +45,9 @@ static uintptr_t g_module = 0;
 typedef struct {
     void *domain_get;
     void *thread_attach;
+    void *thread_detach;
+    void *gc_disable;
+    void *gc_enable;
     void *domain_assembly_open;
     void *assembly_get_image;
     void *class_from_name;
@@ -170,6 +173,7 @@ typedef struct {
 } Methods;
 
 static Methods g_methods;
+static uint64_t g_domain = 0;
 static void *g_camera = NULL;
 static unsigned long g_camera_ticks = 0;
 static int g_resolved = 0;
@@ -190,6 +194,9 @@ static int resolve_il2cpp(void) {
 
     g_exports.domain_get = (void *)(g_module + export_rva("il2cpp_domain_get"));
     g_exports.thread_attach = (void *)(g_module + export_rva("il2cpp_thread_attach"));
+    g_exports.thread_detach = (void *)(g_module + export_rva("il2cpp_thread_detach"));
+    g_exports.gc_disable = (void *)(g_module + export_rva("il2cpp_gc_disable"));
+    g_exports.gc_enable = (void *)(g_module + export_rva("il2cpp_gc_enable"));
     g_exports.domain_assembly_open =
         (void *)(g_module + export_rva("il2cpp_domain_assembly_open"));
     g_exports.assembly_get_image = (void *)(g_module + export_rva("il2cpp_assembly_get_image"));
@@ -209,8 +216,12 @@ static int resolve_il2cpp(void) {
         bridge_log("bridge: no domain");
         return 0;
     }
+    // Attach only around the calls: a foreign thread left attached is what the
+    // GC trips over. Each batch attaches, works, detaches.
+    g_domain = domain;
     win_call1(g_exports.thread_attach, domain);
     bridge_log("bridge: attached to domain %p", (void *)domain);
+    win_call1(g_exports.thread_detach, domain);
 
     void *core = (void *)win_call2(g_exports.domain_assembly_open, 0,
                                    (uint64_t)(uintptr_t)"UnityEngine.CoreModule.dll");
@@ -265,9 +276,19 @@ static void bridge_thread_body(void) {
             usleep(100000);
             continue;
         }
+        // The collector must not walk this thread while our native frames are
+        // on its stack, so it is held off for the duration of the batch.
+        if (g_exports.gc_disable != NULL) {
+            win_call0(g_exports.gc_disable);
+        }
+        win_call1(g_exports.thread_attach, g_domain);
         const uint64_t transform =
             win_call1(g_methods.get_transform, (uint64_t)(uintptr_t)target);
         if (transform == 0) {
+            win_call1(g_exports.thread_detach, g_domain);
+            if (g_exports.gc_enable != NULL) {
+                win_call0(g_exports.gc_enable);
+            }
             usleep(100000);
             continue;
         }
@@ -297,6 +318,10 @@ static void bridge_thread_body(void) {
                 bridge_log("bridge: world %.2f %.2f %.2f -> screen %.0f %.0f", position[0],
                            position[1], position[2], projected[0], projected[1]);
             }
+        }
+        win_call1(g_exports.thread_detach, g_domain);
+        if (g_exports.gc_enable != NULL) {
+            win_call0(g_exports.gc_enable);
         }
         usleep(100000);
     }

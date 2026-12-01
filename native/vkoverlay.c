@@ -208,6 +208,7 @@ static pthread_mutex_t g_hud_mutex = PTHREAD_MUTEX_INITIALIZER;
 
 // Object tracked by the il2cpp bridge (ghost when present, otherwise player).
 static unsigned long long g_bridge_target = 0;
+static unsigned long long g_bridge_ghost = 0;
 
 static void hud_set_line(int index, const char *text) {
     if (index < 0 || index >= HUD_MAX_LINES) {
@@ -251,6 +252,7 @@ static void *state_thread(void *argument) {
                       state.hunting ? "  HUNTING" : "");
         pthread_mutex_lock(&g_hud_mutex);
         g_bridge_target = state.ghost_object != 0 ? state.ghost_object : state.player_object;
+        g_bridge_ghost = state.ghost_object;
         pthread_mutex_unlock(&g_hud_mutex);
         sleep(1);
     }
@@ -454,15 +456,18 @@ static void update_bridge(void) {
         if (!started) {
             return;
         }
-        bridge_start();
     }
     if (!started) {
         return;
     }
     pthread_mutex_lock(&g_hud_mutex);
+    const unsigned long long ghost = g_bridge_ghost;
     const unsigned long long target = g_bridge_target;
     pthread_mutex_unlock(&g_hud_mutex);
-    if (target != 0) {
+    // Only touch il2cpp when a contract exists: the ghost object is the one
+    // thing that guarantees a loaded, initialised runtime.
+    if (ghost != 0) {
+        bridge_start();
         bridge_set_target(target);
     }
 }
