@@ -441,33 +441,9 @@ void bridge_poll(void) {
     float position[3] = {0.0f, 0.0f, 0.0f};
     win_call2(g_methods.get_position, transform_native, (uint64_t)(uintptr_t)position);
 
-    // Attaching the presenting thread hangs this build even inside a contract,
-    // so managed getters are off the table. The camera is found by a stricter
-    // scan instead (vtable checks), at most twice.
-    if (!g_camera_picked) {
-        static double last_pick = 0.0;
-        static int attempts = 0;
-        const double now_pick = now_seconds();
-        if (attempts < 2 && now_pick - last_pick > 3.0) {
-            last_pick = now_pick;
-            ++attempts;
-            pick_player_camera();
-        }
-    }
-    if (g_camera == NULL || (++g_camera_ticks % 20) == 0) {
-        g_camera = (void *)win_call0(g_methods.get_main);
-    }
-    if (g_camera == NULL) {
-        return;
-    }
-    const uint64_t camera_native = read_pointer((uintptr_t)g_camera + 0x10);
-    float projected[3] = {0.0f, 0.0f, 0.0f};
-    win_call4(g_methods.world_to_screen, camera_native, (uint64_t)(uintptr_t)position,
-              0 /* MonoOrStereoscopicEye.Mono */, (uint64_t)(uintptr_t)projected);
-
-    g_screen[0] = projected[0];
-    g_screen[1] = projected[1];
-    g_screen[2] = projected[2];
+    // No camera calls here: Camera.main is garbage without a thread attach and
+    // passing it to WorldToScreenPoint crashed the game when the player left
+    // the truck. The projection is done by hand from the head transform.
     g_world[0] = position[0];
     g_world[1] = position[1];
     g_world[2] = position[2];
@@ -475,27 +451,7 @@ void bridge_poll(void) {
 
     static int probes = 0;
     if (probes++ < 5) {
-        bridge_log("bridge: world %.2f %.2f %.2f -> screen %.0f %.0f", position[0], position[1],
-                   position[2], projected[0], projected[1]);
-    }
-    // Sanity check: the player stands at the camera, so his projection must be
-    // near the screen centre. If it is not, the camera we use is the wrong one.
-    static double last_player_log = 0.0;
-    const double now_for_player = now_seconds();
-    if (g_player != 0 && now_for_player - last_player_log > 2.0) {
-        last_player_log = now_for_player;
-        const uint64_t player_transform = win_call1(g_methods.get_transform, g_player);
-        if (player_transform != 0) {
-            float player_world[3] = {0.0f, 0.0f, 0.0f};
-            win_call2(g_methods.get_position, read_pointer((uintptr_t)player_transform + 0x10),
-                      (uint64_t)(uintptr_t)player_world);
-            float player_screen[3] = {0.0f, 0.0f, 0.0f};
-            win_call4(g_methods.world_to_screen, camera_native,
-                      (uint64_t)(uintptr_t)player_world, 0, (uint64_t)(uintptr_t)player_screen);
-            bridge_log("player: world %.2f %.2f %.2f -> screen %.0f %.0f (centre expected)",
-                       player_world[0], player_world[1], player_world[2], player_screen[0],
-                       player_screen[1]);
-        }
+        bridge_log("bridge: world %.2f %.2f %.2f", position[0], position[1], position[2]);
     }
 }
 
