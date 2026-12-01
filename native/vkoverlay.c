@@ -1,15 +1,20 @@
-// Vulkan layer that sees every frame the game presents.
+// Vulkan layer: frame access and a small on-screen overlay.
 //
-// This is the Linux-side counterpart of the Present hook: libvulkan loads the
-// layer inside the game process (DXVK included), so vkQueuePresentKHR is
-// intercepted without any Windows DLL, without patching any vtable and without
-// a remote thread. For now it only counts presents; the drawing comes next.
+// libvulkan loads the layer inside the game process (DXVK included), so every
+// presented frame passes through vkQueuePresentKHR. The overlay is written
+// straight into the swapchain image with a buffer-to-image copy - no shaders,
+// no pipeline, no render pass - which keeps the layer small enough to be safe:
+// any failure simply skips the drawing and presents the frame unchanged.
 //
-// Build:  cc -shared -fPIC -O2 -o build-native/libphasmovk_overlay.so \
-//             native/vkoverlay.c -I/usr/include -ldl
+// Build:  cc -shared -fPIC -O2 -o build-native/libphasmovk_overlay.so native/vkoverlay.c -ldl
 // Use:    VK_LAYER_PATH=<dir> VK_INSTANCE_LAYERS=VK_LAYER_PHASMO_overlay
+//         (or ./run.sh --vk)
+// Log:    /tmp/phasmosdk-vk.log
 
 #include <stdarg.h>
+#include <stdbool.h>
+#include <stdlib.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
@@ -18,13 +23,10 @@
 #include <vulkan/vulkan.h>
 
 #define LAYER_NAME "VK_LAYER_PHASMO_overlay"
+#define MAX_CHAINS 4
+#define MAX_IMAGES 8
 
-static PFN_vkGetInstanceProcAddr g_next_instance_proc = NULL;
-static PFN_vkGetDeviceProcAddr g_next_device_proc = NULL;
-static PFN_vkQueuePresentKHR g_next_present = NULL;
-
-static unsigned long g_present_count = 0;
-static double g_last_report = 0.0;
+// --- logging ----------------------------------------------------------------
 
 static void log_line(const char *format, ...) {
     FILE *file = fopen("/tmp/phasmosdk-vk.log", "a");
@@ -44,6 +46,114 @@ static double now_seconds(void) {
     clock_gettime(CLOCK_MONOTONIC, &ts);
     return (double)ts.tv_sec + (double)ts.tv_nsec / 1e9;
 }
+
+// --- tiny 5x7 font, only the glyphs the overlay needs -----------------------
+
+typedef struct {
+    char character;
+    uint8_t rows[7];
+} Glyph;
+
+static const Glyph kGlyphs[] = {
+    {' ', {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}},
+    {'0', {0x0E, 0x11, 0x13, 0x15, 0x19, 0x11, 0x0E}},
+    {'1', {0x04, 0x0C, 0x04, 0x04, 0x04, 0x04, 0x0E}},
+    {'2', {0x0E, 0x11, 0x01, 0x02, 0x04, 0x08, 0x1F}},
+    {'3', {0x1F, 0x02, 0x04, 0x02, 0x01, 0x11, 0x0E}},
+    {'4', {0x02, 0x06, 0x0A, 0x12, 0x1F, 0x02, 0x02}},
+    {'5', {0x1F, 0x10, 0x1E, 0x01, 0x01, 0x11, 0x0E}},
+    {'6', {0x06, 0x08, 0x10, 0x1E, 0x11, 0x11, 0x0E}},
+    {'7', {0x1F, 0x01, 0x02, 0x04, 0x08, 0x08, 0x08}},
+    {'8', {0x0E, 0x11, 0x11, 0x0E, 0x11, 0x11, 0x0E}},
+    {'9', {0x0E, 0x11, 0x11, 0x0F, 0x01, 0x02, 0x0C}},
+    {'F', {0x1F, 0x10, 0x10, 0x1E, 0x10, 0x10, 0x10}},
+    {'P', {0x1E, 0x11, 0x11, 0x1E, 0x10, 0x10, 0x10}},
+    {'S', {0x0F, 0x10, 0x10, 0x0E, 0x01, 0x01, 0x1E}},
+    {':', {0x00, 0x04, 0x04, 0x00, 0x04, 0x04, 0x00}},
+};
+
+static const Glyph *find_glyph(char character) {
+    for (size_t i = 0; i < sizeof(kGlyphs) / sizeof(kGlyphs[0]); ++i) {
+        if (kGlyphs[i].character == character) {
+            return &kGlyphs[i];
+        }
+    }
+    return &kGlyphs[0];
+}
+
+// --- device state -----------------------------------------------------------
+
+typedef struct {
+    VkDevice device;
+    PFN_vkGetDeviceProcAddr gdpa;
+    VkQueue queue;
+    uint32_t queue_family;
+
+    VkPhysicalDevice physical;
+    PFN_vkGetPhysicalDeviceMemoryProperties GetPhysicalDeviceMemoryProperties;
+    PFN_vkDestroyBuffer DestroyBuffer;
+    PFN_vkFreeMemory FreeMemory;
+    PFN_vkDestroyCommandPool DestroyCommandPool;
+    PFN_vkCreateSwapchainKHR CreateSwapchainKHR;
+    PFN_vkGetSwapchainImagesKHR GetSwapchainImagesKHR;
+    PFN_vkGetDeviceQueue GetDeviceQueue;
+    PFN_vkCreateBuffer CreateBuffer;
+    PFN_vkGetBufferMemoryRequirements GetBufferMemoryRequirements;
+    PFN_vkAllocateMemory AllocateMemory;
+    PFN_vkBindBufferMemory BindBufferMemory;
+    PFN_vkMapMemory MapMemory;
+    PFN_vkUnmapMemory UnmapMemory;
+    PFN_vkFlushMappedMemoryRanges FlushMappedMemoryRanges;
+    PFN_vkCreateCommandPool CreateCommandPool;
+    PFN_vkAllocateCommandBuffers AllocateCommandBuffers;
+    PFN_vkBeginCommandBuffer BeginCommandBuffer;
+    PFN_vkEndCommandBuffer EndCommandBuffer;
+    PFN_vkCmdPipelineBarrier CmdPipelineBarrier;
+    PFN_vkCmdCopyBufferToImage CmdCopyBufferToImage;
+    PFN_vkQueueSubmit QueueSubmit;
+    PFN_vkCreateFence CreateFence;
+    PFN_vkWaitForFences WaitForFences;
+    PFN_vkResetFences ResetFences;
+
+    VkBuffer buffer;
+    VkDeviceMemory memory;
+    uint8_t *pixels;
+    VkCommandPool pool;
+    VkCommandBuffer command;
+    VkFence fence;
+} DeviceState;
+
+static DeviceState g_device;
+static PFN_vkGetInstanceProcAddr g_next_instance_proc = NULL;
+static PFN_vkQueuePresentKHR g_next_present = NULL;
+
+typedef struct {
+    VkSwapchainKHR handle;
+    VkFormat format;
+    VkExtent2D extent;
+    uint32_t image_count;
+    VkImageUsageFlags usage;
+    VkImage images[MAX_IMAGES];
+} Chain;
+
+static Chain g_chains[MAX_CHAINS];
+static int g_chain_count = 0;
+
+static double g_last_report = 0.0;
+static unsigned long g_presents = 0;
+static unsigned g_fps = 0;
+
+// --- overlay geometry -------------------------------------------------------
+
+#define OVERLAY_SCALE 3
+#define OVERLAY_PADDING 9
+#define OVERLAY_CHARS 8
+#define GLYPH_WIDTH 5
+#define GLYPH_HEIGHT 7
+#define TEXT_CHARS 6  // "FPS 75"
+
+static const int kOverlayWidth = TEXT_CHARS * (GLYPH_WIDTH + 1) * OVERLAY_SCALE + OVERLAY_PADDING * 2;
+static const int kOverlayHeight = GLYPH_HEIGHT * OVERLAY_SCALE + OVERLAY_PADDING * 2;
 
 // --- layer chaining ---------------------------------------------------------
 
@@ -67,12 +177,369 @@ static VkLayerDeviceCreateInfo *device_chain_info(const VkDeviceCreateInfo *info
     return chain;
 }
 
-static VKAPI_ATTR VkResult VKAPI_CALL overlay_CreateDevice(VkPhysicalDevice physical_device,
-                                                           const VkDeviceCreateInfo *create_info,
-                                                           const VkAllocationCallbacks *allocator,
-                                                           VkDevice *device);
+// --- drawing ----------------------------------------------------------------
+
+static void put_pixel(int x, int y, uint8_t r, uint8_t g, uint8_t b) {
+    if (x < 0 || y < 0 || x >= kOverlayWidth || y >= kOverlayHeight) {
+        return;
+    }
+    uint8_t *pixel = g_device.pixels + ((size_t)y * kOverlayWidth + x) * 4;
+    pixel[0] = r;
+    pixel[1] = g;
+    pixel[2] = b;
+    pixel[3] = 255;
+}
+
+static void rasterize_text(int fps) {
+    char text[16];
+    snprintf(text, sizeof(text), "FPS %2d", fps % 100);
+
+    // Background (opaque dark) and a one pixel border.
+    for (int y = 0; y < kOverlayHeight; ++y) {
+        for (int x = 0; x < kOverlayWidth; ++x) {
+            const int border = (x == 0 || y == 0 || x == kOverlayWidth - 1 ||
+                                y == kOverlayHeight - 1);
+            put_pixel(x, y, border ? 90 : 12, border ? 90 : 14, border ? 90 : 18);
+        }
+    }
+
+    // Text: bright green, scaled up by OVERLAY_SCALE.
+    for (int index = 0; index < TEXT_CHARS; ++index) {
+        const Glyph *glyph = find_glyph(text[index]);
+        const int origin_x = OVERLAY_PADDING + index * (GLYPH_WIDTH + 1) * OVERLAY_SCALE;
+        const int origin_y = OVERLAY_PADDING;
+        for (int row = 0; row < GLYPH_HEIGHT; ++row) {
+            for (int column = 0; column < GLYPH_WIDTH; ++column) {
+                if ((glyph->rows[row] & (1 << (GLYPH_WIDTH - 1 - column))) == 0) {
+                    continue;
+                }
+                for (int dy = 0; dy < OVERLAY_SCALE; ++dy) {
+                    for (int dx = 0; dx < OVERLAY_SCALE; ++dx) {
+                        put_pixel(origin_x + column * OVERLAY_SCALE + dx,
+                                  origin_y + row * OVERLAY_SCALE + dy, 120, 255, 140);
+                    }
+                }
+            }
+        }
+    }
+}
+
+static void destroy_resources(void) {
+    if (g_device.pool != NULL && g_device.DestroyCommandPool != NULL) {
+        g_device.DestroyCommandPool(g_device.device, g_device.pool, NULL);
+    }
+    if (g_device.buffer != NULL && g_device.DestroyBuffer != NULL) {
+        g_device.DestroyBuffer(g_device.device, g_device.buffer, NULL);
+    }
+    if (g_device.memory != NULL && g_device.FreeMemory != NULL) {
+        g_device.FreeMemory(g_device.device, g_device.memory, NULL);
+    }
+    g_device.buffer = NULL;
+    g_device.memory = NULL;
+    g_device.pixels = NULL;
+    g_device.pool = NULL;
+    g_device.command = NULL;
+    g_device.fence = NULL;
+}
+
+static bool create_resources(void) {
+    if (g_device.pixels != NULL && g_device.buffer != NULL) {
+        return true;
+    }
+    if (g_device.buffer != NULL || g_device.memory != NULL) {
+        // A previous attempt failed half way; start over instead of reporting
+        // success with missing pieces.
+        destroy_resources();
+    }
+    if (g_device.queue_family == UINT32_MAX || g_device.CreateBuffer == NULL) {
+        return false;
+    }
+
+    VkBufferCreateInfo buffer_info = {
+        .sType = VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO,
+        .size = (VkDeviceSize)kOverlayWidth * kOverlayHeight * 4,
+        .usage = VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
+        .sharingMode = VK_SHARING_MODE_EXCLUSIVE,
+    };
+    if (g_device.CreateBuffer(g_device.device, &buffer_info, NULL, &g_device.buffer) != VK_SUCCESS) {
+        log_line("overlay: vkCreateBuffer failed");
+        return false;
+    }
+
+    VkMemoryRequirements requirements = {};
+    g_device.GetBufferMemoryRequirements(g_device.device, g_device.buffer, &requirements);
+
+    // Find a memory type the buffer accepts and that we can actually map. The
+    // device memory properties are not reachable through the layer chain
+    // without the instance, so every acceptable type is tried in turn.
+    uint32_t type_index = UINT32_MAX;
+    for (uint32_t i = 0; i < 32; ++i) {
+        if ((requirements.memoryTypeBits & (1u << i)) == 0) {
+            continue;
+        }
+        VkMemoryAllocateInfo alloc_info = {
+            .sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO,
+            .allocationSize = requirements.size,
+            .memoryTypeIndex = i,
+        };
+        VkDeviceMemory memory = VK_NULL_HANDLE;
+        if (g_device.AllocateMemory(g_device.device, &alloc_info, NULL, &memory) != VK_SUCCESS) {
+            continue;
+        }
+        if (g_device.BindBufferMemory(g_device.device, g_device.buffer, memory, 0) != VK_SUCCESS) {
+            if (g_device.FreeMemory != NULL) {
+                g_device.FreeMemory(g_device.device, memory, NULL);
+            }
+            continue;
+        }
+        void *pixels = NULL;
+        if (g_device.MapMemory(g_device.device, memory, 0, VK_WHOLE_SIZE, 0, &pixels) !=
+            VK_SUCCESS) {
+            if (g_device.FreeMemory != NULL) {
+                g_device.FreeMemory(g_device.device, memory, NULL);
+            }
+            continue;
+        }
+        g_device.memory = memory;
+        g_device.pixels = (uint8_t *)pixels;
+        type_index = i;
+        break;
+    }
+    if (type_index == UINT32_MAX) {
+        log_line("overlay: no mappable memory type for the overlay buffer");
+        return false;
+    }
+
+    VkCommandPoolCreateInfo pool_info = {
+        .sType = VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO,
+        .flags = VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT,
+        .queueFamilyIndex = g_device.queue_family,
+    };
+    if (g_device.CreateCommandPool(g_device.device, &pool_info, NULL, &g_device.pool) != VK_SUCCESS) {
+        return false;
+    }
+    VkCommandBufferAllocateInfo command_info = {
+        .sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO,
+        .commandPool = g_device.pool,
+        .level = VK_COMMAND_BUFFER_LEVEL_PRIMARY,
+        .commandBufferCount = 1,
+    };
+    if (g_device.AllocateCommandBuffers(g_device.device, &command_info, &g_device.command) !=
+        VK_SUCCESS) {
+        return false;
+    }
+    VkFenceCreateInfo fence_info = {.sType = VK_STRUCTURE_TYPE_FENCE_CREATE_INFO};
+    if (g_device.CreateFence(g_device.device, &fence_info, NULL, &g_device.fence) != VK_SUCCESS) {
+        return false;
+    }
+    log_line("overlay: resources ready (%dx%d, family %u, mem type %u)", kOverlayWidth,
+             kOverlayHeight, g_device.queue_family, type_index);
+    return true;
+}
+
+static Chain *find_chain(VkSwapchainKHR handle) {
+    for (int i = 0; i < g_chain_count; ++i) {
+        if (g_chains[i].handle == handle) {
+            return &g_chains[i];
+        }
+    }
+    return NULL;
+}
+
+static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int fps) {
+    static int trace_budget = 40;
+    const bool trace = trace_budget-- > 0;
+    if (trace) {
+        log_line("draw: chain=%p index=%u family=%u", (void *)chain, image_index,
+                 g_device.queue_family);
+    }
+    if (chain == NULL || image_index >= chain->image_count || !create_resources()) {
+        return;
+    }
+    if (g_device.CmdPipelineBarrier == NULL || g_device.CmdCopyBufferToImage == NULL ||
+        g_device.QueueSubmit == NULL || g_device.pixels == NULL) {
+        if (trace) {
+            log_line("draw: missing functions");
+        }
+        return;
+    }
+    if (trace) {
+        log_line("draw: resources ok, image %p", (void *)chain->images[image_index]);
+    }
+    VkImage image = chain->images[image_index];
+    if (image == VK_NULL_HANDLE) {
+        return;
+    }
+
+    rasterize_text(fps);
+    if (g_device.FlushMappedMemoryRanges != NULL) {
+        VkMappedMemoryRange mapped = {
+            .sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,
+            .memory = g_device.memory,
+            .offset = 0,
+            .size = VK_WHOLE_SIZE,
+        };
+        g_device.FlushMappedMemoryRanges(g_device.device, 1, &mapped);
+    }
+
+    VkCommandBufferBeginInfo begin_info = {
+        .sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO,
+        .flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT,
+    };
+    if (g_device.BeginCommandBuffer(g_device.command, &begin_info) != VK_SUCCESS) {
+        if (trace) {
+            log_line("draw: begin failed");
+        }
+        return;
+    }
+
+    VkImageSubresourceRange range = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1};
+    VkImageMemoryBarrier to_transfer = {
+        .sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER,
+        .srcAccessMask = VK_ACCESS_MEMORY_READ_BIT,
+        .dstAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT,
+        .oldLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR,
+        .newLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
+        .srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
+        .dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
+        .image = image,
+        .subresourceRange = range,
+    };
+    g_device.CmdPipelineBarrier(g_device.command, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT,
+                                VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0, NULL, 0, NULL, 1,
+                                &to_transfer);
+
+    VkBufferImageCopy region = {
+        .bufferOffset = 0,
+        .bufferRowLength = 0,
+        .bufferImageHeight = 0,
+        .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
+        .imageOffset = {8, 8, 0},
+        .imageExtent = {(uint32_t)kOverlayWidth, (uint32_t)kOverlayHeight, 1},
+    };
+    g_device.CmdCopyBufferToImage(g_device.command, g_device.buffer, image,
+                                  VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
+
+    VkImageMemoryBarrier to_present = to_transfer;
+    to_present.srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
+    to_present.dstAccessMask = 0;
+    to_present.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+    to_present.newLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
+    g_device.CmdPipelineBarrier(g_device.command, VK_PIPELINE_STAGE_TRANSFER_BIT,
+                                VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, 0, 0, NULL, 0, NULL, 1,
+                                &to_present);
+
+    if (g_device.EndCommandBuffer(g_device.command) != VK_SUCCESS) {
+        return;
+    }
+    if (trace) {
+        log_line("draw: recorded");
+    }
+
+    VkSubmitInfo submit_info = {
+        .sType = VK_STRUCTURE_TYPE_SUBMIT_INFO,
+        .commandBufferCount = 1,
+        .pCommandBuffers = &g_device.command,
+    };
+    if (g_device.QueueSubmit(queue, 1, &submit_info, g_device.fence) != VK_SUCCESS) {
+        return;
+    }
+    // Waiting for the fence inside Present deadlocks against the present path
+    // in DXVK, so the copy is submitted asynchronously. The GPU executes it in
+    // queue order, before the present that follows.
+    if (trace) {
+        log_line("draw: submitted");
+    }
+}
+
+// --- hooks ------------------------------------------------------------------
+
+static VKAPI_ATTR void VKAPI_CALL overlay_GetDeviceQueue(VkDevice device, uint32_t family,
+                                                         uint32_t index, VkQueue *queue) {
+    if (g_device.GetDeviceQueue != NULL) {
+        g_device.GetDeviceQueue(device, family, index, queue);
+    }
+    if (queue != NULL) {
+        g_device.queue = *queue;
+    }
+    g_device.queue_family = family;
+}
+
+static VKAPI_ATTR VkResult VKAPI_CALL overlay_CreateSwapchainKHR(
+    VkDevice device, const VkSwapchainCreateInfoKHR *create_info,
+    const VkAllocationCallbacks *allocator, VkSwapchainKHR *swapchain) {
+    // The overlay copies pixels into the swapchain image, which is only legal
+    // when the image was created with TRANSFER_DST usage. DXVK asks for
+    // COLOR_ATTACHMENT only, so the flag is added on the way through.
+    VkSwapchainCreateInfoKHR patched = *create_info;
+    patched.imageUsage |= VK_IMAGE_USAGE_TRANSFER_DST_BIT;
+    VkResult result = g_device.CreateSwapchainKHR(device, &patched, allocator, swapchain);
+    if (result == VK_SUCCESS && g_chain_count < MAX_CHAINS) {
+        Chain *chain = &g_chains[g_chain_count++];
+        memset(chain, 0, sizeof(*chain));
+        chain->handle = *swapchain;
+        chain->format = create_info->imageFormat;
+        chain->extent = create_info->imageExtent;
+        chain->usage = patched.imageUsage;
+        log_line("overlay: swapchain %p %ux%u format %d", (void *)*swapchain,
+                 create_info->imageExtent.width, create_info->imageExtent.height,
+                 (int)create_info->imageFormat);
+    }
+    return result;
+}
+
+static VKAPI_ATTR VkResult VKAPI_CALL overlay_GetSwapchainImagesKHR(VkDevice device,
+                                                                    VkSwapchainKHR swapchain,
+                                                                    uint32_t *count,
+                                                                    VkImage *images) {
+    VkResult result = g_device.GetSwapchainImagesKHR(device, swapchain, count, images);
+    if (result == VK_SUCCESS && images != NULL) {
+        Chain *chain = find_chain(swapchain);
+        if (chain != NULL) {
+            chain->image_count = *count < MAX_IMAGES ? *count : MAX_IMAGES;
+            for (uint32_t i = 0; i < chain->image_count; ++i) {
+                chain->images[i] = images[i];
+            }
+        }
+    }
+    return result;
+}
+
 static VKAPI_ATTR VkResult VKAPI_CALL overlay_QueuePresentKHR(
-    VkQueue queue, const VkPresentInfoKHR *present_info);
+    VkQueue queue, const VkPresentInfoKHR *present_info) {
+    ++g_presents;
+    const double now = now_seconds();
+    if (now - g_last_report >= 1.0) {
+        g_fps = (unsigned)((double)g_presents / (now - g_last_report));
+        log_line("overlay: %u fps", g_fps);
+        g_presents = 0;
+        g_last_report = now;
+    }
+
+    static int draw_enabled = -1;
+    static int trace_budget = 4;
+    if (draw_enabled < 0) {
+        draw_enabled = getenv("PHASMO_VK_DRAW") != NULL ? 1 : 0;
+    }
+    if (!draw_enabled) {
+        return g_next_present != NULL ? g_next_present(queue, present_info) : VK_SUCCESS;
+    }
+    if (present_info != NULL && present_info->swapchainCount > 0 &&
+        present_info->pImageIndices != NULL) {
+        Chain *chain = find_chain(present_info->pSwapchains[0]);
+        if (trace_budget-- > 0) {
+            log_line("present: swapchain=%p found=%p chains=%d", (void *)present_info->pSwapchains[0],
+                     (void *)chain, g_chain_count);
+        }
+        if (chain != NULL) {
+            draw_overlay(queue, chain, present_info->pImageIndices[0], (int)g_fps);
+        }
+    }
+    if (g_next_present == NULL) {
+        return VK_SUCCESS;
+    }
+    return g_next_present(queue, present_info);
+}
 
 static VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL overlay_GetDeviceProcAddr(VkDevice device,
                                                                           const char *name) {
@@ -82,10 +549,19 @@ static VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL overlay_GetDeviceProcAddr(VkDevi
     if (strcmp(name, "vkGetDeviceProcAddr") == 0) {
         return (PFN_vkVoidFunction)overlay_GetDeviceProcAddr;
     }
-    if (g_next_device_proc == NULL) {
+    if (strcmp(name, "vkCreateSwapchainKHR") == 0) {
+        return (PFN_vkVoidFunction)overlay_CreateSwapchainKHR;
+    }
+    if (strcmp(name, "vkGetSwapchainImagesKHR") == 0) {
+        return (PFN_vkVoidFunction)overlay_GetSwapchainImagesKHR;
+    }
+    if (strcmp(name, "vkGetDeviceQueue") == 0) {
+        return (PFN_vkVoidFunction)overlay_GetDeviceQueue;
+    }
+    if (g_device.gdpa == NULL) {
         return NULL;
     }
-    return g_next_device_proc(device, name);
+    return g_device.gdpa(device, name);
 }
 
 static VKAPI_ATTR VkResult VKAPI_CALL overlay_CreateInstance(
@@ -95,7 +571,6 @@ static VKAPI_ATTR VkResult VKAPI_CALL overlay_CreateInstance(
     if (chain == NULL || chain->u.pLayerInfo == NULL) {
         return VK_ERROR_INITIALIZATION_FAILED;
     }
-
     PFN_vkGetInstanceProcAddr next_proc = chain->u.pLayerInfo->pfnNextGetInstanceProcAddr;
     chain->u.pLayerInfo = chain->u.pLayerInfo->pNext;
 
@@ -108,7 +583,7 @@ static VKAPI_ATTR VkResult VKAPI_CALL overlay_CreateInstance(
         return result;
     }
     g_next_instance_proc = next_proc;
-    log_line("overlay: instance created %p", (void *)*instance);
+    log_line("overlay: instance %p", (void *)*instance);
     return VK_SUCCESS;
 }
 
@@ -120,7 +595,6 @@ static VKAPI_ATTR VkResult VKAPI_CALL overlay_CreateDevice(VkPhysicalDevice phys
     if (chain == NULL || chain->u.pLayerInfo == NULL) {
         return VK_ERROR_INITIALIZATION_FAILED;
     }
-
     PFN_vkGetInstanceProcAddr next_instance_proc =
         chain->u.pLayerInfo->pfnNextGetInstanceProcAddr;
     PFN_vkGetDeviceProcAddr next_device_proc = chain->u.pLayerInfo->pfnNextGetDeviceProcAddr;
@@ -136,27 +610,40 @@ static VKAPI_ATTR VkResult VKAPI_CALL overlay_CreateDevice(VkPhysicalDevice phys
         return result;
     }
 
-    g_next_instance_proc = next_instance_proc;
-    g_next_device_proc = next_device_proc;
+    memset(&g_device, 0, sizeof(g_device));
+    g_chain_count = 0;
+    g_device.device = *device;
+    g_device.physical = physical_device;
+    g_device.gdpa = next_device_proc;
+    g_device.queue_family = UINT32_MAX;
     g_next_present = (PFN_vkQueuePresentKHR)next_device_proc(*device, "vkQueuePresentKHR");
-    log_line("overlay: device created %p, present=%p", (void *)*device, (void *)g_next_present);
-    return VK_SUCCESS;
-}
 
-static VKAPI_ATTR VkResult VKAPI_CALL overlay_QueuePresentKHR(
-    VkQueue queue, const VkPresentInfoKHR *present_info) {
-    ++g_present_count;
-    const double now = now_seconds();
-    if (now - g_last_report >= 5.0) {
-        log_line("overlay: %lu presents (%.1f fps)", g_present_count,
-                 (double)g_present_count / (now - g_last_report));
-        g_present_count = 0;
-        g_last_report = now;
-    }
-    if (g_next_present == NULL) {
-        return VK_SUCCESS;
-    }
-    return g_next_present(queue, present_info);
+#define RESOLVE(field, name) \
+    g_device.field = (PFN_vk##name)next_device_proc(*device, "vk" #name)
+    RESOLVE(CreateSwapchainKHR, CreateSwapchainKHR);
+    RESOLVE(GetSwapchainImagesKHR, GetSwapchainImagesKHR);
+    RESOLVE(GetDeviceQueue, GetDeviceQueue);
+    RESOLVE(CreateBuffer, CreateBuffer);
+    RESOLVE(GetBufferMemoryRequirements, GetBufferMemoryRequirements);
+    RESOLVE(AllocateMemory, AllocateMemory);
+    RESOLVE(BindBufferMemory, BindBufferMemory);
+    RESOLVE(MapMemory, MapMemory);
+    RESOLVE(UnmapMemory, UnmapMemory);
+    RESOLVE(FlushMappedMemoryRanges, FlushMappedMemoryRanges);
+    RESOLVE(CreateCommandPool, CreateCommandPool);
+    RESOLVE(AllocateCommandBuffers, AllocateCommandBuffers);
+    RESOLVE(BeginCommandBuffer, BeginCommandBuffer);
+    RESOLVE(EndCommandBuffer, EndCommandBuffer);
+    RESOLVE(CmdPipelineBarrier, CmdPipelineBarrier);
+    RESOLVE(CmdCopyBufferToImage, CmdCopyBufferToImage);
+    RESOLVE(QueueSubmit, QueueSubmit);
+    RESOLVE(CreateFence, CreateFence);
+    RESOLVE(WaitForFences, WaitForFences);
+    RESOLVE(ResetFences, ResetFences);
+#undef RESOLVE
+
+    log_line("overlay: device %p present=%p", (void *)*device, (void *)g_next_present);
+    return VK_SUCCESS;
 }
 
 static VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL overlay_GetInstanceProcAddr(
@@ -194,7 +681,6 @@ vkNegotiateLoaderLayerInterfaceVersion(VkNegotiateLayerInterface *version) {
     return VK_SUCCESS;
 }
 
-// The manifest can name these directly; keep them exported as well.
 VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL phasmo_GetInstanceProcAddr(VkInstance instance,
                                                                    const char *name) {
     return overlay_GetInstanceProcAddr(instance, name);
