@@ -156,6 +156,17 @@ void UpdateHud() {
         Log("overlay: local player %p", static_cast<void*>(player));
     }
 
+    // While a scene loads the player has no room and the game main thread is
+    // inside its loading loop: calling managed methods from the window timer at
+    // that point deadlocks it ("Initializing..." forever). Only plain field
+    // reads happen until the level is in.
+    if (player->currentRoom == nullptr) {
+        next.player = "loading...";
+        std::lock_guard<std::mutex> lock(g_hud_mutex);
+        g_hud = next;
+        return;
+    }
+
     // The transform getters are managed calls, so they go through the
     // exception-safe path: a refused call must not take the process down.
     const pha::unity::Transform* transform = player->TryGetTransform();
