@@ -284,8 +284,12 @@ static int resolve_il2cpp(void) {
                                              (uint64_t)(uintptr_t)"Animator")
                          : NULL;
     g_methods.get_bone_transform = method_pointer(animator, "GetBoneTransform", 1);
-    g_methods.get_pixel_width = method_pointer(camera, "get_pixelWidth", 0);
-    g_methods.get_pixel_height = method_pointer(camera, "get_pixelHeight", 0);
+    // Must be the _Injected form: the managed getters need a thread state and
+    // crashed the game, exactly like ServerManager.StartGame did.
+    g_methods.get_pixel_width = method_pointer(camera, "get_pixelWidth_Injected", 1);
+    g_methods.get_pixel_height = method_pointer(camera, "get_pixelHeight_Injected", 1);
+    bridge_log("bridge: pixel getters %p %p", g_methods.get_pixel_width,
+               g_methods.get_pixel_height);
     bridge_log("bridge: animator %p, GetBoneTransform %p", animator,
                g_methods.get_bone_transform);
     bridge_log("bridge: methods transform %p position %p main %p project %p",
@@ -391,9 +395,8 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
     float scale_y = 1.0f;
     if (g_methods.get_pixel_width != NULL && g_methods.get_pixel_height != NULL &&
         screen_width > 0.0f && screen_height > 0.0f) {
-        pixel_width = (float)win_call1(g_methods.get_pixel_width, (uint64_t)(uintptr_t)g_camera);
-        pixel_height = (float)win_call1(g_methods.get_pixel_height,
-                                        (uint64_t)(uintptr_t)g_camera);
+        pixel_width = (float)(int32_t)win_call1(g_methods.get_pixel_width, camera);
+        pixel_height = (float)(int32_t)win_call1(g_methods.get_pixel_height, camera);
         if (pixel_width > 1.0f && pixel_height > 1.0f) {
             scale_x = screen_width / pixel_width;
             scale_y = screen_height / pixel_height;
