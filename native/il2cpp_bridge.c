@@ -90,6 +90,83 @@ static uint16_t read_u16(uintptr_t address) {
 
 // --- locating the module and its exports ------------------------------------
 
+// --- mapped regions: a candidate must point inside one before we touch it ---
+
+typedef struct {
+    uintptr_t start;
+    uintptr_t end;
+    int executable;
+    int writable;
+} BridgeRegion;
+
+#define MAX_BRIDGE_REGIONS 4096
+static BridgeRegion g_regions[MAX_BRIDGE_REGIONS];
+static int g_region_count = 0;
+
+static void load_regions(void) {
+    FILE *maps = fopen("/proc/self/maps", "r");
+    if (maps == NULL) {
+        return;
+    }
+    char line[512];
+    g_region_count = 0;
+    while (fgets(line, sizeof(line), maps) != NULL && g_region_count < MAX_BRIDGE_REGIONS) {
+        unsigned long start = 0;
+        unsigned long end = 0;
+        char perms[8] = "";
+        if (sscanf(line, "%lx-%lx %7s", &start, &end, perms) != 3) {
+            continue;
+        }
+        BridgeRegion *region = &g_regions[g_region_count++];
+        region->start = start;
+        region->end = end;
+        region->writable = strchr(perms, 'w') != NULL;
+        region->executable = strchr(perms, 'x') != NULL;
+    }
+    fclose(maps);
+}
+
+static int in_region(uintptr_t address, int want_executable, int want_writable) {
+    for (int i = 0; i < g_region_count; ++i) {
+        if (address < g_regions[i].start || address >= g_regions[i].end) {
+            continue;
+        }
+        if (want_executable && !g_regions[i].executable) {
+            return 0;
+        }
+        if (want_writable && !g_regions[i].writable) {
+            return 0;
+        }
+        return 1;
+    }
+    return 0;
+}
+
+static int readable(uintptr_t address, size_t size) {
+    uint8_t probe[8];
+    if (size > sizeof(probe) || address == 0) {
+        size = sizeof(probe);
+    }
+    return read_mem(address, probe, size);
+}
+
+// A managed object start: klass here, monitor NULL, native pointer into a
+// mapped, readable region. Random qwords equal to a class pointer usually fail
+// one of these.
+static int looks_like_object(uintptr_t candidate, void *klass) {
+    if (read_pointer(candidate) != (uint64_t)(uintptr_t)klass) {
+        return 0;
+    }
+    if (read_pointer(candidate + 0x08) != 0) {
+        return 0;
+    }
+    const uintptr_t native = read_pointer(candidate + 0x10);
+    if (native == 0 || !in_region(native, 0, 0) || !readable(native, 8)) {
+        return 0;
+    }
+    return 1;
+}
+
 static uintptr_t find_module_base(const char *needle) {
     FILE *maps = fopen("/proc/self/maps", "r");
     if (maps == NULL) {
@@ -347,9 +424,16 @@ void bridge_poll(void) {
     float position[3] = {0.0f, 0.0f, 0.0f};
     win_call2(g_methods.get_position, transform_native, (uint64_t)(uintptr_t)position);
 
-    // The Camera scan crashed the game: a klass match can land on non-object
-    // data and get_transform on such a "candidate" faults. Disabled until the
-    // candidates are validated without calling into them.
+    if (!g_camera_picked) {
+        static double last_pick = 0.0;
+        static int attempts = 0;
+        const double now_pick = now_seconds();
+        if (attempts < 3 && now_pick - last_pick > 5.0) {
+            last_pick = now_pick;
+            ++attempts;
+            pick_player_camera();
+        }
+    }
     if (g_camera == NULL) {
         g_camera = (void *)win_call0(g_methods.get_main);
     }
@@ -520,7 +604,7 @@ static int find_instances_of(void *klass, uintptr_t *out, int capacity) {
                         continue;
                     }
                     const uintptr_t candidate = position + offset;
-                    if (read_pointer(candidate + 0x10) != 0) {
+                    if (looks_like_object(candidate, klass)) {
                         out[found++] = candidate;
                         if (found >= capacity) {
                             break;
@@ -543,6 +627,9 @@ static void pick_player_camera(void) {
     if (g_camera_picked || g_camera_class == NULL || g_player == 0) {
         return;
     }
+    if (g_region_count == 0) {
+        load_regions();
+    }
     const uint64_t player_transform = win_call1(g_methods.get_transform, g_player);
     if (player_transform == 0) {
         return;
@@ -556,13 +643,19 @@ static void pick_player_camera(void) {
     float best_distance = 4.0f;
     void *best = NULL;
     for (int i = 0; i < count; ++i) {
+        if (!looks_like_object(candidates[i], g_camera_class)) {
+            continue;
+        }
         const uint64_t transform = win_call1(g_methods.get_transform, candidates[i]);
-        if (transform == 0) {
+        if (transform == 0 || !in_region((uintptr_t)transform, 0, 0)) {
             continue;
         }
         float position[3] = {0.0f, 0.0f, 0.0f};
         win_call2(g_methods.get_position, read_pointer((uintptr_t)transform + 0x10),
                   (uint64_t)(uintptr_t)position);
+        if (!readable(read_pointer((uintptr_t)transform + 0x10), 8)) {
+            continue;
+        }
         const float dx = position[0] - player_position[0];
         const float dy = position[1] - player_position[1];
         const float dz = position[2] - player_position[2];
