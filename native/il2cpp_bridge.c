@@ -550,7 +550,17 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
     // Player+0x50 is declared as a Transform in the metadata and can be read
     // directly, with no call into the runtime. If it is the head/camera rig it
     // carries the pitch, which the body transform lacks.
-    const uint64_t candidate_transform = g_player != 0 ? read_pointer(g_player + 0x50) : 0;
+    // Player+0x70 is a NetworkedHeadMountedSocket whose attachTransform (0x28)
+    // is the head rig - it carries the pitch. Both are plain managed
+    // references, so no call into the runtime is needed to reach it.
+    uint64_t candidate_transform = 0;
+    const uint64_t socket = g_player != 0 ? read_pointer(g_player + 0x70) : 0;
+    if (socket != 0 && in_region(socket, 0, 0) && readable(socket, 0x20)) {
+        const uint64_t socket_klass = read_pointer(socket);
+        if (socket_klass != 0 && in_region(socket_klass, 0, 0)) {
+            candidate_transform = read_pointer(socket + 0x28);
+        }
+    }
     if (candidate_transform != 0 && in_region(candidate_transform, 0, 0) &&
         readable(candidate_transform, 0x18)) {
         const uint64_t klass = read_pointer(candidate_transform);
