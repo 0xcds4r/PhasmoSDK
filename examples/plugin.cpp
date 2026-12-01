@@ -17,6 +17,10 @@
 
 #include "Sdk.h"
 #include "diagnostics/FieldWatch.h"
+#include "game/types/Game/GhostAI.h"
+#include "game/types/Game/GhostModel.h"
+#include "game/types/Game/LevelController.h"
+#include "unity/Camera.h"
 #include "game/Game.h"
 #include "il2cpp/Api.h"
 #include "il2cpp/String.h"
@@ -100,6 +104,21 @@ struct Hud {
     std::string player;
 };
 
+// --- ghost skeleton ---------------------------------------------------------
+
+struct BoneSegment {
+    float x1, y1, x2, y2;
+};
+
+static const int kBonePairs[][2] = {
+    {10, 9},  {9, 8},   {8, 7},   {7, 0},   {11, 13}, {13, 15}, {15, 17}, {12, 14},
+    {14, 16}, {16, 18}, {0, 1},   {1, 3},   {3, 5},   {0, 2},   {2, 4},   {4, 6},
+};
+
+std::mutex g_esp_mutex;
+BoneSegment g_esp[24];
+int g_esp_count = 0;
+
 std::mutex g_hud_mutex;
 Hud g_hud;
 bool g_visible = true;
@@ -166,6 +185,67 @@ void UpdateHud() {
         g_hud = next;
     }
 
+    // --- ghost skeleton -----------------------------------------------------
+    {
+        static pha::il2cpp::FieldInfo* level_field = nullptr;
+        static pha::il2cpp::Method bone_method;
+        static bool bone_lookup = false;
+        if (!bone_lookup) {
+            bone_lookup = true;
+            auto level_class = pha::game::LevelController::StaticClass();
+            level_field = level_class.FindStaticFieldOfType(level_class);
+            auto animator_class = pha::il2cpp::Class::Find("UnityEngine.Animator");
+            bone_method = animator_class.GetMethod("GetBoneTransform", 1);
+            Log("esp: level field %p, GetBoneTransform %p", static_cast<void*>(level_field),
+                static_cast<const void*>(bone_method.info()));
+        }
+
+        BoneSegment segments[24];
+        int count = 0;
+        pha::game::LevelController* level = nullptr;
+        if (level_field != nullptr) {
+            pha::il2cpp::api::Get().field_static_get_value(level_field, &level);
+        }
+        auto* ghost = level != nullptr ? level->currentGhost : nullptr;
+        auto* camera = ghost != nullptr ? pha::unity::Camera::main() : nullptr;
+        auto* model = ghost != nullptr ? ghost->field_60 : nullptr;
+        auto* animator = model != nullptr ? model->anim : nullptr;
+
+        if (camera != nullptr && animator != nullptr && bone_method) {
+            const int pair_count = static_cast<int>(sizeof(kBonePairs) / sizeof(kBonePairs[0]));
+            for (int i = 0; i < pair_count && count < 24; ++i) {
+                pha::unity::Vector3 points[2];
+                bool ok = true;
+                for (int endpoint = 0; endpoint < 2; ++endpoint) {
+                    auto* bone = reinterpret_cast<pha::unity::Transform*>(
+                        bone_method.Invoke<pha::il2cpp::Il2CppObject*>(animator, kBonePairs[i][endpoint]));
+                    if (bone == nullptr || !bone->TryGetPosition(&points[endpoint])) {
+                        ok = false;
+                        break;
+                    }
+                }
+                if (!ok) {
+                    continue;
+                }
+                pha::unity::Vector3 screen[2];
+                for (int endpoint = 0; endpoint < 2; ++endpoint) {
+                    screen[endpoint] = camera->WorldToScreenPoint(points[endpoint]);
+                    if (screen[endpoint].z <= 0.0f) {
+                        ok = false;
+                        break;
+                    }
+                }
+                if (!ok) {
+                    continue;
+                }
+                segments[count++] = {screen[0].x, screen[0].y, screen[1].x, screen[1].y};
+            }
+        }
+        std::lock_guard<std::mutex> lock(g_esp_mutex);
+        std::memcpy(g_esp, segments, sizeof(segments));
+        g_esp_count = count;
+    }
+
     // `phasmosdk.watch` turns the overlay into a naming aid: every change of a
     // primitive Player field is logged with its offset, so an unknown
     // `field_2a` gets identified by what it does.
@@ -213,6 +293,24 @@ void DrawHud() {
         }
     }
 
+
+    // Ghost skeleton, drawn straight into the frame through ImGui.
+    {
+        BoneSegment segments[24];
+        int count = 0;
+        {
+            std::lock_guard<std::mutex> lock(g_esp_mutex);
+            std::memcpy(segments, g_esp, sizeof(segments));
+            count = g_esp_count;
+        }
+        const float height = ImGui::GetIO().DisplaySize.y;
+        ImDrawList* draw = ImGui::GetForegroundDrawList();
+        for (int i = 0; i < count; ++i) {
+            draw->AddLine(ImVec2(segments[i].x1, height - segments[i].y1),
+                          ImVec2(segments[i].x2, height - segments[i].y2),
+                          IM_COL32(80, 255, 120, 255), 2.0f);
+        }
+    }
 
     if (!g_visible) {
         return;
