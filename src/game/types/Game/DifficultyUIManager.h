@@ -121,8 +121,8 @@ struct DifficultyUIManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::Difficulty* customDifficulties;  // 0x2a8
     bool field_2b0;  // 0x2b0
     uint8_t _pad_0x2b1[0x7];
-    ::pha::game::Difficulty* field_2b8;  // 0x2b8
-    ::pha::game::Difficulty* field_2c0;  // 0x2c0
+    ::pha::game::Difficulty* selectedDifficulty;  // 0x2b8
+    ::pha::game::Difficulty* appliedDifficulty;  // 0x2c0
     ::pha::game::GhostCollection* allGhostsData;  // 0x2c8
     float oldMultiplier;  // 0x2d0
     bool field_2d4;  // 0x2d4
@@ -482,8 +482,8 @@ static_assert(offsetof(DifficultyUIManager, silverDifficulty) == 0x298, "Difficu
 static_assert(offsetof(DifficultyUIManager, goldDifficulty) == 0x2a0, "DifficultyUIManager.goldDifficulty");
 static_assert(offsetof(DifficultyUIManager, customDifficulties) == 0x2a8, "DifficultyUIManager.customDifficulties");
 static_assert(offsetof(DifficultyUIManager, field_2b0) == 0x2b0, "DifficultyUIManager.field_2b0");
-static_assert(offsetof(DifficultyUIManager, field_2b8) == 0x2b8, "DifficultyUIManager.field_2b8");
-static_assert(offsetof(DifficultyUIManager, field_2c0) == 0x2c0, "DifficultyUIManager.field_2c0");
+static_assert(offsetof(DifficultyUIManager, selectedDifficulty) == 0x2b8, "DifficultyUIManager.selectedDifficulty");
+static_assert(offsetof(DifficultyUIManager, appliedDifficulty) == 0x2c0, "DifficultyUIManager.appliedDifficulty");
 static_assert(offsetof(DifficultyUIManager, allGhostsData) == 0x2c8, "DifficultyUIManager.allGhostsData");
 static_assert(offsetof(DifficultyUIManager, oldMultiplier) == 0x2d0, "DifficultyUIManager.oldMultiplier");
 static_assert(offsetof(DifficultyUIManager, field_2d4) == 0x2d4, "DifficultyUIManager.field_2d4");

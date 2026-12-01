@@ -46,10 +46,10 @@ struct VRStamina : ::pha::game::PlayerStamina {
     uint8_t _pad_0x9d[0x3];
     Il2CppObject* field_a0;  // 0xa0
     Il2CppObject* field_a8;  // 0xa8
-    bool field_b0;  // 0xb0
-    bool field_b1;  // 0xb1
-    bool field_b2;  // 0xb2
-    bool field_b3;  // 0xb3
+    bool _toggleSprint;  // 0xb0
+    bool isSmooth;  // 0xb1
+    bool m_IsSprinting;  // 0xb2
+    bool sprintingDisabled;  // 0xb3
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VRStamina");
         return klass;
@@ -139,9 +139,9 @@ static_assert(offsetof(VRStamina, field_98) == 0x98, "VRStamina.field_98");
 static_assert(offsetof(VRStamina, field_9c) == 0x9c, "VRStamina.field_9c");
 static_assert(offsetof(VRStamina, field_a0) == 0xa0, "VRStamina.field_a0");
 static_assert(offsetof(VRStamina, field_a8) == 0xa8, "VRStamina.field_a8");
-static_assert(offsetof(VRStamina, field_b0) == 0xb0, "VRStamina.field_b0");
-static_assert(offsetof(VRStamina, field_b1) == 0xb1, "VRStamina.field_b1");
-static_assert(offsetof(VRStamina, field_b2) == 0xb2, "VRStamina.field_b2");
-static_assert(offsetof(VRStamina, field_b3) == 0xb3, "VRStamina.field_b3");
+static_assert(offsetof(VRStamina, _toggleSprint) == 0xb0, "VRStamina._toggleSprint");
+static_assert(offsetof(VRStamina, isSmooth) == 0xb1, "VRStamina.isSmooth");
+static_assert(offsetof(VRStamina, m_IsSprinting) == 0xb2, "VRStamina.m_IsSprinting");
+static_assert(offsetof(VRStamina, sprintingDisabled) == 0xb3, "VRStamina.sprintingDisabled");
 
 }  // namespace pha::game

@@ -34,23 +34,23 @@ struct AreYouSure;
 
 #pragma pack(push, 1)
 struct GameVRManager : ::pha::game::GameSettingsUI {
-    bool field_38;  // 0x38
-    bool field_39;  // 0x39
-    bool field_3a;  // 0x3a
-    bool field_3b;  // 0x3b
-    bool field_3c;  // 0x3c
+    bool seatedValue;  // 0x38
+    bool sprintMode;  // 0x39
+    bool locomotionValue;  // 0x3a
+    bool leftHandedValue;  // 0x3b
+    bool turningValue;  // 0x3c
     uint8_t _pad_0x3d[0x3];
-    int32_t field_40;  // 0x40
-    bool field_44;  // 0x44
-    bool field_45;  // 0x45
-    bool field_46;  // 0x46
-    bool field_47;  // 0x47
-    int32_t field_48;  // 0x48
-    bool field_4c;  // 0x4c
-    bool field_4d;  // 0x4d
+    int32_t turningAngleValue;  // 0x40
+    bool movementDirectionValue;  // 0x44
+    bool grabTypeValue;  // 0x45
+    bool SmoothCamValue;  // 0x46
+    bool teleportGrabValue;  // 0x47
+    int32_t turningSpeedValue;  // 0x48
+    bool doorGrabTypeValue;  // 0x4c
+    bool toolPlacementValue;  // 0x4d
     uint8_t _pad_0x4e[0x2];
-    int32_t field_50;  // 0x50
-    bool field_54;  // 0x54
+    int32_t beltOffsetValue;  // 0x50
+    bool foveatedRenderingValue;  // 0x54
     bool field_55;  // 0x55
     uint8_t _pad_0x56[0x2];
     Il2CppObject* vrSettings;  // 0x58
@@ -168,21 +168,21 @@ struct GameVRManager : ::pha::game::GameSettingsUI {
 };
 #pragma pack(pop)
 
-static_assert(offsetof(GameVRManager, field_38) == 0x38, "GameVRManager.field_38");
-static_assert(offsetof(GameVRManager, field_39) == 0x39, "GameVRManager.field_39");
-static_assert(offsetof(GameVRManager, field_3a) == 0x3a, "GameVRManager.field_3a");
-static_assert(offsetof(GameVRManager, field_3b) == 0x3b, "GameVRManager.field_3b");
-static_assert(offsetof(GameVRManager, field_3c) == 0x3c, "GameVRManager.field_3c");
-static_assert(offsetof(GameVRManager, field_40) == 0x40, "GameVRManager.field_40");
-static_assert(offsetof(GameVRManager, field_44) == 0x44, "GameVRManager.field_44");
-static_assert(offsetof(GameVRManager, field_45) == 0x45, "GameVRManager.field_45");
-static_assert(offsetof(GameVRManager, field_46) == 0x46, "GameVRManager.field_46");
-static_assert(offsetof(GameVRManager, field_47) == 0x47, "GameVRManager.field_47");
-static_assert(offsetof(GameVRManager, field_48) == 0x48, "GameVRManager.field_48");
-static_assert(offsetof(GameVRManager, field_4c) == 0x4c, "GameVRManager.field_4c");
-static_assert(offsetof(GameVRManager, field_4d) == 0x4d, "GameVRManager.field_4d");
-static_assert(offsetof(GameVRManager, field_50) == 0x50, "GameVRManager.field_50");
-static_assert(offsetof(GameVRManager, field_54) == 0x54, "GameVRManager.field_54");
+static_assert(offsetof(GameVRManager, seatedValue) == 0x38, "GameVRManager.seatedValue");
+static_assert(offsetof(GameVRManager, sprintMode) == 0x39, "GameVRManager.sprintMode");
+static_assert(offsetof(GameVRManager, locomotionValue) == 0x3a, "GameVRManager.locomotionValue");
+static_assert(offsetof(GameVRManager, leftHandedValue) == 0x3b, "GameVRManager.leftHandedValue");
+static_assert(offsetof(GameVRManager, turningValue) == 0x3c, "GameVRManager.turningValue");
+static_assert(offsetof(GameVRManager, turningAngleValue) == 0x40, "GameVRManager.turningAngleValue");
+static_assert(offsetof(GameVRManager, movementDirectionValue) == 0x44, "GameVRManager.movementDirectionValue");
+static_assert(offsetof(GameVRManager, grabTypeValue) == 0x45, "GameVRManager.grabTypeValue");
+static_assert(offsetof(GameVRManager, SmoothCamValue) == 0x46, "GameVRManager.SmoothCamValue");
+static_assert(offsetof(GameVRManager, teleportGrabValue) == 0x47, "GameVRManager.teleportGrabValue");
+static_assert(offsetof(GameVRManager, turningSpeedValue) == 0x48, "GameVRManager.turningSpeedValue");
+static_assert(offsetof(GameVRManager, doorGrabTypeValue) == 0x4c, "GameVRManager.doorGrabTypeValue");
+static_assert(offsetof(GameVRManager, toolPlacementValue) == 0x4d, "GameVRManager.toolPlacementValue");
+static_assert(offsetof(GameVRManager, beltOffsetValue) == 0x50, "GameVRManager.beltOffsetValue");
+static_assert(offsetof(GameVRManager, foveatedRenderingValue) == 0x54, "GameVRManager.foveatedRenderingValue");
 static_assert(offsetof(GameVRManager, field_55) == 0x55, "GameVRManager.field_55");
 static_assert(offsetof(GameVRManager, vrSettings) == 0x58, "GameVRManager.vrSettings");
 static_assert(offsetof(GameVRManager, psvrSettingsToDisable) == 0x60, "GameVRManager.psvrSettingsToDisable");

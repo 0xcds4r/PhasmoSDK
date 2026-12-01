@@ -53,10 +53,10 @@ struct VRBeltGrabbable : ::pha::game::Photon_Pun_MonoBehaviourPun {
     Il2CppObject* beltColliderCenter;  // 0x8c
     uint8_t _pad_0x94[0x4];
     ::pha::game::PlayerCharacterAnimations* field_98;  // 0x98
-    Il2CppObject* field_a0;  // 0xa0
+    Il2CppObject* originalWorldSize;  // 0xa0
     uint8_t _pad_0xa8[0x4];
-    bool field_ac;  // 0xac
-    bool field_ad;  // 0xad
+    bool init;  // 0xac
+    bool isGrabbed;  // 0xad
     bool field_ae;  // 0xae
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VRBeltGrabbable");
@@ -114,9 +114,9 @@ static_assert(offsetof(VRBeltGrabbable, beltColliderSize) == 0x74, "VRBeltGrabba
 static_assert(offsetof(VRBeltGrabbable, grabbedColliderCenter) == 0x80, "VRBeltGrabbable.grabbedColliderCenter");
 static_assert(offsetof(VRBeltGrabbable, beltColliderCenter) == 0x8c, "VRBeltGrabbable.beltColliderCenter");
 static_assert(offsetof(VRBeltGrabbable, field_98) == 0x98, "VRBeltGrabbable.field_98");
-static_assert(offsetof(VRBeltGrabbable, field_a0) == 0xa0, "VRBeltGrabbable.field_a0");
-static_assert(offsetof(VRBeltGrabbable, field_ac) == 0xac, "VRBeltGrabbable.field_ac");
-static_assert(offsetof(VRBeltGrabbable, field_ad) == 0xad, "VRBeltGrabbable.field_ad");
+static_assert(offsetof(VRBeltGrabbable, originalWorldSize) == 0xa0, "VRBeltGrabbable.originalWorldSize");
+static_assert(offsetof(VRBeltGrabbable, init) == 0xac, "VRBeltGrabbable.init");
+static_assert(offsetof(VRBeltGrabbable, isGrabbed) == 0xad, "VRBeltGrabbable.isGrabbed");
 static_assert(offsetof(VRBeltGrabbable, field_ae) == 0xae, "VRBeltGrabbable.field_ae");
 
 }  // namespace pha::game

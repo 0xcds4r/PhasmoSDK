@@ -36,9 +36,9 @@ struct VLB_DynamicOcclusionRaycasting : ::pha::game::VLB_DynamicOcclusionAbstrac
     Il2CppObject* layerMask() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x74, sizeof(value)); return value; }
     bool considerTriggers;  // 0x78
     uint8_t _pad_0x79[0x3];
-    float field_7c;  // 0x7c
-    float field_80;  // 0x80
-    float field_84;  // 0x84
+    float minOccluderArea;  // 0x7c
+    float minSurfaceRatio;  // 0x80
+    float maxSurfaceDot;  // 0x84
     Il2CppObject* field_88;  // 0x88
     float field_8c() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x8c, sizeof(value)); return value; }
     float fadeDistanceToPlane;  // 0x90
@@ -107,9 +107,9 @@ struct VLB_DynamicOcclusionRaycasting : ::pha::game::VLB_DynamicOcclusionAbstrac
 
 static_assert(offsetof(VLB_DynamicOcclusionRaycasting, field_70) == 0x70, "VLB_DynamicOcclusionRaycasting.field_70");
 static_assert(offsetof(VLB_DynamicOcclusionRaycasting, considerTriggers) == 0x78, "VLB_DynamicOcclusionRaycasting.considerTriggers");
-static_assert(offsetof(VLB_DynamicOcclusionRaycasting, field_7c) == 0x7c, "VLB_DynamicOcclusionRaycasting.field_7c");
-static_assert(offsetof(VLB_DynamicOcclusionRaycasting, field_80) == 0x80, "VLB_DynamicOcclusionRaycasting.field_80");
-static_assert(offsetof(VLB_DynamicOcclusionRaycasting, field_84) == 0x84, "VLB_DynamicOcclusionRaycasting.field_84");
+static_assert(offsetof(VLB_DynamicOcclusionRaycasting, minOccluderArea) == 0x7c, "VLB_DynamicOcclusionRaycasting.minOccluderArea");
+static_assert(offsetof(VLB_DynamicOcclusionRaycasting, minSurfaceRatio) == 0x80, "VLB_DynamicOcclusionRaycasting.minSurfaceRatio");
+static_assert(offsetof(VLB_DynamicOcclusionRaycasting, maxSurfaceDot) == 0x84, "VLB_DynamicOcclusionRaycasting.maxSurfaceDot");
 static_assert(offsetof(VLB_DynamicOcclusionRaycasting, field_88) == 0x88, "VLB_DynamicOcclusionRaycasting.field_88");
 static_assert(offsetof(VLB_DynamicOcclusionRaycasting, fadeDistanceToPlane) == 0x90, "VLB_DynamicOcclusionRaycasting.fadeDistanceToPlane");
 static_assert(offsetof(VLB_DynamicOcclusionRaycasting, field_98) == 0x98, "VLB_DynamicOcclusionRaycasting.field_98");

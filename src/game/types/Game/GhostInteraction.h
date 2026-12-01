@@ -38,10 +38,10 @@ struct GhostInteraction : ::pha::unity::MonoBehaviour {
     Il2CppObject* view;  // 0x28
     ::pha::game::ParanormalSoundConfiguration* paranormalSoundConfiguration;  // 0x30
     Il2CppObject* throwingNoises;  // 0x38
-    Il2CppObject* field_40;  // 0x40
-    Il2CppObject* field_48;  // 0x48
-    float field_50;  // 0x50
-    float field_54;  // 0x54
+    Il2CppObject* woodDoorNoises;  // 0x40
+    Il2CppObject* metalDoorNoises;  // 0x48
+    float stepTimer;  // 0x50
+    float parabolicSoundTimer;  // 0x54
     Il2CppObject* footstepSpawnPoint;  // 0x58
     bool hasWalkedInSalt;  // 0x60
     uint8_t _pad_0x61[0x3];
@@ -162,10 +162,10 @@ static_assert(offsetof(GhostInteraction, ghostAI) == 0x20, "GhostInteraction.gho
 static_assert(offsetof(GhostInteraction, view) == 0x28, "GhostInteraction.view");
 static_assert(offsetof(GhostInteraction, paranormalSoundConfiguration) == 0x30, "GhostInteraction.paranormalSoundConfiguration");
 static_assert(offsetof(GhostInteraction, throwingNoises) == 0x38, "GhostInteraction.throwingNoises");
-static_assert(offsetof(GhostInteraction, field_40) == 0x40, "GhostInteraction.field_40");
-static_assert(offsetof(GhostInteraction, field_48) == 0x48, "GhostInteraction.field_48");
-static_assert(offsetof(GhostInteraction, field_50) == 0x50, "GhostInteraction.field_50");
-static_assert(offsetof(GhostInteraction, field_54) == 0x54, "GhostInteraction.field_54");
+static_assert(offsetof(GhostInteraction, woodDoorNoises) == 0x40, "GhostInteraction.woodDoorNoises");
+static_assert(offsetof(GhostInteraction, metalDoorNoises) == 0x48, "GhostInteraction.metalDoorNoises");
+static_assert(offsetof(GhostInteraction, stepTimer) == 0x50, "GhostInteraction.stepTimer");
+static_assert(offsetof(GhostInteraction, parabolicSoundTimer) == 0x54, "GhostInteraction.parabolicSoundTimer");
 static_assert(offsetof(GhostInteraction, footstepSpawnPoint) == 0x58, "GhostInteraction.footstepSpawnPoint");
 static_assert(offsetof(GhostInteraction, hasWalkedInSalt) == 0x60, "GhostInteraction.hasWalkedInSalt");
 static_assert(offsetof(GhostInteraction, walkedInSaltTimer) == 0x64, "GhostInteraction.walkedInSaltTimer");

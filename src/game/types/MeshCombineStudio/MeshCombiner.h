@@ -49,8 +49,8 @@ struct MeshCombineStudio_MeshCombiner : ::pha::unity::MonoBehaviour {
     Il2CppString* field_68;  // 0x68
     Il2CppObject* field_70;  // 0x70
     Il2CppObject* field_78;  // 0x78
-    bool field_80;  // 0x80
-    bool field_81;  // 0x81
+    bool octreeContainsObjects;  // 0x80
+    bool unitySettingsFoldout;  // 0x81
     uint8_t _pad_0x82[0x6];
     ::pha::game::MeshCombiner_SearchOptions* searchOptions;  // 0x88
     bool field_90;  // 0x90
@@ -61,69 +61,69 @@ struct MeshCombineStudio_MeshCombiner : ::pha::unity::MonoBehaviour {
     bool field_a0;  // 0xa0
     uint8_t _pad_0xa1[0x3];
     Il2CppObject* field_a4;  // 0xa4
-    int32_t field_a8() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xa8, sizeof(value)); return value; }
-    Il2CppObject* field_ac;  // 0xac
+    int32_t cellSize() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xa8, sizeof(value)); return value; }
+    Il2CppObject* cellOffset;  // 0xac
     uint8_t _pad_0xb4[0x4];
-    int32_t field_b8;  // 0xb8
-    bool field_bc;  // 0xbc
-    bool field_bd;  // 0xbd
-    bool field_be;  // 0xbe
+    int32_t cellCount;  // 0xb8
+    bool removeOriginalMeshReference;  // 0xbc
+    bool usedRemoveOriginalMeshRederences;  // 0xbd
+    bool useVertexOutputLimit;  // 0xbe
     uint8_t _pad_0xbf[0x1];
-    int32_t field_c0;  // 0xc0
+    int32_t vertexOutputLimit;  // 0xc0
     Il2CppObject* field_c4;  // 0xc4
-    bool field_c8() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc8, sizeof(value)); return value; }
-    bool field_c9() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc9, sizeof(value)); return value; }
-    bool field_ca() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xca, sizeof(value)); return value; }
-    bool field_cb() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xcb, sizeof(value)); return value; }
-    float field_cc;  // 0xcc
-    bool field_d0;  // 0xd0
+    bool copyBakedLighting() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc8, sizeof(value)); return value; }
+    bool validCopyBakedLighting() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xc9, sizeof(value)); return value; }
+    bool rebakeLighting() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xca, sizeof(value)); return value; }
+    bool validRebakeLighting() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0xcb, sizeof(value)); return value; }
+    float scaleInLightmap;  // 0xcc
+    bool addMeshColliders;  // 0xd0
     uint8_t _pad_0xd1[0x7];
     Il2CppObject* field_d8;  // 0xd8
-    bool field_e0;  // 0xe0
+    bool addMeshCollidersInRange;  // 0xe0
     uint8_t _pad_0xe1[0x3];
-    Il2CppObject* field_e4;  // 0xe4
+    Il2CppObject* addMeshCollidersBounds;  // 0xe4
     uint8_t _pad_0xec[0x10];
-    bool field_fc;  // 0xfc
-    bool field_fd;  // 0xfd
-    bool field_fe;  // 0xfe
-    bool field_ff;  // 0xff
-    Il2CppObject* field_100;  // 0x100
-    float field_104() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x104, sizeof(value)); return value; }
-    bool field_108;  // 0x108
-    bool field_109;  // 0x109
-    bool field_10a;  // 0x10a
+    bool makeMeshesUnreadable;  // 0xfc
+    bool excludeSingleMeshes;  // 0xfd
+    bool removeTrianglesBelowSurface;  // 0xfe
+    bool noColliders;  // 0xff
+    Il2CppObject* surfaceLayerMask;  // 0x100
+    float maxSurfaceHeight() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x104, sizeof(value)); return value; }
+    bool removeOverlappingTriangles;  // 0x108
+    bool removeSamePositionTriangles;  // 0x109
+    bool reportFoundObjectsNotOnOverlapLayerMask;  // 0x10a
     uint8_t _pad_0x10b[0x5];
-    Il2CppObject* field_110;  // 0x110
-    Il2CppObject* field_118;  // 0x118
-    int32_t field_11c() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x11c, sizeof(value)); return value; }
-    int32_t field_120;  // 0x120
+    Il2CppObject* overlappingCollidersGO;  // 0x110
+    Il2CppObject* overlapLayerMask;  // 0x118
+    int32_t voxelizeLayer() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x11c, sizeof(value)); return value; }
+    int32_t lodGroupLayer;  // 0x120
     uint8_t _pad_0x124[0x4];
-    Il2CppObject* field_128;  // 0x128
-    bool field_130;  // 0x130
-    bool field_131;  // 0x131
+    Il2CppObject* overlappingNonCombineGO;  // 0x128
+    bool disableOverlappingNonCombineGO;  // 0x130
+    bool removeBackFaceTriangles;  // 0x131
     uint8_t _pad_0x132[0x2];
     Il2CppObject* field_134;  // 0x134
     Il2CppObject* backFaceT() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x138, sizeof(value)); return value; }
     uint8_t _pad_0x13c[0x4];
-    Il2CppObject* field_140;  // 0x140
+    Il2CppObject* backFaceDirection;  // 0x140
     uint8_t _pad_0x148[0x4];
-    Il2CppObject* field_14c;  // 0x14c
+    Il2CppObject* backFaceRotation;  // 0x14c
     uint8_t _pad_0x154[0x4];
-    Il2CppObject* field_158;  // 0x158
+    Il2CppObject* backFaceBounds;  // 0x158
     uint8_t _pad_0x160[0x10];
     bool field_170;  // 0x170
     uint8_t _pad_0x171[0x7];
     Il2CppString* field_178;  // 0x178
-    bool field_180;  // 0x180
-    bool field_181;  // 0x181
+    bool weldVertices;  // 0x180
+    bool weldSnapVertices;  // 0x181
     uint8_t _pad_0x182[0x2];
-    float field_184;  // 0x184
-    bool field_188;  // 0x188
-    bool field_189;  // 0x189
-    bool field_18a;  // 0x18a
-    bool field_18b;  // 0x18b
-    bool field_18c;  // 0x18c
-    bool field_18d;  // 0x18d
+    float weldSnapSize;  // 0x184
+    bool weldIncludeNormals;  // 0x188
+    bool jobSettingsFoldout;  // 0x189
+    bool runtimeSettingsFoldout;  // 0x18a
+    bool combineInRuntime;  // 0x18b
+    bool combineOnStart;  // 0x18c
+    bool useCombineSwapKey;  // 0x18d
     uint8_t _pad_0x18e[0x2];
     Il2CppObject* combineSwapKey;  // 0x190
     Il2CppObject* field_194() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x194, sizeof(value)); return value; }
@@ -141,39 +141,39 @@ struct MeshCombineStudio_MeshCombiner : ::pha::unity::MonoBehaviour {
     Il2CppObject* foundLodGroups;  // 0x1d8
     Il2CppObject* foundColliders;  // 0x1e0
     Il2CppObject* uniqueFoundLodGroups;  // 0x1e8
-    Il2CppObject* field_1f0;  // 0x1f0
-    Il2CppObject* field_1f8;  // 0x1f8
+    Il2CppObject* unreadableMeshes;  // 0x1f0
+    Il2CppObject* selectImportSettingsMeshes;  // 0x1f8
     Il2CppObject* foundCombineConditions;  // 0x200
     Il2CppObject* field_208;  // 0x208
-    int32_t field_210;  // 0x210
-    int32_t field_214;  // 0x214
-    bool field_218;  // 0x218
-    bool field_219;  // 0x219
-    bool field_21a;  // 0x21a
-    bool field_21b;  // 0x21b
-    bool field_21c;  // 0x21c
-    bool field_21d;  // 0x21d
+    int32_t totalMeshCombineJobs;  // 0x210
+    int32_t mrDisabledCount;  // 0x214
+    bool combined;  // 0x218
+    bool isCombining;  // 0x219
+    bool activeOriginal;  // 0x21a
+    bool combinedActive;  // 0x21b
+    bool drawGizmos;  // 0x21c
+    bool drawMeshBounds;  // 0x21d
     uint8_t _pad_0x21e[0x2];
-    int32_t field_220;  // 0x220
-    int32_t field_224;  // 0x224
-    int32_t field_228;  // 0x228
-    int32_t field_22c;  // 0x22c
-    int32_t field_230;  // 0x230
-    int32_t field_234;  // 0x234
-    int32_t field_238;  // 0x238
-    int32_t field_23c;  // 0x23c
-    int32_t field_240;  // 0x240
-    int32_t field_244;  // 0x244
-    int32_t field_248;  // 0x248
-    int32_t field_24c;  // 0x24c
-    int32_t field_250;  // 0x250
-    int32_t field_254;  // 0x254
-    int32_t field_258;  // 0x258
-    int32_t field_25c;  // 0x25c
-    int32_t field_260;  // 0x260
-    int32_t field_264;  // 0x264
-    int32_t field_268;  // 0x268
-    int32_t field_26c;  // 0x26c
+    int32_t originalTotalVertices;  // 0x220
+    int32_t originalTotalTriangles;  // 0x224
+    int32_t newTotalVertices;  // 0x228
+    int32_t newTotalTriangles;  // 0x22c
+    int32_t originalDrawCalls;  // 0x230
+    int32_t newDrawCalls;  // 0x234
+    int32_t originalTotalNormalChannels;  // 0x238
+    int32_t originalTotalTangentChannels;  // 0x23c
+    int32_t originalTotalUvChannels;  // 0x240
+    int32_t originalTotalUv2Channels;  // 0x244
+    int32_t originalTotalUv3Channels;  // 0x248
+    int32_t originalTotalUv4Channels;  // 0x24c
+    int32_t originalTotalColorChannels;  // 0x250
+    int32_t newTotalNormalChannels;  // 0x254
+    int32_t newTotalTangentChannels;  // 0x258
+    int32_t newTotalUvChannels;  // 0x25c
+    int32_t newTotalUv2Channels;  // 0x260
+    int32_t newTotalUv3Channels;  // 0x264
+    int32_t newTotalUv4Channels;  // 0x268
+    int32_t newTotalColorChannels;  // 0x26c
     float combineTime;  // 0x270
     uint8_t _pad_0x274[0x4];
     Il2CppObject* data;  // 0x278
@@ -449,54 +449,54 @@ static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_60) == 0x60, "MeshC
 static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_68) == 0x68, "MeshCombineStudio_MeshCombiner.field_68");
 static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_70) == 0x70, "MeshCombineStudio_MeshCombiner.field_70");
 static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_78) == 0x78, "MeshCombineStudio_MeshCombiner.field_78");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_80) == 0x80, "MeshCombineStudio_MeshCombiner.field_80");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_81) == 0x81, "MeshCombineStudio_MeshCombiner.field_81");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, octreeContainsObjects) == 0x80, "MeshCombineStudio_MeshCombiner.octreeContainsObjects");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, unitySettingsFoldout) == 0x81, "MeshCombineStudio_MeshCombiner.unitySettingsFoldout");
 static_assert(offsetof(MeshCombineStudio_MeshCombiner, searchOptions) == 0x88, "MeshCombineStudio_MeshCombiner.searchOptions");
 static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_90) == 0x90, "MeshCombineStudio_MeshCombiner.field_90");
 static_assert(offsetof(MeshCombineStudio_MeshCombiner, orginalObjectsHideFlags) == 0x94, "MeshCombineStudio_MeshCombiner.orginalObjectsHideFlags");
 static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_a0) == 0xa0, "MeshCombineStudio_MeshCombiner.field_a0");
 static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_a4) == 0xa4, "MeshCombineStudio_MeshCombiner.field_a4");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_ac) == 0xac, "MeshCombineStudio_MeshCombiner.field_ac");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_b8) == 0xb8, "MeshCombineStudio_MeshCombiner.field_b8");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_bc) == 0xbc, "MeshCombineStudio_MeshCombiner.field_bc");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_bd) == 0xbd, "MeshCombineStudio_MeshCombiner.field_bd");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_be) == 0xbe, "MeshCombineStudio_MeshCombiner.field_be");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_c0) == 0xc0, "MeshCombineStudio_MeshCombiner.field_c0");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, cellOffset) == 0xac, "MeshCombineStudio_MeshCombiner.cellOffset");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, cellCount) == 0xb8, "MeshCombineStudio_MeshCombiner.cellCount");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, removeOriginalMeshReference) == 0xbc, "MeshCombineStudio_MeshCombiner.removeOriginalMeshReference");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, usedRemoveOriginalMeshRederences) == 0xbd, "MeshCombineStudio_MeshCombiner.usedRemoveOriginalMeshRederences");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, useVertexOutputLimit) == 0xbe, "MeshCombineStudio_MeshCombiner.useVertexOutputLimit");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, vertexOutputLimit) == 0xc0, "MeshCombineStudio_MeshCombiner.vertexOutputLimit");
 static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_c4) == 0xc4, "MeshCombineStudio_MeshCombiner.field_c4");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_cc) == 0xcc, "MeshCombineStudio_MeshCombiner.field_cc");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_d0) == 0xd0, "MeshCombineStudio_MeshCombiner.field_d0");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, scaleInLightmap) == 0xcc, "MeshCombineStudio_MeshCombiner.scaleInLightmap");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, addMeshColliders) == 0xd0, "MeshCombineStudio_MeshCombiner.addMeshColliders");
 static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_d8) == 0xd8, "MeshCombineStudio_MeshCombiner.field_d8");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_e0) == 0xe0, "MeshCombineStudio_MeshCombiner.field_e0");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_e4) == 0xe4, "MeshCombineStudio_MeshCombiner.field_e4");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_fc) == 0xfc, "MeshCombineStudio_MeshCombiner.field_fc");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_fd) == 0xfd, "MeshCombineStudio_MeshCombiner.field_fd");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_fe) == 0xfe, "MeshCombineStudio_MeshCombiner.field_fe");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_ff) == 0xff, "MeshCombineStudio_MeshCombiner.field_ff");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_100) == 0x100, "MeshCombineStudio_MeshCombiner.field_100");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_108) == 0x108, "MeshCombineStudio_MeshCombiner.field_108");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_109) == 0x109, "MeshCombineStudio_MeshCombiner.field_109");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_10a) == 0x10a, "MeshCombineStudio_MeshCombiner.field_10a");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_110) == 0x110, "MeshCombineStudio_MeshCombiner.field_110");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_118) == 0x118, "MeshCombineStudio_MeshCombiner.field_118");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_120) == 0x120, "MeshCombineStudio_MeshCombiner.field_120");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_128) == 0x128, "MeshCombineStudio_MeshCombiner.field_128");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_130) == 0x130, "MeshCombineStudio_MeshCombiner.field_130");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_131) == 0x131, "MeshCombineStudio_MeshCombiner.field_131");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, addMeshCollidersInRange) == 0xe0, "MeshCombineStudio_MeshCombiner.addMeshCollidersInRange");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, addMeshCollidersBounds) == 0xe4, "MeshCombineStudio_MeshCombiner.addMeshCollidersBounds");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, makeMeshesUnreadable) == 0xfc, "MeshCombineStudio_MeshCombiner.makeMeshesUnreadable");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, excludeSingleMeshes) == 0xfd, "MeshCombineStudio_MeshCombiner.excludeSingleMeshes");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, removeTrianglesBelowSurface) == 0xfe, "MeshCombineStudio_MeshCombiner.removeTrianglesBelowSurface");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, noColliders) == 0xff, "MeshCombineStudio_MeshCombiner.noColliders");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, surfaceLayerMask) == 0x100, "MeshCombineStudio_MeshCombiner.surfaceLayerMask");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, removeOverlappingTriangles) == 0x108, "MeshCombineStudio_MeshCombiner.removeOverlappingTriangles");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, removeSamePositionTriangles) == 0x109, "MeshCombineStudio_MeshCombiner.removeSamePositionTriangles");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, reportFoundObjectsNotOnOverlapLayerMask) == 0x10a, "MeshCombineStudio_MeshCombiner.reportFoundObjectsNotOnOverlapLayerMask");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, overlappingCollidersGO) == 0x110, "MeshCombineStudio_MeshCombiner.overlappingCollidersGO");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, overlapLayerMask) == 0x118, "MeshCombineStudio_MeshCombiner.overlapLayerMask");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, lodGroupLayer) == 0x120, "MeshCombineStudio_MeshCombiner.lodGroupLayer");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, overlappingNonCombineGO) == 0x128, "MeshCombineStudio_MeshCombiner.overlappingNonCombineGO");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, disableOverlappingNonCombineGO) == 0x130, "MeshCombineStudio_MeshCombiner.disableOverlappingNonCombineGO");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, removeBackFaceTriangles) == 0x131, "MeshCombineStudio_MeshCombiner.removeBackFaceTriangles");
 static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_134) == 0x134, "MeshCombineStudio_MeshCombiner.field_134");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_140) == 0x140, "MeshCombineStudio_MeshCombiner.field_140");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_14c) == 0x14c, "MeshCombineStudio_MeshCombiner.field_14c");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_158) == 0x158, "MeshCombineStudio_MeshCombiner.field_158");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, backFaceDirection) == 0x140, "MeshCombineStudio_MeshCombiner.backFaceDirection");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, backFaceRotation) == 0x14c, "MeshCombineStudio_MeshCombiner.backFaceRotation");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, backFaceBounds) == 0x158, "MeshCombineStudio_MeshCombiner.backFaceBounds");
 static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_170) == 0x170, "MeshCombineStudio_MeshCombiner.field_170");
 static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_178) == 0x178, "MeshCombineStudio_MeshCombiner.field_178");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_180) == 0x180, "MeshCombineStudio_MeshCombiner.field_180");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_181) == 0x181, "MeshCombineStudio_MeshCombiner.field_181");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_184) == 0x184, "MeshCombineStudio_MeshCombiner.field_184");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_188) == 0x188, "MeshCombineStudio_MeshCombiner.field_188");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_189) == 0x189, "MeshCombineStudio_MeshCombiner.field_189");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_18a) == 0x18a, "MeshCombineStudio_MeshCombiner.field_18a");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_18b) == 0x18b, "MeshCombineStudio_MeshCombiner.field_18b");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_18c) == 0x18c, "MeshCombineStudio_MeshCombiner.field_18c");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_18d) == 0x18d, "MeshCombineStudio_MeshCombiner.field_18d");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, weldVertices) == 0x180, "MeshCombineStudio_MeshCombiner.weldVertices");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, weldSnapVertices) == 0x181, "MeshCombineStudio_MeshCombiner.weldSnapVertices");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, weldSnapSize) == 0x184, "MeshCombineStudio_MeshCombiner.weldSnapSize");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, weldIncludeNormals) == 0x188, "MeshCombineStudio_MeshCombiner.weldIncludeNormals");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, jobSettingsFoldout) == 0x189, "MeshCombineStudio_MeshCombiner.jobSettingsFoldout");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, runtimeSettingsFoldout) == 0x18a, "MeshCombineStudio_MeshCombiner.runtimeSettingsFoldout");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, combineInRuntime) == 0x18b, "MeshCombineStudio_MeshCombiner.combineInRuntime");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, combineOnStart) == 0x18c, "MeshCombineStudio_MeshCombiner.combineOnStart");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, useCombineSwapKey) == 0x18d, "MeshCombineStudio_MeshCombiner.useCombineSwapKey");
 static_assert(offsetof(MeshCombineStudio_MeshCombiner, combineSwapKey) == 0x190, "MeshCombineStudio_MeshCombiner.combineSwapKey");
 static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_198) == 0x198, "MeshCombineStudio_MeshCombiner.field_198");
 static_assert(offsetof(MeshCombineStudio_MeshCombiner, oldPosition) == 0x1a0, "MeshCombineStudio_MeshCombiner.oldPosition");
@@ -508,38 +508,38 @@ static_assert(offsetof(MeshCombineStudio_MeshCombiner, foundLodObjects) == 0x1d0
 static_assert(offsetof(MeshCombineStudio_MeshCombiner, foundLodGroups) == 0x1d8, "MeshCombineStudio_MeshCombiner.foundLodGroups");
 static_assert(offsetof(MeshCombineStudio_MeshCombiner, foundColliders) == 0x1e0, "MeshCombineStudio_MeshCombiner.foundColliders");
 static_assert(offsetof(MeshCombineStudio_MeshCombiner, uniqueFoundLodGroups) == 0x1e8, "MeshCombineStudio_MeshCombiner.uniqueFoundLodGroups");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_1f0) == 0x1f0, "MeshCombineStudio_MeshCombiner.field_1f0");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_1f8) == 0x1f8, "MeshCombineStudio_MeshCombiner.field_1f8");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, unreadableMeshes) == 0x1f0, "MeshCombineStudio_MeshCombiner.unreadableMeshes");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, selectImportSettingsMeshes) == 0x1f8, "MeshCombineStudio_MeshCombiner.selectImportSettingsMeshes");
 static_assert(offsetof(MeshCombineStudio_MeshCombiner, foundCombineConditions) == 0x200, "MeshCombineStudio_MeshCombiner.foundCombineConditions");
 static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_208) == 0x208, "MeshCombineStudio_MeshCombiner.field_208");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_210) == 0x210, "MeshCombineStudio_MeshCombiner.field_210");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_214) == 0x214, "MeshCombineStudio_MeshCombiner.field_214");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_218) == 0x218, "MeshCombineStudio_MeshCombiner.field_218");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_219) == 0x219, "MeshCombineStudio_MeshCombiner.field_219");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_21a) == 0x21a, "MeshCombineStudio_MeshCombiner.field_21a");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_21b) == 0x21b, "MeshCombineStudio_MeshCombiner.field_21b");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_21c) == 0x21c, "MeshCombineStudio_MeshCombiner.field_21c");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_21d) == 0x21d, "MeshCombineStudio_MeshCombiner.field_21d");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_220) == 0x220, "MeshCombineStudio_MeshCombiner.field_220");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_224) == 0x224, "MeshCombineStudio_MeshCombiner.field_224");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_228) == 0x228, "MeshCombineStudio_MeshCombiner.field_228");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_22c) == 0x22c, "MeshCombineStudio_MeshCombiner.field_22c");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_230) == 0x230, "MeshCombineStudio_MeshCombiner.field_230");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_234) == 0x234, "MeshCombineStudio_MeshCombiner.field_234");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_238) == 0x238, "MeshCombineStudio_MeshCombiner.field_238");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_23c) == 0x23c, "MeshCombineStudio_MeshCombiner.field_23c");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_240) == 0x240, "MeshCombineStudio_MeshCombiner.field_240");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_244) == 0x244, "MeshCombineStudio_MeshCombiner.field_244");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_248) == 0x248, "MeshCombineStudio_MeshCombiner.field_248");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_24c) == 0x24c, "MeshCombineStudio_MeshCombiner.field_24c");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_250) == 0x250, "MeshCombineStudio_MeshCombiner.field_250");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_254) == 0x254, "MeshCombineStudio_MeshCombiner.field_254");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_258) == 0x258, "MeshCombineStudio_MeshCombiner.field_258");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_25c) == 0x25c, "MeshCombineStudio_MeshCombiner.field_25c");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_260) == 0x260, "MeshCombineStudio_MeshCombiner.field_260");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_264) == 0x264, "MeshCombineStudio_MeshCombiner.field_264");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_268) == 0x268, "MeshCombineStudio_MeshCombiner.field_268");
-static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_26c) == 0x26c, "MeshCombineStudio_MeshCombiner.field_26c");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, totalMeshCombineJobs) == 0x210, "MeshCombineStudio_MeshCombiner.totalMeshCombineJobs");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, mrDisabledCount) == 0x214, "MeshCombineStudio_MeshCombiner.mrDisabledCount");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, combined) == 0x218, "MeshCombineStudio_MeshCombiner.combined");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, isCombining) == 0x219, "MeshCombineStudio_MeshCombiner.isCombining");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, activeOriginal) == 0x21a, "MeshCombineStudio_MeshCombiner.activeOriginal");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, combinedActive) == 0x21b, "MeshCombineStudio_MeshCombiner.combinedActive");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, drawGizmos) == 0x21c, "MeshCombineStudio_MeshCombiner.drawGizmos");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, drawMeshBounds) == 0x21d, "MeshCombineStudio_MeshCombiner.drawMeshBounds");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, originalTotalVertices) == 0x220, "MeshCombineStudio_MeshCombiner.originalTotalVertices");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, originalTotalTriangles) == 0x224, "MeshCombineStudio_MeshCombiner.originalTotalTriangles");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, newTotalVertices) == 0x228, "MeshCombineStudio_MeshCombiner.newTotalVertices");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, newTotalTriangles) == 0x22c, "MeshCombineStudio_MeshCombiner.newTotalTriangles");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, originalDrawCalls) == 0x230, "MeshCombineStudio_MeshCombiner.originalDrawCalls");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, newDrawCalls) == 0x234, "MeshCombineStudio_MeshCombiner.newDrawCalls");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, originalTotalNormalChannels) == 0x238, "MeshCombineStudio_MeshCombiner.originalTotalNormalChannels");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, originalTotalTangentChannels) == 0x23c, "MeshCombineStudio_MeshCombiner.originalTotalTangentChannels");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, originalTotalUvChannels) == 0x240, "MeshCombineStudio_MeshCombiner.originalTotalUvChannels");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, originalTotalUv2Channels) == 0x244, "MeshCombineStudio_MeshCombiner.originalTotalUv2Channels");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, originalTotalUv3Channels) == 0x248, "MeshCombineStudio_MeshCombiner.originalTotalUv3Channels");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, originalTotalUv4Channels) == 0x24c, "MeshCombineStudio_MeshCombiner.originalTotalUv4Channels");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, originalTotalColorChannels) == 0x250, "MeshCombineStudio_MeshCombiner.originalTotalColorChannels");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, newTotalNormalChannels) == 0x254, "MeshCombineStudio_MeshCombiner.newTotalNormalChannels");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, newTotalTangentChannels) == 0x258, "MeshCombineStudio_MeshCombiner.newTotalTangentChannels");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, newTotalUvChannels) == 0x25c, "MeshCombineStudio_MeshCombiner.newTotalUvChannels");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, newTotalUv2Channels) == 0x260, "MeshCombineStudio_MeshCombiner.newTotalUv2Channels");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, newTotalUv3Channels) == 0x264, "MeshCombineStudio_MeshCombiner.newTotalUv3Channels");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, newTotalUv4Channels) == 0x268, "MeshCombineStudio_MeshCombiner.newTotalUv4Channels");
+static_assert(offsetof(MeshCombineStudio_MeshCombiner, newTotalColorChannels) == 0x26c, "MeshCombineStudio_MeshCombiner.newTotalColorChannels");
 static_assert(offsetof(MeshCombineStudio_MeshCombiner, combineTime) == 0x270, "MeshCombineStudio_MeshCombiner.combineTime");
 static_assert(offsetof(MeshCombineStudio_MeshCombiner, data) == 0x278, "MeshCombineStudio_MeshCombiner.data");
 static_assert(offsetof(MeshCombineStudio_MeshCombiner, field_280) == 0x280, "MeshCombineStudio_MeshCombiner.field_280");

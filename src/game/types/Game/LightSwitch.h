@@ -43,7 +43,7 @@ struct LightSwitch : ::pha::game::Photon_Pun_MonoBehaviourPun {
     Il2CppObject* lights;  // 0x40
     Il2CppObject* probes;  // 0x48
     Il2CppObject* field_50;  // 0x50
-    bool field_58;  // 0x58
+    bool isLamp;  // 0x58
     bool isMotionActivated;  // 0x59
     uint8_t _pad_0x5a[0x6];
     Il2CppObject* sensor;  // 0x60
@@ -296,7 +296,7 @@ static_assert(offsetof(LightSwitch, clipsOff) == 0x38, "LightSwitch.clipsOff");
 static_assert(offsetof(LightSwitch, lights) == 0x40, "LightSwitch.lights");
 static_assert(offsetof(LightSwitch, probes) == 0x48, "LightSwitch.probes");
 static_assert(offsetof(LightSwitch, field_50) == 0x50, "LightSwitch.field_50");
-static_assert(offsetof(LightSwitch, field_58) == 0x58, "LightSwitch.field_58");
+static_assert(offsetof(LightSwitch, isLamp) == 0x58, "LightSwitch.isLamp");
 static_assert(offsetof(LightSwitch, isMotionActivated) == 0x59, "LightSwitch.isMotionActivated");
 static_assert(offsetof(LightSwitch, sensor) == 0x60, "LightSwitch.sensor");
 static_assert(offsetof(LightSwitch, motionActivatedTurnOffDelay) == 0x68, "LightSwitch.motionActivatedTurnOffDelay");

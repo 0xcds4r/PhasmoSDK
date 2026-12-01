@@ -38,7 +38,7 @@ struct GhostAudio : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::GhostAI* ghostAI;  // 0x28
     Il2CppObject* musicBoxSource;  // 0x30
     ::pha::game::Noise* sfxNoise;  // 0x38
-    ::pha::game::Noise* field_40;  // 0x40
+    ::pha::game::Noise* loopNoise;  // 0x40
     float loopVolumePlayerVisible;  // 0x48
     float loopVolumeDefault;  // 0x4c
     Il2CppObject* screamSoundClips;  // 0x50
@@ -145,7 +145,7 @@ struct GhostAudio : ::pha::game::Photon_Pun_MonoBehaviourPun {
 static_assert(offsetof(GhostAudio, ghostAI) == 0x28, "GhostAudio.ghostAI");
 static_assert(offsetof(GhostAudio, musicBoxSource) == 0x30, "GhostAudio.musicBoxSource");
 static_assert(offsetof(GhostAudio, sfxNoise) == 0x38, "GhostAudio.sfxNoise");
-static_assert(offsetof(GhostAudio, field_40) == 0x40, "GhostAudio.field_40");
+static_assert(offsetof(GhostAudio, loopNoise) == 0x40, "GhostAudio.loopNoise");
 static_assert(offsetof(GhostAudio, loopVolumePlayerVisible) == 0x48, "GhostAudio.loopVolumePlayerVisible");
 static_assert(offsetof(GhostAudio, loopVolumeDefault) == 0x4c, "GhostAudio.loopVolumeDefault");
 static_assert(offsetof(GhostAudio, screamSoundClips) == 0x50, "GhostAudio.screamSoundClips");

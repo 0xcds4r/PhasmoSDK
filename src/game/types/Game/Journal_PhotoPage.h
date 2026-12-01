@@ -43,8 +43,8 @@ struct Journal_PhotoPage : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::JournalMedia* journalSounds;  // 0x40
     Il2CppObject* removalsLeftText;  // 0x48
     Il2CppObject* notificationImage;  // 0x50
-    int32_t field_58;  // 0x58
-    int32_t field_5c;  // 0x5c
+    int32_t removedPhotosLeft;  // 0x58
+    int32_t activeVotes;  // 0x5c
     int32_t field_60;  // 0x60
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Journal_PhotoPage");
@@ -214,8 +214,8 @@ static_assert(offsetof(Journal_PhotoPage, journalVideos) == 0x38, "Journal_Photo
 static_assert(offsetof(Journal_PhotoPage, journalSounds) == 0x40, "Journal_PhotoPage.journalSounds");
 static_assert(offsetof(Journal_PhotoPage, removalsLeftText) == 0x48, "Journal_PhotoPage.removalsLeftText");
 static_assert(offsetof(Journal_PhotoPage, notificationImage) == 0x50, "Journal_PhotoPage.notificationImage");
-static_assert(offsetof(Journal_PhotoPage, field_58) == 0x58, "Journal_PhotoPage.field_58");
-static_assert(offsetof(Journal_PhotoPage, field_5c) == 0x5c, "Journal_PhotoPage.field_5c");
+static_assert(offsetof(Journal_PhotoPage, removedPhotosLeft) == 0x58, "Journal_PhotoPage.removedPhotosLeft");
+static_assert(offsetof(Journal_PhotoPage, activeVotes) == 0x5c, "Journal_PhotoPage.activeVotes");
 static_assert(offsetof(Journal_PhotoPage, field_60) == 0x60, "Journal_PhotoPage.field_60");
 
 }  // namespace pha::game

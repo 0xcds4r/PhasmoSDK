@@ -41,7 +41,7 @@ struct VRStamina;
 struct VRMovementSettings : ::pha::unity::MonoBehaviour {
     ::pha::game::LocalVRPlayer* player;  // 0x20
     Il2CppObject* xrRigOffset;  // 0x28
-    Il2CppObject* field_30;  // 0x30
+    Il2CppObject* xrBodyOffset;  // 0x30
     Il2CppObject* head;  // 0x38
     Il2CppObject* leftController;  // 0x40
     Il2CppObject* rightController;  // 0x48
@@ -160,7 +160,7 @@ struct VRMovementSettings : ::pha::unity::MonoBehaviour {
 
 static_assert(offsetof(VRMovementSettings, player) == 0x20, "VRMovementSettings.player");
 static_assert(offsetof(VRMovementSettings, xrRigOffset) == 0x28, "VRMovementSettings.xrRigOffset");
-static_assert(offsetof(VRMovementSettings, field_30) == 0x30, "VRMovementSettings.field_30");
+static_assert(offsetof(VRMovementSettings, xrBodyOffset) == 0x30, "VRMovementSettings.xrBodyOffset");
 static_assert(offsetof(VRMovementSettings, head) == 0x38, "VRMovementSettings.head");
 static_assert(offsetof(VRMovementSettings, leftController) == 0x40, "VRMovementSettings.leftController");
 static_assert(offsetof(VRMovementSettings, rightController) == 0x48, "VRMovementSettings.rightController");

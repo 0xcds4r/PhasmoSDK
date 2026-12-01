@@ -44,9 +44,9 @@ struct Crucifix : ::pha::game::Equipment {
     Il2CppObject* allModels;  // 0x408
     ::pha::game::Crucifix_StageRenderers* allRenderers;  // 0x410
     int32_t useCount;  // 0x418
-    int32_t field_41c;  // 0x41c
-    int32_t field_420;  // 0x420
-    bool field_424;  // 0x424
+    int32_t range;  // 0x41c
+    int32_t maxUses;  // 0x420
+    bool hasBeenUsed;  // 0x424
     uint8_t _pad_0x425[0x3];
     float dropDelay;  // 0x428
     uint8_t _pad_0x42c[0x4];
@@ -110,9 +110,9 @@ static_assert(offsetof(Crucifix, glowColor) == 0x3f8, "Crucifix.glowColor");
 static_assert(offsetof(Crucifix, allModels) == 0x408, "Crucifix.allModels");
 static_assert(offsetof(Crucifix, allRenderers) == 0x410, "Crucifix.allRenderers");
 static_assert(offsetof(Crucifix, useCount) == 0x418, "Crucifix.useCount");
-static_assert(offsetof(Crucifix, field_41c) == 0x41c, "Crucifix.field_41c");
-static_assert(offsetof(Crucifix, field_420) == 0x420, "Crucifix.field_420");
-static_assert(offsetof(Crucifix, field_424) == 0x424, "Crucifix.field_424");
+static_assert(offsetof(Crucifix, range) == 0x41c, "Crucifix.range");
+static_assert(offsetof(Crucifix, maxUses) == 0x420, "Crucifix.maxUses");
+static_assert(offsetof(Crucifix, hasBeenUsed) == 0x424, "Crucifix.hasBeenUsed");
 static_assert(offsetof(Crucifix, dropDelay) == 0x428, "Crucifix.dropDelay");
 static_assert(offsetof(Crucifix, burnSequence) == 0x430, "Crucifix.burnSequence");
 static_assert(offsetof(Crucifix, field_438) == 0x438, "Crucifix.field_438");

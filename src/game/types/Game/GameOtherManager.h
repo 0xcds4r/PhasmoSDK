@@ -36,19 +36,19 @@ struct VirtualMouse;
 
 #pragma pack(push, 1)
 struct GameOtherManager : ::pha::game::GameSettingsUI {
-    int32_t field_38;  // 0x38
-    int32_t field_3c;  // 0x3c
-    int32_t field_40;  // 0x40
-    bool field_44;  // 0x44
-    bool field_45;  // 0x45
-    bool field_46;  // 0x46
-    bool field_47;  // 0x47
-    int32_t field_48;  // 0x48
-    float field_4c;  // 0x4c
-    float field_50;  // 0x50
+    int32_t languageValue;  // 0x38
+    int32_t voiceLanguageValue;  // 0x3c
+    int32_t voiceRecognitionValue;  // 0x40
+    bool dataOptValue;  // 0x44
+    bool crossplayDisabledValue;  // 0x45
+    bool degreesValue;  // 0x46
+    bool altPortsValue;  // 0x47
+    int32_t defaultCursorValue;  // 0x48
+    float defaultCursorOpacityValue;  // 0x4c
+    float defaultCursorSizeValue;  // 0x50
     float field_54;  // 0x54
-    int32_t field_58;  // 0x58
-    float field_5c;  // 0x5c
+    int32_t highlightCursorValue;  // 0x58
+    float highlightCursorOpacityValue;  // 0x5c
     ::pha::game::VirtualMouse* gamepadCursor;  // 0x60
     Il2CppObject* degreesCButton;  // 0x68
     Il2CppObject* degreesFButton;  // 0x70
@@ -145,19 +145,19 @@ struct GameOtherManager : ::pha::game::GameSettingsUI {
 };
 #pragma pack(pop)
 
-static_assert(offsetof(GameOtherManager, field_38) == 0x38, "GameOtherManager.field_38");
-static_assert(offsetof(GameOtherManager, field_3c) == 0x3c, "GameOtherManager.field_3c");
-static_assert(offsetof(GameOtherManager, field_40) == 0x40, "GameOtherManager.field_40");
-static_assert(offsetof(GameOtherManager, field_44) == 0x44, "GameOtherManager.field_44");
-static_assert(offsetof(GameOtherManager, field_45) == 0x45, "GameOtherManager.field_45");
-static_assert(offsetof(GameOtherManager, field_46) == 0x46, "GameOtherManager.field_46");
-static_assert(offsetof(GameOtherManager, field_47) == 0x47, "GameOtherManager.field_47");
-static_assert(offsetof(GameOtherManager, field_48) == 0x48, "GameOtherManager.field_48");
-static_assert(offsetof(GameOtherManager, field_4c) == 0x4c, "GameOtherManager.field_4c");
-static_assert(offsetof(GameOtherManager, field_50) == 0x50, "GameOtherManager.field_50");
+static_assert(offsetof(GameOtherManager, languageValue) == 0x38, "GameOtherManager.languageValue");
+static_assert(offsetof(GameOtherManager, voiceLanguageValue) == 0x3c, "GameOtherManager.voiceLanguageValue");
+static_assert(offsetof(GameOtherManager, voiceRecognitionValue) == 0x40, "GameOtherManager.voiceRecognitionValue");
+static_assert(offsetof(GameOtherManager, dataOptValue) == 0x44, "GameOtherManager.dataOptValue");
+static_assert(offsetof(GameOtherManager, crossplayDisabledValue) == 0x45, "GameOtherManager.crossplayDisabledValue");
+static_assert(offsetof(GameOtherManager, degreesValue) == 0x46, "GameOtherManager.degreesValue");
+static_assert(offsetof(GameOtherManager, altPortsValue) == 0x47, "GameOtherManager.altPortsValue");
+static_assert(offsetof(GameOtherManager, defaultCursorValue) == 0x48, "GameOtherManager.defaultCursorValue");
+static_assert(offsetof(GameOtherManager, defaultCursorOpacityValue) == 0x4c, "GameOtherManager.defaultCursorOpacityValue");
+static_assert(offsetof(GameOtherManager, defaultCursorSizeValue) == 0x50, "GameOtherManager.defaultCursorSizeValue");
 static_assert(offsetof(GameOtherManager, field_54) == 0x54, "GameOtherManager.field_54");
-static_assert(offsetof(GameOtherManager, field_58) == 0x58, "GameOtherManager.field_58");
-static_assert(offsetof(GameOtherManager, field_5c) == 0x5c, "GameOtherManager.field_5c");
+static_assert(offsetof(GameOtherManager, highlightCursorValue) == 0x58, "GameOtherManager.highlightCursorValue");
+static_assert(offsetof(GameOtherManager, highlightCursorOpacityValue) == 0x5c, "GameOtherManager.highlightCursorOpacityValue");
 static_assert(offsetof(GameOtherManager, gamepadCursor) == 0x60, "GameOtherManager.gamepadCursor");
 static_assert(offsetof(GameOtherManager, degreesCButton) == 0x68, "GameOtherManager.degreesCButton");
 static_assert(offsetof(GameOtherManager, degreesFButton) == 0x70, "GameOtherManager.degreesFButton");

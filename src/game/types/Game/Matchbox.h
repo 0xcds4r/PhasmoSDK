@@ -44,8 +44,8 @@ struct Matchbox : ::pha::game::Equipment {
     Il2CppObject* vrMatchStickColliders;  // 0x410
     Il2CppObject* field_418;  // 0x418
     Il2CppObject* field_420;  // 0x420
-    int32_t field_428;  // 0x428
-    int32_t field_42c;  // 0x42c
+    int32_t matchsticksLeft;  // 0x428
+    int32_t currentMatch;  // 0x42c
     ::pha::game::Matchstick* field_430;  // 0x430
     Il2CppObject* field_438;  // 0x438
     Il2CppObject* field_440;  // 0x440
@@ -244,8 +244,8 @@ static_assert(offsetof(Matchbox, matchstickObjects) == 0x408, "Matchbox.matchsti
 static_assert(offsetof(Matchbox, vrMatchStickColliders) == 0x410, "Matchbox.vrMatchStickColliders");
 static_assert(offsetof(Matchbox, field_418) == 0x418, "Matchbox.field_418");
 static_assert(offsetof(Matchbox, field_420) == 0x420, "Matchbox.field_420");
-static_assert(offsetof(Matchbox, field_428) == 0x428, "Matchbox.field_428");
-static_assert(offsetof(Matchbox, field_42c) == 0x42c, "Matchbox.field_42c");
+static_assert(offsetof(Matchbox, matchsticksLeft) == 0x428, "Matchbox.matchsticksLeft");
+static_assert(offsetof(Matchbox, currentMatch) == 0x42c, "Matchbox.currentMatch");
 static_assert(offsetof(Matchbox, field_430) == 0x430, "Matchbox.field_430");
 static_assert(offsetof(Matchbox, field_438) == 0x438, "Matchbox.field_438");
 static_assert(offsetof(Matchbox, field_440) == 0x440, "Matchbox.field_440");

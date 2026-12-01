@@ -49,10 +49,10 @@ struct PlayerAudio : ::pha::unity::MonoBehaviour {
     Il2CppObject* outOfBreathSource;  // 0x68
     ::pha::game::VoiceOcclusion* voiceOcclusion;  // 0x70
     Il2CppObject* masterAudio;  // 0x78
-    Il2CppObject* field_80;  // 0x80
-    Il2CppObject* field_88;  // 0x88
-    float field_90;  // 0x90
-    float field_94;  // 0x94
+    Il2CppObject* localParticipant;  // 0x80
+    Il2CppObject* globalParticipant;  // 0x88
+    float highestVolume;  // 0x90
+    float volumeTimer;  // 0x94
     ::pha::game::PlayerVoice* field_98;  // 0x98
     bool field_a0;  // 0xa0
     uint8_t _pad_0xa1[0x7];
@@ -213,10 +213,10 @@ static_assert(offsetof(PlayerAudio, sanityPillsAudioSource) == 0x60, "PlayerAudi
 static_assert(offsetof(PlayerAudio, outOfBreathSource) == 0x68, "PlayerAudio.outOfBreathSource");
 static_assert(offsetof(PlayerAudio, voiceOcclusion) == 0x70, "PlayerAudio.voiceOcclusion");
 static_assert(offsetof(PlayerAudio, masterAudio) == 0x78, "PlayerAudio.masterAudio");
-static_assert(offsetof(PlayerAudio, field_80) == 0x80, "PlayerAudio.field_80");
-static_assert(offsetof(PlayerAudio, field_88) == 0x88, "PlayerAudio.field_88");
-static_assert(offsetof(PlayerAudio, field_90) == 0x90, "PlayerAudio.field_90");
-static_assert(offsetof(PlayerAudio, field_94) == 0x94, "PlayerAudio.field_94");
+static_assert(offsetof(PlayerAudio, localParticipant) == 0x80, "PlayerAudio.localParticipant");
+static_assert(offsetof(PlayerAudio, globalParticipant) == 0x88, "PlayerAudio.globalParticipant");
+static_assert(offsetof(PlayerAudio, highestVolume) == 0x90, "PlayerAudio.highestVolume");
+static_assert(offsetof(PlayerAudio, volumeTimer) == 0x94, "PlayerAudio.volumeTimer");
 static_assert(offsetof(PlayerAudio, field_98) == 0x98, "PlayerAudio.field_98");
 static_assert(offsetof(PlayerAudio, field_a0) == 0xa0, "PlayerAudio.field_a0");
 static_assert(offsetof(PlayerAudio, unityPlayerID) == 0xa8, "PlayerAudio.unityPlayerID");

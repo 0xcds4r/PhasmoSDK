@@ -43,8 +43,8 @@ struct GhostModel : ::pha::game::Photon_Pun_MonoBehaviourPun {
     Il2CppObject* anim;  // 0x50
     Il2CppObject* field_58;  // 0x58
     uint8_t _pad_0x60[0x8];
-    Il2CppObject* field_68;  // 0x68
-    Il2CppObject* field_70;  // 0x70
+    Il2CppObject* hummingSound;  // 0x68
+    Il2CppObject* musicBoxSound;  // 0x70
     Il2CppObject* huntingSoundClips;  // 0x78
     Il2CppObject* rigHipsPoint;  // 0x80
     Il2CppString* customFootstepOverrideTag;  // 0x88
@@ -137,8 +137,8 @@ static_assert(offsetof(GhostModel, originalMaterials) == 0x40, "GhostModel.origi
 static_assert(offsetof(GhostModel, field_48) == 0x48, "GhostModel.field_48");
 static_assert(offsetof(GhostModel, anim) == 0x50, "GhostModel.anim");
 static_assert(offsetof(GhostModel, field_58) == 0x58, "GhostModel.field_58");
-static_assert(offsetof(GhostModel, field_68) == 0x68, "GhostModel.field_68");
-static_assert(offsetof(GhostModel, field_70) == 0x70, "GhostModel.field_70");
+static_assert(offsetof(GhostModel, hummingSound) == 0x68, "GhostModel.hummingSound");
+static_assert(offsetof(GhostModel, musicBoxSound) == 0x70, "GhostModel.musicBoxSound");
 static_assert(offsetof(GhostModel, huntingSoundClips) == 0x78, "GhostModel.huntingSoundClips");
 static_assert(offsetof(GhostModel, rigHipsPoint) == 0x80, "GhostModel.rigHipsPoint");
 static_assert(offsetof(GhostModel, customFootstepOverrideTag) == 0x88, "GhostModel.customFootstepOverrideTag");

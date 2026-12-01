@@ -38,11 +38,11 @@ struct VLB_VolumetricDustParticles : ::pha::unity::MonoBehaviour {
     float speed;  // 0x38
     float density;  // 0x3c
     Il2CppObject* spawnDistanceRange;  // 0x40
-    float field_48;  // 0x48
-    float field_4c;  // 0x4c
-    bool field_50;  // 0x50
+    float spawnMinDistance;  // 0x48
+    float spawnMaxDistance;  // 0x4c
+    bool cullingEnabled;  // 0x50
     uint8_t _pad_0x51[0x3];
-    float field_54;  // 0x54
+    float cullingMaxDistance;  // 0x54
     bool field_58;  // 0x58
     uint8_t _pad_0x59[0x3];
     float m_AlphaAdditionalRuntime;  // 0x5c
@@ -150,10 +150,10 @@ static_assert(offsetof(VLB_VolumetricDustParticles, field_28) == 0x28, "VLB_Volu
 static_assert(offsetof(VLB_VolumetricDustParticles, speed) == 0x38, "VLB_VolumetricDustParticles.speed");
 static_assert(offsetof(VLB_VolumetricDustParticles, density) == 0x3c, "VLB_VolumetricDustParticles.density");
 static_assert(offsetof(VLB_VolumetricDustParticles, spawnDistanceRange) == 0x40, "VLB_VolumetricDustParticles.spawnDistanceRange");
-static_assert(offsetof(VLB_VolumetricDustParticles, field_48) == 0x48, "VLB_VolumetricDustParticles.field_48");
-static_assert(offsetof(VLB_VolumetricDustParticles, field_4c) == 0x4c, "VLB_VolumetricDustParticles.field_4c");
-static_assert(offsetof(VLB_VolumetricDustParticles, field_50) == 0x50, "VLB_VolumetricDustParticles.field_50");
-static_assert(offsetof(VLB_VolumetricDustParticles, field_54) == 0x54, "VLB_VolumetricDustParticles.field_54");
+static_assert(offsetof(VLB_VolumetricDustParticles, spawnMinDistance) == 0x48, "VLB_VolumetricDustParticles.spawnMinDistance");
+static_assert(offsetof(VLB_VolumetricDustParticles, spawnMaxDistance) == 0x4c, "VLB_VolumetricDustParticles.spawnMaxDistance");
+static_assert(offsetof(VLB_VolumetricDustParticles, cullingEnabled) == 0x50, "VLB_VolumetricDustParticles.cullingEnabled");
+static_assert(offsetof(VLB_VolumetricDustParticles, cullingMaxDistance) == 0x54, "VLB_VolumetricDustParticles.cullingMaxDistance");
 static_assert(offsetof(VLB_VolumetricDustParticles, field_58) == 0x58, "VLB_VolumetricDustParticles.field_58");
 static_assert(offsetof(VLB_VolumetricDustParticles, m_AlphaAdditionalRuntime) == 0x5c, "VLB_VolumetricDustParticles.m_AlphaAdditionalRuntime");
 static_assert(offsetof(VLB_VolumetricDustParticles, m_Particles) == 0x60, "VLB_VolumetricDustParticles.m_Particles");

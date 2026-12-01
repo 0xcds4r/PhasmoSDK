@@ -45,12 +45,12 @@ struct VoiceRecognitionUI : ::pha::unity::MonoBehaviour {
     Il2CppObject* field_68;  // 0x68
     Il2CppObject* field_70;  // 0x70
     int32_t field_78;  // 0x78
-    bool field_7c;  // 0x7c
+    bool canClick;  // 0x7c
     uint8_t _pad_0x7d[0x3];
-    float field_80;  // 0x80
-    bool field_84;  // 0x84
+    float delayTime;  // 0x80
+    bool canClickImmediately;  // 0x84
     uint8_t _pad_0x85[0x3];
-    float field_88;  // 0x88
+    float immediateClickDelayTime;  // 0x88
     uint8_t _pad_0x8c[0x4];
     Il2CppObject* canvas;  // 0x90
     static il2cpp::Class StaticClass() {
@@ -149,10 +149,10 @@ static_assert(offsetof(VoiceRecognitionUI, field_60) == 0x60, "VoiceRecognitionU
 static_assert(offsetof(VoiceRecognitionUI, field_68) == 0x68, "VoiceRecognitionUI.field_68");
 static_assert(offsetof(VoiceRecognitionUI, field_70) == 0x70, "VoiceRecognitionUI.field_70");
 static_assert(offsetof(VoiceRecognitionUI, field_78) == 0x78, "VoiceRecognitionUI.field_78");
-static_assert(offsetof(VoiceRecognitionUI, field_7c) == 0x7c, "VoiceRecognitionUI.field_7c");
-static_assert(offsetof(VoiceRecognitionUI, field_80) == 0x80, "VoiceRecognitionUI.field_80");
-static_assert(offsetof(VoiceRecognitionUI, field_84) == 0x84, "VoiceRecognitionUI.field_84");
-static_assert(offsetof(VoiceRecognitionUI, field_88) == 0x88, "VoiceRecognitionUI.field_88");
+static_assert(offsetof(VoiceRecognitionUI, canClick) == 0x7c, "VoiceRecognitionUI.canClick");
+static_assert(offsetof(VoiceRecognitionUI, delayTime) == 0x80, "VoiceRecognitionUI.delayTime");
+static_assert(offsetof(VoiceRecognitionUI, canClickImmediately) == 0x84, "VoiceRecognitionUI.canClickImmediately");
+static_assert(offsetof(VoiceRecognitionUI, immediateClickDelayTime) == 0x88, "VoiceRecognitionUI.immediateClickDelayTime");
 static_assert(offsetof(VoiceRecognitionUI, canvas) == 0x90, "VoiceRecognitionUI.canvas");
 
 }  // namespace pha::game

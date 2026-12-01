@@ -83,9 +83,9 @@ struct ServerManager : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
     uint8_t _pad_0x151[0x7];
     ::pha::game::Contract* selectedContract;  // 0x158
     ::pha::game::Difficulty* field_160;  // 0x160
-    bool field_168;  // 0x168
-    bool field_169;  // 0x169
-    bool field_16a;  // 0x16a
+    bool hasBeenKicked;  // 0x168
+    bool hasInited;  // 0x169
+    bool hasInit;  // 0x16a
     bool field_16b;  // 0x16b
     bool field_16c;  // 0x16c
     static il2cpp::Class StaticClass() {
@@ -351,9 +351,9 @@ static_assert(offsetof(ServerManager, bannedIDs) == 0x148, "ServerManager.banned
 static_assert(offsetof(ServerManager, field_150) == 0x150, "ServerManager.field_150");
 static_assert(offsetof(ServerManager, selectedContract) == 0x158, "ServerManager.selectedContract");
 static_assert(offsetof(ServerManager, field_160) == 0x160, "ServerManager.field_160");
-static_assert(offsetof(ServerManager, field_168) == 0x168, "ServerManager.field_168");
-static_assert(offsetof(ServerManager, field_169) == 0x169, "ServerManager.field_169");
-static_assert(offsetof(ServerManager, field_16a) == 0x16a, "ServerManager.field_16a");
+static_assert(offsetof(ServerManager, hasBeenKicked) == 0x168, "ServerManager.hasBeenKicked");
+static_assert(offsetof(ServerManager, hasInited) == 0x169, "ServerManager.hasInited");
+static_assert(offsetof(ServerManager, hasInit) == 0x16a, "ServerManager.hasInit");
 static_assert(offsetof(ServerManager, field_16b) == 0x16b, "ServerManager.field_16b");
 static_assert(offsetof(ServerManager, field_16c) == 0x16c, "ServerManager.field_16c");
 

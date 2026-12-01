@@ -47,8 +47,8 @@ struct CameraFocusUI : ::pha::unity::MonoBehaviour {
     uint8_t _pad_0x4d[0x3];
     float focusDistance;  // 0x50
     float focalLength;  // 0x54
-    Il2CppObject* field_58;  // 0x58
-    Il2CppObject* field_60;  // 0x60
+    Il2CppObject* OnFocused;  // 0x58
+    Il2CppObject* OnUnfocused;  // 0x60
     Il2CppObject* field_68;  // 0x68
     Il2CppObject* allRaycasters;  // 0x70
     static il2cpp::Class StaticClass() {
@@ -161,8 +161,8 @@ static_assert(offsetof(CameraFocusUI, usePlayerProfile) == 0x4b, "CameraFocusUI.
 static_assert(offsetof(CameraFocusUI, useDepthOfField) == 0x4c, "CameraFocusUI.useDepthOfField");
 static_assert(offsetof(CameraFocusUI, focusDistance) == 0x50, "CameraFocusUI.focusDistance");
 static_assert(offsetof(CameraFocusUI, focalLength) == 0x54, "CameraFocusUI.focalLength");
-static_assert(offsetof(CameraFocusUI, field_58) == 0x58, "CameraFocusUI.field_58");
-static_assert(offsetof(CameraFocusUI, field_60) == 0x60, "CameraFocusUI.field_60");
+static_assert(offsetof(CameraFocusUI, OnFocused) == 0x58, "CameraFocusUI.OnFocused");
+static_assert(offsetof(CameraFocusUI, OnUnfocused) == 0x60, "CameraFocusUI.OnUnfocused");
 static_assert(offsetof(CameraFocusUI, field_68) == 0x68, "CameraFocusUI.field_68");
 static_assert(offsetof(CameraFocusUI, allRaycasters) == 0x70, "CameraFocusUI.allRaycasters");
 

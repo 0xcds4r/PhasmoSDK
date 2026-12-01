@@ -42,9 +42,9 @@ struct SignInSplashScreen : ::pha::unity::MonoBehaviour {
     Il2CppObject* field_58;  // 0x58
     Il2CppObject* alanWakeSplash;  // 0x60
     Il2CppObject* fadeRenderer;  // 0x68
-    bool field_70;  // 0x70
-    bool field_71;  // 0x71
-    bool field_72;  // 0x72
+    bool offlineMessageDismissed;  // 0x70
+    bool offlineAreYouSureDismissed;  // 0x71
+    bool offlineModePermitted;  // 0x72
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("SignInSplashScreen");
         return klass;
@@ -105,8 +105,8 @@ static_assert(offsetof(SignInSplashScreen, gamepadCursor) == 0x50, "SignInSplash
 static_assert(offsetof(SignInSplashScreen, field_58) == 0x58, "SignInSplashScreen.field_58");
 static_assert(offsetof(SignInSplashScreen, alanWakeSplash) == 0x60, "SignInSplashScreen.alanWakeSplash");
 static_assert(offsetof(SignInSplashScreen, fadeRenderer) == 0x68, "SignInSplashScreen.fadeRenderer");
-static_assert(offsetof(SignInSplashScreen, field_70) == 0x70, "SignInSplashScreen.field_70");
-static_assert(offsetof(SignInSplashScreen, field_71) == 0x71, "SignInSplashScreen.field_71");
-static_assert(offsetof(SignInSplashScreen, field_72) == 0x72, "SignInSplashScreen.field_72");
+static_assert(offsetof(SignInSplashScreen, offlineMessageDismissed) == 0x70, "SignInSplashScreen.offlineMessageDismissed");
+static_assert(offsetof(SignInSplashScreen, offlineAreYouSureDismissed) == 0x71, "SignInSplashScreen.offlineAreYouSureDismissed");
+static_assert(offsetof(SignInSplashScreen, offlineModePermitted) == 0x72, "SignInSplashScreen.offlineModePermitted");
 
 }  // namespace pha::game

@@ -35,9 +35,9 @@ struct NetworkedCrouch;
 
 #pragma pack(push, 1)
 struct PCCrouch : ::pha::unity::MonoBehaviour {
-    Il2CppObject* field_20;  // 0x20
+    Il2CppObject* startPos;  // 0x20
     uint8_t _pad_0x28[0x4];
-    Il2CppObject* field_2c;  // 0x2c
+    Il2CppObject* crouchPos;  // 0x2c
     uint8_t _pad_0x34[0x4];
     Il2CppObject* field_38;  // 0x38
     uint8_t _pad_0x40[0x8];
@@ -49,8 +49,8 @@ struct PCCrouch : ::pha::unity::MonoBehaviour {
     Il2CppObject* crouchCameraOffset;  // 0x64
     uint8_t _pad_0x6c[0x4];
     float crouchSpeed;  // 0x70
-    bool field_74;  // 0x74
-    bool field_75;  // 0x75
+    bool isCrouched;  // 0x74
+    bool isCrouching;  // 0x75
     uint8_t _pad_0x76[0x2];
     Il2CppObject* standUpMask;  // 0x78
     ::pha::game::NetworkedCrouch* field_80;  // 0x80
@@ -97,8 +97,8 @@ struct PCCrouch : ::pha::unity::MonoBehaviour {
 };
 #pragma pack(pop)
 
-static_assert(offsetof(PCCrouch, field_20) == 0x20, "PCCrouch.field_20");
-static_assert(offsetof(PCCrouch, field_2c) == 0x2c, "PCCrouch.field_2c");
+static_assert(offsetof(PCCrouch, startPos) == 0x20, "PCCrouch.startPos");
+static_assert(offsetof(PCCrouch, crouchPos) == 0x2c, "PCCrouch.crouchPos");
 static_assert(offsetof(PCCrouch, field_38) == 0x38, "PCCrouch.field_38");
 static_assert(offsetof(PCCrouch, pcTriggerObject) == 0x48, "PCCrouch.pcTriggerObject");
 static_assert(offsetof(PCCrouch, player) == 0x50, "PCCrouch.player");
@@ -106,8 +106,8 @@ static_assert(offsetof(PCCrouch, firstPersonController) == 0x58, "PCCrouch.first
 static_assert(offsetof(PCCrouch, field_60) == 0x60, "PCCrouch.field_60");
 static_assert(offsetof(PCCrouch, crouchCameraOffset) == 0x64, "PCCrouch.crouchCameraOffset");
 static_assert(offsetof(PCCrouch, crouchSpeed) == 0x70, "PCCrouch.crouchSpeed");
-static_assert(offsetof(PCCrouch, field_74) == 0x74, "PCCrouch.field_74");
-static_assert(offsetof(PCCrouch, field_75) == 0x75, "PCCrouch.field_75");
+static_assert(offsetof(PCCrouch, isCrouched) == 0x74, "PCCrouch.isCrouched");
+static_assert(offsetof(PCCrouch, isCrouching) == 0x75, "PCCrouch.isCrouching");
 static_assert(offsetof(PCCrouch, standUpMask) == 0x78, "PCCrouch.standUpMask");
 static_assert(offsetof(PCCrouch, field_80) == 0x80, "PCCrouch.field_80");
 static_assert(offsetof(PCCrouch, field_88) == 0x88, "PCCrouch.field_88");

@@ -50,8 +50,8 @@ struct QACommandConsole : ::pha::unity::MonoBehaviour {
     float field_84;  // 0x84
     Il2CppObject* ghostInteractionVisualiser;  // 0x88
     Il2CppObject* canvas;  // 0x90
-    float field_98;  // 0x98
-    bool field_9c;  // 0x9c
+    float delayTimer;  // 0x98
+    bool enableVRUIToggle;  // 0x9c
     uint8_t _pad_0x9d[0x3];
     Il2CppObject* consoleFrame;  // 0xa0
     Il2CppObject* outputLogTextBox;  // 0xa8
@@ -152,8 +152,8 @@ static_assert(offsetof(QACommandConsole, field_80) == 0x80, "QACommandConsole.fi
 static_assert(offsetof(QACommandConsole, field_84) == 0x84, "QACommandConsole.field_84");
 static_assert(offsetof(QACommandConsole, ghostInteractionVisualiser) == 0x88, "QACommandConsole.ghostInteractionVisualiser");
 static_assert(offsetof(QACommandConsole, canvas) == 0x90, "QACommandConsole.canvas");
-static_assert(offsetof(QACommandConsole, field_98) == 0x98, "QACommandConsole.field_98");
-static_assert(offsetof(QACommandConsole, field_9c) == 0x9c, "QACommandConsole.field_9c");
+static_assert(offsetof(QACommandConsole, delayTimer) == 0x98, "QACommandConsole.delayTimer");
+static_assert(offsetof(QACommandConsole, enableVRUIToggle) == 0x9c, "QACommandConsole.enableVRUIToggle");
 static_assert(offsetof(QACommandConsole, consoleFrame) == 0xa0, "QACommandConsole.consoleFrame");
 static_assert(offsetof(QACommandConsole, outputLogTextBox) == 0xa8, "QACommandConsole.outputLogTextBox");
 static_assert(offsetof(QACommandConsole, commandHelpTextBox) == 0xb0, "QACommandConsole.commandHelpTextBox");

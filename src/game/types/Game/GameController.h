@@ -40,13 +40,13 @@ struct GameController : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
     Il2CppObject* field_28;  // 0x28
     Il2CppObject* field_30;  // 0x30
     Il2CppObject* field_38;  // 0x38
-    Il2CppObject* field_40;  // 0x40
-    Il2CppObject* field_48;  // 0x48
-    Il2CppObject* field_50;  // 0x50
+    Il2CppObject* OnGhostSpawned;  // 0x40
+    Il2CppObject* OnHuntStarted;  // 0x48
+    Il2CppObject* OnHuntEnded;  // 0x50
     Il2CppObject* field_58;  // 0x58
     Il2CppObject* field_60;  // 0x60
-    Il2CppObject* field_68;  // 0x68
-    Il2CppObject* field_70;  // 0x70
+    Il2CppObject* OnLocalPlayerExitTruck;  // 0x68
+    Il2CppObject* OnLocalPlayerEnterTruck;  // 0x70
     Il2CppObject* field_78;  // 0x78
     Il2CppObject* field_80;  // 0x80
     Il2CppObject* field_88;  // 0x88
@@ -174,13 +174,13 @@ struct GameController : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
 static_assert(offsetof(GameController, field_28) == 0x28, "GameController.field_28");
 static_assert(offsetof(GameController, field_30) == 0x30, "GameController.field_30");
 static_assert(offsetof(GameController, field_38) == 0x38, "GameController.field_38");
-static_assert(offsetof(GameController, field_40) == 0x40, "GameController.field_40");
-static_assert(offsetof(GameController, field_48) == 0x48, "GameController.field_48");
-static_assert(offsetof(GameController, field_50) == 0x50, "GameController.field_50");
+static_assert(offsetof(GameController, OnGhostSpawned) == 0x40, "GameController.OnGhostSpawned");
+static_assert(offsetof(GameController, OnHuntStarted) == 0x48, "GameController.OnHuntStarted");
+static_assert(offsetof(GameController, OnHuntEnded) == 0x50, "GameController.OnHuntEnded");
 static_assert(offsetof(GameController, field_58) == 0x58, "GameController.field_58");
 static_assert(offsetof(GameController, field_60) == 0x60, "GameController.field_60");
-static_assert(offsetof(GameController, field_68) == 0x68, "GameController.field_68");
-static_assert(offsetof(GameController, field_70) == 0x70, "GameController.field_70");
+static_assert(offsetof(GameController, OnLocalPlayerExitTruck) == 0x68, "GameController.OnLocalPlayerExitTruck");
+static_assert(offsetof(GameController, OnLocalPlayerEnterTruck) == 0x70, "GameController.OnLocalPlayerEnterTruck");
 static_assert(offsetof(GameController, field_78) == 0x78, "GameController.field_78");
 static_assert(offsetof(GameController, field_80) == 0x80, "GameController.field_80");
 static_assert(offsetof(GameController, field_88) == 0x88, "GameController.field_88");

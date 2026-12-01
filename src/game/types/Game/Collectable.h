@@ -60,9 +60,9 @@ struct Collectable : ::pha::unity::MonoBehaviour {
     ::pha::game::SeasonalEventController_SeasonalEventType seasonalEventType;  // 0x88
     uint8_t _pad_0x8c[0x4];
     Il2CppObject* collectedClips;  // 0x90
-    int32_t field_98;  // 0x98
-    bool field_9c;  // 0x9c
-    bool field_9d;  // 0x9d
+    int32_t upgradeLevel;  // 0x98
+    bool hasFound;  // 0x9c
+    bool initOnEnable;  // 0x9d
     bool initOnJoinRoom;  // 0x9e
     uint8_t _pad_0x9f[0x1];
     int32_t field_a0;  // 0xa0
@@ -187,9 +187,9 @@ static_assert(offsetof(Collectable, visualUpgrades) == 0x78, "Collectable.visual
 static_assert(offsetof(Collectable, trophyUpgrades) == 0x80, "Collectable.trophyUpgrades");
 static_assert(offsetof(Collectable, seasonalEventType) == 0x88, "Collectable.seasonalEventType");
 static_assert(offsetof(Collectable, collectedClips) == 0x90, "Collectable.collectedClips");
-static_assert(offsetof(Collectable, field_98) == 0x98, "Collectable.field_98");
-static_assert(offsetof(Collectable, field_9c) == 0x9c, "Collectable.field_9c");
-static_assert(offsetof(Collectable, field_9d) == 0x9d, "Collectable.field_9d");
+static_assert(offsetof(Collectable, upgradeLevel) == 0x98, "Collectable.upgradeLevel");
+static_assert(offsetof(Collectable, hasFound) == 0x9c, "Collectable.hasFound");
+static_assert(offsetof(Collectable, initOnEnable) == 0x9d, "Collectable.initOnEnable");
 static_assert(offsetof(Collectable, initOnJoinRoom) == 0x9e, "Collectable.initOnJoinRoom");
 static_assert(offsetof(Collectable, field_a0) == 0xa0, "Collectable.field_a0");
 static_assert(offsetof(Collectable, field_a4) == 0xa4, "Collectable.field_a4");

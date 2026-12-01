@@ -59,16 +59,16 @@ struct FirstPersonController : ::pha::unity::MonoBehaviour {
     Il2CppObject* m_MoveDir;  // 0x78
     uint8_t _pad_0x80[0x8];
     ::pha::game::PhysicsCharacterController* m_CharacterController;  // 0x88
-    bool field_90;  // 0x90
-    bool field_91;  // 0x91
+    bool canMove_2;  // 0x90
+    bool canTurn_2;  // 0x91
     uint8_t _pad_0x92[0x2];
     float currentSpeed;  // 0x94
     Il2CppObject* desiredMove;  // 0x98
     uint8_t _pad_0xa0[0x4];
     Il2CppObject* hitInfo;  // 0xa4
     uint8_t _pad_0xac[0x24];
-    Il2CppObject* field_d0;  // 0xd0
-    Il2CppObject* field_d8;  // 0xd8
+    Il2CppObject* OnStartSprint;  // 0xd0
+    Il2CppObject* OnStartWalk;  // 0xd8
     Il2CppObject* field_e0;  // 0xe0
     Il2CppObject* field_e8;  // 0xe8
     uint8_t _pad_0xf0[0x4];
@@ -219,13 +219,13 @@ static_assert(offsetof(FirstPersonController, m_Camera) == 0x68, "FirstPersonCon
 static_assert(offsetof(FirstPersonController, m_Input) == 0x70, "FirstPersonController.m_Input");
 static_assert(offsetof(FirstPersonController, m_MoveDir) == 0x78, "FirstPersonController.m_MoveDir");
 static_assert(offsetof(FirstPersonController, m_CharacterController) == 0x88, "FirstPersonController.m_CharacterController");
-static_assert(offsetof(FirstPersonController, field_90) == 0x90, "FirstPersonController.field_90");
-static_assert(offsetof(FirstPersonController, field_91) == 0x91, "FirstPersonController.field_91");
+static_assert(offsetof(FirstPersonController, canMove_2) == 0x90, "FirstPersonController.canMove_2");
+static_assert(offsetof(FirstPersonController, canTurn_2) == 0x91, "FirstPersonController.canTurn_2");
 static_assert(offsetof(FirstPersonController, currentSpeed) == 0x94, "FirstPersonController.currentSpeed");
 static_assert(offsetof(FirstPersonController, desiredMove) == 0x98, "FirstPersonController.desiredMove");
 static_assert(offsetof(FirstPersonController, hitInfo) == 0xa4, "FirstPersonController.hitInfo");
-static_assert(offsetof(FirstPersonController, field_d0) == 0xd0, "FirstPersonController.field_d0");
-static_assert(offsetof(FirstPersonController, field_d8) == 0xd8, "FirstPersonController.field_d8");
+static_assert(offsetof(FirstPersonController, OnStartSprint) == 0xd0, "FirstPersonController.OnStartSprint");
+static_assert(offsetof(FirstPersonController, OnStartWalk) == 0xd8, "FirstPersonController.OnStartWalk");
 static_assert(offsetof(FirstPersonController, field_e0) == 0xe0, "FirstPersonController.field_e0");
 static_assert(offsetof(FirstPersonController, field_e8) == 0xe8, "FirstPersonController.field_e8");
 static_assert(offsetof(FirstPersonController, field_f4) == 0xf4, "FirstPersonController.field_f4");

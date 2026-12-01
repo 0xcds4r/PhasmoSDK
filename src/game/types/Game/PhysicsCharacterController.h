@@ -35,16 +35,16 @@ struct PhysicsCharacterController : ::pha::unity::MonoBehaviour {
     Il2CppObject* field_20;  // 0x20
     Il2CppObject* _groundCheckHitInfo() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x24, sizeof(value)); return value; }
     uint8_t _pad_0x28[0x28];
-    Il2CppObject* field_50;  // 0x50
+    Il2CppObject* _surfaceNormal;  // 0x50
     uint8_t _pad_0x58[0x4];
-    float field_5c;  // 0x5c
-    bool field_60;  // 0x60
+    float _slopeAngle;  // 0x5c
+    bool _isSurfaceWalkable;  // 0x60
     uint8_t _pad_0x61[0x3];
-    Il2CppObject* field_64;  // 0x64
+    Il2CppObject* _inputVelocity;  // 0x64
     uint8_t _pad_0x6c[0x4];
-    bool field_70;  // 0x70
+    bool _hasNewInput;  // 0x70
     uint8_t _pad_0x71[0x3];
-    float field_74;  // 0x74
+    float _fallSpeed;  // 0x74
     Il2CppObject* _rigidBodyLayerMask;  // 0x78
     int32_t playerLayer() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x7c, sizeof(value)); return value; }
     Il2CppObject* field_80;  // 0x80
@@ -52,9 +52,9 @@ struct PhysicsCharacterController : ::pha::unity::MonoBehaviour {
     Il2CppObject* _overlapCapsuleColliders;  // 0x90
     Il2CppObject* _penetrationHitInfo;  // 0x98
     uint8_t _pad_0xa0[0x24];
-    Il2CppObject* field_c4;  // 0xc4
+    Il2CppObject* _p1;  // 0xc4
     uint8_t _pad_0xcc[0x4];
-    Il2CppObject* field_d0;  // 0xd0
+    Il2CppObject* _p2;  // 0xd0
     uint8_t _pad_0xd8[0x4];
     float field_dc;  // 0xdc
     Il2CppObject* _rigidBody;  // 0xe0
@@ -341,19 +341,19 @@ struct PhysicsCharacterController : ::pha::unity::MonoBehaviour {
 #pragma pack(pop)
 
 static_assert(offsetof(PhysicsCharacterController, field_20) == 0x20, "PhysicsCharacterController.field_20");
-static_assert(offsetof(PhysicsCharacterController, field_50) == 0x50, "PhysicsCharacterController.field_50");
-static_assert(offsetof(PhysicsCharacterController, field_5c) == 0x5c, "PhysicsCharacterController.field_5c");
-static_assert(offsetof(PhysicsCharacterController, field_60) == 0x60, "PhysicsCharacterController.field_60");
-static_assert(offsetof(PhysicsCharacterController, field_64) == 0x64, "PhysicsCharacterController.field_64");
-static_assert(offsetof(PhysicsCharacterController, field_70) == 0x70, "PhysicsCharacterController.field_70");
-static_assert(offsetof(PhysicsCharacterController, field_74) == 0x74, "PhysicsCharacterController.field_74");
+static_assert(offsetof(PhysicsCharacterController, _surfaceNormal) == 0x50, "PhysicsCharacterController._surfaceNormal");
+static_assert(offsetof(PhysicsCharacterController, _slopeAngle) == 0x5c, "PhysicsCharacterController._slopeAngle");
+static_assert(offsetof(PhysicsCharacterController, _isSurfaceWalkable) == 0x60, "PhysicsCharacterController._isSurfaceWalkable");
+static_assert(offsetof(PhysicsCharacterController, _inputVelocity) == 0x64, "PhysicsCharacterController._inputVelocity");
+static_assert(offsetof(PhysicsCharacterController, _hasNewInput) == 0x70, "PhysicsCharacterController._hasNewInput");
+static_assert(offsetof(PhysicsCharacterController, _fallSpeed) == 0x74, "PhysicsCharacterController._fallSpeed");
 static_assert(offsetof(PhysicsCharacterController, _rigidBodyLayerMask) == 0x78, "PhysicsCharacterController._rigidBodyLayerMask");
 static_assert(offsetof(PhysicsCharacterController, field_80) == 0x80, "PhysicsCharacterController.field_80");
 static_assert(offsetof(PhysicsCharacterController, field_88) == 0x88, "PhysicsCharacterController.field_88");
 static_assert(offsetof(PhysicsCharacterController, _overlapCapsuleColliders) == 0x90, "PhysicsCharacterController._overlapCapsuleColliders");
 static_assert(offsetof(PhysicsCharacterController, _penetrationHitInfo) == 0x98, "PhysicsCharacterController._penetrationHitInfo");
-static_assert(offsetof(PhysicsCharacterController, field_c4) == 0xc4, "PhysicsCharacterController.field_c4");
-static_assert(offsetof(PhysicsCharacterController, field_d0) == 0xd0, "PhysicsCharacterController.field_d0");
+static_assert(offsetof(PhysicsCharacterController, _p1) == 0xc4, "PhysicsCharacterController._p1");
+static_assert(offsetof(PhysicsCharacterController, _p2) == 0xd0, "PhysicsCharacterController._p2");
 static_assert(offsetof(PhysicsCharacterController, field_dc) == 0xdc, "PhysicsCharacterController.field_dc");
 static_assert(offsetof(PhysicsCharacterController, _rigidBody) == 0xe0, "PhysicsCharacterController._rigidBody");
 static_assert(offsetof(PhysicsCharacterController, _collider) == 0xe8, "PhysicsCharacterController._collider");

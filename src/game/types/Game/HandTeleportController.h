@@ -37,8 +37,8 @@ struct HandTeleportController : ::pha::unity::MonoBehaviour {
     Il2CppObject* distanceRay;  // 0x30
     Il2CppObject* teleportRay;  // 0x38
     Il2CppObject* teleportActivate;  // 0x40
-    Il2CppObject* field_48;  // 0x48
-    Il2CppObject* field_50;  // 0x50
+    Il2CppObject* OnTeleportActivate;  // 0x48
+    Il2CppObject* OnTeleportCancel;  // 0x50
     ::pha::game::VRStamina* vrStamina;  // 0x58
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("HandTeleportController");
@@ -66,8 +66,8 @@ static_assert(offsetof(HandTeleportController, teleportController) == 0x28, "Han
 static_assert(offsetof(HandTeleportController, distanceRay) == 0x30, "HandTeleportController.distanceRay");
 static_assert(offsetof(HandTeleportController, teleportRay) == 0x38, "HandTeleportController.teleportRay");
 static_assert(offsetof(HandTeleportController, teleportActivate) == 0x40, "HandTeleportController.teleportActivate");
-static_assert(offsetof(HandTeleportController, field_48) == 0x48, "HandTeleportController.field_48");
-static_assert(offsetof(HandTeleportController, field_50) == 0x50, "HandTeleportController.field_50");
+static_assert(offsetof(HandTeleportController, OnTeleportActivate) == 0x48, "HandTeleportController.OnTeleportActivate");
+static_assert(offsetof(HandTeleportController, OnTeleportCancel) == 0x50, "HandTeleportController.OnTeleportCancel");
 static_assert(offsetof(HandTeleportController, vrStamina) == 0x58, "HandTeleportController.vrStamina");
 
 }  // namespace pha::game

@@ -32,8 +32,8 @@ using il2cpp::Il2CppString;
 
 #pragma pack(push, 1)
 struct UnityEngine_InputSystem_Samples_RebindUI_GamepadIconsExample : ::pha::unity::MonoBehaviour {
-    ::pha::game::GamepadIconsExample_GamepadIcons field_20;  // 0x20
-    ::pha::game::GamepadIconsExample_GamepadIcons field_c0;  // 0xc0
+    ::pha::game::GamepadIconsExample_GamepadIcons xbox;  // 0x20
+    ::pha::game::GamepadIconsExample_GamepadIcons ps5;  // 0xc0
     ::pha::game::GamepadIconsExample_GamepadIcons field_160;  // 0x160
     Il2CppObject* buttonBackground;  // 0x200
     static il2cpp::Class StaticClass() {
@@ -50,8 +50,8 @@ struct UnityEngine_InputSystem_Samples_RebindUI_GamepadIconsExample : ::pha::uni
 };
 #pragma pack(pop)
 
-static_assert(offsetof(UnityEngine_InputSystem_Samples_RebindUI_GamepadIconsExample, field_20) == 0x20, "UnityEngine_InputSystem_Samples_RebindUI_GamepadIconsExample.field_20");
-static_assert(offsetof(UnityEngine_InputSystem_Samples_RebindUI_GamepadIconsExample, field_c0) == 0xc0, "UnityEngine_InputSystem_Samples_RebindUI_GamepadIconsExample.field_c0");
+static_assert(offsetof(UnityEngine_InputSystem_Samples_RebindUI_GamepadIconsExample, xbox) == 0x20, "UnityEngine_InputSystem_Samples_RebindUI_GamepadIconsExample.xbox");
+static_assert(offsetof(UnityEngine_InputSystem_Samples_RebindUI_GamepadIconsExample, ps5) == 0xc0, "UnityEngine_InputSystem_Samples_RebindUI_GamepadIconsExample.ps5");
 static_assert(offsetof(UnityEngine_InputSystem_Samples_RebindUI_GamepadIconsExample, field_160) == 0x160, "UnityEngine_InputSystem_Samples_RebindUI_GamepadIconsExample.field_160");
 static_assert(offsetof(UnityEngine_InputSystem_Samples_RebindUI_GamepadIconsExample, buttonBackground) == 0x200, "UnityEngine_InputSystem_Samples_RebindUI_GamepadIconsExample.buttonBackground");
 

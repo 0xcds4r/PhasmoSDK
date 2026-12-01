@@ -333,6 +333,19 @@ That is why method recall is still limited — the update changed signatures in
 the classes that matter, and no structural signal can tell two same-shaped
 methods apart once their names are gone.
 
+Fields are handled more liberally because a field name is only a label: access
+goes through the offset. Where the structure makes a name plausible (type
+sequence, dominant shift, `FormerlySerializedAs`) it is filled in, which is why
+the main game classes read like the old SDK again:
+
+```cpp
+player->isDead; player->currentRoom; player->keys; player->ghostRaycastMask;
+ghost->agent;   ghost->isHunting;   ghost->normalFlashValues;  // GhostAI
+```
+
+About 3.6k of ~62k fields still carry an offset name (`field_0xNN`) because no
+plausible source name exists.
+
 `tools/convert_latest.py` rewrites `dump.cs` into the generator's inputs with the
 recovered names, and `tools/report_changes.py` writes the structural diff to
 `.latest_dumps/deobfuscated/report.txt` (types added/removed, per-class field and

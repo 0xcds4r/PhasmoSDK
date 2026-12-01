@@ -47,15 +47,15 @@ struct SoundController;
 #pragma pack(push, 1)
 struct LevelController : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::LevelController_SmallMapVariation* smallMapVariations;  // 0x28
-    ::pha::game::LevelRoom* field_30;  // 0x30
-    ::pha::game::LevelRoom* field_38;  // 0x38
+    ::pha::game::LevelRoom* currentPlayerRoom;  // 0x30
+    ::pha::game::LevelRoom* currentGhostRoom;  // 0x38
     ::pha::game::GhostAI* currentGhost;  // 0x40
     ::pha::game::Door* field_48;  // 0x48
     ::pha::game::LevelRoom* rooms;  // 0x50
-    ::pha::game::LevelRoom* field_58;  // 0x58
-    Il2CppObject* field_60;  // 0x60
-    Il2CppObject* field_68;  // 0x68
-    ::pha::game::LevelRoom* field_70;  // 0x70
+    ::pha::game::LevelRoom* allInteriorRooms;  // 0x58
+    Il2CppObject* fuseboxSpawnLocations;  // 0x60
+    Il2CppObject* MannequinTeleportSpots;  // 0x68
+    ::pha::game::LevelRoom* outsideRoom;  // 0x70
     bool isOutsideMap;  // 0x78
     uint8_t _pad_0x79[0x7];
     ::pha::game::FuseBox* fuseBox;  // 0x80
@@ -201,15 +201,15 @@ struct LevelController : ::pha::game::Photon_Pun_MonoBehaviourPun {
 #pragma pack(pop)
 
 static_assert(offsetof(LevelController, smallMapVariations) == 0x28, "LevelController.smallMapVariations");
-static_assert(offsetof(LevelController, field_30) == 0x30, "LevelController.field_30");
-static_assert(offsetof(LevelController, field_38) == 0x38, "LevelController.field_38");
+static_assert(offsetof(LevelController, currentPlayerRoom) == 0x30, "LevelController.currentPlayerRoom");
+static_assert(offsetof(LevelController, currentGhostRoom) == 0x38, "LevelController.currentGhostRoom");
 static_assert(offsetof(LevelController, currentGhost) == 0x40, "LevelController.currentGhost");
 static_assert(offsetof(LevelController, field_48) == 0x48, "LevelController.field_48");
 static_assert(offsetof(LevelController, rooms) == 0x50, "LevelController.rooms");
-static_assert(offsetof(LevelController, field_58) == 0x58, "LevelController.field_58");
-static_assert(offsetof(LevelController, field_60) == 0x60, "LevelController.field_60");
-static_assert(offsetof(LevelController, field_68) == 0x68, "LevelController.field_68");
-static_assert(offsetof(LevelController, field_70) == 0x70, "LevelController.field_70");
+static_assert(offsetof(LevelController, allInteriorRooms) == 0x58, "LevelController.allInteriorRooms");
+static_assert(offsetof(LevelController, fuseboxSpawnLocations) == 0x60, "LevelController.fuseboxSpawnLocations");
+static_assert(offsetof(LevelController, MannequinTeleportSpots) == 0x68, "LevelController.MannequinTeleportSpots");
+static_assert(offsetof(LevelController, outsideRoom) == 0x70, "LevelController.outsideRoom");
 static_assert(offsetof(LevelController, isOutsideMap) == 0x78, "LevelController.isOutsideMap");
 static_assert(offsetof(LevelController, fuseBox) == 0x80, "LevelController.fuseBox");
 static_assert(offsetof(LevelController, gameController) == 0x88, "LevelController.gameController");

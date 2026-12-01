@@ -41,8 +41,8 @@ struct Prop : ::pha::unity::MonoBehaviour {
     bool hostOnlyPhysics;  // 0x42
     uint8_t _pad_0x43[0x1];
     float requiredImpactForce;  // 0x44
-    bool field_48;  // 0x48
-    bool field_49;  // 0x49
+    bool disableImpactSounds;  // 0x48
+    bool canPlayImpactSound;  // 0x49
     uint8_t _pad_0x4a[0x2];
     int32_t field_4c;  // 0x4c
     int32_t field_50;  // 0x50
@@ -337,8 +337,8 @@ static_assert(offsetof(Prop, kinematicOnStart) == 0x40, "Prop.kinematicOnStart")
 static_assert(offsetof(Prop, kinematicOnImpact) == 0x41, "Prop.kinematicOnImpact");
 static_assert(offsetof(Prop, hostOnlyPhysics) == 0x42, "Prop.hostOnlyPhysics");
 static_assert(offsetof(Prop, requiredImpactForce) == 0x44, "Prop.requiredImpactForce");
-static_assert(offsetof(Prop, field_48) == 0x48, "Prop.field_48");
-static_assert(offsetof(Prop, field_49) == 0x49, "Prop.field_49");
+static_assert(offsetof(Prop, disableImpactSounds) == 0x48, "Prop.disableImpactSounds");
+static_assert(offsetof(Prop, canPlayImpactSound) == 0x49, "Prop.canPlayImpactSound");
 static_assert(offsetof(Prop, field_4c) == 0x4c, "Prop.field_4c");
 static_assert(offsetof(Prop, field_50) == 0x50, "Prop.field_50");
 static_assert(offsetof(Prop, impactClips) == 0x58, "Prop.impactClips");

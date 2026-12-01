@@ -64,18 +64,18 @@ struct Network : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
     Il2CppObject* field_c0;  // 0xc0
     Il2CppObject* field_c8;  // 0xc8
     Il2CppObject* field_d0;  // 0xd0
-    bool field_d8;  // 0xd8
+    bool isChangingScenes;  // 0xd8
     uint8_t _pad_0xd9[0x7];
-    Il2CppString* field_e0;  // 0xe0
+    Il2CppString* lastOnlineRoomName;  // 0xe0
     Il2CppObject* recentKickedFromRooms;  // 0xe8
-    bool field_f0;  // 0xf0
-    bool field_f1;  // 0xf1
+    bool failedToConnectToVivox;  // 0xf0
+    bool isAttemptingVivoxLogin;  // 0xf1
     bool field_f2;  // 0xf2
     uint8_t _pad_0xf3[0x5];
     Il2CppObject* field_f8;  // 0xf8
-    bool field_100;  // 0x100
+    bool isChangingRegion;  // 0x100
     uint8_t _pad_0x101[0x7];
-    Il2CppString* field_108;  // 0x108
+    Il2CppString* changeToRegionOnDisconnect;  // 0x108
     Il2CppObject* field_110;  // 0x110
     bool field_118;  // 0x118
     static il2cpp::Class StaticClass() {
@@ -493,15 +493,15 @@ static_assert(offsetof(Network, field_b8) == 0xb8, "Network.field_b8");
 static_assert(offsetof(Network, field_c0) == 0xc0, "Network.field_c0");
 static_assert(offsetof(Network, field_c8) == 0xc8, "Network.field_c8");
 static_assert(offsetof(Network, field_d0) == 0xd0, "Network.field_d0");
-static_assert(offsetof(Network, field_d8) == 0xd8, "Network.field_d8");
-static_assert(offsetof(Network, field_e0) == 0xe0, "Network.field_e0");
+static_assert(offsetof(Network, isChangingScenes) == 0xd8, "Network.isChangingScenes");
+static_assert(offsetof(Network, lastOnlineRoomName) == 0xe0, "Network.lastOnlineRoomName");
 static_assert(offsetof(Network, recentKickedFromRooms) == 0xe8, "Network.recentKickedFromRooms");
-static_assert(offsetof(Network, field_f0) == 0xf0, "Network.field_f0");
-static_assert(offsetof(Network, field_f1) == 0xf1, "Network.field_f1");
+static_assert(offsetof(Network, failedToConnectToVivox) == 0xf0, "Network.failedToConnectToVivox");
+static_assert(offsetof(Network, isAttemptingVivoxLogin) == 0xf1, "Network.isAttemptingVivoxLogin");
 static_assert(offsetof(Network, field_f2) == 0xf2, "Network.field_f2");
 static_assert(offsetof(Network, field_f8) == 0xf8, "Network.field_f8");
-static_assert(offsetof(Network, field_100) == 0x100, "Network.field_100");
-static_assert(offsetof(Network, field_108) == 0x108, "Network.field_108");
+static_assert(offsetof(Network, isChangingRegion) == 0x100, "Network.isChangingRegion");
+static_assert(offsetof(Network, changeToRegionOnDisconnect) == 0x108, "Network.changeToRegionOnDisconnect");
 static_assert(offsetof(Network, field_110) == 0x110, "Network.field_110");
 static_assert(offsetof(Network, field_118) == 0x118, "Network.field_118");
 

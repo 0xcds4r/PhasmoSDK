@@ -39,8 +39,8 @@ struct PlayerVoice : ::pha::unity::MonoBehaviour {
     ::pha::game::Player* player;  // 0x20
     ::pha::game::PlayerAudio* playerAudio;  // 0x28
     Il2CppObject* templateSource;  // 0x30
-    bool field_38;  // 0x38
-    bool field_39;  // 0x39
+    bool isPressingPushToTalk;  // 0x38
+    bool isMicrophoneActive;  // 0x39
     uint8_t _pad_0x3a[0x6];
     Il2CppObject* toggleVoiceAudioSource;  // 0x40
     Il2CppObject* maleToggleVoiceOffClips;  // 0x48
@@ -48,8 +48,8 @@ struct PlayerVoice : ::pha::unity::MonoBehaviour {
     Il2CppObject* femaleToggleVoiceOffClips;  // 0x58
     Il2CppObject* femaleToggleVoiceOnClips;  // 0x60
     ::pha::game::LocalPlayerVoice* field_68;  // 0x68
-    Il2CppObject* field_70;  // 0x70
-    Il2CppObject* field_78;  // 0x78
+    Il2CppObject* globalVivoxAudioTap;  // 0x70
+    Il2CppObject* localVivoxAudioTap;  // 0x78
     Il2CppObject* field_80;  // 0x80
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PlayerVoice");
@@ -138,16 +138,16 @@ struct PlayerVoice : ::pha::unity::MonoBehaviour {
 static_assert(offsetof(PlayerVoice, player) == 0x20, "PlayerVoice.player");
 static_assert(offsetof(PlayerVoice, playerAudio) == 0x28, "PlayerVoice.playerAudio");
 static_assert(offsetof(PlayerVoice, templateSource) == 0x30, "PlayerVoice.templateSource");
-static_assert(offsetof(PlayerVoice, field_38) == 0x38, "PlayerVoice.field_38");
-static_assert(offsetof(PlayerVoice, field_39) == 0x39, "PlayerVoice.field_39");
+static_assert(offsetof(PlayerVoice, isPressingPushToTalk) == 0x38, "PlayerVoice.isPressingPushToTalk");
+static_assert(offsetof(PlayerVoice, isMicrophoneActive) == 0x39, "PlayerVoice.isMicrophoneActive");
 static_assert(offsetof(PlayerVoice, toggleVoiceAudioSource) == 0x40, "PlayerVoice.toggleVoiceAudioSource");
 static_assert(offsetof(PlayerVoice, maleToggleVoiceOffClips) == 0x48, "PlayerVoice.maleToggleVoiceOffClips");
 static_assert(offsetof(PlayerVoice, maleToggleVoiceOnClips) == 0x50, "PlayerVoice.maleToggleVoiceOnClips");
 static_assert(offsetof(PlayerVoice, femaleToggleVoiceOffClips) == 0x58, "PlayerVoice.femaleToggleVoiceOffClips");
 static_assert(offsetof(PlayerVoice, femaleToggleVoiceOnClips) == 0x60, "PlayerVoice.femaleToggleVoiceOnClips");
 static_assert(offsetof(PlayerVoice, field_68) == 0x68, "PlayerVoice.field_68");
-static_assert(offsetof(PlayerVoice, field_70) == 0x70, "PlayerVoice.field_70");
-static_assert(offsetof(PlayerVoice, field_78) == 0x78, "PlayerVoice.field_78");
+static_assert(offsetof(PlayerVoice, globalVivoxAudioTap) == 0x70, "PlayerVoice.globalVivoxAudioTap");
+static_assert(offsetof(PlayerVoice, localVivoxAudioTap) == 0x78, "PlayerVoice.localVivoxAudioTap");
 static_assert(offsetof(PlayerVoice, field_80) == 0x80, "PlayerVoice.field_80");
 
 }  // namespace pha::game

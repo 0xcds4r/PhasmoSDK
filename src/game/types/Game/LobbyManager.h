@@ -57,8 +57,8 @@ struct LobbyManager : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
     Il2CppObject* rightButton;  // 0xb8
     Il2CppObject* languageText;  // 0xc0
     Il2CppObject* field_c8;  // 0xc8
-    int32_t field_d0;  // 0xd0
-    int32_t field_d4;  // 0xd4
+    int32_t languageValue;  // 0xd0
+    int32_t pageIndex;  // 0xd4
     bool hasPlayed;  // 0xd8
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("LobbyManager");
@@ -187,8 +187,8 @@ static_assert(offsetof(LobbyManager, leftButton) == 0xb0, "LobbyManager.leftButt
 static_assert(offsetof(LobbyManager, rightButton) == 0xb8, "LobbyManager.rightButton");
 static_assert(offsetof(LobbyManager, languageText) == 0xc0, "LobbyManager.languageText");
 static_assert(offsetof(LobbyManager, field_c8) == 0xc8, "LobbyManager.field_c8");
-static_assert(offsetof(LobbyManager, field_d0) == 0xd0, "LobbyManager.field_d0");
-static_assert(offsetof(LobbyManager, field_d4) == 0xd4, "LobbyManager.field_d4");
+static_assert(offsetof(LobbyManager, languageValue) == 0xd0, "LobbyManager.languageValue");
+static_assert(offsetof(LobbyManager, pageIndex) == 0xd4, "LobbyManager.pageIndex");
 static_assert(offsetof(LobbyManager, hasPlayed) == 0xd8, "LobbyManager.hasPlayed");
 
 }  // namespace pha::game

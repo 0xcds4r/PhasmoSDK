@@ -107,8 +107,8 @@ struct JournalController : ::pha::unity::MonoBehaviour {
     ::pha::game::JournalGhostSyncController* field_1b0;  // 0x1b0
     Il2CppObject* field_1b8;  // 0x1b8
     Il2CppObject* field_1c0;  // 0x1c0
-    Il2CppObject* field_1c8;  // 0x1c8
-    Il2CppObject* field_1d0;  // 0x1d0
+    Il2CppObject* correctGhosts;  // 0x1c8
+    Il2CppObject* allGhosts;  // 0x1d0
     ::pha::game::Ghost selectedGhost;  // 0x1d8
     Il2CppObject* field_1f8;  // 0x1f8
     Il2CppObject* field_200;  // 0x200
@@ -458,8 +458,8 @@ static_assert(offsetof(JournalController, field_1a8) == 0x1a8, "JournalControlle
 static_assert(offsetof(JournalController, field_1b0) == 0x1b0, "JournalController.field_1b0");
 static_assert(offsetof(JournalController, field_1b8) == 0x1b8, "JournalController.field_1b8");
 static_assert(offsetof(JournalController, field_1c0) == 0x1c0, "JournalController.field_1c0");
-static_assert(offsetof(JournalController, field_1c8) == 0x1c8, "JournalController.field_1c8");
-static_assert(offsetof(JournalController, field_1d0) == 0x1d0, "JournalController.field_1d0");
+static_assert(offsetof(JournalController, correctGhosts) == 0x1c8, "JournalController.correctGhosts");
+static_assert(offsetof(JournalController, allGhosts) == 0x1d0, "JournalController.allGhosts");
 static_assert(offsetof(JournalController, selectedGhost) == 0x1d8, "JournalController.selectedGhost");
 static_assert(offsetof(JournalController, field_1f8) == 0x1f8, "JournalController.field_1f8");
 static_assert(offsetof(JournalController, field_200) == 0x200, "JournalController.field_200");

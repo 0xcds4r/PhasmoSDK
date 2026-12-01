@@ -34,18 +34,18 @@ struct WeatherProfile;
 
 #pragma pack(push, 1)
 struct LevelValues : ::pha::unity::MonoBehaviour {
-    bool field_20;  // 0x20
-    bool field_21;  // 0x21
-    bool field_22;  // 0x22
-    bool field_23;  // 0x23
-    bool field_24;  // 0x24
+    bool stayInServerRoom;  // 0x20
+    bool inGame;  // 0x21
+    bool setupPhase;  // 0x22
+    bool isTutorial;  // 0x23
+    bool isPublicServer;  // 0x24
     uint8_t _pad_0x25[0x3];
-    int32_t field_28;  // 0x28
-    int32_t field_2c;  // 0x2c
-    ::pha::game::SeasonalEventController_SeasonalEventType field_30;  // 0x30
+    int32_t maxRoomPlayers;  // 0x28
+    int32_t smallMapIndex;  // 0x2c
+    ::pha::game::SeasonalEventController_SeasonalEventType mapEventType;  // 0x30
     ::pha::game::SeasonalEventController_SeasonalEventType field_34;  // 0x34
-    ::pha::game::Difficulty* field_38;  // 0x38
-    ::pha::game::Difficulty* field_40;  // 0x40
+    ::pha::game::Difficulty* currentDifficulty;  // 0x38
+    ::pha::game::Difficulty* previousDifficulty;  // 0x40
     ::pha::game::Map* _map;  // 0x48
     Il2CppObject* field_50;  // 0x50
     Il2CppObject* field_58;  // 0x58
@@ -155,17 +155,17 @@ struct LevelValues : ::pha::unity::MonoBehaviour {
 };
 #pragma pack(pop)
 
-static_assert(offsetof(LevelValues, field_20) == 0x20, "LevelValues.field_20");
-static_assert(offsetof(LevelValues, field_21) == 0x21, "LevelValues.field_21");
-static_assert(offsetof(LevelValues, field_22) == 0x22, "LevelValues.field_22");
-static_assert(offsetof(LevelValues, field_23) == 0x23, "LevelValues.field_23");
-static_assert(offsetof(LevelValues, field_24) == 0x24, "LevelValues.field_24");
-static_assert(offsetof(LevelValues, field_28) == 0x28, "LevelValues.field_28");
-static_assert(offsetof(LevelValues, field_2c) == 0x2c, "LevelValues.field_2c");
-static_assert(offsetof(LevelValues, field_30) == 0x30, "LevelValues.field_30");
+static_assert(offsetof(LevelValues, stayInServerRoom) == 0x20, "LevelValues.stayInServerRoom");
+static_assert(offsetof(LevelValues, inGame) == 0x21, "LevelValues.inGame");
+static_assert(offsetof(LevelValues, setupPhase) == 0x22, "LevelValues.setupPhase");
+static_assert(offsetof(LevelValues, isTutorial) == 0x23, "LevelValues.isTutorial");
+static_assert(offsetof(LevelValues, isPublicServer) == 0x24, "LevelValues.isPublicServer");
+static_assert(offsetof(LevelValues, maxRoomPlayers) == 0x28, "LevelValues.maxRoomPlayers");
+static_assert(offsetof(LevelValues, smallMapIndex) == 0x2c, "LevelValues.smallMapIndex");
+static_assert(offsetof(LevelValues, mapEventType) == 0x30, "LevelValues.mapEventType");
 static_assert(offsetof(LevelValues, field_34) == 0x34, "LevelValues.field_34");
-static_assert(offsetof(LevelValues, field_38) == 0x38, "LevelValues.field_38");
-static_assert(offsetof(LevelValues, field_40) == 0x40, "LevelValues.field_40");
+static_assert(offsetof(LevelValues, currentDifficulty) == 0x38, "LevelValues.currentDifficulty");
+static_assert(offsetof(LevelValues, previousDifficulty) == 0x40, "LevelValues.previousDifficulty");
 static_assert(offsetof(LevelValues, _map) == 0x48, "LevelValues._map");
 static_assert(offsetof(LevelValues, field_50) == 0x50, "LevelValues.field_50");
 static_assert(offsetof(LevelValues, field_58) == 0x58, "LevelValues.field_58");

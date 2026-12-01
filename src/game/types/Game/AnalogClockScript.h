@@ -30,12 +30,12 @@ using il2cpp::Il2CppString;
 
 #pragma pack(push, 1)
 struct AnalogClockScript : ::pha::unity::MonoBehaviour {
-    Il2CppObject* field_20;  // 0x20
-    Il2CppObject* field_28;  // 0x28
-    Il2CppObject* field_30;  // 0x30
-    int32_t field_38;  // 0x38
-    int32_t field_3c;  // 0x3c
-    int32_t field_40;  // 0x40
+    Il2CppObject* secondHand;  // 0x20
+    Il2CppObject* minuteHand;  // 0x28
+    Il2CppObject* hourHand;  // 0x30
+    int32_t currentHour;  // 0x38
+    int32_t currentMinutes;  // 0x3c
+    int32_t currentSeconds;  // 0x40
     float currentTimeRate;  // 0x44
     bool use24HourFormat;  // 0x48
     uint8_t _pad_0x49[0x3];
@@ -68,12 +68,12 @@ struct AnalogClockScript : ::pha::unity::MonoBehaviour {
 };
 #pragma pack(pop)
 
-static_assert(offsetof(AnalogClockScript, field_20) == 0x20, "AnalogClockScript.field_20");
-static_assert(offsetof(AnalogClockScript, field_28) == 0x28, "AnalogClockScript.field_28");
-static_assert(offsetof(AnalogClockScript, field_30) == 0x30, "AnalogClockScript.field_30");
-static_assert(offsetof(AnalogClockScript, field_38) == 0x38, "AnalogClockScript.field_38");
-static_assert(offsetof(AnalogClockScript, field_3c) == 0x3c, "AnalogClockScript.field_3c");
-static_assert(offsetof(AnalogClockScript, field_40) == 0x40, "AnalogClockScript.field_40");
+static_assert(offsetof(AnalogClockScript, secondHand) == 0x20, "AnalogClockScript.secondHand");
+static_assert(offsetof(AnalogClockScript, minuteHand) == 0x28, "AnalogClockScript.minuteHand");
+static_assert(offsetof(AnalogClockScript, hourHand) == 0x30, "AnalogClockScript.hourHand");
+static_assert(offsetof(AnalogClockScript, currentHour) == 0x38, "AnalogClockScript.currentHour");
+static_assert(offsetof(AnalogClockScript, currentMinutes) == 0x3c, "AnalogClockScript.currentMinutes");
+static_assert(offsetof(AnalogClockScript, currentSeconds) == 0x40, "AnalogClockScript.currentSeconds");
 static_assert(offsetof(AnalogClockScript, currentTimeRate) == 0x44, "AnalogClockScript.currentTimeRate");
 static_assert(offsetof(AnalogClockScript, use24HourFormat) == 0x48, "AnalogClockScript.use24HourFormat");
 static_assert(offsetof(AnalogClockScript, updateTimeElapsed) == 0x4c, "AnalogClockScript.updateTimeElapsed");

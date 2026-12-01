@@ -36,14 +36,14 @@ struct RecentPlayer : ::pha::unity::MonoBehaviour {
     Il2CppObject* field_30;  // 0x30
     uint8_t _pad_0x38[0x8];
     Il2CppString* field_40;  // 0x40
-    Il2CppString* field_48;  // 0x48
-    Il2CppObject* field_50;  // 0x50
-    Il2CppObject* field_58;  // 0x58
-    Il2CppObject* field_60;  // 0x60
-    Il2CppObject* field_68;  // 0x68
-    Il2CppObject* field_70;  // 0x70
-    Il2CppObject* field_78;  // 0x78
-    Il2CppObject* field_80;  // 0x80
+    Il2CppString* playerName;  // 0x48
+    Il2CppObject* reportButton;  // 0x50
+    Il2CppObject* profileButton;  // 0x58
+    Il2CppObject* profileButtonIcon;  // 0x60
+    Il2CppObject* friendButton;  // 0x68
+    Il2CppObject* friendButtonIcon;  // 0x70
+    Il2CppObject* reportButtonIcon;  // 0x78
+    Il2CppObject* platformIcon;  // 0x80
     Il2CppObject* text;  // 0x88
     bool isBlocked;  // 0x90
     uint8_t _pad_0x91[0x7];
@@ -73,14 +73,14 @@ struct RecentPlayer : ::pha::unity::MonoBehaviour {
 static_assert(offsetof(RecentPlayer, playerID) == 0x20, "RecentPlayer.playerID");
 static_assert(offsetof(RecentPlayer, field_30) == 0x30, "RecentPlayer.field_30");
 static_assert(offsetof(RecentPlayer, field_40) == 0x40, "RecentPlayer.field_40");
-static_assert(offsetof(RecentPlayer, field_48) == 0x48, "RecentPlayer.field_48");
-static_assert(offsetof(RecentPlayer, field_50) == 0x50, "RecentPlayer.field_50");
-static_assert(offsetof(RecentPlayer, field_58) == 0x58, "RecentPlayer.field_58");
-static_assert(offsetof(RecentPlayer, field_60) == 0x60, "RecentPlayer.field_60");
-static_assert(offsetof(RecentPlayer, field_68) == 0x68, "RecentPlayer.field_68");
-static_assert(offsetof(RecentPlayer, field_70) == 0x70, "RecentPlayer.field_70");
-static_assert(offsetof(RecentPlayer, field_78) == 0x78, "RecentPlayer.field_78");
-static_assert(offsetof(RecentPlayer, field_80) == 0x80, "RecentPlayer.field_80");
+static_assert(offsetof(RecentPlayer, playerName) == 0x48, "RecentPlayer.playerName");
+static_assert(offsetof(RecentPlayer, reportButton) == 0x50, "RecentPlayer.reportButton");
+static_assert(offsetof(RecentPlayer, profileButton) == 0x58, "RecentPlayer.profileButton");
+static_assert(offsetof(RecentPlayer, profileButtonIcon) == 0x60, "RecentPlayer.profileButtonIcon");
+static_assert(offsetof(RecentPlayer, friendButton) == 0x68, "RecentPlayer.friendButton");
+static_assert(offsetof(RecentPlayer, friendButtonIcon) == 0x70, "RecentPlayer.friendButtonIcon");
+static_assert(offsetof(RecentPlayer, reportButtonIcon) == 0x78, "RecentPlayer.reportButtonIcon");
+static_assert(offsetof(RecentPlayer, platformIcon) == 0x80, "RecentPlayer.platformIcon");
 static_assert(offsetof(RecentPlayer, text) == 0x88, "RecentPlayer.text");
 static_assert(offsetof(RecentPlayer, isBlocked) == 0x90, "RecentPlayer.isBlocked");
 static_assert(offsetof(RecentPlayer, blockButton) == 0x98, "RecentPlayer.blockButton");

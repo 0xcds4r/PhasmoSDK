@@ -57,8 +57,8 @@ struct GhostWriting : ::pha::game::Equipment {
     ::pha::game::Evidence* photoEvidence;  // 0x468
     ::pha::game::Evidence* videoEvidence;  // 0x470
     float interactionRange;  // 0x478
-    bool field_47c;  // 0x47c
-    bool field_47d;  // 0x47d
+    bool hasUsed;  // 0x47c
+    bool isOpen;  // 0x47d
     bool field_47e;  // 0x47e
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GhostWriting");
@@ -150,8 +150,8 @@ static_assert(offsetof(GhostWriting, writingRend) == 0x460, "GhostWriting.writin
 static_assert(offsetof(GhostWriting, photoEvidence) == 0x468, "GhostWriting.photoEvidence");
 static_assert(offsetof(GhostWriting, videoEvidence) == 0x470, "GhostWriting.videoEvidence");
 static_assert(offsetof(GhostWriting, interactionRange) == 0x478, "GhostWriting.interactionRange");
-static_assert(offsetof(GhostWriting, field_47c) == 0x47c, "GhostWriting.field_47c");
-static_assert(offsetof(GhostWriting, field_47d) == 0x47d, "GhostWriting.field_47d");
+static_assert(offsetof(GhostWriting, hasUsed) == 0x47c, "GhostWriting.hasUsed");
+static_assert(offsetof(GhostWriting, isOpen) == 0x47d, "GhostWriting.isOpen");
 static_assert(offsetof(GhostWriting, field_47e) == 0x47e, "GhostWriting.field_47e");
 
 }  // namespace pha::game

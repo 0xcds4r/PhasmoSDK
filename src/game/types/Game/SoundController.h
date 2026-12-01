@@ -44,8 +44,8 @@ struct SoundController : ::pha::game::Photon_Pun_MonoBehaviourPun {
     Il2CppObject* exteriorSnapshot;  // 0x50
     Il2CppObject* truckSnapshot;  // 0x58
     ::pha::game::SoundController_FloorMixer* floorMixers;  // 0x60
-    Il2CppObject* field_68;  // 0x68
-    Il2CppObject* field_70;  // 0x70
+    Il2CppObject* genericImpactClips;  // 0x68
+    Il2CppObject* bulbSmashClips;  // 0x70
     Il2CppObject* field_78;  // 0x78
     Il2CppObject* field_80;  // 0x80
     Il2CppObject* field_88;  // 0x88
@@ -178,8 +178,8 @@ static_assert(offsetof(SoundController, radioGroup) == 0x48, "SoundController.ra
 static_assert(offsetof(SoundController, exteriorSnapshot) == 0x50, "SoundController.exteriorSnapshot");
 static_assert(offsetof(SoundController, truckSnapshot) == 0x58, "SoundController.truckSnapshot");
 static_assert(offsetof(SoundController, floorMixers) == 0x60, "SoundController.floorMixers");
-static_assert(offsetof(SoundController, field_68) == 0x68, "SoundController.field_68");
-static_assert(offsetof(SoundController, field_70) == 0x70, "SoundController.field_70");
+static_assert(offsetof(SoundController, genericImpactClips) == 0x68, "SoundController.genericImpactClips");
+static_assert(offsetof(SoundController, bulbSmashClips) == 0x70, "SoundController.bulbSmashClips");
 static_assert(offsetof(SoundController, field_78) == 0x78, "SoundController.field_78");
 static_assert(offsetof(SoundController, field_80) == 0x80, "SoundController.field_80");
 static_assert(offsetof(SoundController, field_88) == 0x88, "SoundController.field_88");

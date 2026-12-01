@@ -36,12 +36,12 @@ struct AreYouSure;
 struct GamePCManager : ::pha::game::GameSettingsUI {
     int32_t fovValue;  // 0x38
     float sensitivityValue;  // 0x3c
-    bool field_40;  // 0x40
-    bool field_41;  // 0x41
-    bool field_42;  // 0x42
-    bool field_43;  // 0x43
-    bool field_44;  // 0x44
-    bool field_45;  // 0x45
+    bool ssrValue;  // 0x40
+    bool invertedXLookValue;  // 0x41
+    bool invertedYLookValue;  // 0x42
+    bool headBob;  // 0x43
+    bool sprintMode;  // 0x44
+    bool filmGrainValue;  // 0x45
     uint8_t _pad_0x46[0x2];
     Il2CppObject* pcSettings;  // 0x48
     ::pha::game::AreYouSure* areYouSure;  // 0x50
@@ -106,12 +106,12 @@ struct GamePCManager : ::pha::game::GameSettingsUI {
 
 static_assert(offsetof(GamePCManager, fovValue) == 0x38, "GamePCManager.fovValue");
 static_assert(offsetof(GamePCManager, sensitivityValue) == 0x3c, "GamePCManager.sensitivityValue");
-static_assert(offsetof(GamePCManager, field_40) == 0x40, "GamePCManager.field_40");
-static_assert(offsetof(GamePCManager, field_41) == 0x41, "GamePCManager.field_41");
-static_assert(offsetof(GamePCManager, field_42) == 0x42, "GamePCManager.field_42");
-static_assert(offsetof(GamePCManager, field_43) == 0x43, "GamePCManager.field_43");
-static_assert(offsetof(GamePCManager, field_44) == 0x44, "GamePCManager.field_44");
-static_assert(offsetof(GamePCManager, field_45) == 0x45, "GamePCManager.field_45");
+static_assert(offsetof(GamePCManager, ssrValue) == 0x40, "GamePCManager.ssrValue");
+static_assert(offsetof(GamePCManager, invertedXLookValue) == 0x41, "GamePCManager.invertedXLookValue");
+static_assert(offsetof(GamePCManager, invertedYLookValue) == 0x42, "GamePCManager.invertedYLookValue");
+static_assert(offsetof(GamePCManager, headBob) == 0x43, "GamePCManager.headBob");
+static_assert(offsetof(GamePCManager, sprintMode) == 0x44, "GamePCManager.sprintMode");
+static_assert(offsetof(GamePCManager, filmGrainValue) == 0x45, "GamePCManager.filmGrainValue");
 static_assert(offsetof(GamePCManager, pcSettings) == 0x48, "GamePCManager.pcSettings");
 static_assert(offsetof(GamePCManager, areYouSure) == 0x50, "GamePCManager.areYouSure");
 static_assert(offsetof(GamePCManager, fovSlider) == 0x58, "GamePCManager.fovSlider");

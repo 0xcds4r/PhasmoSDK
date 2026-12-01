@@ -49,11 +49,11 @@ struct CCTVController : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::PhotonObjectInteract* rotateRightPhotonInteract;  // 0x70
     Il2CppObject* rotationControlsObject;  // 0x78
     Il2CppObject* screenText;  // 0x80
-    Il2CppObject* field_88;  // 0x88
-    bool field_90;  // 0x90
+    Il2CppObject* allFixedCCTVCameras;  // 0x88
+    bool activatedCCTVCameras;  // 0x90
     uint8_t _pad_0x91[0x7];
-    Il2CppObject* field_98;  // 0x98
-    bool field_a0;  // 0xa0
+    Il2CppObject* allcctvCameras;  // 0x98
+    bool isInTruck;  // 0xa0
     bool field_a1;  // 0xa1
     uint8_t _pad_0xa2[0x6];
     ::pha::game::GameController* gameController;  // 0xa8
@@ -401,10 +401,10 @@ static_assert(offsetof(CCTVController, rotateLeftPhotonInteract) == 0x68, "CCTVC
 static_assert(offsetof(CCTVController, rotateRightPhotonInteract) == 0x70, "CCTVController.rotateRightPhotonInteract");
 static_assert(offsetof(CCTVController, rotationControlsObject) == 0x78, "CCTVController.rotationControlsObject");
 static_assert(offsetof(CCTVController, screenText) == 0x80, "CCTVController.screenText");
-static_assert(offsetof(CCTVController, field_88) == 0x88, "CCTVController.field_88");
-static_assert(offsetof(CCTVController, field_90) == 0x90, "CCTVController.field_90");
-static_assert(offsetof(CCTVController, field_98) == 0x98, "CCTVController.field_98");
-static_assert(offsetof(CCTVController, field_a0) == 0xa0, "CCTVController.field_a0");
+static_assert(offsetof(CCTVController, allFixedCCTVCameras) == 0x88, "CCTVController.allFixedCCTVCameras");
+static_assert(offsetof(CCTVController, activatedCCTVCameras) == 0x90, "CCTVController.activatedCCTVCameras");
+static_assert(offsetof(CCTVController, allcctvCameras) == 0x98, "CCTVController.allcctvCameras");
+static_assert(offsetof(CCTVController, isInTruck) == 0xa0, "CCTVController.isInTruck");
 static_assert(offsetof(CCTVController, field_a1) == 0xa1, "CCTVController.field_a1");
 static_assert(offsetof(CCTVController, gameController) == 0xa8, "CCTVController.gameController");
 static_assert(offsetof(CCTVController, nightVisionOnFixedCCTVByDefault) == 0xb0, "CCTVController.nightVisionOnFixedCCTVByDefault");

@@ -52,33 +52,33 @@ struct GhostAI : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::GhostActivity* ghostActivity;  // 0x58
     ::pha::game::GhostModel* field_60;  // 0x60
     ::pha::game::GhostAI_EventGhostModels eventGhostModels;  // 0x68
-    ::pha::game::GhostModel* field_70() const { ::pha::game::GhostModel* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x70, sizeof(value)); return value; }
-    ::pha::game::GhostModel* field_78() const { ::pha::game::GhostModel* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x78, sizeof(value)); return value; }
+    ::pha::game::GhostModel* maleGhostModels() const { ::pha::game::GhostModel* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x70, sizeof(value)); return value; }
+    ::pha::game::GhostModel* femaleGhostModels() const { ::pha::game::GhostModel* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x78, sizeof(value)); return value; }
     Il2CppObject* currrentShadowCastingMode;  // 0x80
     Il2CppObject* ghostBreadcrumbs;  // 0x88
     float field_90;  // 0x90
     float field_94;  // 0x94
     ::pha::game::GhostHearing* field_98;  // 0x98
     Il2CppObject* playerSensor;  // 0xa0
-    bool field_a8;  // 0xa8
+    bool ghostIsAppeared;  // 0xa8
     uint8_t _pad_0xa9[0x7];
-    Il2CppObject* field_b0;  // 0xb0
-    Il2CppObject* field_b8;  // 0xb8
-    Il2CppObject* field_c0;  // 0xc0
-    float field_c8;  // 0xc8
-    float field_cc;  // 0xcc
-    float field_d0;  // 0xd0
-    float field_d4;  // 0xd4
-    bool field_d8;  // 0xd8
-    bool field_d9;  // 0xd9
+    Il2CppObject* raycastPoint;  // 0xb0
+    Il2CppObject* huntingRaycastPoint;  // 0xb8
+    Il2CppObject* feetRaycastPoint;  // 0xc0
+    float defaultSpeed;  // 0xc8
+    float saltSpeedMultiplier;  // 0xcc
+    float incenseSpeedMultiplier;  // 0xd0
+    float eventSpeedMultiplier;  // 0xd4
+    bool hasHuntedRecently;  // 0xd8
+    bool removeInteractionChanceBlock;  // 0xd9
     uint8_t _pad_0xda[0x2];
-    Il2CppObject* field_dc;  // 0xdc
+    Il2CppObject* lastKnownHuntingLocation;  // 0xdc
     uint8_t _pad_0xe4[0x4];
     Il2CppObject* huntingPostProcessingVolume;  // 0xe8
-    bool field_f0;  // 0xf0
-    bool field_f1;  // 0xf1
-    bool field_f2;  // 0xf2
-    bool field_f3;  // 0xf3
+    bool isDemonAbiliyHunt;  // 0xf0
+    bool isHunting;  // 0xf1
+    bool isUsingLights;  // 0xf2
+    bool delayedBySmudgeStick;  // 0xf3
     bool field_f4;  // 0xf4
     bool field_f5;  // 0xf5
     uint8_t _pad_0xf6[0x2];
@@ -91,8 +91,8 @@ struct GhostAI : ::pha::game::Photon_Pun_MonoBehaviourPun {
     uint8_t _pad_0x10b[0x5];
     ::pha::game::Player* field_110;  // 0x110
     ::pha::game::Player* field_118;  // 0x118
-    int32_t field_120;  // 0x120
-    Il2CppObject* field_124;  // 0x124
+    int32_t onryoCandleBlowCounter;  // 0x120
+    Il2CppObject* lastInteractionPoint;  // 0x124
     uint8_t _pad_0x12c[0x4];
     int32_t field_130;  // 0x130
     bool field_134;  // 0x134
@@ -101,27 +101,27 @@ struct GhostAI : ::pha::game::Photon_Pun_MonoBehaviourPun {
     float field_140;  // 0x140
     uint8_t _pad_0x144[0x4];
     Il2CppObject* field_148;  // 0x148
-    float field_150;  // 0x150
+    float normalFlashValues;  // 0x150
     uint8_t _pad_0x154[0x4];
-    float field_158;  // 0x158
+    float deogenFlashValues;  // 0x158
     uint8_t _pad_0x15c[0x4];
-    float field_160;  // 0x160
+    float oniFlashValues;  // 0x160
     uint8_t _pad_0x164[0x4];
-    int32_t field_168;  // 0x168
-    int32_t field_16c;  // 0x16c
-    int32_t field_170;  // 0x170
-    int32_t field_174;  // 0x174
-    int32_t field_178;  // 0x178
+    int32_t flashIndexValue;  // 0x168
+    int32_t appearIndexValue;  // 0x16c
+    int32_t flashAmount;  // 0x170
+    int32_t obakeModelIndex;  // 0x174
+    int32_t obakeArrayID;  // 0x178
     uint8_t _pad_0x17c[0x4];
-    float field_180;  // 0x180
+    float normalAppearValues;  // 0x180
     uint8_t _pad_0x184[0x4];
-    float field_188;  // 0x188
+    float deogenOniAppearValues;  // 0x188
     uint8_t _pad_0x18c[0x4];
-    float field_190;  // 0x190
+    float phantomAppearValues;  // 0x190
     uint8_t _pad_0x194[0x4];
-    float field_198;  // 0x198
+    float appearTimer;  // 0x198
     uint8_t _pad_0x19c[0x4];
-    int32_t field_1a0;  // 0x1a0
+    int32_t obake1Values;  // 0x1a0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GhostAI");
         return klass;
@@ -404,22 +404,22 @@ static_assert(offsetof(GhostAI, field_90) == 0x90, "GhostAI.field_90");
 static_assert(offsetof(GhostAI, field_94) == 0x94, "GhostAI.field_94");
 static_assert(offsetof(GhostAI, field_98) == 0x98, "GhostAI.field_98");
 static_assert(offsetof(GhostAI, playerSensor) == 0xa0, "GhostAI.playerSensor");
-static_assert(offsetof(GhostAI, field_a8) == 0xa8, "GhostAI.field_a8");
-static_assert(offsetof(GhostAI, field_b0) == 0xb0, "GhostAI.field_b0");
-static_assert(offsetof(GhostAI, field_b8) == 0xb8, "GhostAI.field_b8");
-static_assert(offsetof(GhostAI, field_c0) == 0xc0, "GhostAI.field_c0");
-static_assert(offsetof(GhostAI, field_c8) == 0xc8, "GhostAI.field_c8");
-static_assert(offsetof(GhostAI, field_cc) == 0xcc, "GhostAI.field_cc");
-static_assert(offsetof(GhostAI, field_d0) == 0xd0, "GhostAI.field_d0");
-static_assert(offsetof(GhostAI, field_d4) == 0xd4, "GhostAI.field_d4");
-static_assert(offsetof(GhostAI, field_d8) == 0xd8, "GhostAI.field_d8");
-static_assert(offsetof(GhostAI, field_d9) == 0xd9, "GhostAI.field_d9");
-static_assert(offsetof(GhostAI, field_dc) == 0xdc, "GhostAI.field_dc");
+static_assert(offsetof(GhostAI, ghostIsAppeared) == 0xa8, "GhostAI.ghostIsAppeared");
+static_assert(offsetof(GhostAI, raycastPoint) == 0xb0, "GhostAI.raycastPoint");
+static_assert(offsetof(GhostAI, huntingRaycastPoint) == 0xb8, "GhostAI.huntingRaycastPoint");
+static_assert(offsetof(GhostAI, feetRaycastPoint) == 0xc0, "GhostAI.feetRaycastPoint");
+static_assert(offsetof(GhostAI, defaultSpeed) == 0xc8, "GhostAI.defaultSpeed");
+static_assert(offsetof(GhostAI, saltSpeedMultiplier) == 0xcc, "GhostAI.saltSpeedMultiplier");
+static_assert(offsetof(GhostAI, incenseSpeedMultiplier) == 0xd0, "GhostAI.incenseSpeedMultiplier");
+static_assert(offsetof(GhostAI, eventSpeedMultiplier) == 0xd4, "GhostAI.eventSpeedMultiplier");
+static_assert(offsetof(GhostAI, hasHuntedRecently) == 0xd8, "GhostAI.hasHuntedRecently");
+static_assert(offsetof(GhostAI, removeInteractionChanceBlock) == 0xd9, "GhostAI.removeInteractionChanceBlock");
+static_assert(offsetof(GhostAI, lastKnownHuntingLocation) == 0xdc, "GhostAI.lastKnownHuntingLocation");
 static_assert(offsetof(GhostAI, huntingPostProcessingVolume) == 0xe8, "GhostAI.huntingPostProcessingVolume");
-static_assert(offsetof(GhostAI, field_f0) == 0xf0, "GhostAI.field_f0");
-static_assert(offsetof(GhostAI, field_f1) == 0xf1, "GhostAI.field_f1");
-static_assert(offsetof(GhostAI, field_f2) == 0xf2, "GhostAI.field_f2");
-static_assert(offsetof(GhostAI, field_f3) == 0xf3, "GhostAI.field_f3");
+static_assert(offsetof(GhostAI, isDemonAbiliyHunt) == 0xf0, "GhostAI.isDemonAbiliyHunt");
+static_assert(offsetof(GhostAI, isHunting) == 0xf1, "GhostAI.isHunting");
+static_assert(offsetof(GhostAI, isUsingLights) == 0xf2, "GhostAI.isUsingLights");
+static_assert(offsetof(GhostAI, delayedBySmudgeStick) == 0xf3, "GhostAI.delayedBySmudgeStick");
 static_assert(offsetof(GhostAI, field_f4) == 0xf4, "GhostAI.field_f4");
 static_assert(offsetof(GhostAI, field_f5) == 0xf5, "GhostAI.field_f5");
 static_assert(offsetof(GhostAI, activeIncense) == 0xf8, "GhostAI.activeIncense");
@@ -430,25 +430,25 @@ static_assert(offsetof(GhostAI, field_109) == 0x109, "GhostAI.field_109");
 static_assert(offsetof(GhostAI, field_10a) == 0x10a, "GhostAI.field_10a");
 static_assert(offsetof(GhostAI, field_110) == 0x110, "GhostAI.field_110");
 static_assert(offsetof(GhostAI, field_118) == 0x118, "GhostAI.field_118");
-static_assert(offsetof(GhostAI, field_120) == 0x120, "GhostAI.field_120");
-static_assert(offsetof(GhostAI, field_124) == 0x124, "GhostAI.field_124");
+static_assert(offsetof(GhostAI, onryoCandleBlowCounter) == 0x120, "GhostAI.onryoCandleBlowCounter");
+static_assert(offsetof(GhostAI, lastInteractionPoint) == 0x124, "GhostAI.lastInteractionPoint");
 static_assert(offsetof(GhostAI, field_130) == 0x130, "GhostAI.field_130");
 static_assert(offsetof(GhostAI, field_134) == 0x134, "GhostAI.field_134");
 static_assert(offsetof(GhostAI, field_138) == 0x138, "GhostAI.field_138");
 static_assert(offsetof(GhostAI, field_140) == 0x140, "GhostAI.field_140");
 static_assert(offsetof(GhostAI, field_148) == 0x148, "GhostAI.field_148");
-static_assert(offsetof(GhostAI, field_150) == 0x150, "GhostAI.field_150");
-static_assert(offsetof(GhostAI, field_158) == 0x158, "GhostAI.field_158");
-static_assert(offsetof(GhostAI, field_160) == 0x160, "GhostAI.field_160");
-static_assert(offsetof(GhostAI, field_168) == 0x168, "GhostAI.field_168");
-static_assert(offsetof(GhostAI, field_16c) == 0x16c, "GhostAI.field_16c");
-static_assert(offsetof(GhostAI, field_170) == 0x170, "GhostAI.field_170");
-static_assert(offsetof(GhostAI, field_174) == 0x174, "GhostAI.field_174");
-static_assert(offsetof(GhostAI, field_178) == 0x178, "GhostAI.field_178");
-static_assert(offsetof(GhostAI, field_180) == 0x180, "GhostAI.field_180");
-static_assert(offsetof(GhostAI, field_188) == 0x188, "GhostAI.field_188");
-static_assert(offsetof(GhostAI, field_190) == 0x190, "GhostAI.field_190");
-static_assert(offsetof(GhostAI, field_198) == 0x198, "GhostAI.field_198");
-static_assert(offsetof(GhostAI, field_1a0) == 0x1a0, "GhostAI.field_1a0");
+static_assert(offsetof(GhostAI, normalFlashValues) == 0x150, "GhostAI.normalFlashValues");
+static_assert(offsetof(GhostAI, deogenFlashValues) == 0x158, "GhostAI.deogenFlashValues");
+static_assert(offsetof(GhostAI, oniFlashValues) == 0x160, "GhostAI.oniFlashValues");
+static_assert(offsetof(GhostAI, flashIndexValue) == 0x168, "GhostAI.flashIndexValue");
+static_assert(offsetof(GhostAI, appearIndexValue) == 0x16c, "GhostAI.appearIndexValue");
+static_assert(offsetof(GhostAI, flashAmount) == 0x170, "GhostAI.flashAmount");
+static_assert(offsetof(GhostAI, obakeModelIndex) == 0x174, "GhostAI.obakeModelIndex");
+static_assert(offsetof(GhostAI, obakeArrayID) == 0x178, "GhostAI.obakeArrayID");
+static_assert(offsetof(GhostAI, normalAppearValues) == 0x180, "GhostAI.normalAppearValues");
+static_assert(offsetof(GhostAI, deogenOniAppearValues) == 0x188, "GhostAI.deogenOniAppearValues");
+static_assert(offsetof(GhostAI, phantomAppearValues) == 0x190, "GhostAI.phantomAppearValues");
+static_assert(offsetof(GhostAI, appearTimer) == 0x198, "GhostAI.appearTimer");
+static_assert(offsetof(GhostAI, obake1Values) == 0x1a0, "GhostAI.obake1Values");
 
 }  // namespace pha::game

@@ -44,7 +44,7 @@ struct VRCrouch : ::pha::unity::MonoBehaviour {
     Il2CppObject* standUpMask;  // 0x4c
     ::pha::game::NetworkedCrouch* field_50() const { ::pha::game::NetworkedCrouch* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x50, sizeof(value)); return value; }
     uint8_t _pad_0x54[0x4];
-    ::pha::game::Player* field_58;  // 0x58
+    ::pha::game::Player* player_2;  // 0x58
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VRCrouch");
         return klass;
@@ -87,6 +87,6 @@ static_assert(offsetof(VRCrouch, cam) == 0x38, "VRCrouch.cam");
 static_assert(offsetof(VRCrouch, player) == 0x40, "VRCrouch.player");
 static_assert(offsetof(VRCrouch, isCrouched) == 0x48, "VRCrouch.isCrouched");
 static_assert(offsetof(VRCrouch, standUpMask) == 0x4c, "VRCrouch.standUpMask");
-static_assert(offsetof(VRCrouch, field_58) == 0x58, "VRCrouch.field_58");
+static_assert(offsetof(VRCrouch, player_2) == 0x58, "VRCrouch.player_2");
 
 }  // namespace pha::game

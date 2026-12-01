@@ -35,8 +35,8 @@ struct AreYouSure : ::pha::unity::MonoBehaviour {
     Il2CppObject* popupTransform;  // 0x20
     bool animate;  // 0x28
     uint8_t _pad_0x29[0x7];
-    Il2CppObject* field_30;  // 0x30
-    Il2CppObject* field_38;  // 0x38
+    Il2CppObject* onYes;  // 0x30
+    Il2CppObject* onNo;  // 0x38
     bool holdToConfirm;  // 0x40
     uint8_t _pad_0x41[0x7];
     ::pha::game::HoldButton* holdButton;  // 0x48
@@ -113,8 +113,8 @@ struct AreYouSure : ::pha::unity::MonoBehaviour {
 
 static_assert(offsetof(AreYouSure, popupTransform) == 0x20, "AreYouSure.popupTransform");
 static_assert(offsetof(AreYouSure, animate) == 0x28, "AreYouSure.animate");
-static_assert(offsetof(AreYouSure, field_30) == 0x30, "AreYouSure.field_30");
-static_assert(offsetof(AreYouSure, field_38) == 0x38, "AreYouSure.field_38");
+static_assert(offsetof(AreYouSure, onYes) == 0x30, "AreYouSure.onYes");
+static_assert(offsetof(AreYouSure, onNo) == 0x38, "AreYouSure.onNo");
 static_assert(offsetof(AreYouSure, holdToConfirm) == 0x40, "AreYouSure.holdToConfirm");
 static_assert(offsetof(AreYouSure, holdButton) == 0x48, "AreYouSure.holdButton");
 static_assert(offsetof(AreYouSure, titleText) == 0x50, "AreYouSure.titleText");

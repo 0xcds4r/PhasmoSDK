@@ -50,8 +50,8 @@ struct PlayerStamina : ::pha::unity::MonoBehaviour {
     float field_40;  // 0x40
     float field_44;  // 0x44
     Il2CppObject* field_48;  // 0x48
-    Il2CppObject* field_50;  // 0x50
-    Il2CppObject* field_58;  // 0x58
+    Il2CppObject* OnStaminaDrained;  // 0x50
+    Il2CppObject* OnStaminaRestored;  // 0x58
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PlayerStamina");
         return klass;
@@ -110,7 +110,7 @@ static_assert(offsetof(PlayerStamina, field_3c) == 0x3c, "PlayerStamina.field_3c
 static_assert(offsetof(PlayerStamina, field_40) == 0x40, "PlayerStamina.field_40");
 static_assert(offsetof(PlayerStamina, field_44) == 0x44, "PlayerStamina.field_44");
 static_assert(offsetof(PlayerStamina, field_48) == 0x48, "PlayerStamina.field_48");
-static_assert(offsetof(PlayerStamina, field_50) == 0x50, "PlayerStamina.field_50");
-static_assert(offsetof(PlayerStamina, field_58) == 0x58, "PlayerStamina.field_58");
+static_assert(offsetof(PlayerStamina, OnStaminaDrained) == 0x50, "PlayerStamina.OnStaminaDrained");
+static_assert(offsetof(PlayerStamina, OnStaminaRestored) == 0x58, "PlayerStamina.OnStaminaRestored");
 
 }  // namespace pha::game

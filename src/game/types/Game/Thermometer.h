@@ -48,20 +48,20 @@ struct Thermometer : ::pha::game::Equipment {
     float measureTime;  // 0x428
     uint8_t _pad_0x42c[0x4];
     ::pha::game::Evidence* photoEvidence;  // 0x430
-    float field_438;  // 0x438
-    float field_43c;  // 0x43c
+    float measureTime_2;  // 0x438
+    float timer;  // 0x43c
     ::pha::game::LevelRoom* room;  // 0x440
     Il2CppObject* emissionMaxColour;  // 0x448
     uint8_t _pad_0x450[0x8];
-    bool field_458;  // 0x458
+    bool hasReset;  // 0x458
     uint8_t _pad_0x459[0x7];
-    Il2CppObject* field_460;  // 0x460
-    Il2CppObject* field_468;  // 0x468
-    bool field_470;  // 0x470
+    Il2CppObject* chargeSequence;  // 0x460
+    Il2CppObject* measureSequence;  // 0x468
+    bool isMeasuringTime;  // 0x470
     uint8_t _pad_0x471[0x3];
-    float field_474;  // 0x474
-    Il2CppObject* field_478;  // 0x478
-    Il2CppObject* field_480;  // 0x480
+    float measuring;  // 0x474
+    Il2CppObject* pauseAction;  // 0x478
+    Il2CppObject* journalAction;  // 0x480
     Il2CppObject* field_488;  // 0x488
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Thermometer");
@@ -187,17 +187,17 @@ static_assert(offsetof(Thermometer, holdIcon) == 0x418, "Thermometer.holdIcon");
 static_assert(offsetof(Thermometer, heatSensor) == 0x420, "Thermometer.heatSensor");
 static_assert(offsetof(Thermometer, measureTime) == 0x428, "Thermometer.measureTime");
 static_assert(offsetof(Thermometer, photoEvidence) == 0x430, "Thermometer.photoEvidence");
-static_assert(offsetof(Thermometer, field_438) == 0x438, "Thermometer.field_438");
-static_assert(offsetof(Thermometer, field_43c) == 0x43c, "Thermometer.field_43c");
+static_assert(offsetof(Thermometer, measureTime_2) == 0x438, "Thermometer.measureTime_2");
+static_assert(offsetof(Thermometer, timer) == 0x43c, "Thermometer.timer");
 static_assert(offsetof(Thermometer, room) == 0x440, "Thermometer.room");
 static_assert(offsetof(Thermometer, emissionMaxColour) == 0x448, "Thermometer.emissionMaxColour");
-static_assert(offsetof(Thermometer, field_458) == 0x458, "Thermometer.field_458");
-static_assert(offsetof(Thermometer, field_460) == 0x460, "Thermometer.field_460");
-static_assert(offsetof(Thermometer, field_468) == 0x468, "Thermometer.field_468");
-static_assert(offsetof(Thermometer, field_470) == 0x470, "Thermometer.field_470");
-static_assert(offsetof(Thermometer, field_474) == 0x474, "Thermometer.field_474");
-static_assert(offsetof(Thermometer, field_478) == 0x478, "Thermometer.field_478");
-static_assert(offsetof(Thermometer, field_480) == 0x480, "Thermometer.field_480");
+static_assert(offsetof(Thermometer, hasReset) == 0x458, "Thermometer.hasReset");
+static_assert(offsetof(Thermometer, chargeSequence) == 0x460, "Thermometer.chargeSequence");
+static_assert(offsetof(Thermometer, measureSequence) == 0x468, "Thermometer.measureSequence");
+static_assert(offsetof(Thermometer, isMeasuringTime) == 0x470, "Thermometer.isMeasuringTime");
+static_assert(offsetof(Thermometer, measuring) == 0x474, "Thermometer.measuring");
+static_assert(offsetof(Thermometer, pauseAction) == 0x478, "Thermometer.pauseAction");
+static_assert(offsetof(Thermometer, journalAction) == 0x480, "Thermometer.journalAction");
 static_assert(offsetof(Thermometer, field_488) == 0x488, "Thermometer.field_488");
 
 }  // namespace pha::game

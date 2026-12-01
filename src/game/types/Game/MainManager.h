@@ -59,15 +59,15 @@ struct MainManager : ::pha::game::Photon_Pun_MonoBehaviourPunCallbacks {
     ::pha::game::EULAController* eulaController;  // 0x90
     Il2CppObject* handMaterial;  // 0x98
     Il2CppObject* quitButton;  // 0xa0
-    ::pha::game::SignalSender* field_a8;  // 0xa8
-    ::pha::game::SignalSender* field_b0;  // 0xb0
-    ::pha::game::SignalSender* field_b8;  // 0xb8
-    ::pha::game::SignalSender* field_c0;  // 0xc0
-    ::pha::game::SignalSender* field_c8;  // 0xc8
-    ::pha::game::SignalSender* field_d0;  // 0xd0
-    ::pha::game::SignalSender* field_d8;  // 0xd8
-    ::pha::game::SignalSender* field_e0;  // 0xe0
-    ::pha::game::SignalSender* field_e8;  // 0xe8
+    ::pha::game::SignalSender* eulaSignal;  // 0xa8
+    ::pha::game::SignalSender* firstLoadSignal;  // 0xb0
+    ::pha::game::SignalSender* serverSignal;  // 0xb8
+    ::pha::game::SignalSender* lobbySignal;  // 0xc0
+    ::pha::game::SignalSender* finishGameSignal;  // 0xc8
+    ::pha::game::SignalSender* finishTrainingSignal;  // 0xd0
+    ::pha::game::SignalSender* loadMapSignal;  // 0xd8
+    ::pha::game::SignalSender* legacyBadgeSignal;  // 0xe0
+    ::pha::game::SignalSender* psvr2ControlUISignal;  // 0xe8
     Il2CppObject* field_f0;  // 0xf0
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("MainManager");
@@ -183,15 +183,15 @@ static_assert(offsetof(MainManager, unityGamingServicesIDText) == 0x88, "MainMan
 static_assert(offsetof(MainManager, eulaController) == 0x90, "MainManager.eulaController");
 static_assert(offsetof(MainManager, handMaterial) == 0x98, "MainManager.handMaterial");
 static_assert(offsetof(MainManager, quitButton) == 0xa0, "MainManager.quitButton");
-static_assert(offsetof(MainManager, field_a8) == 0xa8, "MainManager.field_a8");
-static_assert(offsetof(MainManager, field_b0) == 0xb0, "MainManager.field_b0");
-static_assert(offsetof(MainManager, field_b8) == 0xb8, "MainManager.field_b8");
-static_assert(offsetof(MainManager, field_c0) == 0xc0, "MainManager.field_c0");
-static_assert(offsetof(MainManager, field_c8) == 0xc8, "MainManager.field_c8");
-static_assert(offsetof(MainManager, field_d0) == 0xd0, "MainManager.field_d0");
-static_assert(offsetof(MainManager, field_d8) == 0xd8, "MainManager.field_d8");
-static_assert(offsetof(MainManager, field_e0) == 0xe0, "MainManager.field_e0");
-static_assert(offsetof(MainManager, field_e8) == 0xe8, "MainManager.field_e8");
+static_assert(offsetof(MainManager, eulaSignal) == 0xa8, "MainManager.eulaSignal");
+static_assert(offsetof(MainManager, firstLoadSignal) == 0xb0, "MainManager.firstLoadSignal");
+static_assert(offsetof(MainManager, serverSignal) == 0xb8, "MainManager.serverSignal");
+static_assert(offsetof(MainManager, lobbySignal) == 0xc0, "MainManager.lobbySignal");
+static_assert(offsetof(MainManager, finishGameSignal) == 0xc8, "MainManager.finishGameSignal");
+static_assert(offsetof(MainManager, finishTrainingSignal) == 0xd0, "MainManager.finishTrainingSignal");
+static_assert(offsetof(MainManager, loadMapSignal) == 0xd8, "MainManager.loadMapSignal");
+static_assert(offsetof(MainManager, legacyBadgeSignal) == 0xe0, "MainManager.legacyBadgeSignal");
+static_assert(offsetof(MainManager, psvr2ControlUISignal) == 0xe8, "MainManager.psvr2ControlUISignal");
 static_assert(offsetof(MainManager, field_f0) == 0xf0, "MainManager.field_f0");
 
 }  // namespace pha::game

@@ -38,8 +38,8 @@ struct Lighter : ::pha::game::Equipment {
     Il2CppObject* liquidRend;  // 0x3e0
     Il2CppObject* igniterAnimator;  // 0x3e8
     Il2CppObject* field_3f0;  // 0x3f0
-    float field_3f8;  // 0x3f8
-    float field_3fc;  // 0x3fc
+    float duration;  // 0x3f8
+    float maxDuration;  // 0x3fc
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Lighter");
         return klass;
@@ -170,7 +170,7 @@ static_assert(offsetof(Lighter, fire) == 0x3d8, "Lighter.fire");
 static_assert(offsetof(Lighter, liquidRend) == 0x3e0, "Lighter.liquidRend");
 static_assert(offsetof(Lighter, igniterAnimator) == 0x3e8, "Lighter.igniterAnimator");
 static_assert(offsetof(Lighter, field_3f0) == 0x3f0, "Lighter.field_3f0");
-static_assert(offsetof(Lighter, field_3f8) == 0x3f8, "Lighter.field_3f8");
-static_assert(offsetof(Lighter, field_3fc) == 0x3fc, "Lighter.field_3fc");
+static_assert(offsetof(Lighter, duration) == 0x3f8, "Lighter.duration");
+static_assert(offsetof(Lighter, maxDuration) == 0x3fc, "Lighter.maxDuration");
 
 }  // namespace pha::game

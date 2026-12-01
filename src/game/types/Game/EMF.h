@@ -35,8 +35,8 @@ struct Prop;
 #pragma pack(push, 1)
 struct EMF : ::pha::unity::MonoBehaviour {
     ::pha::game::Evidence* evidenceComponent;  // 0x20
-    int32_t field_28;  // 0x28
-    int32_t field_2c;  // 0x2c
+    int32_t strength;  // 0x28
+    int32_t strengthOffset;  // 0x2c
     ::pha::game::EMF_Type field_30;  // 0x30
     uint8_t _pad_0x34[0x4];
     ::pha::game::MediaValues* interactionVideoValue;  // 0x38
@@ -112,8 +112,8 @@ struct EMF : ::pha::unity::MonoBehaviour {
 #pragma pack(pop)
 
 static_assert(offsetof(EMF, evidenceComponent) == 0x20, "EMF.evidenceComponent");
-static_assert(offsetof(EMF, field_28) == 0x28, "EMF.field_28");
-static_assert(offsetof(EMF, field_2c) == 0x2c, "EMF.field_2c");
+static_assert(offsetof(EMF, strength) == 0x28, "EMF.strength");
+static_assert(offsetof(EMF, strengthOffset) == 0x2c, "EMF.strengthOffset");
 static_assert(offsetof(EMF, field_30) == 0x30, "EMF.field_30");
 static_assert(offsetof(EMF, interactionVideoValue) == 0x38, "EMF.interactionVideoValue");
 static_assert(offsetof(EMF, interactionPhotoValue) == 0x40, "EMF.interactionPhotoValue");

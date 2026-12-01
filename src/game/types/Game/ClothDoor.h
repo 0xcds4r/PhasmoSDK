@@ -32,8 +32,8 @@ using il2cpp::Il2CppString;
 
 #pragma pack(push, 1)
 struct ClothDoor : ::pha::game::Door {
-    Il2CppObject* field_188;  // 0x188
-    Il2CppObject* field_190;  // 0x190
+    Il2CppObject* clothDoor;  // 0x188
+    Il2CppObject* staticDoor;  // 0x190
     Il2CppObject* allJoints;  // 0x198
     Il2CppObject* field_1a0;  // 0x1a0
     float field_1a8;  // 0x1a8
@@ -117,8 +117,8 @@ struct ClothDoor : ::pha::game::Door {
 };
 #pragma pack(pop)
 
-static_assert(offsetof(ClothDoor, field_188) == 0x188, "ClothDoor.field_188");
-static_assert(offsetof(ClothDoor, field_190) == 0x190, "ClothDoor.field_190");
+static_assert(offsetof(ClothDoor, clothDoor) == 0x188, "ClothDoor.clothDoor");
+static_assert(offsetof(ClothDoor, staticDoor) == 0x190, "ClothDoor.staticDoor");
 static_assert(offsetof(ClothDoor, allJoints) == 0x198, "ClothDoor.allJoints");
 static_assert(offsetof(ClothDoor, field_1a0) == 0x1a0, "ClothDoor.field_1a0");
 static_assert(offsetof(ClothDoor, field_1a8) == 0x1a8, "ClothDoor.field_1a8");

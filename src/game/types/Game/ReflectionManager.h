@@ -38,8 +38,8 @@ struct ReflectionManager : ::pha::unity::MonoBehaviour {
     Il2CppObject* _probeToLightSwitches;  // 0x30
     Il2CppObject* field_38;  // 0x38
     Il2CppObject* _probesToUpdate;  // 0x40
-    float field_48;  // 0x48
-    float field_4c;  // 0x4c
+    float MinLightProbeIntensity_2;  // 0x48
+    float MaxLightProbeIntensity_2;  // 0x4c
     bool field_50;  // 0x50
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ReflectionManager");
@@ -139,8 +139,8 @@ static_assert(offsetof(ReflectionManager, field_28) == 0x28, "ReflectionManager.
 static_assert(offsetof(ReflectionManager, _probeToLightSwitches) == 0x30, "ReflectionManager._probeToLightSwitches");
 static_assert(offsetof(ReflectionManager, field_38) == 0x38, "ReflectionManager.field_38");
 static_assert(offsetof(ReflectionManager, _probesToUpdate) == 0x40, "ReflectionManager._probesToUpdate");
-static_assert(offsetof(ReflectionManager, field_48) == 0x48, "ReflectionManager.field_48");
-static_assert(offsetof(ReflectionManager, field_4c) == 0x4c, "ReflectionManager.field_4c");
+static_assert(offsetof(ReflectionManager, MinLightProbeIntensity_2) == 0x48, "ReflectionManager.MinLightProbeIntensity_2");
+static_assert(offsetof(ReflectionManager, MaxLightProbeIntensity_2) == 0x4c, "ReflectionManager.MaxLightProbeIntensity_2");
 static_assert(offsetof(ReflectionManager, field_50) == 0x50, "ReflectionManager.field_50");
 
 }  // namespace pha::game

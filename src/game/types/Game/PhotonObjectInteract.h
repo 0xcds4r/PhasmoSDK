@@ -42,13 +42,13 @@ struct PhotonObjectInteract : ::pha::game::Photon_Pun_MonoBehaviourPun {
     Il2CppObject* transformView;  // 0x28
     ::pha::game::VRGrabbable* vrPropGrab;  // 0x30
     Il2CppObject* rigidBody;  // 0x38
-    bool field_40;  // 0x40
-    bool field_41;  // 0x41
-    bool field_42;  // 0x42
-    bool field_43;  // 0x43
-    bool field_44;  // 0x44
-    bool field_45;  // 0x45
-    bool field_46;  // 0x46
+    bool isProp;  // 0x40
+    bool isItem;  // 0x41
+    bool isGrabbable;  // 0x42
+    bool isDroppable;  // 0x43
+    bool isUsable;  // 0x44
+    bool useOnlyIfGrabbed;  // 0x45
+    bool bothHandsOnPCGrab;  // 0x46
     bool field_47;  // 0x47
     bool field_48;  // 0x48
     bool field_49;  // 0x49
@@ -61,26 +61,26 @@ struct PhotonObjectInteract : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::Door* door;  // 0x58
     bool field_60;  // 0x60
     uint8_t _pad_0x61[0x7];
-    Il2CppObject* field_68;  // 0x68
-    Il2CppObject* field_70;  // 0x70
-    Il2CppObject* field_78;  // 0x78
+    Il2CppObject* nonParentObjectColliders;  // 0x68
+    Il2CppObject* mainObjectColliders;  // 0x70
+    Il2CppObject* ignoreColliders;  // 0x78
     float throwMultiplier;  // 0x80
     uint8_t _pad_0x84[0x4];
     Il2CppObject* field_88;  // 0x88
     Il2CppObject* field_90;  // 0x90
     Il2CppObject* field_98;  // 0x98
-    Il2CppObject* field_a0;  // 0xa0
-    Il2CppObject* field_a8;  // 0xa8
-    Il2CppObject* field_b0;  // 0xb0
-    Il2CppObject* field_b8;  // 0xb8
-    Il2CppObject* field_c0;  // 0xc0
-    Il2CppObject* field_c8;  // 0xc8
-    Il2CppObject* field_d0;  // 0xd0
-    Il2CppObject* field_d8;  // 0xd8
-    Il2CppObject* field_e0;  // 0xe0
-    bool field_e8;  // 0xe8
-    bool field_e9;  // 0xe9
-    bool field_ea;  // 0xea
+    Il2CppObject* OnUse;  // 0xa0
+    Il2CppObject* OnStopUse;  // 0xa8
+    Il2CppObject* OnGrabbed;  // 0xb0
+    Il2CppObject* OnUnGrabbed;  // 0xb8
+    Il2CppObject* OnPCGrabbed;  // 0xc0
+    Il2CppObject* OnPCUnGrabbed;  // 0xc8
+    Il2CppObject* OnPCStopUse;  // 0xd0
+    Il2CppObject* OnPCSecondaryUse;  // 0xd8
+    Il2CppObject* OnPCSecondaryUseUnpress;  // 0xe0
+    bool isGrabbed;  // 0xe8
+    bool isOnPlayer;  // 0xe9
+    bool isElectricOnForHunt;  // 0xea
     bool field_eb;  // 0xeb
     Il2CppObject* field_ec;  // 0xec
     uint8_t _pad_0xf4[0x4];
@@ -91,9 +91,9 @@ struct PhotonObjectInteract : ::pha::game::Photon_Pun_MonoBehaviourPun {
     bool field_111;  // 0x111
     bool field_112;  // 0x112
     uint8_t _pad_0x113[0x1];
-    Il2CppObject* field_114;  // 0x114
+    Il2CppObject* localPlayerPosition;  // 0x114
     uint8_t _pad_0x11c[0x4];
-    Il2CppObject* field_120;  // 0x120
+    Il2CppObject* localPlayerRotation;  // 0x120
     uint8_t _pad_0x128[0x8];
     Il2CppObject* field_130;  // 0x130
     ::pha::game::VRBeltGrabbable* beltGrabbable;  // 0x138
@@ -370,13 +370,13 @@ struct PhotonObjectInteract : ::pha::game::Photon_Pun_MonoBehaviourPun {
 static_assert(offsetof(PhotonObjectInteract, transformView) == 0x28, "PhotonObjectInteract.transformView");
 static_assert(offsetof(PhotonObjectInteract, vrPropGrab) == 0x30, "PhotonObjectInteract.vrPropGrab");
 static_assert(offsetof(PhotonObjectInteract, rigidBody) == 0x38, "PhotonObjectInteract.rigidBody");
-static_assert(offsetof(PhotonObjectInteract, field_40) == 0x40, "PhotonObjectInteract.field_40");
-static_assert(offsetof(PhotonObjectInteract, field_41) == 0x41, "PhotonObjectInteract.field_41");
-static_assert(offsetof(PhotonObjectInteract, field_42) == 0x42, "PhotonObjectInteract.field_42");
-static_assert(offsetof(PhotonObjectInteract, field_43) == 0x43, "PhotonObjectInteract.field_43");
-static_assert(offsetof(PhotonObjectInteract, field_44) == 0x44, "PhotonObjectInteract.field_44");
-static_assert(offsetof(PhotonObjectInteract, field_45) == 0x45, "PhotonObjectInteract.field_45");
-static_assert(offsetof(PhotonObjectInteract, field_46) == 0x46, "PhotonObjectInteract.field_46");
+static_assert(offsetof(PhotonObjectInteract, isProp) == 0x40, "PhotonObjectInteract.isProp");
+static_assert(offsetof(PhotonObjectInteract, isItem) == 0x41, "PhotonObjectInteract.isItem");
+static_assert(offsetof(PhotonObjectInteract, isGrabbable) == 0x42, "PhotonObjectInteract.isGrabbable");
+static_assert(offsetof(PhotonObjectInteract, isDroppable) == 0x43, "PhotonObjectInteract.isDroppable");
+static_assert(offsetof(PhotonObjectInteract, isUsable) == 0x44, "PhotonObjectInteract.isUsable");
+static_assert(offsetof(PhotonObjectInteract, useOnlyIfGrabbed) == 0x45, "PhotonObjectInteract.useOnlyIfGrabbed");
+static_assert(offsetof(PhotonObjectInteract, bothHandsOnPCGrab) == 0x46, "PhotonObjectInteract.bothHandsOnPCGrab");
 static_assert(offsetof(PhotonObjectInteract, field_47) == 0x47, "PhotonObjectInteract.field_47");
 static_assert(offsetof(PhotonObjectInteract, field_48) == 0x48, "PhotonObjectInteract.field_48");
 static_assert(offsetof(PhotonObjectInteract, field_49) == 0x49, "PhotonObjectInteract.field_49");
@@ -387,25 +387,25 @@ static_assert(offsetof(PhotonObjectInteract, ignoreCollisionsWithVRPlayers) == 0
 static_assert(offsetof(PhotonObjectInteract, drawer) == 0x50, "PhotonObjectInteract.drawer");
 static_assert(offsetof(PhotonObjectInteract, door) == 0x58, "PhotonObjectInteract.door");
 static_assert(offsetof(PhotonObjectInteract, field_60) == 0x60, "PhotonObjectInteract.field_60");
-static_assert(offsetof(PhotonObjectInteract, field_68) == 0x68, "PhotonObjectInteract.field_68");
-static_assert(offsetof(PhotonObjectInteract, field_70) == 0x70, "PhotonObjectInteract.field_70");
-static_assert(offsetof(PhotonObjectInteract, field_78) == 0x78, "PhotonObjectInteract.field_78");
+static_assert(offsetof(PhotonObjectInteract, nonParentObjectColliders) == 0x68, "PhotonObjectInteract.nonParentObjectColliders");
+static_assert(offsetof(PhotonObjectInteract, mainObjectColliders) == 0x70, "PhotonObjectInteract.mainObjectColliders");
+static_assert(offsetof(PhotonObjectInteract, ignoreColliders) == 0x78, "PhotonObjectInteract.ignoreColliders");
 static_assert(offsetof(PhotonObjectInteract, throwMultiplier) == 0x80, "PhotonObjectInteract.throwMultiplier");
 static_assert(offsetof(PhotonObjectInteract, field_88) == 0x88, "PhotonObjectInteract.field_88");
 static_assert(offsetof(PhotonObjectInteract, field_90) == 0x90, "PhotonObjectInteract.field_90");
 static_assert(offsetof(PhotonObjectInteract, field_98) == 0x98, "PhotonObjectInteract.field_98");
-static_assert(offsetof(PhotonObjectInteract, field_a0) == 0xa0, "PhotonObjectInteract.field_a0");
-static_assert(offsetof(PhotonObjectInteract, field_a8) == 0xa8, "PhotonObjectInteract.field_a8");
-static_assert(offsetof(PhotonObjectInteract, field_b0) == 0xb0, "PhotonObjectInteract.field_b0");
-static_assert(offsetof(PhotonObjectInteract, field_b8) == 0xb8, "PhotonObjectInteract.field_b8");
-static_assert(offsetof(PhotonObjectInteract, field_c0) == 0xc0, "PhotonObjectInteract.field_c0");
-static_assert(offsetof(PhotonObjectInteract, field_c8) == 0xc8, "PhotonObjectInteract.field_c8");
-static_assert(offsetof(PhotonObjectInteract, field_d0) == 0xd0, "PhotonObjectInteract.field_d0");
-static_assert(offsetof(PhotonObjectInteract, field_d8) == 0xd8, "PhotonObjectInteract.field_d8");
-static_assert(offsetof(PhotonObjectInteract, field_e0) == 0xe0, "PhotonObjectInteract.field_e0");
-static_assert(offsetof(PhotonObjectInteract, field_e8) == 0xe8, "PhotonObjectInteract.field_e8");
-static_assert(offsetof(PhotonObjectInteract, field_e9) == 0xe9, "PhotonObjectInteract.field_e9");
-static_assert(offsetof(PhotonObjectInteract, field_ea) == 0xea, "PhotonObjectInteract.field_ea");
+static_assert(offsetof(PhotonObjectInteract, OnUse) == 0xa0, "PhotonObjectInteract.OnUse");
+static_assert(offsetof(PhotonObjectInteract, OnStopUse) == 0xa8, "PhotonObjectInteract.OnStopUse");
+static_assert(offsetof(PhotonObjectInteract, OnGrabbed) == 0xb0, "PhotonObjectInteract.OnGrabbed");
+static_assert(offsetof(PhotonObjectInteract, OnUnGrabbed) == 0xb8, "PhotonObjectInteract.OnUnGrabbed");
+static_assert(offsetof(PhotonObjectInteract, OnPCGrabbed) == 0xc0, "PhotonObjectInteract.OnPCGrabbed");
+static_assert(offsetof(PhotonObjectInteract, OnPCUnGrabbed) == 0xc8, "PhotonObjectInteract.OnPCUnGrabbed");
+static_assert(offsetof(PhotonObjectInteract, OnPCStopUse) == 0xd0, "PhotonObjectInteract.OnPCStopUse");
+static_assert(offsetof(PhotonObjectInteract, OnPCSecondaryUse) == 0xd8, "PhotonObjectInteract.OnPCSecondaryUse");
+static_assert(offsetof(PhotonObjectInteract, OnPCSecondaryUseUnpress) == 0xe0, "PhotonObjectInteract.OnPCSecondaryUseUnpress");
+static_assert(offsetof(PhotonObjectInteract, isGrabbed) == 0xe8, "PhotonObjectInteract.isGrabbed");
+static_assert(offsetof(PhotonObjectInteract, isOnPlayer) == 0xe9, "PhotonObjectInteract.isOnPlayer");
+static_assert(offsetof(PhotonObjectInteract, isElectricOnForHunt) == 0xea, "PhotonObjectInteract.isElectricOnForHunt");
 static_assert(offsetof(PhotonObjectInteract, field_eb) == 0xeb, "PhotonObjectInteract.field_eb");
 static_assert(offsetof(PhotonObjectInteract, field_ec) == 0xec, "PhotonObjectInteract.field_ec");
 static_assert(offsetof(PhotonObjectInteract, spawnRotation) == 0xf8, "PhotonObjectInteract.spawnRotation");
@@ -413,8 +413,8 @@ static_assert(offsetof(PhotonObjectInteract, field_108) == 0x108, "PhotonObjectI
 static_assert(offsetof(PhotonObjectInteract, field_110) == 0x110, "PhotonObjectInteract.field_110");
 static_assert(offsetof(PhotonObjectInteract, field_111) == 0x111, "PhotonObjectInteract.field_111");
 static_assert(offsetof(PhotonObjectInteract, field_112) == 0x112, "PhotonObjectInteract.field_112");
-static_assert(offsetof(PhotonObjectInteract, field_114) == 0x114, "PhotonObjectInteract.field_114");
-static_assert(offsetof(PhotonObjectInteract, field_120) == 0x120, "PhotonObjectInteract.field_120");
+static_assert(offsetof(PhotonObjectInteract, localPlayerPosition) == 0x114, "PhotonObjectInteract.localPlayerPosition");
+static_assert(offsetof(PhotonObjectInteract, localPlayerRotation) == 0x120, "PhotonObjectInteract.localPlayerRotation");
 static_assert(offsetof(PhotonObjectInteract, field_130) == 0x130, "PhotonObjectInteract.field_130");
 static_assert(offsetof(PhotonObjectInteract, beltGrabbable) == 0x138, "PhotonObjectInteract.beltGrabbable");
 static_assert(offsetof(PhotonObjectInteract, field_140) == 0x140, "PhotonObjectInteract.field_140");

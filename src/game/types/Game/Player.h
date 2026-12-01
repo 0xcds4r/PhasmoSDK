@@ -54,8 +54,8 @@ struct Wristwatch;
 
 #pragma pack(push, 1)
 struct Player : ::pha::game::Photon_Pun_MonoBehaviourPun {
-    bool field_28;  // 0x28
-    bool field_29;  // 0x29
+    bool isDead;  // 0x28
+    bool isDyingLocally;  // 0x29
     bool field_2a;  // 0x2a
     bool field_2b;  // 0x2b
     uint8_t _pad_0x2c[0x4];
@@ -66,18 +66,18 @@ struct Player : ::pha::game::Photon_Pun_MonoBehaviourPun {
     Il2CppObject* mapIcon;  // 0x50
     ::pha::game::PhotonObjectInteract* rightCurrentHeldObject;  // 0x58
     ::pha::game::PhotonObjectInteract* leftCurrentHeldObject;  // 0x60
-    Il2CppObject* field_68;  // 0x68
+    Il2CppObject* ghostRaycastMask;  // 0x68
     ::pha::game::NetworkedHeadMountedSocket* headSocket;  // 0x70
-    ::pha::game::PlayerLOSTarget* field_78;  // 0x78
-    Il2CppObject* field_80;  // 0x80
-    ::pha::game::PlayerSanity* field_88;  // 0x88
-    ::pha::game::PlayerStats* field_90;  // 0x90
-    ::pha::game::FootstepController* field_98;  // 0x98
+    ::pha::game::PlayerLOSTarget* losTargets;  // 0x78
+    Il2CppObject* aiTargetPoint;  // 0x80
+    ::pha::game::PlayerSanity* playerSanity;  // 0x88
+    ::pha::game::PlayerStats* playerStats;  // 0x90
+    ::pha::game::FootstepController* footstepController;  // 0x98
     bool field_a0;  // 0xa0
     uint8_t _pad_0xa1[0x7];
     ::pha::game::Wristwatch* field_a8;  // 0xa8
     Il2CppObject* field_b0;  // 0xb0
-    Il2CppObject* field_b8;  // 0xb8
+    Il2CppObject* allRends;  // 0xb8
     ::pha::game::JournalController* journalController;  // 0xc0
     Il2CppObject* field_c8;  // 0xc8
     ::pha::game::DeadPlayer* field_d0;  // 0xd0
@@ -360,8 +360,8 @@ struct Player : ::pha::game::Photon_Pun_MonoBehaviourPun {
 };
 #pragma pack(pop)
 
-static_assert(offsetof(Player, field_28) == 0x28, "Player.field_28");
-static_assert(offsetof(Player, field_29) == 0x29, "Player.field_29");
+static_assert(offsetof(Player, isDead) == 0x28, "Player.isDead");
+static_assert(offsetof(Player, isDyingLocally) == 0x29, "Player.isDyingLocally");
 static_assert(offsetof(Player, field_2a) == 0x2a, "Player.field_2a");
 static_assert(offsetof(Player, field_2b) == 0x2b, "Player.field_2b");
 static_assert(offsetof(Player, field_30) == 0x30, "Player.field_30");
@@ -371,17 +371,17 @@ static_assert(offsetof(Player, currentRoom) == 0x48, "Player.currentRoom");
 static_assert(offsetof(Player, mapIcon) == 0x50, "Player.mapIcon");
 static_assert(offsetof(Player, rightCurrentHeldObject) == 0x58, "Player.rightCurrentHeldObject");
 static_assert(offsetof(Player, leftCurrentHeldObject) == 0x60, "Player.leftCurrentHeldObject");
-static_assert(offsetof(Player, field_68) == 0x68, "Player.field_68");
+static_assert(offsetof(Player, ghostRaycastMask) == 0x68, "Player.ghostRaycastMask");
 static_assert(offsetof(Player, headSocket) == 0x70, "Player.headSocket");
-static_assert(offsetof(Player, field_78) == 0x78, "Player.field_78");
-static_assert(offsetof(Player, field_80) == 0x80, "Player.field_80");
-static_assert(offsetof(Player, field_88) == 0x88, "Player.field_88");
-static_assert(offsetof(Player, field_90) == 0x90, "Player.field_90");
-static_assert(offsetof(Player, field_98) == 0x98, "Player.field_98");
+static_assert(offsetof(Player, losTargets) == 0x78, "Player.losTargets");
+static_assert(offsetof(Player, aiTargetPoint) == 0x80, "Player.aiTargetPoint");
+static_assert(offsetof(Player, playerSanity) == 0x88, "Player.playerSanity");
+static_assert(offsetof(Player, playerStats) == 0x90, "Player.playerStats");
+static_assert(offsetof(Player, footstepController) == 0x98, "Player.footstepController");
 static_assert(offsetof(Player, field_a0) == 0xa0, "Player.field_a0");
 static_assert(offsetof(Player, field_a8) == 0xa8, "Player.field_a8");
 static_assert(offsetof(Player, field_b0) == 0xb0, "Player.field_b0");
-static_assert(offsetof(Player, field_b8) == 0xb8, "Player.field_b8");
+static_assert(offsetof(Player, allRends) == 0xb8, "Player.allRends");
 static_assert(offsetof(Player, journalController) == 0xc0, "Player.journalController");
 static_assert(offsetof(Player, field_c8) == 0xc8, "Player.field_c8");
 static_assert(offsetof(Player, field_d0) == 0xd0, "Player.field_d0");

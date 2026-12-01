@@ -49,8 +49,8 @@ struct Tripod : ::pha::game::Equipment {
     float topSideThreshold;  // 0x424
     Il2CppObject* vrRangeSensor;  // 0x428
     ::pha::game::Equipment* attachedEquipment;  // 0x430
-    bool field_438;  // 0x438
-    bool field_439;  // 0x439
+    bool canRotateEquipment;  // 0x438
+    bool isOpen;  // 0x439
     uint8_t _pad_0x43a[0x2];
     int32_t currentRotateMode;  // 0x43c
     bool field_440;  // 0x440
@@ -194,8 +194,8 @@ static_assert(offsetof(Tripod, distanceCheck) == 0x420, "Tripod.distanceCheck");
 static_assert(offsetof(Tripod, topSideThreshold) == 0x424, "Tripod.topSideThreshold");
 static_assert(offsetof(Tripod, vrRangeSensor) == 0x428, "Tripod.vrRangeSensor");
 static_assert(offsetof(Tripod, attachedEquipment) == 0x430, "Tripod.attachedEquipment");
-static_assert(offsetof(Tripod, field_438) == 0x438, "Tripod.field_438");
-static_assert(offsetof(Tripod, field_439) == 0x439, "Tripod.field_439");
+static_assert(offsetof(Tripod, canRotateEquipment) == 0x438, "Tripod.canRotateEquipment");
+static_assert(offsetof(Tripod, isOpen) == 0x439, "Tripod.isOpen");
 static_assert(offsetof(Tripod, currentRotateMode) == 0x43c, "Tripod.currentRotateMode");
 static_assert(offsetof(Tripod, field_440) == 0x440, "Tripod.field_440");
 

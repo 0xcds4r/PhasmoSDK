@@ -34,7 +34,7 @@ struct ReportCategoryButton;
 struct ReportPageUI : ::pha::unity::MonoBehaviour {
     Il2CppObject* field_20;  // 0x20
     uint8_t _pad_0x28[0x8];
-    Il2CppString* field_30;  // 0x30
+    Il2CppString* playerName;  // 0x30
     ::pha::game::ReportCategoryButton* hackingCategoryButton;  // 0x38
     ::pha::game::ReportCategoryButton* hateSpeechCategoryButton;  // 0x40
     ::pha::game::ReportCategoryButton* griefingCategoryButton;  // 0x48
@@ -101,7 +101,7 @@ struct ReportPageUI : ::pha::unity::MonoBehaviour {
 #pragma pack(pop)
 
 static_assert(offsetof(ReportPageUI, field_20) == 0x20, "ReportPageUI.field_20");
-static_assert(offsetof(ReportPageUI, field_30) == 0x30, "ReportPageUI.field_30");
+static_assert(offsetof(ReportPageUI, playerName) == 0x30, "ReportPageUI.playerName");
 static_assert(offsetof(ReportPageUI, hackingCategoryButton) == 0x38, "ReportPageUI.hackingCategoryButton");
 static_assert(offsetof(ReportPageUI, hateSpeechCategoryButton) == 0x40, "ReportPageUI.hateSpeechCategoryButton");
 static_assert(offsetof(ReportPageUI, griefingCategoryButton) == 0x48, "ReportPageUI.griefingCategoryButton");

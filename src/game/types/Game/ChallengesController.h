@@ -43,10 +43,10 @@ struct ChallengesController : ::pha::unity::MonoBehaviour {
     Il2CppObject* field_50;  // 0x50
     bool field_58;  // 0x58
     uint8_t _pad_0x59[0x7];
-    Il2CppObject* field_60;  // 0x60
-    Il2CppObject* field_68;  // 0x68
-    Il2CppObject* field_70;  // 0x70
-    Il2CppObject* field_78;  // 0x78
+    Il2CppObject* dailyChallengeValues;  // 0x60
+    Il2CppObject* weeklyChallengeValues;  // 0x68
+    Il2CppObject* unlimitedChallengeValues;  // 0x70
+    Il2CppObject* seasonalChallengeValues;  // 0x78
     int32_t field_80;  // 0x80
     int32_t field_84;  // 0x84
     Il2CppObject* field_88;  // 0x88
@@ -171,10 +171,10 @@ static_assert(offsetof(ChallengesController, field_40) == 0x40, "ChallengesContr
 static_assert(offsetof(ChallengesController, field_48) == 0x48, "ChallengesController.field_48");
 static_assert(offsetof(ChallengesController, field_50) == 0x50, "ChallengesController.field_50");
 static_assert(offsetof(ChallengesController, field_58) == 0x58, "ChallengesController.field_58");
-static_assert(offsetof(ChallengesController, field_60) == 0x60, "ChallengesController.field_60");
-static_assert(offsetof(ChallengesController, field_68) == 0x68, "ChallengesController.field_68");
-static_assert(offsetof(ChallengesController, field_70) == 0x70, "ChallengesController.field_70");
-static_assert(offsetof(ChallengesController, field_78) == 0x78, "ChallengesController.field_78");
+static_assert(offsetof(ChallengesController, dailyChallengeValues) == 0x60, "ChallengesController.dailyChallengeValues");
+static_assert(offsetof(ChallengesController, weeklyChallengeValues) == 0x68, "ChallengesController.weeklyChallengeValues");
+static_assert(offsetof(ChallengesController, unlimitedChallengeValues) == 0x70, "ChallengesController.unlimitedChallengeValues");
+static_assert(offsetof(ChallengesController, seasonalChallengeValues) == 0x78, "ChallengesController.seasonalChallengeValues");
 static_assert(offsetof(ChallengesController, field_80) == 0x80, "ChallengesController.field_80");
 static_assert(offsetof(ChallengesController, field_84) == 0x84, "ChallengesController.field_84");
 static_assert(offsetof(ChallengesController, field_88) == 0x88, "ChallengesController.field_88");

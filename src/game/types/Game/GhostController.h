@@ -50,8 +50,8 @@ struct GhostController : ::pha::unity::MonoBehaviour {
     ::pha::game::SetupPhaseController* setupPhaseController;  // 0x88
     ::pha::game::GhostCollection* allGhostsCollection;  // 0x90
     ::pha::game::GhostAI* ghost;  // 0x98
-    Il2CppObject* field_a0;  // 0xa0
-    Il2CppObject* field_a8;  // 0xa8
+    Il2CppObject* camoMaterial;  // 0xa0
+    Il2CppObject* dotsMaterial;  // 0xa8
     int32_t ghostID;  // 0xb0
     bool field_b4;  // 0xb4
     uint8_t _pad_0xb5[0x3];
@@ -271,8 +271,8 @@ static_assert(offsetof(GhostController, gameController) == 0x80, "GhostControlle
 static_assert(offsetof(GhostController, setupPhaseController) == 0x88, "GhostController.setupPhaseController");
 static_assert(offsetof(GhostController, allGhostsCollection) == 0x90, "GhostController.allGhostsCollection");
 static_assert(offsetof(GhostController, ghost) == 0x98, "GhostController.ghost");
-static_assert(offsetof(GhostController, field_a0) == 0xa0, "GhostController.field_a0");
-static_assert(offsetof(GhostController, field_a8) == 0xa8, "GhostController.field_a8");
+static_assert(offsetof(GhostController, camoMaterial) == 0xa0, "GhostController.camoMaterial");
+static_assert(offsetof(GhostController, dotsMaterial) == 0xa8, "GhostController.dotsMaterial");
 static_assert(offsetof(GhostController, ghostID) == 0xb0, "GhostController.ghostID");
 static_assert(offsetof(GhostController, field_b4) == 0xb4, "GhostController.field_b4");
 static_assert(offsetof(GhostController, ghostTypeStateChangeTimer) == 0xb8, "GhostController.ghostTypeStateChangeTimer");

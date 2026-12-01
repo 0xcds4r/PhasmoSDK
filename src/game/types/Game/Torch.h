@@ -48,9 +48,9 @@ struct Torch : ::pha::game::Equipment {
     uint8_t _pad_0x430[0x4];
     Il2CppObject* vrBeltHelperPosLeft;  // 0x434
     uint8_t _pad_0x43c[0x4];
-    Il2CppObject* field_440;  // 0x440
-    float field_448;  // 0x448
-    float field_44c;  // 0x44c
+    Il2CppObject* originalVRAttach;  // 0x440
+    float startIntensity;  // 0x448
+    float blinkTimer;  // 0x44c
     bool hasReset;  // 0x450
     uint8_t _pad_0x451[0x7];
     Il2CppObject* field_458;  // 0x458
@@ -182,9 +182,9 @@ static_assert(offsetof(Torch, vrBeltHelperRotRight) == 0x414, "Torch.vrBeltHelpe
 static_assert(offsetof(Torch, vrLocalBeltAttachLeft) == 0x420, "Torch.vrLocalBeltAttachLeft");
 static_assert(offsetof(Torch, vrBeltHelperRotLeft) == 0x428, "Torch.vrBeltHelperRotLeft");
 static_assert(offsetof(Torch, vrBeltHelperPosLeft) == 0x434, "Torch.vrBeltHelperPosLeft");
-static_assert(offsetof(Torch, field_440) == 0x440, "Torch.field_440");
-static_assert(offsetof(Torch, field_448) == 0x448, "Torch.field_448");
-static_assert(offsetof(Torch, field_44c) == 0x44c, "Torch.field_44c");
+static_assert(offsetof(Torch, originalVRAttach) == 0x440, "Torch.originalVRAttach");
+static_assert(offsetof(Torch, startIntensity) == 0x448, "Torch.startIntensity");
+static_assert(offsetof(Torch, blinkTimer) == 0x44c, "Torch.blinkTimer");
 static_assert(offsetof(Torch, hasReset) == 0x450, "Torch.hasReset");
 static_assert(offsetof(Torch, field_458) == 0x458, "Torch.field_458");
 static_assert(offsetof(Torch, field_460) == 0x460, "Torch.field_460");

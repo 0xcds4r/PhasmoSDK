@@ -44,15 +44,15 @@ struct GhostActivity : ::pha::unity::MonoBehaviour {
     bool nearbyElectronicsAreOn;  // 0x38
     uint8_t _pad_0x39[0x7];
     ::pha::game::LevelController* levelController;  // 0x40
-    Il2CppObject* field_48;  // 0x48
+    Il2CppObject* bigMapSize;  // 0x48
     uint8_t _pad_0x50[0x4];
-    Il2CppObject* field_54;  // 0x54
+    Il2CppObject* smallMapSize;  // 0x54
     uint8_t _pad_0x5c[0x4];
-    Il2CppObject* field_60;  // 0x60
+    Il2CppObject* defaultInteractionSize;  // 0x60
     uint8_t _pad_0x68[0x4];
-    Il2CppObject* field_6c;  // 0x6c
+    Il2CppObject* twinteractionSize;  // 0x6c
     uint8_t _pad_0x74[0x4];
-    bool field_78;  // 0x78
+    bool forceInteraction;  // 0x78
     bool field_79;  // 0x79
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("GhostActivity");
@@ -193,11 +193,11 @@ static_assert(offsetof(GhostActivity, ghostAI) == 0x28, "GhostActivity.ghostAI")
 static_assert(offsetof(GhostActivity, electronicsSensor) == 0x30, "GhostActivity.electronicsSensor");
 static_assert(offsetof(GhostActivity, nearbyElectronicsAreOn) == 0x38, "GhostActivity.nearbyElectronicsAreOn");
 static_assert(offsetof(GhostActivity, levelController) == 0x40, "GhostActivity.levelController");
-static_assert(offsetof(GhostActivity, field_48) == 0x48, "GhostActivity.field_48");
-static_assert(offsetof(GhostActivity, field_54) == 0x54, "GhostActivity.field_54");
-static_assert(offsetof(GhostActivity, field_60) == 0x60, "GhostActivity.field_60");
-static_assert(offsetof(GhostActivity, field_6c) == 0x6c, "GhostActivity.field_6c");
-static_assert(offsetof(GhostActivity, field_78) == 0x78, "GhostActivity.field_78");
+static_assert(offsetof(GhostActivity, bigMapSize) == 0x48, "GhostActivity.bigMapSize");
+static_assert(offsetof(GhostActivity, smallMapSize) == 0x54, "GhostActivity.smallMapSize");
+static_assert(offsetof(GhostActivity, defaultInteractionSize) == 0x60, "GhostActivity.defaultInteractionSize");
+static_assert(offsetof(GhostActivity, twinteractionSize) == 0x6c, "GhostActivity.twinteractionSize");
+static_assert(offsetof(GhostActivity, forceInteraction) == 0x78, "GhostActivity.forceInteraction");
 static_assert(offsetof(GhostActivity, field_79) == 0x79, "GhostActivity.field_79");
 
 }  // namespace pha::game

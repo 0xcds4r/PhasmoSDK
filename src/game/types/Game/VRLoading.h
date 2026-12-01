@@ -36,8 +36,8 @@ struct VRLoading : ::pha::unity::MonoBehaviour {
     Il2CppObject* canvasGO;  // 0x38
     bool isLoadScreenInstance;  // 0x40
     uint8_t _pad_0x41[0x3];
-    float field_44;  // 0x44
-    float field_48;  // 0x48
+    float fadeTime;  // 0x44
+    float actualFadeTime;  // 0x48
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("VRLoading");
         return klass;
@@ -72,7 +72,7 @@ static_assert(offsetof(VRLoading, progressText) == 0x28, "VRLoading.progressText
 static_assert(offsetof(VRLoading, cam) == 0x30, "VRLoading.cam");
 static_assert(offsetof(VRLoading, canvasGO) == 0x38, "VRLoading.canvasGO");
 static_assert(offsetof(VRLoading, isLoadScreenInstance) == 0x40, "VRLoading.isLoadScreenInstance");
-static_assert(offsetof(VRLoading, field_44) == 0x44, "VRLoading.field_44");
-static_assert(offsetof(VRLoading, field_48) == 0x48, "VRLoading.field_48");
+static_assert(offsetof(VRLoading, fadeTime) == 0x44, "VRLoading.fadeTime");
+static_assert(offsetof(VRLoading, actualFadeTime) == 0x48, "VRLoading.actualFadeTime");
 
 }  // namespace pha::game

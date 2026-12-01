@@ -46,8 +46,8 @@ struct ObjectiveManager : ::pha::game::Photon_Pun_MonoBehaviourPun {
     ::pha::game::ObjectiveValues* mediumMapBone;  // 0x48
     ::pha::game::ObjectiveValues* largeMapBone;  // 0x50
     Il2CppObject* allSideObjectiveValues;  // 0x58
-    ::pha::game::ObjectiveValues* field_60;  // 0x60
-    ::pha::game::ObjectiveValues* field_68;  // 0x68
+    ::pha::game::ObjectiveValues* selectedMainObjectiveValue;  // 0x60
+    ::pha::game::ObjectiveValues* selectedBoneObjectiveValue;  // 0x68
     Il2CppObject* field_70;  // 0x70
     Il2CppObject* titleText;  // 0x78
     Il2CppObject* genderImage;  // 0x80
@@ -288,8 +288,8 @@ static_assert(offsetof(ObjectiveManager, smallMapBone) == 0x40, "ObjectiveManage
 static_assert(offsetof(ObjectiveManager, mediumMapBone) == 0x48, "ObjectiveManager.mediumMapBone");
 static_assert(offsetof(ObjectiveManager, largeMapBone) == 0x50, "ObjectiveManager.largeMapBone");
 static_assert(offsetof(ObjectiveManager, allSideObjectiveValues) == 0x58, "ObjectiveManager.allSideObjectiveValues");
-static_assert(offsetof(ObjectiveManager, field_60) == 0x60, "ObjectiveManager.field_60");
-static_assert(offsetof(ObjectiveManager, field_68) == 0x68, "ObjectiveManager.field_68");
+static_assert(offsetof(ObjectiveManager, selectedMainObjectiveValue) == 0x60, "ObjectiveManager.selectedMainObjectiveValue");
+static_assert(offsetof(ObjectiveManager, selectedBoneObjectiveValue) == 0x68, "ObjectiveManager.selectedBoneObjectiveValue");
 static_assert(offsetof(ObjectiveManager, field_70) == 0x70, "ObjectiveManager.field_70");
 static_assert(offsetof(ObjectiveManager, titleText) == 0x78, "ObjectiveManager.titleText");
 static_assert(offsetof(ObjectiveManager, genderImage) == 0x80, "ObjectiveManager.genderImage");

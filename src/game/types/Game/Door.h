@@ -36,14 +36,14 @@ struct Prop;
 
 #pragma pack(push, 1)
 struct Door : ::pha::unity::MonoBehaviour {
-    bool field_20;  // 0x20
-    bool field_21;  // 0x21
-    bool field_22;  // 0x22
+    bool locked;  // 0x20
+    bool closed;  // 0x21
+    bool hasBeenGrabbedByPlayer;  // 0x22
     uint8_t _pad_0x23[0x5];
     Il2CppObject* doorLockClips;  // 0x28
     Il2CppObject* doorUnlockClips;  // 0x30
-    Il2CppObject* field_38;  // 0x38
-    Il2CppObject* field_40;  // 0x40
+    Il2CppObject* doorClosedClips;  // 0x38
+    Il2CppObject* doorOpenClips;  // 0x40
     Il2CppObject* field_48;  // 0x48
     Il2CppObject* field_50;  // 0x50
     Il2CppObject* field_58;  // 0x58
@@ -52,9 +52,9 @@ struct Door : ::pha::unity::MonoBehaviour {
     Il2CppObject* loopSource;  // 0x68
     Il2CppObject* occlusionPortal;  // 0x70
     Il2CppObject* deadPostProcessVolume;  // 0x78
-    bool field_80;  // 0x80
-    bool field_81;  // 0x81
-    bool field_82;  // 0x82
+    bool hasBeenUnlocked;  // 0x80
+    bool canBeGrabbed;  // 0x81
+    bool canBeOpenedByGhostInHunts;  // 0x82
     bool field_83;  // 0x83
     uint8_t _pad_0x84[0x4];
     Il2CppObject* view;  // 0x88
@@ -87,9 +87,9 @@ struct Door : ::pha::unity::MonoBehaviour {
     bool field_130;  // 0x130
     bool field_131;  // 0x131
     uint8_t _pad_0x132[0x6];
-    Il2CppObject* field_138;  // 0x138
-    Il2CppObject* field_140;  // 0x140
-    bool field_148;  // 0x148
+    Il2CppObject* OnDoorOpened;  // 0x138
+    Il2CppObject* OnDoorClosed;  // 0x140
+    bool isLockedForTime;  // 0x148
     uint8_t _pad_0x149[0x3];
     float loopSoundVelocityThreshold;  // 0x14c
     float loopSoundVolumeMultiplier;  // 0x150
@@ -99,8 +99,8 @@ struct Door : ::pha::unity::MonoBehaviour {
     bool field_15d;  // 0x15d
     uint8_t _pad_0x15e[0x2];
     Il2CppObject* field_160;  // 0x160
-    float field_168;  // 0x168
-    float field_16c;  // 0x16c
+    float _speed;  // 0x168
+    float _angularSpeed;  // 0x16c
     Il2CppObject* field_170;  // 0x170
     uint8_t _pad_0x178[0x4];
     float field_17c;  // 0x17c
@@ -560,13 +560,13 @@ struct Door : ::pha::unity::MonoBehaviour {
 };
 #pragma pack(pop)
 
-static_assert(offsetof(Door, field_20) == 0x20, "Door.field_20");
-static_assert(offsetof(Door, field_21) == 0x21, "Door.field_21");
-static_assert(offsetof(Door, field_22) == 0x22, "Door.field_22");
+static_assert(offsetof(Door, locked) == 0x20, "Door.locked");
+static_assert(offsetof(Door, closed) == 0x21, "Door.closed");
+static_assert(offsetof(Door, hasBeenGrabbedByPlayer) == 0x22, "Door.hasBeenGrabbedByPlayer");
 static_assert(offsetof(Door, doorLockClips) == 0x28, "Door.doorLockClips");
 static_assert(offsetof(Door, doorUnlockClips) == 0x30, "Door.doorUnlockClips");
-static_assert(offsetof(Door, field_38) == 0x38, "Door.field_38");
-static_assert(offsetof(Door, field_40) == 0x40, "Door.field_40");
+static_assert(offsetof(Door, doorClosedClips) == 0x38, "Door.doorClosedClips");
+static_assert(offsetof(Door, doorOpenClips) == 0x40, "Door.doorOpenClips");
 static_assert(offsetof(Door, field_48) == 0x48, "Door.field_48");
 static_assert(offsetof(Door, field_50) == 0x50, "Door.field_50");
 static_assert(offsetof(Door, field_58) == 0x58, "Door.field_58");
@@ -575,9 +575,9 @@ static_assert(offsetof(Door, unlockVolume) == 0x64, "Door.unlockVolume");
 static_assert(offsetof(Door, loopSource) == 0x68, "Door.loopSource");
 static_assert(offsetof(Door, occlusionPortal) == 0x70, "Door.occlusionPortal");
 static_assert(offsetof(Door, deadPostProcessVolume) == 0x78, "Door.deadPostProcessVolume");
-static_assert(offsetof(Door, field_80) == 0x80, "Door.field_80");
-static_assert(offsetof(Door, field_81) == 0x81, "Door.field_81");
-static_assert(offsetof(Door, field_82) == 0x82, "Door.field_82");
+static_assert(offsetof(Door, hasBeenUnlocked) == 0x80, "Door.hasBeenUnlocked");
+static_assert(offsetof(Door, canBeGrabbed) == 0x81, "Door.canBeGrabbed");
+static_assert(offsetof(Door, canBeOpenedByGhostInHunts) == 0x82, "Door.canBeOpenedByGhostInHunts");
 static_assert(offsetof(Door, field_83) == 0x83, "Door.field_83");
 static_assert(offsetof(Door, view) == 0x88, "Door.view");
 static_assert(offsetof(Door, field_90) == 0x90, "Door.field_90");
@@ -600,17 +600,17 @@ static_assert(offsetof(Door, closeDoorDistance) == 0x120, "Door.closeDoorDistanc
 static_assert(offsetof(Door, playerContacts) == 0x128, "Door.playerContacts");
 static_assert(offsetof(Door, field_130) == 0x130, "Door.field_130");
 static_assert(offsetof(Door, field_131) == 0x131, "Door.field_131");
-static_assert(offsetof(Door, field_138) == 0x138, "Door.field_138");
-static_assert(offsetof(Door, field_140) == 0x140, "Door.field_140");
-static_assert(offsetof(Door, field_148) == 0x148, "Door.field_148");
+static_assert(offsetof(Door, OnDoorOpened) == 0x138, "Door.OnDoorOpened");
+static_assert(offsetof(Door, OnDoorClosed) == 0x140, "Door.OnDoorClosed");
+static_assert(offsetof(Door, isLockedForTime) == 0x148, "Door.isLockedForTime");
 static_assert(offsetof(Door, loopSoundVelocityThreshold) == 0x14c, "Door.loopSoundVelocityThreshold");
 static_assert(offsetof(Door, loopSoundVolumeMultiplier) == 0x150, "Door.loopSoundVolumeMultiplier");
 static_assert(offsetof(Door, field_154) == 0x154, "Door.field_154");
 static_assert(offsetof(Door, useGravityForDoorMovement) == 0x15c, "Door.useGravityForDoorMovement");
 static_assert(offsetof(Door, field_15d) == 0x15d, "Door.field_15d");
 static_assert(offsetof(Door, field_160) == 0x160, "Door.field_160");
-static_assert(offsetof(Door, field_168) == 0x168, "Door.field_168");
-static_assert(offsetof(Door, field_16c) == 0x16c, "Door.field_16c");
+static_assert(offsetof(Door, _speed) == 0x168, "Door._speed");
+static_assert(offsetof(Door, _angularSpeed) == 0x16c, "Door._angularSpeed");
 static_assert(offsetof(Door, field_170) == 0x170, "Door.field_170");
 static_assert(offsetof(Door, field_17c) == 0x17c, "Door.field_17c");
 static_assert(offsetof(Door, field_180) == 0x180, "Door.field_180");

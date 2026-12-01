@@ -53,12 +53,12 @@ struct InteractEffects : ::pha::unity::MonoBehaviour {
     ::pha::game::Fingerprint* fingerprintToSpawn;  // 0x88
     Il2CppObject* OnUse;  // 0x90
     Il2CppObject* OnGhostUse;  // 0x98
-    bool field_a0;  // 0xa0
+    bool isOn;  // 0xa0
     bool canTurnOff;  // 0xa1
     bool requiresPower;  // 0xa2
     bool centeredEmf;  // 0xa3
     float delayTimer;  // 0xa4
-    bool field_a8;  // 0xa8
+    bool canUse;  // 0xa8
     uint8_t _pad_0xa9[0x3];
     float field_ac;  // 0xac
     ::pha::game::EMF_Type field_b0;  // 0xb0
@@ -124,12 +124,12 @@ static_assert(offsetof(InteractEffects, tweenSequence) == 0x80, "InteractEffects
 static_assert(offsetof(InteractEffects, fingerprintToSpawn) == 0x88, "InteractEffects.fingerprintToSpawn");
 static_assert(offsetof(InteractEffects, OnUse) == 0x90, "InteractEffects.OnUse");
 static_assert(offsetof(InteractEffects, OnGhostUse) == 0x98, "InteractEffects.OnGhostUse");
-static_assert(offsetof(InteractEffects, field_a0) == 0xa0, "InteractEffects.field_a0");
+static_assert(offsetof(InteractEffects, isOn) == 0xa0, "InteractEffects.isOn");
 static_assert(offsetof(InteractEffects, canTurnOff) == 0xa1, "InteractEffects.canTurnOff");
 static_assert(offsetof(InteractEffects, requiresPower) == 0xa2, "InteractEffects.requiresPower");
 static_assert(offsetof(InteractEffects, centeredEmf) == 0xa3, "InteractEffects.centeredEmf");
 static_assert(offsetof(InteractEffects, delayTimer) == 0xa4, "InteractEffects.delayTimer");
-static_assert(offsetof(InteractEffects, field_a8) == 0xa8, "InteractEffects.field_a8");
+static_assert(offsetof(InteractEffects, canUse) == 0xa8, "InteractEffects.canUse");
 static_assert(offsetof(InteractEffects, field_ac) == 0xac, "InteractEffects.field_ac");
 static_assert(offsetof(InteractEffects, field_b0) == 0xb0, "InteractEffects.field_b0");
 static_assert(offsetof(InteractEffects, field_b4) == 0xb4, "InteractEffects.field_b4");

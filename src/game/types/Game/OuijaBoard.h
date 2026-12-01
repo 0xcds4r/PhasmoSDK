@@ -63,8 +63,8 @@ struct OuijaBoard : ::pha::game::CursedItem {
     ::pha::game::VoiceRecognitionUI* vrVoiceRecognitionUI;  // 0x480
     ::pha::game::VoiceRecognitionUI* voiceRecognitionUI;  // 0x488
     ::pha::game::SpeechRecognitionController* speechRecognitionController;  // 0x490
-    bool field_498;  // 0x498
-    bool field_499;  // 0x499
+    bool isHideAndSeek_2;  // 0x498
+    bool allowAnotherQuestion_2;  // 0x499
     bool field_49a;  // 0x49a
     uint8_t _pad_0x49b[0x5];
     Il2CppObject* field_4a0;  // 0x4a0
@@ -336,8 +336,8 @@ static_assert(offsetof(OuijaBoard, pcVoiceRecognitionUI) == 0x478, "OuijaBoard.p
 static_assert(offsetof(OuijaBoard, vrVoiceRecognitionUI) == 0x480, "OuijaBoard.vrVoiceRecognitionUI");
 static_assert(offsetof(OuijaBoard, voiceRecognitionUI) == 0x488, "OuijaBoard.voiceRecognitionUI");
 static_assert(offsetof(OuijaBoard, speechRecognitionController) == 0x490, "OuijaBoard.speechRecognitionController");
-static_assert(offsetof(OuijaBoard, field_498) == 0x498, "OuijaBoard.field_498");
-static_assert(offsetof(OuijaBoard, field_499) == 0x499, "OuijaBoard.field_499");
+static_assert(offsetof(OuijaBoard, isHideAndSeek_2) == 0x498, "OuijaBoard.isHideAndSeek_2");
+static_assert(offsetof(OuijaBoard, allowAnotherQuestion_2) == 0x499, "OuijaBoard.allowAnotherQuestion_2");
 static_assert(offsetof(OuijaBoard, field_49a) == 0x49a, "OuijaBoard.field_49a");
 static_assert(offsetof(OuijaBoard, field_4a0) == 0x4a0, "OuijaBoard.field_4a0");
 

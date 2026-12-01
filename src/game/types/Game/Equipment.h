@@ -45,54 +45,54 @@ struct VRSocket;
 #pragma pack(push, 1)
 struct Equipment : ::pha::game::Prop {
     ::pha::game::StoreItem* storeItem;  // 0x180
-    bool field_188;  // 0x188
-    bool field_189;  // 0x189
+    bool isPlaceable;  // 0x188
+    bool isVRPlaceable;  // 0x189
     uint8_t _pad_0x18a[0x2];
     Il2CppObject* field_18c;  // 0x18c
     Il2CppObject* field_190() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x190, sizeof(value)); return value; }
     uint8_t _pad_0x194[0x8];
-    bool field_19c;  // 0x19c
-    bool field_19d;  // 0x19d
+    bool isPlaced;  // 0x19c
+    bool kinematicOnPlace;  // 0x19d
     uint8_t _pad_0x19e[0x2];
     Il2CppObject* field_1a0;  // 0x1a0
-    Il2CppObject* field_1a8;  // 0x1a8
+    Il2CppObject* placementAxis;  // 0x1a8
     uint8_t _pad_0x1b0[0x4];
-    Il2CppObject* field_1b4;  // 0x1b4
+    Il2CppObject* vrPlacementAxis;  // 0x1b4
     uint8_t _pad_0x1bc[0x4];
     bool field_1c0;  // 0x1c0
     uint8_t _pad_0x1c1[0x3];
     Il2CppObject* field_1c4;  // 0x1c4
     Il2CppObject* field_1c8() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1c8, sizeof(value)); return value; }
-    Il2CppObject* field_1cc;  // 0x1cc
-    float field_1d0() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1d0, sizeof(value)); return value; }
-    float field_1d4;  // 0x1d4
-    bool field_1d8;  // 0x1d8
+    Il2CppObject* placeableMask;  // 0x1cc
+    float interactDistance() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x1d0, sizeof(value)); return value; }
+    float placementDistance;  // 0x1d4
+    bool opensWhenPlaced;  // 0x1d8
     uint8_t _pad_0x1d9[0x7];
-    Il2CppObject* field_1e0;  // 0x1e0
-    Il2CppObject* field_1e8;  // 0x1e8
-    Il2CppObject* field_1f0;  // 0x1f0
+    Il2CppObject* helperObject;  // 0x1e0
+    Il2CppObject* openHelper;  // 0x1e8
+    Il2CppObject* closedHelper;  // 0x1f0
     Il2CppObject* helperObjectRends;  // 0x1f8
-    Il2CppObject* field_200;  // 0x200
+    Il2CppObject* helperOffsetRot;  // 0x200
     uint8_t _pad_0x208[0x4];
-    Il2CppObject* field_20c;  // 0x20c
+    Il2CppObject* manualRotationOffset;  // 0x20c
     uint8_t _pad_0x214[0x4];
-    bool field_218;  // 0x218
-    bool field_219;  // 0x219
-    bool field_21a;  // 0x21a
-    bool field_21b;  // 0x21b
+    bool isElectronic;  // 0x218
+    bool isHeadMounted;  // 0x219
+    bool canPlaceOnTripods;  // 0x21a
+    bool canRotate;  // 0x21b
     bool field_21c;  // 0x21c
     uint8_t _pad_0x21d[0x3];
     Il2CppObject* field_220;  // 0x220
     Il2CppObject* field_228;  // 0x228
     ::pha::game::Tripod* attachedTripod;  // 0x230
-    bool field_238;  // 0x238
-    bool field_239;  // 0x239
+    bool socketPlacing;  // 0x238
+    bool vrSocketPlacing;  // 0x239
     uint8_t _pad_0x23a[0x6];
     ::pha::game::VRGrabbable* field_240;  // 0x240
-    bool field_248;  // 0x248
-    bool field_249;  // 0x249
-    bool field_24a;  // 0x24a
-    bool field_24b;  // 0x24b
+    bool isConsumable;  // 0x248
+    bool isOn;  // 0x249
+    bool isBeingUsed;  // 0x24a
+    bool isPlacing;  // 0x24b
     uint8_t _pad_0x24c[0x4];
     ::pha::game::Noise* noise;  // 0x250
     Il2CppObject* field_258;  // 0x258
@@ -662,40 +662,40 @@ struct Equipment : ::pha::game::Prop {
 #pragma pack(pop)
 
 static_assert(offsetof(Equipment, storeItem) == 0x180, "Equipment.storeItem");
-static_assert(offsetof(Equipment, field_188) == 0x188, "Equipment.field_188");
-static_assert(offsetof(Equipment, field_189) == 0x189, "Equipment.field_189");
+static_assert(offsetof(Equipment, isPlaceable) == 0x188, "Equipment.isPlaceable");
+static_assert(offsetof(Equipment, isVRPlaceable) == 0x189, "Equipment.isVRPlaceable");
 static_assert(offsetof(Equipment, field_18c) == 0x18c, "Equipment.field_18c");
-static_assert(offsetof(Equipment, field_19c) == 0x19c, "Equipment.field_19c");
-static_assert(offsetof(Equipment, field_19d) == 0x19d, "Equipment.field_19d");
+static_assert(offsetof(Equipment, isPlaced) == 0x19c, "Equipment.isPlaced");
+static_assert(offsetof(Equipment, kinematicOnPlace) == 0x19d, "Equipment.kinematicOnPlace");
 static_assert(offsetof(Equipment, field_1a0) == 0x1a0, "Equipment.field_1a0");
-static_assert(offsetof(Equipment, field_1a8) == 0x1a8, "Equipment.field_1a8");
-static_assert(offsetof(Equipment, field_1b4) == 0x1b4, "Equipment.field_1b4");
+static_assert(offsetof(Equipment, placementAxis) == 0x1a8, "Equipment.placementAxis");
+static_assert(offsetof(Equipment, vrPlacementAxis) == 0x1b4, "Equipment.vrPlacementAxis");
 static_assert(offsetof(Equipment, field_1c0) == 0x1c0, "Equipment.field_1c0");
 static_assert(offsetof(Equipment, field_1c4) == 0x1c4, "Equipment.field_1c4");
-static_assert(offsetof(Equipment, field_1cc) == 0x1cc, "Equipment.field_1cc");
-static_assert(offsetof(Equipment, field_1d4) == 0x1d4, "Equipment.field_1d4");
-static_assert(offsetof(Equipment, field_1d8) == 0x1d8, "Equipment.field_1d8");
-static_assert(offsetof(Equipment, field_1e0) == 0x1e0, "Equipment.field_1e0");
-static_assert(offsetof(Equipment, field_1e8) == 0x1e8, "Equipment.field_1e8");
-static_assert(offsetof(Equipment, field_1f0) == 0x1f0, "Equipment.field_1f0");
+static_assert(offsetof(Equipment, placeableMask) == 0x1cc, "Equipment.placeableMask");
+static_assert(offsetof(Equipment, placementDistance) == 0x1d4, "Equipment.placementDistance");
+static_assert(offsetof(Equipment, opensWhenPlaced) == 0x1d8, "Equipment.opensWhenPlaced");
+static_assert(offsetof(Equipment, helperObject) == 0x1e0, "Equipment.helperObject");
+static_assert(offsetof(Equipment, openHelper) == 0x1e8, "Equipment.openHelper");
+static_assert(offsetof(Equipment, closedHelper) == 0x1f0, "Equipment.closedHelper");
 static_assert(offsetof(Equipment, helperObjectRends) == 0x1f8, "Equipment.helperObjectRends");
-static_assert(offsetof(Equipment, field_200) == 0x200, "Equipment.field_200");
-static_assert(offsetof(Equipment, field_20c) == 0x20c, "Equipment.field_20c");
-static_assert(offsetof(Equipment, field_218) == 0x218, "Equipment.field_218");
-static_assert(offsetof(Equipment, field_219) == 0x219, "Equipment.field_219");
-static_assert(offsetof(Equipment, field_21a) == 0x21a, "Equipment.field_21a");
-static_assert(offsetof(Equipment, field_21b) == 0x21b, "Equipment.field_21b");
+static_assert(offsetof(Equipment, helperOffsetRot) == 0x200, "Equipment.helperOffsetRot");
+static_assert(offsetof(Equipment, manualRotationOffset) == 0x20c, "Equipment.manualRotationOffset");
+static_assert(offsetof(Equipment, isElectronic) == 0x218, "Equipment.isElectronic");
+static_assert(offsetof(Equipment, isHeadMounted) == 0x219, "Equipment.isHeadMounted");
+static_assert(offsetof(Equipment, canPlaceOnTripods) == 0x21a, "Equipment.canPlaceOnTripods");
+static_assert(offsetof(Equipment, canRotate) == 0x21b, "Equipment.canRotate");
 static_assert(offsetof(Equipment, field_21c) == 0x21c, "Equipment.field_21c");
 static_assert(offsetof(Equipment, field_220) == 0x220, "Equipment.field_220");
 static_assert(offsetof(Equipment, field_228) == 0x228, "Equipment.field_228");
 static_assert(offsetof(Equipment, attachedTripod) == 0x230, "Equipment.attachedTripod");
-static_assert(offsetof(Equipment, field_238) == 0x238, "Equipment.field_238");
-static_assert(offsetof(Equipment, field_239) == 0x239, "Equipment.field_239");
+static_assert(offsetof(Equipment, socketPlacing) == 0x238, "Equipment.socketPlacing");
+static_assert(offsetof(Equipment, vrSocketPlacing) == 0x239, "Equipment.vrSocketPlacing");
 static_assert(offsetof(Equipment, field_240) == 0x240, "Equipment.field_240");
-static_assert(offsetof(Equipment, field_248) == 0x248, "Equipment.field_248");
-static_assert(offsetof(Equipment, field_249) == 0x249, "Equipment.field_249");
-static_assert(offsetof(Equipment, field_24a) == 0x24a, "Equipment.field_24a");
-static_assert(offsetof(Equipment, field_24b) == 0x24b, "Equipment.field_24b");
+static_assert(offsetof(Equipment, isConsumable) == 0x248, "Equipment.isConsumable");
+static_assert(offsetof(Equipment, isOn) == 0x249, "Equipment.isOn");
+static_assert(offsetof(Equipment, isBeingUsed) == 0x24a, "Equipment.isBeingUsed");
+static_assert(offsetof(Equipment, isPlacing) == 0x24b, "Equipment.isPlacing");
 static_assert(offsetof(Equipment, noise) == 0x250, "Equipment.noise");
 static_assert(offsetof(Equipment, field_258) == 0x258, "Equipment.field_258");
 static_assert(offsetof(Equipment, field_260) == 0x260, "Equipment.field_260");

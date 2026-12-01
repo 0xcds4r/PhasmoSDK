@@ -35,7 +35,7 @@ struct TextLocaliserUI : ::pha::unity::MonoBehaviour {
     Il2CppString* key;  // 0x30
     Il2CppString* suffix;  // 0x38
     Il2CppObject* field_40;  // 0x40
-    bool field_44() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x44, sizeof(value)); return value; }
+    bool wordWrapping() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x44, sizeof(value)); return value; }
     bool isUsingTextLanguageValue() const { bool value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x45, sizeof(value)); return value; }
     Il2CppObject* field_48;  // 0x48
     Il2CppObject* platformOverrides;  // 0x50

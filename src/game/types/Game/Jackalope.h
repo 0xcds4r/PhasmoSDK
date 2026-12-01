@@ -64,11 +64,11 @@ struct Jackalope : ::pha::game::Photon_Pun_MonoBehaviourPun {
     float forwardAxisCorrection;  // 0xb0
     uint8_t _pad_0xb4[0x4];
     Il2CppObject* field_b8;  // 0xb8
-    bool field_c0;  // 0xc0
-    bool field_c1;  // 0xc1
+    bool updateTransforms;  // 0xc0
+    bool eventComplete;  // 0xc1
     uint8_t _pad_0xc2[0x2];
-    float field_c4;  // 0xc4
-    float field_c8;  // 0xc8
+    float jackalopeDetectionTimeAccum;  // 0xc4
+    float jackalopeSpeed;  // 0xc8
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Jackalope");
         return klass;
@@ -160,9 +160,9 @@ static_assert(offsetof(Jackalope, jackalopeDetectionTime) == 0xa8, "Jackalope.ja
 static_assert(offsetof(Jackalope, dropHeldItemsOnAttack) == 0xac, "Jackalope.dropHeldItemsOnAttack");
 static_assert(offsetof(Jackalope, forwardAxisCorrection) == 0xb0, "Jackalope.forwardAxisCorrection");
 static_assert(offsetof(Jackalope, field_b8) == 0xb8, "Jackalope.field_b8");
-static_assert(offsetof(Jackalope, field_c0) == 0xc0, "Jackalope.field_c0");
-static_assert(offsetof(Jackalope, field_c1) == 0xc1, "Jackalope.field_c1");
-static_assert(offsetof(Jackalope, field_c4) == 0xc4, "Jackalope.field_c4");
-static_assert(offsetof(Jackalope, field_c8) == 0xc8, "Jackalope.field_c8");
+static_assert(offsetof(Jackalope, updateTransforms) == 0xc0, "Jackalope.updateTransforms");
+static_assert(offsetof(Jackalope, eventComplete) == 0xc1, "Jackalope.eventComplete");
+static_assert(offsetof(Jackalope, jackalopeDetectionTimeAccum) == 0xc4, "Jackalope.jackalopeDetectionTimeAccum");
+static_assert(offsetof(Jackalope, jackalopeSpeed) == 0xc8, "Jackalope.jackalopeSpeed");
 
 }  // namespace pha::game

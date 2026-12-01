@@ -59,12 +59,12 @@ struct Candle : ::pha::game::Equipment {
     float lighterDurationDrain;  // 0x468
     float candleDuration;  // 0x46c
     bool litAtStart;  // 0x470
-    bool field_471;  // 0x471
-    bool field_472;  // 0x472
+    bool canLight;  // 0x471
+    bool canBeLitByGhost;  // 0x472
     uint8_t _pad_0x473[0x1];
-    float field_474;  // 0x474
-    Il2CppObject* field_478;  // 0x478
-    Il2CppObject* field_480;  // 0x480
+    float maxDuration;  // 0x474
+    Il2CppObject* OnLit;  // 0x478
+    Il2CppObject* OnExtinguished;  // 0x480
     Il2CppObject* field_488;  // 0x488
     ::pha::game::Player* field_490;  // 0x490
     ::pha::game::Equipment* field_498;  // 0x498
@@ -270,11 +270,11 @@ static_assert(offsetof(Candle, candleEmissionColor) == 0x458, "Candle.candleEmis
 static_assert(offsetof(Candle, lighterDurationDrain) == 0x468, "Candle.lighterDurationDrain");
 static_assert(offsetof(Candle, candleDuration) == 0x46c, "Candle.candleDuration");
 static_assert(offsetof(Candle, litAtStart) == 0x470, "Candle.litAtStart");
-static_assert(offsetof(Candle, field_471) == 0x471, "Candle.field_471");
-static_assert(offsetof(Candle, field_472) == 0x472, "Candle.field_472");
-static_assert(offsetof(Candle, field_474) == 0x474, "Candle.field_474");
-static_assert(offsetof(Candle, field_478) == 0x478, "Candle.field_478");
-static_assert(offsetof(Candle, field_480) == 0x480, "Candle.field_480");
+static_assert(offsetof(Candle, canLight) == 0x471, "Candle.canLight");
+static_assert(offsetof(Candle, canBeLitByGhost) == 0x472, "Candle.canBeLitByGhost");
+static_assert(offsetof(Candle, maxDuration) == 0x474, "Candle.maxDuration");
+static_assert(offsetof(Candle, OnLit) == 0x478, "Candle.OnLit");
+static_assert(offsetof(Candle, OnExtinguished) == 0x480, "Candle.OnExtinguished");
 static_assert(offsetof(Candle, field_488) == 0x488, "Candle.field_488");
 static_assert(offsetof(Candle, field_490) == 0x490, "Candle.field_490");
 static_assert(offsetof(Candle, field_498) == 0x498, "Candle.field_498");

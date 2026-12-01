@@ -50,18 +50,18 @@ struct PCPropGrab : ::pha::unity::MonoBehaviour {
     uint8_t _pad_0x5d[0x3];
     Il2CppObject* playerCam;  // 0x60
     Il2CppObject* mask;  // 0x68
-    Il2CppObject* field_70;  // 0x70
-    bool field_78;  // 0x78
+    Il2CppObject* cameraItemSpot;  // 0x70
+    bool canSwap;  // 0x78
     uint8_t _pad_0x79[0x7];
-    Il2CppObject* field_80;  // 0x80
-    ::pha::game::FixedEventTrigger* field_88;  // 0x88
-    Il2CppObject* field_90;  // 0x90
+    Il2CppObject* lastHitCollider;  // 0x80
+    ::pha::game::FixedEventTrigger* lastHitFixedEvent;  // 0x88
+    Il2CppObject* playerAim;  // 0x90
     uint8_t _pad_0x98[0x10];
-    Il2CppObject* field_a8;  // 0xa8
+    Il2CppObject* hit;  // 0xa8
     uint8_t _pad_0xb0[0x28];
-    Il2CppObject* field_d8;  // 0xd8
-    bool field_e0;  // 0xe0
-    bool field_e1;  // 0xe1
+    Il2CppObject* hitCollider;  // 0xd8
+    bool canInteract;  // 0xe0
+    bool lockInteract;  // 0xe1
     bool field_e2;  // 0xe2
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("PCPropGrab");
@@ -271,15 +271,15 @@ static_assert(offsetof(PCPropGrab, inventoryIndex) == 0x58, "PCPropGrab.inventor
 static_assert(offsetof(PCPropGrab, field_5c) == 0x5c, "PCPropGrab.field_5c");
 static_assert(offsetof(PCPropGrab, playerCam) == 0x60, "PCPropGrab.playerCam");
 static_assert(offsetof(PCPropGrab, mask) == 0x68, "PCPropGrab.mask");
-static_assert(offsetof(PCPropGrab, field_70) == 0x70, "PCPropGrab.field_70");
-static_assert(offsetof(PCPropGrab, field_78) == 0x78, "PCPropGrab.field_78");
-static_assert(offsetof(PCPropGrab, field_80) == 0x80, "PCPropGrab.field_80");
-static_assert(offsetof(PCPropGrab, field_88) == 0x88, "PCPropGrab.field_88");
-static_assert(offsetof(PCPropGrab, field_90) == 0x90, "PCPropGrab.field_90");
-static_assert(offsetof(PCPropGrab, field_a8) == 0xa8, "PCPropGrab.field_a8");
-static_assert(offsetof(PCPropGrab, field_d8) == 0xd8, "PCPropGrab.field_d8");
-static_assert(offsetof(PCPropGrab, field_e0) == 0xe0, "PCPropGrab.field_e0");
-static_assert(offsetof(PCPropGrab, field_e1) == 0xe1, "PCPropGrab.field_e1");
+static_assert(offsetof(PCPropGrab, cameraItemSpot) == 0x70, "PCPropGrab.cameraItemSpot");
+static_assert(offsetof(PCPropGrab, canSwap) == 0x78, "PCPropGrab.canSwap");
+static_assert(offsetof(PCPropGrab, lastHitCollider) == 0x80, "PCPropGrab.lastHitCollider");
+static_assert(offsetof(PCPropGrab, lastHitFixedEvent) == 0x88, "PCPropGrab.lastHitFixedEvent");
+static_assert(offsetof(PCPropGrab, playerAim) == 0x90, "PCPropGrab.playerAim");
+static_assert(offsetof(PCPropGrab, hit) == 0xa8, "PCPropGrab.hit");
+static_assert(offsetof(PCPropGrab, hitCollider) == 0xd8, "PCPropGrab.hitCollider");
+static_assert(offsetof(PCPropGrab, canInteract) == 0xe0, "PCPropGrab.canInteract");
+static_assert(offsetof(PCPropGrab, lockInteract) == 0xe1, "PCPropGrab.lockInteract");
 static_assert(offsetof(PCPropGrab, field_e2) == 0xe2, "PCPropGrab.field_e2");
 
 }  // namespace pha::game

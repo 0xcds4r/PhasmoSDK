@@ -39,8 +39,8 @@ struct InventoryEquipment : ::pha::game::EquipmentInfo {
     Il2CppObject* addButton;  // 0x68
     Il2CppObject* removeButton;  // 0x70
     ::pha::game::ShopDisplay* shopDisplay;  // 0x78
-    int32_t field_80;  // 0x80
-    int32_t field_84;  // 0x84
+    int32_t equippedTier;  // 0x80
+    int32_t receivedBufferedRPCs;  // 0x84
     int32_t field_88;  // 0x88
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("InventoryEquipment");
@@ -207,8 +207,8 @@ struct InventoryEquipment : ::pha::game::EquipmentInfo {
 static_assert(offsetof(InventoryEquipment, addButton) == 0x68, "InventoryEquipment.addButton");
 static_assert(offsetof(InventoryEquipment, removeButton) == 0x70, "InventoryEquipment.removeButton");
 static_assert(offsetof(InventoryEquipment, shopDisplay) == 0x78, "InventoryEquipment.shopDisplay");
-static_assert(offsetof(InventoryEquipment, field_80) == 0x80, "InventoryEquipment.field_80");
-static_assert(offsetof(InventoryEquipment, field_84) == 0x84, "InventoryEquipment.field_84");
+static_assert(offsetof(InventoryEquipment, equippedTier) == 0x80, "InventoryEquipment.equippedTier");
+static_assert(offsetof(InventoryEquipment, receivedBufferedRPCs) == 0x84, "InventoryEquipment.receivedBufferedRPCs");
 static_assert(offsetof(InventoryEquipment, field_88) == 0x88, "InventoryEquipment.field_88");
 
 }  // namespace pha::game

@@ -53,8 +53,8 @@ struct CCTV : ::pha::game::Equipment {
     Il2CppObject* postProcessingVolume;  // 0x420
     Il2CppObject* normalProfile;  // 0x428
     Il2CppObject* nightVisionProfile;  // 0x430
-    bool field_438;  // 0x438
-    bool field_439;  // 0x439
+    bool isGlobalNightVisionOn;  // 0x438
+    bool isLocalNightVisionOn;  // 0x439
     uint8_t _pad_0x43a[0x6];
     Il2CppObject* screenHinge;  // 0x440
     Il2CppObject* screen;  // 0x448
@@ -73,18 +73,18 @@ struct CCTV : ::pha::game::Equipment {
     Il2CppObject* evidenceText;  // 0x4a8
     Il2CppObject* timeText;  // 0x4b0
     ::pha::game::CCTV_HighContrastIndicatorsMode highContrastMode;  // 0x4b8
-    Il2CppObject* field_4e8;  // 0x4e8
-    Il2CppObject* field_4f0;  // 0x4f0
+    Il2CppObject* mapIcon;  // 0x4e8
+    Il2CppObject* coneIcon;  // 0x4f0
     ::pha::game::LevelRoom_Type floorType;  // 0x4f8
-    bool field_4fc;  // 0x4fc
+    bool useKeyIsPressed;  // 0x4fc
     uint8_t _pad_0x4fd[0x3];
-    Il2CppObject* field_500;  // 0x500
+    Il2CppObject* redLightBlink;  // 0x500
     Il2CppObject* field_508;  // 0x508
     Il2CppObject* field_510;  // 0x510
     Il2CppObject* originalScreenRotation;  // 0x518
     uint8_t _pad_0x520[0x4];
-    bool field_524;  // 0x524
-    bool field_525;  // 0x525
+    bool cameraOn;  // 0x524
+    bool screenOpen;  // 0x525
     uint8_t _pad_0x526[0x2];
     ::pha::game::LevelArea* levelArea;  // 0x528
     ::pha::game::LevelRoom* currentRoom;  // 0x530
@@ -494,8 +494,8 @@ static_assert(offsetof(CCTV, field_418) == 0x418, "CCTV.field_418");
 static_assert(offsetof(CCTV, postProcessingVolume) == 0x420, "CCTV.postProcessingVolume");
 static_assert(offsetof(CCTV, normalProfile) == 0x428, "CCTV.normalProfile");
 static_assert(offsetof(CCTV, nightVisionProfile) == 0x430, "CCTV.nightVisionProfile");
-static_assert(offsetof(CCTV, field_438) == 0x438, "CCTV.field_438");
-static_assert(offsetof(CCTV, field_439) == 0x439, "CCTV.field_439");
+static_assert(offsetof(CCTV, isGlobalNightVisionOn) == 0x438, "CCTV.isGlobalNightVisionOn");
+static_assert(offsetof(CCTV, isLocalNightVisionOn) == 0x439, "CCTV.isLocalNightVisionOn");
 static_assert(offsetof(CCTV, screenHinge) == 0x440, "CCTV.screenHinge");
 static_assert(offsetof(CCTV, screen) == 0x448, "CCTV.screen");
 static_assert(offsetof(CCTV, recordingIndicator) == 0x450, "CCTV.recordingIndicator");
@@ -512,16 +512,16 @@ static_assert(offsetof(CCTV, evidenceTextBackground) == 0x4a0, "CCTV.evidenceTex
 static_assert(offsetof(CCTV, evidenceText) == 0x4a8, "CCTV.evidenceText");
 static_assert(offsetof(CCTV, timeText) == 0x4b0, "CCTV.timeText");
 static_assert(offsetof(CCTV, highContrastMode) == 0x4b8, "CCTV.highContrastMode");
-static_assert(offsetof(CCTV, field_4e8) == 0x4e8, "CCTV.field_4e8");
-static_assert(offsetof(CCTV, field_4f0) == 0x4f0, "CCTV.field_4f0");
+static_assert(offsetof(CCTV, mapIcon) == 0x4e8, "CCTV.mapIcon");
+static_assert(offsetof(CCTV, coneIcon) == 0x4f0, "CCTV.coneIcon");
 static_assert(offsetof(CCTV, floorType) == 0x4f8, "CCTV.floorType");
-static_assert(offsetof(CCTV, field_4fc) == 0x4fc, "CCTV.field_4fc");
-static_assert(offsetof(CCTV, field_500) == 0x500, "CCTV.field_500");
+static_assert(offsetof(CCTV, useKeyIsPressed) == 0x4fc, "CCTV.useKeyIsPressed");
+static_assert(offsetof(CCTV, redLightBlink) == 0x500, "CCTV.redLightBlink");
 static_assert(offsetof(CCTV, field_508) == 0x508, "CCTV.field_508");
 static_assert(offsetof(CCTV, field_510) == 0x510, "CCTV.field_510");
 static_assert(offsetof(CCTV, originalScreenRotation) == 0x518, "CCTV.originalScreenRotation");
-static_assert(offsetof(CCTV, field_524) == 0x524, "CCTV.field_524");
-static_assert(offsetof(CCTV, field_525) == 0x525, "CCTV.field_525");
+static_assert(offsetof(CCTV, cameraOn) == 0x524, "CCTV.cameraOn");
+static_assert(offsetof(CCTV, screenOpen) == 0x525, "CCTV.screenOpen");
 static_assert(offsetof(CCTV, levelArea) == 0x528, "CCTV.levelArea");
 static_assert(offsetof(CCTV, currentRoom) == 0x530, "CCTV.currentRoom");
 static_assert(offsetof(CCTV, field_538) == 0x538, "CCTV.field_538");

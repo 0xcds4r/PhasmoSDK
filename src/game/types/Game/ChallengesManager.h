@@ -37,8 +37,8 @@ struct ChallengesManager : ::pha::unity::MonoBehaviour {
     Il2CppObject* field_30;  // 0x30
     ::pha::game::u__d22__d36__d2b__d2a__d26__d36__d3a__d36__d33_ field_38;  // 0x38
     uint8_t _pad_0x3c[0x4];
-    Il2CppString* field_40;  // 0x40
-    Il2CppString* field_48;  // 0x48
+    Il2CppString* resetLocalisedValue;  // 0x40
+    Il2CppString* daysLocalisedValue;  // 0x48
     Il2CppObject* field_50;  // 0x50
     Il2CppObject* field_58;  // 0x58
     bool field_60;  // 0x60
@@ -91,8 +91,8 @@ static_assert(offsetof(ChallengesManager, allChallenges) == 0x20, "ChallengesMan
 static_assert(offsetof(ChallengesManager, resetTimerText) == 0x28, "ChallengesManager.resetTimerText");
 static_assert(offsetof(ChallengesManager, field_30) == 0x30, "ChallengesManager.field_30");
 static_assert(offsetof(ChallengesManager, field_38) == 0x38, "ChallengesManager.field_38");
-static_assert(offsetof(ChallengesManager, field_40) == 0x40, "ChallengesManager.field_40");
-static_assert(offsetof(ChallengesManager, field_48) == 0x48, "ChallengesManager.field_48");
+static_assert(offsetof(ChallengesManager, resetLocalisedValue) == 0x40, "ChallengesManager.resetLocalisedValue");
+static_assert(offsetof(ChallengesManager, daysLocalisedValue) == 0x48, "ChallengesManager.daysLocalisedValue");
 static_assert(offsetof(ChallengesManager, field_50) == 0x50, "ChallengesManager.field_50");
 static_assert(offsetof(ChallengesManager, field_58) == 0x58, "ChallengesManager.field_58");
 static_assert(offsetof(ChallengesManager, field_60) == 0x60, "ChallengesManager.field_60");

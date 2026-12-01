@@ -37,7 +37,7 @@ struct LevelSelectionManager : ::pha::unity::MonoBehaviour {
     Il2CppObject* totalRoomsText;  // 0x20
     Il2CppObject* totalFloorsText;  // 0x28
     ::pha::game::Contract* contracts;  // 0x30
-    Il2CppObject* field_38;  // 0x38
+    Il2CppObject* mostVotedMaps;  // 0x38
     ::pha::game::Contract* votedContract;  // 0x40
     Il2CppObject* seasonalEventToggleContainer;  // 0x48
     Il2CppObject* seasonalEventToggleIcon;  // 0x50
@@ -169,7 +169,7 @@ struct LevelSelectionManager : ::pha::unity::MonoBehaviour {
 static_assert(offsetof(LevelSelectionManager, totalRoomsText) == 0x20, "LevelSelectionManager.totalRoomsText");
 static_assert(offsetof(LevelSelectionManager, totalFloorsText) == 0x28, "LevelSelectionManager.totalFloorsText");
 static_assert(offsetof(LevelSelectionManager, contracts) == 0x30, "LevelSelectionManager.contracts");
-static_assert(offsetof(LevelSelectionManager, field_38) == 0x38, "LevelSelectionManager.field_38");
+static_assert(offsetof(LevelSelectionManager, mostVotedMaps) == 0x38, "LevelSelectionManager.mostVotedMaps");
 static_assert(offsetof(LevelSelectionManager, votedContract) == 0x40, "LevelSelectionManager.votedContract");
 static_assert(offsetof(LevelSelectionManager, seasonalEventToggleContainer) == 0x48, "LevelSelectionManager.seasonalEventToggleContainer");
 static_assert(offsetof(LevelSelectionManager, seasonalEventToggleIcon) == 0x50, "LevelSelectionManager.seasonalEventToggleIcon");

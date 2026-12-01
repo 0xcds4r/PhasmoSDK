@@ -60,20 +60,20 @@ struct EVPRecorder : ::pha::game::Equipment {
     Il2CppObject* iconOffColour() const { Il2CppObject* value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x474, sizeof(value)); return value; }
     Il2CppObject* emissionMaxColour;  // 0x478
     uint8_t _pad_0x480[0x8];
-    int32_t field_488;  // 0x488
-    float field_48c;  // 0x48c
-    float field_490;  // 0x490
-    float field_494;  // 0x494
-    float field_498;  // 0x498
-    bool field_49c;  // 0x49c
+    int32_t currentStep;  // 0x488
+    float needleInterval;  // 0x48c
+    float scanTimer;  // 0x490
+    float scanInterval;  // 0x494
+    float currentScan;  // 0x498
+    bool scanForward;  // 0x49c
     uint8_t _pad_0x49d[0x3];
     Il2CppObject* field_4a0;  // 0x4a0
-    float field_4a8;  // 0x4a8
-    bool field_4ac;  // 0x4ac
+    float responseTimer;  // 0x4a8
+    bool hasAnswered;  // 0x4ac
     uint8_t _pad_0x4ad[0x3];
-    int32_t field_4b0;  // 0x4b0
-    bool field_4b4;  // 0x4b4
-    bool field_4b5;  // 0x4b5
+    int32_t responseChecks;  // 0x4b0
+    bool hasResetEffects;  // 0x4b4
+    bool isUsingTextVoiceLanguage;  // 0x4b5
     uint8_t _pad_0x4b6[0x2];
     Il2CppObject* field_4b8;  // 0x4b8
     Il2CppObject* field_4c0;  // 0x4c0
@@ -252,18 +252,18 @@ static_assert(offsetof(EVPRecorder, ghostResponseIcon) == 0x460, "EVPRecorder.gh
 static_assert(offsetof(EVPRecorder, nothingDetectedIcon) == 0x468, "EVPRecorder.nothingDetectedIcon");
 static_assert(offsetof(EVPRecorder, iconOnColour) == 0x470, "EVPRecorder.iconOnColour");
 static_assert(offsetof(EVPRecorder, emissionMaxColour) == 0x478, "EVPRecorder.emissionMaxColour");
-static_assert(offsetof(EVPRecorder, field_488) == 0x488, "EVPRecorder.field_488");
-static_assert(offsetof(EVPRecorder, field_48c) == 0x48c, "EVPRecorder.field_48c");
-static_assert(offsetof(EVPRecorder, field_490) == 0x490, "EVPRecorder.field_490");
-static_assert(offsetof(EVPRecorder, field_494) == 0x494, "EVPRecorder.field_494");
-static_assert(offsetof(EVPRecorder, field_498) == 0x498, "EVPRecorder.field_498");
-static_assert(offsetof(EVPRecorder, field_49c) == 0x49c, "EVPRecorder.field_49c");
+static_assert(offsetof(EVPRecorder, currentStep) == 0x488, "EVPRecorder.currentStep");
+static_assert(offsetof(EVPRecorder, needleInterval) == 0x48c, "EVPRecorder.needleInterval");
+static_assert(offsetof(EVPRecorder, scanTimer) == 0x490, "EVPRecorder.scanTimer");
+static_assert(offsetof(EVPRecorder, scanInterval) == 0x494, "EVPRecorder.scanInterval");
+static_assert(offsetof(EVPRecorder, currentScan) == 0x498, "EVPRecorder.currentScan");
+static_assert(offsetof(EVPRecorder, scanForward) == 0x49c, "EVPRecorder.scanForward");
 static_assert(offsetof(EVPRecorder, field_4a0) == 0x4a0, "EVPRecorder.field_4a0");
-static_assert(offsetof(EVPRecorder, field_4a8) == 0x4a8, "EVPRecorder.field_4a8");
-static_assert(offsetof(EVPRecorder, field_4ac) == 0x4ac, "EVPRecorder.field_4ac");
-static_assert(offsetof(EVPRecorder, field_4b0) == 0x4b0, "EVPRecorder.field_4b0");
-static_assert(offsetof(EVPRecorder, field_4b4) == 0x4b4, "EVPRecorder.field_4b4");
-static_assert(offsetof(EVPRecorder, field_4b5) == 0x4b5, "EVPRecorder.field_4b5");
+static_assert(offsetof(EVPRecorder, responseTimer) == 0x4a8, "EVPRecorder.responseTimer");
+static_assert(offsetof(EVPRecorder, hasAnswered) == 0x4ac, "EVPRecorder.hasAnswered");
+static_assert(offsetof(EVPRecorder, responseChecks) == 0x4b0, "EVPRecorder.responseChecks");
+static_assert(offsetof(EVPRecorder, hasResetEffects) == 0x4b4, "EVPRecorder.hasResetEffects");
+static_assert(offsetof(EVPRecorder, isUsingTextVoiceLanguage) == 0x4b5, "EVPRecorder.isUsingTextVoiceLanguage");
 static_assert(offsetof(EVPRecorder, field_4b8) == 0x4b8, "EVPRecorder.field_4b8");
 static_assert(offsetof(EVPRecorder, field_4c0) == 0x4c0, "EVPRecorder.field_4c0");
 

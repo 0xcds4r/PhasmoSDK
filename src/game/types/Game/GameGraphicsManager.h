@@ -36,24 +36,24 @@ struct u__d2b__d23__d30__d25__d3b__d1e__d33__d25__d24__GraphicsSettings;
 struct GameGraphicsManager : ::pha::game::GameSettingsUI {
     int32_t field_38;  // 0x38
     int32_t field_3c;  // 0x3c
-    int32_t field_40;  // 0x40
-    int32_t field_44;  // 0x44
-    int32_t field_48;  // 0x48
-    int32_t field_4c;  // 0x4c
-    int32_t field_50;  // 0x50
-    int32_t field_54;  // 0x54
-    int32_t field_58;  // 0x58
-    int32_t field_5c;  // 0x5c
-    int32_t field_60;  // 0x60
-    int32_t field_64;  // 0x64
-    int32_t field_68;  // 0x68
-    int32_t field_6c;  // 0x6c
-    int32_t field_70;  // 0x70
-    float field_74;  // 0x74
-    int32_t field_78;  // 0x78
-    int32_t field_7c;  // 0x7c
-    int32_t field_80;  // 0x80
-    int32_t field_84;  // 0x84
+    int32_t resolutionValue;  // 0x40
+    int32_t fullscreenType;  // 0x44
+    int32_t aaType;  // 0x48
+    int32_t msaaValue;  // 0x4c
+    int32_t msaaAmount;  // 0x50
+    int32_t smaaQuality;  // 0x54
+    int32_t skyLightValue;  // 0x58
+    int32_t fogValue;  // 0x5c
+    int32_t shadowType;  // 0x60
+    int32_t shadowRes;  // 0x64
+    int32_t textureRes;  // 0x68
+    int32_t anisotropic;  // 0x6c
+    int32_t ambientOcclusion;  // 0x70
+    float brightnessValue;  // 0x74
+    int32_t bloom;  // 0x78
+    int32_t eyeAdaption;  // 0x7c
+    int32_t radiantGIValue;  // 0x80
+    int32_t fsrValue;  // 0x84
     bool field_88;  // 0x88
     bool field_89;  // 0x89
     bool field_8a;  // 0x8a
@@ -64,9 +64,9 @@ struct GameGraphicsManager : ::pha::game::GameSettingsUI {
     int32_t field_94;  // 0x94
     int32_t field_98;  // 0x98
     int32_t field_9c;  // 0x9c
-    int32_t field_a0;  // 0xa0
-    float field_a4;  // 0xa4
-    int32_t field_a8;  // 0xa8
+    int32_t fsrSharpnessValue;  // 0xa0
+    float fsrSharpnessAmount;  // 0xa4
+    int32_t qualityLevelConsole;  // 0xa8
     uint8_t _pad_0xac[0x4];
     Il2CppObject* qualityPresetText;  // 0xb0
     Il2CppObject* resolutionValueText;  // 0xb8
@@ -351,24 +351,24 @@ struct GameGraphicsManager : ::pha::game::GameSettingsUI {
 
 static_assert(offsetof(GameGraphicsManager, field_38) == 0x38, "GameGraphicsManager.field_38");
 static_assert(offsetof(GameGraphicsManager, field_3c) == 0x3c, "GameGraphicsManager.field_3c");
-static_assert(offsetof(GameGraphicsManager, field_40) == 0x40, "GameGraphicsManager.field_40");
-static_assert(offsetof(GameGraphicsManager, field_44) == 0x44, "GameGraphicsManager.field_44");
-static_assert(offsetof(GameGraphicsManager, field_48) == 0x48, "GameGraphicsManager.field_48");
-static_assert(offsetof(GameGraphicsManager, field_4c) == 0x4c, "GameGraphicsManager.field_4c");
-static_assert(offsetof(GameGraphicsManager, field_50) == 0x50, "GameGraphicsManager.field_50");
-static_assert(offsetof(GameGraphicsManager, field_54) == 0x54, "GameGraphicsManager.field_54");
-static_assert(offsetof(GameGraphicsManager, field_58) == 0x58, "GameGraphicsManager.field_58");
-static_assert(offsetof(GameGraphicsManager, field_5c) == 0x5c, "GameGraphicsManager.field_5c");
-static_assert(offsetof(GameGraphicsManager, field_60) == 0x60, "GameGraphicsManager.field_60");
-static_assert(offsetof(GameGraphicsManager, field_64) == 0x64, "GameGraphicsManager.field_64");
-static_assert(offsetof(GameGraphicsManager, field_68) == 0x68, "GameGraphicsManager.field_68");
-static_assert(offsetof(GameGraphicsManager, field_6c) == 0x6c, "GameGraphicsManager.field_6c");
-static_assert(offsetof(GameGraphicsManager, field_70) == 0x70, "GameGraphicsManager.field_70");
-static_assert(offsetof(GameGraphicsManager, field_74) == 0x74, "GameGraphicsManager.field_74");
-static_assert(offsetof(GameGraphicsManager, field_78) == 0x78, "GameGraphicsManager.field_78");
-static_assert(offsetof(GameGraphicsManager, field_7c) == 0x7c, "GameGraphicsManager.field_7c");
-static_assert(offsetof(GameGraphicsManager, field_80) == 0x80, "GameGraphicsManager.field_80");
-static_assert(offsetof(GameGraphicsManager, field_84) == 0x84, "GameGraphicsManager.field_84");
+static_assert(offsetof(GameGraphicsManager, resolutionValue) == 0x40, "GameGraphicsManager.resolutionValue");
+static_assert(offsetof(GameGraphicsManager, fullscreenType) == 0x44, "GameGraphicsManager.fullscreenType");
+static_assert(offsetof(GameGraphicsManager, aaType) == 0x48, "GameGraphicsManager.aaType");
+static_assert(offsetof(GameGraphicsManager, msaaValue) == 0x4c, "GameGraphicsManager.msaaValue");
+static_assert(offsetof(GameGraphicsManager, msaaAmount) == 0x50, "GameGraphicsManager.msaaAmount");
+static_assert(offsetof(GameGraphicsManager, smaaQuality) == 0x54, "GameGraphicsManager.smaaQuality");
+static_assert(offsetof(GameGraphicsManager, skyLightValue) == 0x58, "GameGraphicsManager.skyLightValue");
+static_assert(offsetof(GameGraphicsManager, fogValue) == 0x5c, "GameGraphicsManager.fogValue");
+static_assert(offsetof(GameGraphicsManager, shadowType) == 0x60, "GameGraphicsManager.shadowType");
+static_assert(offsetof(GameGraphicsManager, shadowRes) == 0x64, "GameGraphicsManager.shadowRes");
+static_assert(offsetof(GameGraphicsManager, textureRes) == 0x68, "GameGraphicsManager.textureRes");
+static_assert(offsetof(GameGraphicsManager, anisotropic) == 0x6c, "GameGraphicsManager.anisotropic");
+static_assert(offsetof(GameGraphicsManager, ambientOcclusion) == 0x70, "GameGraphicsManager.ambientOcclusion");
+static_assert(offsetof(GameGraphicsManager, brightnessValue) == 0x74, "GameGraphicsManager.brightnessValue");
+static_assert(offsetof(GameGraphicsManager, bloom) == 0x78, "GameGraphicsManager.bloom");
+static_assert(offsetof(GameGraphicsManager, eyeAdaption) == 0x7c, "GameGraphicsManager.eyeAdaption");
+static_assert(offsetof(GameGraphicsManager, radiantGIValue) == 0x80, "GameGraphicsManager.radiantGIValue");
+static_assert(offsetof(GameGraphicsManager, fsrValue) == 0x84, "GameGraphicsManager.fsrValue");
 static_assert(offsetof(GameGraphicsManager, field_88) == 0x88, "GameGraphicsManager.field_88");
 static_assert(offsetof(GameGraphicsManager, field_89) == 0x89, "GameGraphicsManager.field_89");
 static_assert(offsetof(GameGraphicsManager, field_8a) == 0x8a, "GameGraphicsManager.field_8a");
@@ -378,9 +378,9 @@ static_assert(offsetof(GameGraphicsManager, field_90) == 0x90, "GameGraphicsMana
 static_assert(offsetof(GameGraphicsManager, field_94) == 0x94, "GameGraphicsManager.field_94");
 static_assert(offsetof(GameGraphicsManager, field_98) == 0x98, "GameGraphicsManager.field_98");
 static_assert(offsetof(GameGraphicsManager, field_9c) == 0x9c, "GameGraphicsManager.field_9c");
-static_assert(offsetof(GameGraphicsManager, field_a0) == 0xa0, "GameGraphicsManager.field_a0");
-static_assert(offsetof(GameGraphicsManager, field_a4) == 0xa4, "GameGraphicsManager.field_a4");
-static_assert(offsetof(GameGraphicsManager, field_a8) == 0xa8, "GameGraphicsManager.field_a8");
+static_assert(offsetof(GameGraphicsManager, fsrSharpnessValue) == 0xa0, "GameGraphicsManager.fsrSharpnessValue");
+static_assert(offsetof(GameGraphicsManager, fsrSharpnessAmount) == 0xa4, "GameGraphicsManager.fsrSharpnessAmount");
+static_assert(offsetof(GameGraphicsManager, qualityLevelConsole) == 0xa8, "GameGraphicsManager.qualityLevelConsole");
 static_assert(offsetof(GameGraphicsManager, qualityPresetText) == 0xb0, "GameGraphicsManager.qualityPresetText");
 static_assert(offsetof(GameGraphicsManager, resolutionValueText) == 0xb8, "GameGraphicsManager.resolutionValueText");
 static_assert(offsetof(GameGraphicsManager, shadowResValueText) == 0xc0, "GameGraphicsManager.shadowResValueText");

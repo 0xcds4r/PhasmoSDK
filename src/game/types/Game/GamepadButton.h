@@ -46,8 +46,8 @@ struct GamepadButton : ::pha::unity::MonoBehaviour {
     Il2CppObject* OnGamepadSwitch;  // 0x50
     Il2CppObject* buttonsToClick;  // 0x58
     Il2CppObject* action;  // 0x60
-    ::pha::game::GamepadIcons field_68;  // 0x68
-    ::pha::game::GamepadIcons field_100;  // 0x100
+    ::pha::game::GamepadIcons xboxIcon;  // 0x68
+    ::pha::game::GamepadIcons psIcon;  // 0x100
     ::pha::game::GamepadIcons field_198;  // 0x198
     Il2CppObject* controllerIconImage;  // 0x230
     bool flashOnPress;  // 0x238
@@ -124,8 +124,8 @@ static_assert(offsetof(GamepadButton, OnKeyboardSwitch) == 0x48, "GamepadButton.
 static_assert(offsetof(GamepadButton, OnGamepadSwitch) == 0x50, "GamepadButton.OnGamepadSwitch");
 static_assert(offsetof(GamepadButton, buttonsToClick) == 0x58, "GamepadButton.buttonsToClick");
 static_assert(offsetof(GamepadButton, action) == 0x60, "GamepadButton.action");
-static_assert(offsetof(GamepadButton, field_68) == 0x68, "GamepadButton.field_68");
-static_assert(offsetof(GamepadButton, field_100) == 0x100, "GamepadButton.field_100");
+static_assert(offsetof(GamepadButton, xboxIcon) == 0x68, "GamepadButton.xboxIcon");
+static_assert(offsetof(GamepadButton, psIcon) == 0x100, "GamepadButton.psIcon");
 static_assert(offsetof(GamepadButton, field_198) == 0x198, "GamepadButton.field_198");
 static_assert(offsetof(GamepadButton, controllerIconImage) == 0x230, "GamepadButton.controllerIconImage");
 static_assert(offsetof(GamepadButton, flashOnPress) == 0x238, "GamepadButton.flashOnPress");

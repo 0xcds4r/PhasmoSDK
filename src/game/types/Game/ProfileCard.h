@@ -48,10 +48,10 @@ struct ProfileCard : ::pha::game::Photon_Pun_MonoBehaviourPun {
     Il2CppObject* xpSlider;  // 0x58
     ::pha::game::Network_PlayerSpot* playerSpot;  // 0x60
     ::pha::game::Player* photonPlayer;  // 0x68
-    ::pha::game::Prestige* field_70;  // 0x70
-    ::pha::game::Prestige* field_78;  // 0x78
-    ::pha::game::Prestige* field_80;  // 0x80
-    bool field_88;  // 0x88
+    ::pha::game::Prestige* prestige;  // 0x70
+    ::pha::game::Prestige* role;  // 0x78
+    ::pha::game::Prestige* theme;  // 0x80
+    bool isAssigned;  // 0x88
     uint8_t _pad_0x89[0x7];
     Il2CppObject* field_90;  // 0x90
     Il2CppObject* field_98;  // 0x98
@@ -209,10 +209,10 @@ static_assert(offsetof(ProfileCard, cosmeticItemDB) == 0x50, "ProfileCard.cosmet
 static_assert(offsetof(ProfileCard, xpSlider) == 0x58, "ProfileCard.xpSlider");
 static_assert(offsetof(ProfileCard, playerSpot) == 0x60, "ProfileCard.playerSpot");
 static_assert(offsetof(ProfileCard, photonPlayer) == 0x68, "ProfileCard.photonPlayer");
-static_assert(offsetof(ProfileCard, field_70) == 0x70, "ProfileCard.field_70");
-static_assert(offsetof(ProfileCard, field_78) == 0x78, "ProfileCard.field_78");
-static_assert(offsetof(ProfileCard, field_80) == 0x80, "ProfileCard.field_80");
-static_assert(offsetof(ProfileCard, field_88) == 0x88, "ProfileCard.field_88");
+static_assert(offsetof(ProfileCard, prestige) == 0x70, "ProfileCard.prestige");
+static_assert(offsetof(ProfileCard, role) == 0x78, "ProfileCard.role");
+static_assert(offsetof(ProfileCard, theme) == 0x80, "ProfileCard.theme");
+static_assert(offsetof(ProfileCard, isAssigned) == 0x88, "ProfileCard.isAssigned");
 static_assert(offsetof(ProfileCard, field_90) == 0x90, "ProfileCard.field_90");
 static_assert(offsetof(ProfileCard, field_98) == 0x98, "ProfileCard.field_98");
 static_assert(offsetof(ProfileCard, cardID) == 0xa8, "ProfileCard.cardID");

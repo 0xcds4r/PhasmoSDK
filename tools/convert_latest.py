@@ -236,28 +236,45 @@ def main() -> int:
         kinds[dumped.full_name] = dumped
         kinds.setdefault(dumped.short_name, dumped)
 
+    def field_name_for(
+        flat: str, field: dumpcs.Field, used_names: dict[str, int]
+    ) -> str:
+        recovered = matcher.field_names.get(flat, {}).get(field.offset)
+        if not dumpcs.is_obfuscated(field.name):
+            field_name = sanitize(field.name)
+        elif recovered:
+            field_name = sanitize(recovered)
+        else:
+            field_name = f"field_{field.offset:x}"
+        if field_name in used_names:
+            used_names[field_name] += 1
+            field_name = f"{field_name}_{used_names[field_name]}"
+        else:
+            used_names[field_name] = 1
+        return field_name
+
+    # One authoritative name per field, shared by types.json and the C# tree.
+    names_by_type: dict[str, list[str]] = {}
+    for flat, dumped in new.items():
+        used: dict[str, int] = {}
+        names_by_type[flat] = [
+            field_name_for(flat, field, used)
+            for field in dumped.fields
+            if not field.is_static
+        ]
+
     entries = []
     for flat, dumped in new.items():
         # types.json offsets are relative to the field area (after the object
         # header); dump.cs prints absolute offsets.
         shift = 0 if dumped.kind.startswith(("struct", "enum")) else 0x10
         members = []
-        used_names: dict[str, int] = {}
+        field_index = 0
         for field in dumped.fields:
             if field.is_static:
                 continue
-            recovered = matcher.field_names.get(flat, {}).get(field.offset)
-            if not dumpcs.is_obfuscated(field.name):
-                field_name = sanitize(field.name)
-            elif recovered:
-                field_name = sanitize(recovered)
-            else:
-                field_name = f"field_{field.offset:x}"
-            if field_name in used_names:
-                used_names[field_name] += 1
-                field_name = f"{field_name}_{used_names[field_name]}"
-            else:
-                used_names[field_name] = 1
+            field_name = names_by_type[flat][field_index]
+            field_index += 1
             members.append(
                 {
                     "name": field_name,
@@ -316,16 +333,12 @@ def main() -> int:
                 handle.write("\n".join(body) + "\n")
             written += 1
             continue
+        field_index = 0
         for field in dumped.fields:
             if field.is_static:
                 continue
-            recovered = matcher.field_names.get(flat, {}).get(field.offset)
-            if not dumpcs.is_obfuscated(field.name):
-                field_name = sanitize(field.name)
-            elif recovered:
-                field_name = sanitize(recovered)
-            else:
-                field_name = f"field_{field.offset:x}"
+            field_name = names_by_type[flat][field_index]
+            field_index += 1
             body.append(f'\t[FieldOffset(Offset = "{field.offset:#x}")]')
             body.append(f"\tpublic {naming.field_type(field.type)} {field_name};")
         index = 0

@@ -468,6 +468,55 @@ class Matcher:
                     continue
                 new_index = next(j for j in news if new_types[j] == type_name)
                 assign(old_index, new_index)
+
+        # Final pass: longest common subsequence over the field types. Names
+        # are labels only (field access is by offset), so a plausible name is
+        # worth more than `field_0xNN`; single-element matches are accepted
+        # only when the type is unique in both lists.
+        remaining_old = [i for i in range(len(old_fields)) if old_fields[i][3] and i not in used_old]
+        remaining_new = [
+            j for j in range(len(new_fields))
+            if new_fields[j].offset not in result and new_fields[j].offset not in hinted
+        ]
+        if remaining_old and remaining_new:
+            sequence = difflib.SequenceMatcher(
+                a=[old_types[i] for i in remaining_old],
+                b=[new_types[j] for j in remaining_new],
+                autojunk=False,
+            )
+            for block in sequence.get_matching_blocks():
+                if block.size == 0:
+                    continue
+                pairs = [
+                    (remaining_old[block.a + offset], remaining_new[block.b + offset])
+                    for offset in range(block.size)
+                ]
+                deltas = {
+                    new_fields[new_index].offset - old_fields[old_index][0]
+                    for old_index, new_index in pairs
+                }
+                # A block whose matched fields do not share one shift is noise.
+                if len(deltas) > 1:
+                    continue
+                for old_index, new_index in pairs:
+                    type_name = old_types[old_index]
+                    if type_name == "?" or type_name != new_types[new_index]:
+                        continue
+                    if block.size == 1 and (
+                        old_count.get(type_name, 0) != 1 or new_count.get(type_name, 0) != 1
+                    ):
+                        continue
+                    assign(old_index, new_index)
+            # Gaps with identical type sequences keep their relative order.
+            for tag, i1, i2, j1, j2 in sequence.get_opcodes():
+                if tag != "replace" or (i2 - i1) != (j2 - j1):
+                    continue
+                if [old_types[remaining_old[i]] for i in range(i1, i2)] != [
+                    new_types[remaining_new[j]] for j in range(j1, j2)
+                ]:
+                    continue
+                for offset in range(i2 - i1):
+                    assign(remaining_old[i1 + offset], remaining_new[j1 + offset])
         return result
 
     def align_methods(

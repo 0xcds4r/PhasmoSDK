@@ -36,8 +36,8 @@ struct EnableObjects : ::pha::unity::MonoBehaviour {
     bool disableOnStart;  // 0x2a
     uint8_t _pad_0x2b[0x5];
     Il2CppObject* photonView;  // 0x30
-    float field_38;  // 0x38
-    float field_3c;  // 0x3c
+    float minObjectsToEnable;  // 0x38
+    float maxObjectsToEnable;  // 0x3c
     bool field_40;  // 0x40
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("EnableObjects");
@@ -80,8 +80,8 @@ static_assert(offsetof(EnableObjects, randomised) == 0x28, "EnableObjects.random
 static_assert(offsetof(EnableObjects, syncInMultiplayer) == 0x29, "EnableObjects.syncInMultiplayer");
 static_assert(offsetof(EnableObjects, disableOnStart) == 0x2a, "EnableObjects.disableOnStart");
 static_assert(offsetof(EnableObjects, photonView) == 0x30, "EnableObjects.photonView");
-static_assert(offsetof(EnableObjects, field_38) == 0x38, "EnableObjects.field_38");
-static_assert(offsetof(EnableObjects, field_3c) == 0x3c, "EnableObjects.field_3c");
+static_assert(offsetof(EnableObjects, minObjectsToEnable) == 0x38, "EnableObjects.minObjectsToEnable");
+static_assert(offsetof(EnableObjects, maxObjectsToEnable) == 0x3c, "EnableObjects.maxObjectsToEnable");
 static_assert(offsetof(EnableObjects, field_40) == 0x40, "EnableObjects.field_40");
 
 }  // namespace pha::game

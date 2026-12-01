@@ -45,8 +45,8 @@ struct EMFReader : ::pha::game::Equipment {
     Il2CppObject* flickerSequence;  // 0x400
     Il2CppObject* emfZones;  // 0x408
     int32_t strength;  // 0x410
-    float field_414;  // 0x414
-    float field_418;  // 0x418
+    float effectsTimer;  // 0x414
+    float huntEffectsTimer;  // 0x418
     uint8_t _pad_0x41c[0x4];
     Il2CppObject* dialTransform;  // 0x420
     Il2CppObject* dialColliderTransform;  // 0x428
@@ -62,8 +62,8 @@ struct EMFReader : ::pha::game::Equipment {
     Il2CppObject* normalBeep;  // 0x470
     Il2CppObject* emf5Beep;  // 0x478
     Il2CppObject* beepSequence;  // 0x480
-    float field_488;  // 0x488
-    bool field_48c;  // 0x48c
+    float initialRadius;  // 0x488
+    bool huntEffectsActive;  // 0x48c
     uint8_t _pad_0x48d[0x3];
     Il2CppObject* field_490;  // 0x490
     uint8_t _pad_0x498[0x10];
@@ -169,8 +169,8 @@ static_assert(offsetof(EMFReader, modelRend) == 0x3f8, "EMFReader.modelRend");
 static_assert(offsetof(EMFReader, flickerSequence) == 0x400, "EMFReader.flickerSequence");
 static_assert(offsetof(EMFReader, emfZones) == 0x408, "EMFReader.emfZones");
 static_assert(offsetof(EMFReader, strength) == 0x410, "EMFReader.strength");
-static_assert(offsetof(EMFReader, field_414) == 0x414, "EMFReader.field_414");
-static_assert(offsetof(EMFReader, field_418) == 0x418, "EMFReader.field_418");
+static_assert(offsetof(EMFReader, effectsTimer) == 0x414, "EMFReader.effectsTimer");
+static_assert(offsetof(EMFReader, huntEffectsTimer) == 0x418, "EMFReader.huntEffectsTimer");
 static_assert(offsetof(EMFReader, dialTransform) == 0x420, "EMFReader.dialTransform");
 static_assert(offsetof(EMFReader, dialColliderTransform) == 0x428, "EMFReader.dialColliderTransform");
 static_assert(offsetof(EMFReader, needleTransform) == 0x430, "EMFReader.needleTransform");
@@ -184,8 +184,8 @@ static_assert(offsetof(EMFReader, emfSourceUis) == 0x468, "EMFReader.emfSourceUi
 static_assert(offsetof(EMFReader, normalBeep) == 0x470, "EMFReader.normalBeep");
 static_assert(offsetof(EMFReader, emf5Beep) == 0x478, "EMFReader.emf5Beep");
 static_assert(offsetof(EMFReader, beepSequence) == 0x480, "EMFReader.beepSequence");
-static_assert(offsetof(EMFReader, field_488) == 0x488, "EMFReader.field_488");
-static_assert(offsetof(EMFReader, field_48c) == 0x48c, "EMFReader.field_48c");
+static_assert(offsetof(EMFReader, initialRadius) == 0x488, "EMFReader.initialRadius");
+static_assert(offsetof(EMFReader, huntEffectsActive) == 0x48c, "EMFReader.huntEffectsActive");
 static_assert(offsetof(EMFReader, field_490) == 0x490, "EMFReader.field_490");
 static_assert(offsetof(EMFReader, field_4a8) == 0x4a8, "EMFReader.field_4a8");
 static_assert(offsetof(EMFReader, field_4b0) == 0x4b0, "EMFReader.field_4b0");
