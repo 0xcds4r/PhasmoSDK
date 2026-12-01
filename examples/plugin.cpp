@@ -173,7 +173,11 @@ void UpdateHud() {
     // inside its loading loop: calling managed methods from the window timer at
     // that point deadlocks it ("Initializing..." forever). Only plain field
     // reads happen until the level is in.
-    if (player->currentRoom == nullptr) {
+    // currentRoom may still hold the previous level's object while the next one
+    // loads, so the pointer is not enough: the native side must be alive too.
+    const bool room_alive = player->currentRoom != nullptr &&
+                            player->currentRoom->m_CachedPtr != nullptr;
+    if (!room_alive) {
         next.player = level != nullptr ? "loading level..." : "in menu/lobby";
         std::lock_guard<std::mutex> lock(g_hud_mutex);
         g_hud = next;
