@@ -32,7 +32,7 @@ using il2cpp::Il2CppString;
 
 #pragma pack(push, 1)
 struct UnityEngine_MinAttribute : ::pha::game::UnityEngine_PropertyAttribute {
-    float min;  // 0x18
+    float min_;  // 0x18
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.MinAttribute");
         return klass;
@@ -41,6 +41,6 @@ struct UnityEngine_MinAttribute : ::pha::game::UnityEngine_PropertyAttribute {
 };
 #pragma pack(pop)
 
-static_assert(offsetof(UnityEngine_MinAttribute, min) == 0x18, "UnityEngine_MinAttribute.min");
+static_assert(offsetof(UnityEngine_MinAttribute, min_) == 0x18, "UnityEngine_MinAttribute.min");
 
 }  // namespace pha::game

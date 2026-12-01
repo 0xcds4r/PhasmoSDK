@@ -34,8 +34,8 @@ struct RootMotion_Demos_TerrainOffset : ::pha::unity::MonoBehaviour {
     Il2CppObject* raycastOffset;  // 0x28
     uint8_t _pad_0x30[0x4];
     Il2CppObject* raycastLayers;  // 0x34
-    float min() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x38, sizeof(value)); return value; }
-    float max;  // 0x3c
+    float min_() const { float value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x38, sizeof(value)); return value; }
+    float max_;  // 0x3c
     float lerpSpeed;  // 0x40
     Il2CppObject* hit;  // 0x44
     uint8_t _pad_0x4c[0x24];
@@ -64,7 +64,7 @@ struct RootMotion_Demos_TerrainOffset : ::pha::unity::MonoBehaviour {
 static_assert(offsetof(RootMotion_Demos_TerrainOffset, aimIK) == 0x20, "RootMotion_Demos_TerrainOffset.aimIK");
 static_assert(offsetof(RootMotion_Demos_TerrainOffset, raycastOffset) == 0x28, "RootMotion_Demos_TerrainOffset.raycastOffset");
 static_assert(offsetof(RootMotion_Demos_TerrainOffset, raycastLayers) == 0x34, "RootMotion_Demos_TerrainOffset.raycastLayers");
-static_assert(offsetof(RootMotion_Demos_TerrainOffset, max) == 0x3c, "RootMotion_Demos_TerrainOffset.max");
+static_assert(offsetof(RootMotion_Demos_TerrainOffset, max_) == 0x3c, "RootMotion_Demos_TerrainOffset.max");
 static_assert(offsetof(RootMotion_Demos_TerrainOffset, lerpSpeed) == 0x40, "RootMotion_Demos_TerrainOffset.lerpSpeed");
 static_assert(offsetof(RootMotion_Demos_TerrainOffset, hit) == 0x44, "RootMotion_Demos_TerrainOffset.hit");
 static_assert(offsetof(RootMotion_Demos_TerrainOffset, offset) == 0x70, "RootMotion_Demos_TerrainOffset.offset");

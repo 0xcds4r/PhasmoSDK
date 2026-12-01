@@ -30,8 +30,8 @@ using il2cpp::Il2CppString;
 
 #pragma pack(push, 1)
 struct UnityEngine_InputSystem_Processors_ClampProcessor : ::pha::il2cpp::Il2CppObject {
-    float min;  // 0x10
-    float max;  // 0x14
+    float min_;  // 0x10
+    float max_;  // 0x14
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Processors.ClampProcessor");
         return klass;
@@ -53,7 +53,7 @@ struct UnityEngine_InputSystem_Processors_ClampProcessor : ::pha::il2cpp::Il2Cpp
 };
 #pragma pack(pop)
 
-static_assert(offsetof(UnityEngine_InputSystem_Processors_ClampProcessor, min) == 0x10, "UnityEngine_InputSystem_Processors_ClampProcessor.min");
-static_assert(offsetof(UnityEngine_InputSystem_Processors_ClampProcessor, max) == 0x14, "UnityEngine_InputSystem_Processors_ClampProcessor.max");
+static_assert(offsetof(UnityEngine_InputSystem_Processors_ClampProcessor, min_) == 0x10, "UnityEngine_InputSystem_Processors_ClampProcessor.min");
+static_assert(offsetof(UnityEngine_InputSystem_Processors_ClampProcessor, max_) == 0x14, "UnityEngine_InputSystem_Processors_ClampProcessor.max");
 
 }  // namespace pha::game

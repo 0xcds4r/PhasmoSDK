@@ -30,8 +30,8 @@ using il2cpp::Il2CppString;
 
 #pragma pack(push, 1)
 struct TMPro_Mesh_Extents {
-    Il2CppObject* min;  // 0x0
-    Il2CppObject* max;  // 0x8
+    Il2CppObject* min_;  // 0x0
+    Il2CppObject* max_;  // 0x8
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("TMPro.Mesh_Extents");
         return klass;
@@ -46,7 +46,7 @@ struct TMPro_Mesh_Extents {
 };
 #pragma pack(pop)
 
-static_assert(offsetof(TMPro_Mesh_Extents, min) == 0x0, "TMPro_Mesh_Extents.min");
-static_assert(offsetof(TMPro_Mesh_Extents, max) == 0x8, "TMPro_Mesh_Extents.max");
+static_assert(offsetof(TMPro_Mesh_Extents, min_) == 0x0, "TMPro_Mesh_Extents.min");
+static_assert(offsetof(TMPro_Mesh_Extents, max_) == 0x8, "TMPro_Mesh_Extents.max");
 
 }  // namespace pha::game

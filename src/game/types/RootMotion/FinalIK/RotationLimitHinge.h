@@ -34,8 +34,8 @@ using il2cpp::Il2CppString;
 struct RootMotion_FinalIK_RotationLimitHinge : ::pha::game::RootMotion_FinalIK_RotationLimit {
     bool useLimits;  // 0x40
     uint8_t _pad_0x41[0x3];
-    float min;  // 0x44
-    float max;  // 0x48
+    float min_;  // 0x44
+    float max_;  // 0x48
     float zeroAxisDisplayOffset;  // 0x4c
     float lastAngle;  // 0x50
     static il2cpp::Class StaticClass() {
@@ -89,8 +89,8 @@ struct RootMotion_FinalIK_RotationLimitHinge : ::pha::game::RootMotion_FinalIK_R
 #pragma pack(pop)
 
 static_assert(offsetof(RootMotion_FinalIK_RotationLimitHinge, useLimits) == 0x40, "RootMotion_FinalIK_RotationLimitHinge.useLimits");
-static_assert(offsetof(RootMotion_FinalIK_RotationLimitHinge, min) == 0x44, "RootMotion_FinalIK_RotationLimitHinge.min");
-static_assert(offsetof(RootMotion_FinalIK_RotationLimitHinge, max) == 0x48, "RootMotion_FinalIK_RotationLimitHinge.max");
+static_assert(offsetof(RootMotion_FinalIK_RotationLimitHinge, min_) == 0x44, "RootMotion_FinalIK_RotationLimitHinge.min");
+static_assert(offsetof(RootMotion_FinalIK_RotationLimitHinge, max_) == 0x48, "RootMotion_FinalIK_RotationLimitHinge.max");
 static_assert(offsetof(RootMotion_FinalIK_RotationLimitHinge, zeroAxisDisplayOffset) == 0x4c, "RootMotion_FinalIK_RotationLimitHinge.zeroAxisDisplayOffset");
 static_assert(offsetof(RootMotion_FinalIK_RotationLimitHinge, lastAngle) == 0x50, "RootMotion_FinalIK_RotationLimitHinge.lastAngle");
 

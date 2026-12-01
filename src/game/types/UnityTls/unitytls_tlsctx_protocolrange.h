@@ -30,8 +30,8 @@ using il2cpp::Il2CppString;
 
 #pragma pack(push, 1)
 struct UnityTls_unitytls_tlsctx_protocolrange {
-    ::pha::game::UnityTls_unitytls_protocol min;  // 0x0
-    ::pha::game::UnityTls_unitytls_protocol max;  // 0x4
+    ::pha::game::UnityTls_unitytls_protocol min_;  // 0x0
+    ::pha::game::UnityTls_unitytls_protocol max_;  // 0x4
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("UnityTls.unitytls_tlsctx_protocolrange");
         return klass;
@@ -39,7 +39,7 @@ struct UnityTls_unitytls_tlsctx_protocolrange {
 };
 #pragma pack(pop)
 
-static_assert(offsetof(UnityTls_unitytls_tlsctx_protocolrange, min) == 0x0, "UnityTls_unitytls_tlsctx_protocolrange.min");
-static_assert(offsetof(UnityTls_unitytls_tlsctx_protocolrange, max) == 0x4, "UnityTls_unitytls_tlsctx_protocolrange.max");
+static_assert(offsetof(UnityTls_unitytls_tlsctx_protocolrange, min_) == 0x0, "UnityTls_unitytls_tlsctx_protocolrange.min");
+static_assert(offsetof(UnityTls_unitytls_tlsctx_protocolrange, max_) == 0x4, "UnityTls_unitytls_tlsctx_protocolrange.max");
 
 }  // namespace pha::game

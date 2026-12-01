@@ -70,7 +70,7 @@ struct VIVE_OpenXR_Tracker_ViveXRTracker : ::pha::game::UnityEngine_XR_OpenXR_Fe
         }
         method.InvokeStatic<void>(a0);
     }
-    static void ERROR(Il2CppObject* a0) {
+    static void ERROR_(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ERROR", 1);
         if (!method) {
             return;

@@ -31,8 +31,8 @@ using il2cpp::Il2CppString;
 #pragma pack(push, 1)
 struct DebugUI_FloatField : ::pha::il2cpp::Il2CppObject {
     uint8_t _pad_0x10[0x50];
-    Il2CppObject* min;  // 0x60
-    Il2CppObject* max;  // 0x68
+    Il2CppObject* min_;  // 0x60
+    Il2CppObject* max_;  // 0x68
     float incStep;  // 0x70
     float incStepMult;  // 0x74
     int32_t decimals;  // 0x78
@@ -51,8 +51,8 @@ struct DebugUI_FloatField : ::pha::il2cpp::Il2CppObject {
 };
 #pragma pack(pop)
 
-static_assert(offsetof(DebugUI_FloatField, min) == 0x60, "DebugUI_FloatField.min");
-static_assert(offsetof(DebugUI_FloatField, max) == 0x68, "DebugUI_FloatField.max");
+static_assert(offsetof(DebugUI_FloatField, min_) == 0x60, "DebugUI_FloatField.min");
+static_assert(offsetof(DebugUI_FloatField, max_) == 0x68, "DebugUI_FloatField.max");
 static_assert(offsetof(DebugUI_FloatField, incStep) == 0x70, "DebugUI_FloatField.incStep");
 static_assert(offsetof(DebugUI_FloatField, incStepMult) == 0x74, "DebugUI_FloatField.incStepMult");
 static_assert(offsetof(DebugUI_FloatField, decimals) == 0x78, "DebugUI_FloatField.decimals");

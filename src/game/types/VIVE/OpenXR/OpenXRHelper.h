@@ -100,7 +100,7 @@ struct VIVE_OpenXR_OpenXRHelper : ::pha::il2cpp::Il2CppObject {
         }
         method.InvokeStatic<void>(a0);
     }
-    static void ERROR(Il2CppObject* a0) {
+    static void ERROR_(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ERROR", 1);
         if (!method) {
             return;

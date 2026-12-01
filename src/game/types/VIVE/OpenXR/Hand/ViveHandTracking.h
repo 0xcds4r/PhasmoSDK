@@ -91,7 +91,7 @@ struct VIVE_OpenXR_Hand_ViveHandTracking : ::pha::game::UnityEngine_XR_OpenXR_Fe
         }
         method.Invoke<void>(this, a0);
     }
-    void ERROR(Il2CppString* a0) {
+    void ERROR_(Il2CppString* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ERROR", 1);
         if (!method) {
             return;

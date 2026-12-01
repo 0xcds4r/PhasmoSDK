@@ -42,3 +42,25 @@ endif()
 # Compile-only check that the generated game surface is usable.
 add_library(PhasmoSDKExample OBJECT examples/example.cpp)
 target_link_libraries(PhasmoSDKExample PRIVATE PhasmoSDK)
+
+# Windows-only tools: the plugin injected into the game and its injector.
+# Build them with the mingw toolchain (see run.sh).
+option(PHA_BUILD_PLUGIN "Build the injected plugin and injector (Windows)" OFF)
+if(PHA_BUILD_PLUGIN)
+    add_library(PhasmoSDKPlugin SHARED
+        examples/plugin.cpp
+        src/platform/Hook.cpp
+        src/unity/GUI.cpp
+    )
+    target_link_libraries(PhasmoSDKPlugin PRIVATE PhasmoSDK)
+    set_target_properties(PhasmoSDKPlugin PROPERTIES PREFIX "" OUTPUT_NAME "PhasmoSDKPlugin")
+
+    add_executable(phasmo-injector examples/injector.cpp)
+
+    # The injected DLL must not depend on mingw's runtime DLLs: they are not in
+    # the game's search path, so LoadLibraryA would fail.
+    if(MINGW)
+        target_link_options(PhasmoSDKPlugin PRIVATE -static -static-libgcc -static-libstdc++)
+        target_link_options(phasmo-injector PRIVATE -static -static-libgcc -static-libstdc++)
+    endif()
+endif()

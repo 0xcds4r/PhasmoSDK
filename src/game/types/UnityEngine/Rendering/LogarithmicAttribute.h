@@ -32,8 +32,8 @@ using il2cpp::Il2CppString;
 
 #pragma pack(push, 1)
 struct UnityEngine_Rendering_LogarithmicAttribute : ::pha::game::UnityEngine_PropertyAttribute {
-    int32_t min;  // 0x18
-    int32_t max;  // 0x1c
+    int32_t min_;  // 0x18
+    int32_t max_;  // 0x1c
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.LogarithmicAttribute");
         return klass;
@@ -41,7 +41,7 @@ struct UnityEngine_Rendering_LogarithmicAttribute : ::pha::game::UnityEngine_Pro
 };
 #pragma pack(pop)
 
-static_assert(offsetof(UnityEngine_Rendering_LogarithmicAttribute, min) == 0x18, "UnityEngine_Rendering_LogarithmicAttribute.min");
-static_assert(offsetof(UnityEngine_Rendering_LogarithmicAttribute, max) == 0x1c, "UnityEngine_Rendering_LogarithmicAttribute.max");
+static_assert(offsetof(UnityEngine_Rendering_LogarithmicAttribute, min_) == 0x18, "UnityEngine_Rendering_LogarithmicAttribute.min");
+static_assert(offsetof(UnityEngine_Rendering_LogarithmicAttribute, max_) == 0x1c, "UnityEngine_Rendering_LogarithmicAttribute.max");
 
 }  // namespace pha::game

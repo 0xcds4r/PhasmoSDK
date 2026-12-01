@@ -31,7 +31,7 @@ using il2cpp::Il2CppString;
 #pragma pack(push, 1)
 struct UnityEngine_Rendering_NoInterpMaxFloatParameter : ::pha::il2cpp::Il2CppObject {
     uint8_t _pad_0x10[0x10];
-    float max;  // 0x20
+    float max_;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.NoInterpMaxFloatParameter");
         return klass;
@@ -54,6 +54,6 @@ struct UnityEngine_Rendering_NoInterpMaxFloatParameter : ::pha::il2cpp::Il2CppOb
 };
 #pragma pack(pop)
 
-static_assert(offsetof(UnityEngine_Rendering_NoInterpMaxFloatParameter, max) == 0x20, "UnityEngine_Rendering_NoInterpMaxFloatParameter.max");
+static_assert(offsetof(UnityEngine_Rendering_NoInterpMaxFloatParameter, max_) == 0x20, "UnityEngine_Rendering_NoInterpMaxFloatParameter.max");
 
 }  // namespace pha::game

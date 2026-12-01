@@ -1,6 +1,7 @@
 #include "il2cpp/Api.h"
 
 #include <array>
+#include <csetjmp>
 #include <cstring>
 #include <string>
 
@@ -33,8 +34,30 @@ bool Bind(HMODULE module, const char* name, Fn& slot, bool required = true) {
 
 // --- image-offset probing ------------------------------------------------
 //
-// Probes must not contain C++ objects with destructors: MSVC forbids __try in
-// such frames, and a bad image pointer would take the game down.
+// A wrong image pointer must be validated without taking the game down. MSVC's
+// __try is unavailable in mingw, so the probe uses a vectored exception
+// handler plus setjmp: on an access violation the probe bails out and the next
+// candidate offset is tried.
+thread_local jmp_buf g_probe_jmp;
+thread_local bool g_probing = false;
+
+LONG CALLBACK ProbeExceptionHandler(EXCEPTION_POINTERS* info) {
+    if (g_probing && info != nullptr &&
+        info->ExceptionRecord->ExceptionCode == EXCEPTION_ACCESS_VIOLATION) {
+        g_probing = false;
+        longjmp(g_probe_jmp, 1);
+    }
+    return EXCEPTION_CONTINUE_SEARCH;
+}
+
+void EnsureProbeHandler() {
+    static bool installed = false;
+    if (!installed) {
+        AddVectoredExceptionHandler(1, &ProbeExceptionHandler);
+        installed = true;
+    }
+}
+
 int ProbeSafely(const Il2CppAssembly* assembly, int offset) {
     if (assembly == nullptr) {
         return 0;
@@ -48,12 +71,13 @@ int ProbeSafely(const Il2CppAssembly* assembly, int offset) {
         return 0;
     }
 
-    Il2CppClass* result = nullptr;
-    __try {
-        result = g_bindings.class_from_name(image, "System", "Object");
-    } __except (EXCEPTION_EXECUTE_HANDLER) {
+    EnsureProbeHandler();
+    if (setjmp(g_probe_jmp) != 0) {
         return 0;
     }
+    g_probing = true;
+    Il2CppClass* result = g_bindings.class_from_name(image, "System", "Object");
+    g_probing = false;
     return result != nullptr ? 1 : 0;
 }
 

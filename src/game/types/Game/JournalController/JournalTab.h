@@ -32,8 +32,8 @@ using il2cpp::Il2CppString;
 struct JournalController_JournalTab : ::pha::il2cpp::Il2CppObject {
     Il2CppObject* button;  // 0x10
     Il2CppObject* pauseMenuPage;  // 0x18
-    float min;  // 0x20
-    float max;  // 0x24
+    float min_;  // 0x20
+    float max_;  // 0x24
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("JournalController.JournalTab");
         return klass;
@@ -43,7 +43,7 @@ struct JournalController_JournalTab : ::pha::il2cpp::Il2CppObject {
 
 static_assert(offsetof(JournalController_JournalTab, button) == 0x10, "JournalController_JournalTab.button");
 static_assert(offsetof(JournalController_JournalTab, pauseMenuPage) == 0x18, "JournalController_JournalTab.pauseMenuPage");
-static_assert(offsetof(JournalController_JournalTab, min) == 0x20, "JournalController_JournalTab.min");
-static_assert(offsetof(JournalController_JournalTab, max) == 0x24, "JournalController_JournalTab.max");
+static_assert(offsetof(JournalController_JournalTab, min_) == 0x20, "JournalController_JournalTab.min");
+static_assert(offsetof(JournalController_JournalTab, max_) == 0x24, "JournalController_JournalTab.max");
 
 }  // namespace pha::game

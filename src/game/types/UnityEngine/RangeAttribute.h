@@ -32,8 +32,8 @@ using il2cpp::Il2CppString;
 
 #pragma pack(push, 1)
 struct UnityEngine_RangeAttribute : ::pha::game::UnityEngine_PropertyAttribute {
-    float min;  // 0x18
-    float max;  // 0x1c
+    float min_;  // 0x18
+    float max_;  // 0x1c
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.RangeAttribute");
         return klass;
@@ -41,7 +41,7 @@ struct UnityEngine_RangeAttribute : ::pha::game::UnityEngine_PropertyAttribute {
 };
 #pragma pack(pop)
 
-static_assert(offsetof(UnityEngine_RangeAttribute, min) == 0x18, "UnityEngine_RangeAttribute.min");
-static_assert(offsetof(UnityEngine_RangeAttribute, max) == 0x1c, "UnityEngine_RangeAttribute.max");
+static_assert(offsetof(UnityEngine_RangeAttribute, min_) == 0x18, "UnityEngine_RangeAttribute.min");
+static_assert(offsetof(UnityEngine_RangeAttribute, max_) == 0x1c, "UnityEngine_RangeAttribute.max");
 
 }  // namespace pha::game

@@ -31,8 +31,8 @@ using il2cpp::Il2CppString;
 #pragma pack(push, 1)
 struct UnityEngine_UIElements_StyleSheets_Syntax_ExpressionMultiplier {
     Il2CppObject* m_Type;  // 0x0
-    int32_t min() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
-    int32_t max;  // 0x8
+    int32_t min_() const { int32_t value; std::memcpy(&value, reinterpret_cast<const uint8_t*>(this) + 0x4, sizeof(value)); return value; }
+    int32_t max_;  // 0x8
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.UIElements.StyleSheets.Syntax.ExpressionMultiplier");
         return klass;
@@ -63,6 +63,6 @@ struct UnityEngine_UIElements_StyleSheets_Syntax_ExpressionMultiplier {
 #pragma pack(pop)
 
 static_assert(offsetof(UnityEngine_UIElements_StyleSheets_Syntax_ExpressionMultiplier, m_Type) == 0x0, "UnityEngine_UIElements_StyleSheets_Syntax_ExpressionMultiplier.m_Type");
-static_assert(offsetof(UnityEngine_UIElements_StyleSheets_Syntax_ExpressionMultiplier, max) == 0x8, "UnityEngine_UIElements_StyleSheets_Syntax_ExpressionMultiplier.max");
+static_assert(offsetof(UnityEngine_UIElements_StyleSheets_Syntax_ExpressionMultiplier, max_) == 0x8, "UnityEngine_UIElements_StyleSheets_Syntax_ExpressionMultiplier.max");
 
 }  // namespace pha::game

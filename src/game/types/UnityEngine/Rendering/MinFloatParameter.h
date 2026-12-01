@@ -33,7 +33,7 @@ using il2cpp::Il2CppString;
 #pragma pack(push, 1)
 struct UnityEngine_Rendering_MinFloatParameter : ::pha::game::UnityEngine_Rendering_FloatParameter {
     uint8_t _pad_0x10[0x10];
-    float min;  // 0x20
+    float min_;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.MinFloatParameter");
         return klass;
@@ -56,6 +56,6 @@ struct UnityEngine_Rendering_MinFloatParameter : ::pha::game::UnityEngine_Render
 };
 #pragma pack(pop)
 
-static_assert(offsetof(UnityEngine_Rendering_MinFloatParameter, min) == 0x20, "UnityEngine_Rendering_MinFloatParameter.min");
+static_assert(offsetof(UnityEngine_Rendering_MinFloatParameter, min_) == 0x20, "UnityEngine_Rendering_MinFloatParameter.min");
 
 }  // namespace pha::game

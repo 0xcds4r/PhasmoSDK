@@ -34,8 +34,8 @@ struct Reallusion_Runtime_WrinkleRuleSet : ::pha::il2cpp::Il2CppObject {
     float weight;  // 0x18
     bool enabled;  // 0x1c
     uint8_t _pad_0x1d[0x3];
-    float min;  // 0x20
-    float max;  // 0x24
+    float min_;  // 0x20
+    float max_;  // 0x24
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("Reallusion.Runtime.WrinkleRuleSet");
         return klass;
@@ -46,7 +46,7 @@ struct Reallusion_Runtime_WrinkleRuleSet : ::pha::il2cpp::Il2CppObject {
 static_assert(offsetof(Reallusion_Runtime_WrinkleRuleSet, ruleName) == 0x10, "Reallusion_Runtime_WrinkleRuleSet.ruleName");
 static_assert(offsetof(Reallusion_Runtime_WrinkleRuleSet, weight) == 0x18, "Reallusion_Runtime_WrinkleRuleSet.weight");
 static_assert(offsetof(Reallusion_Runtime_WrinkleRuleSet, enabled) == 0x1c, "Reallusion_Runtime_WrinkleRuleSet.enabled");
-static_assert(offsetof(Reallusion_Runtime_WrinkleRuleSet, min) == 0x20, "Reallusion_Runtime_WrinkleRuleSet.min");
-static_assert(offsetof(Reallusion_Runtime_WrinkleRuleSet, max) == 0x24, "Reallusion_Runtime_WrinkleRuleSet.max");
+static_assert(offsetof(Reallusion_Runtime_WrinkleRuleSet, min_) == 0x20, "Reallusion_Runtime_WrinkleRuleSet.min");
+static_assert(offsetof(Reallusion_Runtime_WrinkleRuleSet, max_) == 0x24, "Reallusion_Runtime_WrinkleRuleSet.max");
 
 }  // namespace pha::game

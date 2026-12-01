@@ -33,8 +33,8 @@ struct CCTVController;
 #pragma pack(push, 1)
 struct CCTVScreensaver : ::pha::unity::MonoBehaviour {
     Il2CppObject* direction;  // 0x20
-    Il2CppObject* min;  // 0x28
-    Il2CppObject* max;  // 0x30
+    Il2CppObject* min_;  // 0x28
+    Il2CppObject* max_;  // 0x30
     ::pha::game::CCTVController* controller;  // 0x38
     float speed;  // 0x40
     uint8_t _pad_0x44[0x4];
@@ -96,8 +96,8 @@ struct CCTVScreensaver : ::pha::unity::MonoBehaviour {
 #pragma pack(pop)
 
 static_assert(offsetof(CCTVScreensaver, direction) == 0x20, "CCTVScreensaver.direction");
-static_assert(offsetof(CCTVScreensaver, min) == 0x28, "CCTVScreensaver.min");
-static_assert(offsetof(CCTVScreensaver, max) == 0x30, "CCTVScreensaver.max");
+static_assert(offsetof(CCTVScreensaver, min_) == 0x28, "CCTVScreensaver.min");
+static_assert(offsetof(CCTVScreensaver, max_) == 0x30, "CCTVScreensaver.max");
 static_assert(offsetof(CCTVScreensaver, controller) == 0x38, "CCTVScreensaver.controller");
 static_assert(offsetof(CCTVScreensaver, speed) == 0x40, "CCTVScreensaver.speed");
 static_assert(offsetof(CCTVScreensaver, iconRectTransform) == 0x48, "CCTVScreensaver.iconRectTransform");

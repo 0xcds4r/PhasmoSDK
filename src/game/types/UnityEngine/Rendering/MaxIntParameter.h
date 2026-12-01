@@ -33,7 +33,7 @@ using il2cpp::Il2CppString;
 #pragma pack(push, 1)
 struct UnityEngine_Rendering_MaxIntParameter : ::pha::game::UnityEngine_Rendering_IntParameter {
     uint8_t _pad_0x10[0x10];
-    int32_t max;  // 0x20
+    int32_t max_;  // 0x20
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Rendering.MaxIntParameter");
         return klass;
@@ -56,6 +56,6 @@ struct UnityEngine_Rendering_MaxIntParameter : ::pha::game::UnityEngine_Renderin
 };
 #pragma pack(pop)
 
-static_assert(offsetof(UnityEngine_Rendering_MaxIntParameter, max) == 0x20, "UnityEngine_Rendering_MaxIntParameter.max");
+static_assert(offsetof(UnityEngine_Rendering_MaxIntParameter, max_) == 0x20, "UnityEngine_Rendering_MaxIntParameter.max");
 
 }  // namespace pha::game

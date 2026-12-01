@@ -17,6 +17,7 @@ __pycache__/
 
 # Build output
 build/
+build-win/
 out/
 bin/
 obj/

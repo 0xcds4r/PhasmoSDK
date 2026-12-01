@@ -31,8 +31,8 @@ using il2cpp::Il2CppString;
 #pragma pack(push, 1)
 struct DebugUI_UIntField : ::pha::il2cpp::Il2CppObject {
     uint8_t _pad_0x10[0x50];
-    Il2CppObject* min;  // 0x60
-    Il2CppObject* max;  // 0x68
+    Il2CppObject* min_;  // 0x60
+    Il2CppObject* max_;  // 0x68
     uint32_t incStep;  // 0x70
     uint32_t intStepMult;  // 0x74
     static il2cpp::Class StaticClass() {
@@ -49,8 +49,8 @@ struct DebugUI_UIntField : ::pha::il2cpp::Il2CppObject {
 };
 #pragma pack(pop)
 
-static_assert(offsetof(DebugUI_UIntField, min) == 0x60, "DebugUI_UIntField.min");
-static_assert(offsetof(DebugUI_UIntField, max) == 0x68, "DebugUI_UIntField.max");
+static_assert(offsetof(DebugUI_UIntField, min_) == 0x60, "DebugUI_UIntField.min");
+static_assert(offsetof(DebugUI_UIntField, max_) == 0x68, "DebugUI_UIntField.max");
 static_assert(offsetof(DebugUI_UIntField, incStep) == 0x70, "DebugUI_UIntField.incStep");
 static_assert(offsetof(DebugUI_UIntField, intStepMult) == 0x74, "DebugUI_UIntField.intStepMult");
 

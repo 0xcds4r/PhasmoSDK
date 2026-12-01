@@ -32,8 +32,8 @@ using il2cpp::Il2CppString;
 
 #pragma pack(push, 1)
 struct UnityEngine_Animations_Rigging_WeightRangeAttribute : ::pha::game::UnityEngine_PropertyAttribute {
-    float min;  // 0x18
-    float max;  // 0x1c
+    float min_;  // 0x18
+    float max_;  // 0x1c
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.Animations.Rigging.WeightRangeAttribute");
         return klass;
@@ -41,7 +41,7 @@ struct UnityEngine_Animations_Rigging_WeightRangeAttribute : ::pha::game::UnityE
 };
 #pragma pack(pop)
 
-static_assert(offsetof(UnityEngine_Animations_Rigging_WeightRangeAttribute, min) == 0x18, "UnityEngine_Animations_Rigging_WeightRangeAttribute.min");
-static_assert(offsetof(UnityEngine_Animations_Rigging_WeightRangeAttribute, max) == 0x1c, "UnityEngine_Animations_Rigging_WeightRangeAttribute.max");
+static_assert(offsetof(UnityEngine_Animations_Rigging_WeightRangeAttribute, min_) == 0x18, "UnityEngine_Animations_Rigging_WeightRangeAttribute.min");
+static_assert(offsetof(UnityEngine_Animations_Rigging_WeightRangeAttribute, max_) == 0x1c, "UnityEngine_Animations_Rigging_WeightRangeAttribute.max");
 
 }  // namespace pha::game

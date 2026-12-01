@@ -146,56 +146,56 @@ struct Unity_Mathematics_math : ::pha::il2cpp::Il2CppObject {
         }
         return method.InvokeStatic<Il2CppObject*>(a0);
     }
-    static int32_t min(int32_t a0, int32_t a1) {
+    static int32_t min_(int32_t a0, int32_t a1) {
         static const il2cpp::Method method = StaticClass().GetMethodExact("min", {"System.Int32", "System.Int32"});
         if (!method) {
             return {};
         }
         return method.InvokeStatic<int32_t>(a0, a1);
     }
-    static uint32_t min(uint32_t a0, uint32_t a1) {
+    static uint32_t min_(uint32_t a0, uint32_t a1) {
         static const il2cpp::Method method = StaticClass().GetMethodExact("min", {"System.UInt32", "System.UInt32"});
         if (!method) {
             return {};
         }
         return method.InvokeStatic<uint32_t>(a0, a1);
     }
-    static int64_t min(int64_t a0, int64_t a1) {
+    static int64_t min_(int64_t a0, int64_t a1) {
         static const il2cpp::Method method = StaticClass().GetMethodExact("min", {"System.Int64", "System.Int64"});
         if (!method) {
             return {};
         }
         return method.InvokeStatic<int64_t>(a0, a1);
     }
-    static float min(float a0, float a1) {
+    static float min_(float a0, float a1) {
         static const il2cpp::Method method = StaticClass().GetMethodExact("min", {"System.Single", "System.Single"});
         if (!method) {
             return {};
         }
         return method.InvokeStatic<float>(a0, a1);
     }
-    static int32_t max(int32_t a0, int32_t a1) {
+    static int32_t max_(int32_t a0, int32_t a1) {
         static const il2cpp::Method method = StaticClass().GetMethodExact("max", {"System.Int32", "System.Int32"});
         if (!method) {
             return {};
         }
         return method.InvokeStatic<int32_t>(a0, a1);
     }
-    static uint32_t max(uint32_t a0, uint32_t a1) {
+    static uint32_t max_(uint32_t a0, uint32_t a1) {
         static const il2cpp::Method method = StaticClass().GetMethodExact("max", {"System.UInt32", "System.UInt32"});
         if (!method) {
             return {};
         }
         return method.InvokeStatic<uint32_t>(a0, a1);
     }
-    static int64_t max(int64_t a0, int64_t a1) {
+    static int64_t max_(int64_t a0, int64_t a1) {
         static const il2cpp::Method method = StaticClass().GetMethodExact("max", {"System.Int64", "System.Int64"});
         if (!method) {
             return {};
         }
         return method.InvokeStatic<int64_t>(a0, a1);
     }
-    static float max(float a0, float a1) {
+    static float max_(float a0, float a1) {
         static const il2cpp::Method method = StaticClass().GetMethodExact("max", {"System.Single", "System.Single"});
         if (!method) {
             return {};

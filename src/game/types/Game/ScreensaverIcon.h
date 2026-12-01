@@ -34,8 +34,8 @@ struct ScreensaverIcon : ::pha::unity::MonoBehaviour {
     Il2CppObject* iconRect;  // 0x28
     float speed;  // 0x30
     Il2CppObject* direction;  // 0x34
-    Il2CppObject* min;  // 0x3c
-    Il2CppObject* max;  // 0x44
+    Il2CppObject* min_;  // 0x3c
+    Il2CppObject* max_;  // 0x44
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("ScreensaverIcon");
         return klass;
@@ -62,7 +62,7 @@ static_assert(offsetof(ScreensaverIcon, canvasRect) == 0x20, "ScreensaverIcon.ca
 static_assert(offsetof(ScreensaverIcon, iconRect) == 0x28, "ScreensaverIcon.iconRect");
 static_assert(offsetof(ScreensaverIcon, speed) == 0x30, "ScreensaverIcon.speed");
 static_assert(offsetof(ScreensaverIcon, direction) == 0x34, "ScreensaverIcon.direction");
-static_assert(offsetof(ScreensaverIcon, min) == 0x3c, "ScreensaverIcon.min");
-static_assert(offsetof(ScreensaverIcon, max) == 0x44, "ScreensaverIcon.max");
+static_assert(offsetof(ScreensaverIcon, min_) == 0x3c, "ScreensaverIcon.min");
+static_assert(offsetof(ScreensaverIcon, max_) == 0x44, "ScreensaverIcon.max");
 
 }  // namespace pha::game

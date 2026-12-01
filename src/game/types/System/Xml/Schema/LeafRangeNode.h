@@ -32,9 +32,9 @@ using il2cpp::Il2CppString;
 
 #pragma pack(push, 1)
 struct System_Xml_Schema_LeafRangeNode : ::pha::game::System_Xml_Schema_LeafNode {
-    Il2CppObject* min;  // 0x18
+    Il2CppObject* min_;  // 0x18
     uint8_t _pad_0x20[0x8];
-    Il2CppObject* max;  // 0x28
+    Il2CppObject* max_;  // 0x28
     uint8_t _pad_0x30[0x8];
     Il2CppObject* nextIteration;  // 0x38
     static il2cpp::Class StaticClass() {
@@ -86,8 +86,8 @@ struct System_Xml_Schema_LeafRangeNode : ::pha::game::System_Xml_Schema_LeafNode
 };
 #pragma pack(pop)
 
-static_assert(offsetof(System_Xml_Schema_LeafRangeNode, min) == 0x18, "System_Xml_Schema_LeafRangeNode.min");
-static_assert(offsetof(System_Xml_Schema_LeafRangeNode, max) == 0x28, "System_Xml_Schema_LeafRangeNode.max");
+static_assert(offsetof(System_Xml_Schema_LeafRangeNode, min_) == 0x18, "System_Xml_Schema_LeafRangeNode.min");
+static_assert(offsetof(System_Xml_Schema_LeafRangeNode, max_) == 0x28, "System_Xml_Schema_LeafRangeNode.max");
 static_assert(offsetof(System_Xml_Schema_LeafRangeNode, nextIteration) == 0x38, "System_Xml_Schema_LeafRangeNode.nextIteration");
 
 }  // namespace pha::game

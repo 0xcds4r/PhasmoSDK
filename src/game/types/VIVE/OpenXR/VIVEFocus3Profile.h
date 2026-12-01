@@ -62,7 +62,7 @@ struct VIVE_OpenXR_VIVEFocus3Profile : ::pha::game::UnityEngine_XR_OpenXR_Featur
         }
         method.Invoke<void>(this, a0);
     }
-    void ERROR(Il2CppObject* a0) {
+    void ERROR_(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ERROR", 1);
         if (!method) {
             return;

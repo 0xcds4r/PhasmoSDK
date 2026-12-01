@@ -360,6 +360,10 @@ CPP_KEYWORDS = {
     "switch", "template", "this", "thread_local", "throw", "true", "try", "typedef",
     "typeid", "typename", "union", "unsigned", "using", "virtual", "void",
     "volatile", "wchar_t", "while", "xor", "xor_eq",
+    # C library macros that would otherwise expand inside generated members.
+    "NULL", "EOF", "TRUE", "FALSE", "stdin", "stdout", "stderr", "errno", "BUFSIZ",
+    "FILENAME_MAX", "SEEK_SET", "SEEK_CUR", "SEEK_END", "EXIT_SUCCESS", "EXIT_FAILURE",
+    "RAND_MAX", "MB_CUR_MAX", "assert", "offsetof", "min", "max", "ERROR",
 }
 
 

@@ -42,8 +42,8 @@ struct System_TermInfoDriver : ::pha::il2cpp::Il2CppObject {
     Il2CppString* clear;  // 0x48
     Il2CppString* bell;  // 0x50
     Il2CppString* term;  // 0x58
-    Il2CppObject* stdin;  // 0x60
-    Il2CppObject* stdout;  // 0x68
+    Il2CppObject* stdin_;  // 0x60
+    Il2CppObject* stdout_;  // 0x68
     int32_t windowWidth;  // 0x70
     int32_t windowHeight;  // 0x74
     int32_t bufferHeight;  // 0x78
@@ -306,8 +306,8 @@ static_assert(offsetof(System_TermInfoDriver, csrInvisible) == 0x40, "System_Ter
 static_assert(offsetof(System_TermInfoDriver, clear) == 0x48, "System_TermInfoDriver.clear");
 static_assert(offsetof(System_TermInfoDriver, bell) == 0x50, "System_TermInfoDriver.bell");
 static_assert(offsetof(System_TermInfoDriver, term) == 0x58, "System_TermInfoDriver.term");
-static_assert(offsetof(System_TermInfoDriver, stdin) == 0x60, "System_TermInfoDriver.stdin");
-static_assert(offsetof(System_TermInfoDriver, stdout) == 0x68, "System_TermInfoDriver.stdout");
+static_assert(offsetof(System_TermInfoDriver, stdin_) == 0x60, "System_TermInfoDriver.stdin");
+static_assert(offsetof(System_TermInfoDriver, stdout_) == 0x68, "System_TermInfoDriver.stdout");
 static_assert(offsetof(System_TermInfoDriver, windowWidth) == 0x70, "System_TermInfoDriver.windowWidth");
 static_assert(offsetof(System_TermInfoDriver, windowHeight) == 0x74, "System_TermInfoDriver.windowHeight");
 static_assert(offsetof(System_TermInfoDriver, bufferHeight) == 0x78, "System_TermInfoDriver.bufferHeight");

@@ -55,7 +55,7 @@ struct VIVEFocus3Profile_VIVEFocus3Controller : ::pha::game::UnityEngine_InputSy
         }
         method.Invoke<void>(this, a0);
     }
-    void ERROR(Il2CppObject* a0) {
+    void ERROR_(Il2CppObject* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ERROR", 1);
         if (!method) {
             return;

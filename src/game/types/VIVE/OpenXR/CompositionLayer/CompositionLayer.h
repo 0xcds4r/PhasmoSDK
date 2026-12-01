@@ -197,7 +197,7 @@ struct VIVE_OpenXR_CompositionLayer_CompositionLayer : ::pha::unity::MonoBehavio
         }
         method.InvokeStatic<void>(a0);
     }
-    static void ERROR(Il2CppString* a0) {
+    static void ERROR_(Il2CppString* a0) {
         static const il2cpp::Method method = StaticClass().GetMethod("ERROR", 1);
         if (!method) {
             return;

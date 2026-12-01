@@ -30,8 +30,8 @@ using il2cpp::Il2CppString;
 
 #pragma pack(push, 1)
 struct UnityEngine_InputSystem_Processors_NormalizeProcessor : ::pha::il2cpp::Il2CppObject {
-    float min;  // 0x10
-    float max;  // 0x14
+    float min_;  // 0x10
+    float max_;  // 0x14
     float zero;  // 0x18
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Processors.NormalizeProcessor");
@@ -69,8 +69,8 @@ struct UnityEngine_InputSystem_Processors_NormalizeProcessor : ::pha::il2cpp::Il
 };
 #pragma pack(pop)
 
-static_assert(offsetof(UnityEngine_InputSystem_Processors_NormalizeProcessor, min) == 0x10, "UnityEngine_InputSystem_Processors_NormalizeProcessor.min");
-static_assert(offsetof(UnityEngine_InputSystem_Processors_NormalizeProcessor, max) == 0x14, "UnityEngine_InputSystem_Processors_NormalizeProcessor.max");
+static_assert(offsetof(UnityEngine_InputSystem_Processors_NormalizeProcessor, min_) == 0x10, "UnityEngine_InputSystem_Processors_NormalizeProcessor.min");
+static_assert(offsetof(UnityEngine_InputSystem_Processors_NormalizeProcessor, max_) == 0x14, "UnityEngine_InputSystem_Processors_NormalizeProcessor.max");
 static_assert(offsetof(UnityEngine_InputSystem_Processors_NormalizeProcessor, zero) == 0x18, "UnityEngine_InputSystem_Processors_NormalizeProcessor.zero");
 
 }  // namespace pha::game

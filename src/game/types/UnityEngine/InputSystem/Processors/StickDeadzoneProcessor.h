@@ -30,8 +30,8 @@ using il2cpp::Il2CppString;
 
 #pragma pack(push, 1)
 struct UnityEngine_InputSystem_Processors_StickDeadzoneProcessor : ::pha::il2cpp::Il2CppObject {
-    float min;  // 0x10
-    float max;  // 0x14
+    float min_;  // 0x10
+    float max_;  // 0x14
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("UnityEngine.InputSystem.Processors.StickDeadzoneProcessor");
         return klass;
@@ -74,7 +74,7 @@ struct UnityEngine_InputSystem_Processors_StickDeadzoneProcessor : ::pha::il2cpp
 };
 #pragma pack(pop)
 
-static_assert(offsetof(UnityEngine_InputSystem_Processors_StickDeadzoneProcessor, min) == 0x10, "UnityEngine_InputSystem_Processors_StickDeadzoneProcessor.min");
-static_assert(offsetof(UnityEngine_InputSystem_Processors_StickDeadzoneProcessor, max) == 0x14, "UnityEngine_InputSystem_Processors_StickDeadzoneProcessor.max");
+static_assert(offsetof(UnityEngine_InputSystem_Processors_StickDeadzoneProcessor, min_) == 0x10, "UnityEngine_InputSystem_Processors_StickDeadzoneProcessor.min");
+static_assert(offsetof(UnityEngine_InputSystem_Processors_StickDeadzoneProcessor, max_) == 0x14, "UnityEngine_InputSystem_Processors_StickDeadzoneProcessor.max");
 
 }  // namespace pha::game

@@ -32,8 +32,8 @@ using il2cpp::Il2CppString;
 
 #pragma pack(push, 1)
 struct DebugUI_ProgressBarValue : ::pha::game::DebugUI_Value {
-    float min;  // 0x60
-    float max;  // 0x64
+    float min_;  // 0x60
+    float max_;  // 0x64
     static il2cpp::Class StaticClass() {
         static const il2cpp::Class klass = il2cpp::Class::Find("DebugUI.ProgressBarValue");
         return klass;
@@ -48,7 +48,7 @@ struct DebugUI_ProgressBarValue : ::pha::game::DebugUI_Value {
 };
 #pragma pack(pop)
 
-static_assert(offsetof(DebugUI_ProgressBarValue, min) == 0x60, "DebugUI_ProgressBarValue.min");
-static_assert(offsetof(DebugUI_ProgressBarValue, max) == 0x64, "DebugUI_ProgressBarValue.max");
+static_assert(offsetof(DebugUI_ProgressBarValue, min_) == 0x60, "DebugUI_ProgressBarValue.min");
+static_assert(offsetof(DebugUI_ProgressBarValue, max_) == 0x64, "DebugUI_ProgressBarValue.max");
 
 }  // namespace pha::game
