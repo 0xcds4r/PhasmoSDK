@@ -21,6 +21,7 @@
 #include <stdarg.h>
 #include <stdint.h>
 #include <math.h>
+#include <sys/mman.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -254,6 +255,83 @@ static void *method_pointer(void *klass, const char *name, int argc) {
 }
 
 static void pick_player_camera(void);
+static int install_camera_hook(void);
+
+// --- Camera.Render hook -----------------------------------------------------
+// An inline hook needs the length of every instruction it overwrites, so a
+// small decoder for the prologue patterns IL2CPP emits is included here.
+
+extern void camera_hook(void);
+extern volatile unsigned long long camera_hook_value;
+extern void *camera_hook_trampoline;
+
+static int instruction_length(const uint8_t *code) {
+    int index = 0;
+    // legacy prefixes
+    while (code[index] == 0x66 || code[index] == 0x67 || code[index] == 0xF2 ||
+           code[index] == 0xF3 || code[index] == 0x2E || code[index] == 0x36 ||
+           code[index] == 0x3E || code[index] == 0x26 || code[index] == 0x64 ||
+           code[index] == 0x65) {
+        ++index;
+    }
+    // REX
+    if (code[index] >= 0x40 && code[index] <= 0x4F) {
+        ++index;
+    }
+    const uint8_t opcode = code[index];
+
+    // single byte, no operands
+    if ((opcode >= 0x50 && opcode <= 0x5F) || opcode == 0x90 || opcode == 0xCC ||
+        opcode == 0x55 || opcode == 0x53 || opcode == 0x56 || opcode == 0x57) {
+        return index + 1;
+    }
+    if (opcode >= 0xB8 && opcode <= 0xBF) {
+        return index + 5;
+    }
+    if (opcode == 0xE8 || opcode == 0xE9) {
+        return index + 5;
+    }
+    if (opcode == 0xEB) {
+        return index + 2;
+    }
+    if (opcode == 0x0F) {
+        const uint8_t second = code[index + 1];
+        if (second == 0x1E) {  // endbr64: F3 0F 1E FA
+            return index + 4;
+        }
+        return 0;
+    }
+
+    // opcodes with a modrm operand
+    const int has_modrm = opcode == 0x83 || opcode == 0x81 || opcode == 0x89 ||
+                          opcode == 0x8B || opcode == 0x8D || opcode == 0x01 ||
+                          opcode == 0x03 || opcode == 0x29 || opcode == 0x2B ||
+                          opcode == 0xC7 || opcode == 0x39 || opcode == 0x3B ||
+                          opcode == 0x85 || opcode == 0x87;
+    if (!has_modrm) {
+        return 0;
+    }
+    int offset = index + 1;
+    const uint8_t modrm = code[offset++];
+    const int mod = modrm >> 6;
+    const int rm = modrm & 7;
+    if (mod != 3 && rm == 4) {
+        ++offset;  // SIB
+    }
+    if (mod == 1) {
+        offset += 1;
+    } else if (mod == 2) {
+        offset += 4;
+    } else if (mod == 0 && rm == 5) {
+        offset += 4;
+    }
+    if (opcode == 0x83) {
+        offset += 1;
+    } else if (opcode == 0x81 || opcode == 0xC7) {
+        offset += 4;
+    }
+    return offset;
+}
 
 typedef struct {
     void *get_transform;
@@ -455,6 +533,28 @@ void bridge_poll(void) {
     static int probes = 0;
     if (probes++ < 5) {
         bridge_log("bridge: world %.2f %.2f %.2f", position[0], position[1], position[2]);
+    }
+
+    // Hook Camera.Render once and report the camera it hands us: its transform
+    // must sit at the player's head.
+    static int hook_tried = 0;
+    if (!hook_tried) {
+        hook_tried = 1;
+        install_camera_hook();
+    }
+    static double last_hook_log = 0.0;
+    const double now_hook = now_seconds();
+    if (camera_hook_value != 0 && now_hook - last_hook_log > 3.0) {
+        last_hook_log = now_hook;
+        float camera_position[3] = {0.0f, 0.0f, 0.0f};
+        const uint64_t transform =
+            win_call1(g_methods.get_transform, (uint64_t)camera_hook_value);
+        if (transform != 0) {
+            win_call2(g_methods.get_position, read_pointer((uintptr_t)transform + 0x10),
+                      (uint64_t)(uintptr_t)camera_position);
+        }
+        bridge_log("hook: camera %p at %.2f %.2f %.2f", (void *)camera_hook_value,
+                   camera_position[0], camera_position[1], camera_position[2]);
     }
 }
 
@@ -676,6 +776,69 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
         ++written;
     }
     return written;
+}
+
+// Installs the inline hook on Camera.Render. Returns 1 on success.
+static int install_camera_hook(void) {
+    if (camera_hook_trampoline != NULL) {
+        return 1;
+    }
+    void *render = method_pointer(g_camera_class, "Render", 0);
+    if (render == NULL) {
+        bridge_log("hook: Camera.Render not found");
+        return 0;
+    }
+
+    const uint8_t *target = (const uint8_t *)render;
+    int length = 0;
+    while (length < 12) {
+        const int step = instruction_length(target + length);
+        if (step <= 0) {
+            bridge_log("hook: cannot decode prologue at +%d (bytes %02x %02x %02x %02x)", length,
+                       target[length], target[length + 1], target[length + 2],
+                       target[length + 3]);
+            return 0;
+        }
+        length += step;
+        if (length > 32) {
+            bridge_log("hook: prologue too long");
+            return 0;
+        }
+    }
+
+    void *trampoline = mmap(NULL, 4096, PROT_READ | PROT_WRITE | PROT_EXEC,
+                            MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    if (trampoline == MAP_FAILED) {
+        bridge_log("hook: mmap failed");
+        return 0;
+    }
+    uint8_t *code = (uint8_t *)trampoline;
+    memcpy(code, target, (size_t)length);
+    code[length + 0] = 0x48;  // mov rax, imm64
+    code[length + 1] = 0xB8;
+    const uint64_t resume = (uint64_t)(uintptr_t)(target + length);
+    memcpy(code + length + 2, &resume, sizeof(resume));
+    code[length + 10] = 0xFF;  // jmp rax
+    code[length + 11] = 0xE0;
+
+    const long page = (long)((uintptr_t)target & ~0xFFFULL);
+    if (mprotect((void *)page, 0x2000, PROT_READ | PROT_WRITE | PROT_EXEC) != 0) {
+        bridge_log("hook: mprotect failed");
+        return 0;
+    }
+    uint8_t patch[12] = {0x48, 0xB8};
+    const uint64_t detour = (uint64_t)(uintptr_t)&camera_hook;
+    memcpy(patch + 2, &detour, sizeof(detour));
+    patch[10] = 0xFF;
+    patch[11] = 0xE0;
+    memcpy((void *)target, patch, sizeof(patch));
+    mprotect((void *)page, 0x2000, PROT_READ | PROT_EXEC);
+    __builtin___clear_cache((char *)target, (char *)target + 12);
+
+    camera_hook_trampoline = trampoline;
+    bridge_log("hook: Camera.Render %p patched (%d bytes), trampoline %p", render, length,
+               trampoline);
+    return 1;
 }
 
 // Collects managed objects of class `klass` that own a live native object.
