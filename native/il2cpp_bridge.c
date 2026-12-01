@@ -175,6 +175,8 @@ typedef struct {
     void *get_main;
     void *world_to_screen;
     void *get_bone_transform;
+    void *get_pixel_width;
+    void *get_pixel_height;
 } Methods;
 
 // HumanBodyBones pairs drawn as the skeleton, same table the public cheat uses.
@@ -282,6 +284,8 @@ static int resolve_il2cpp(void) {
                                              (uint64_t)(uintptr_t)"Animator")
                          : NULL;
     g_methods.get_bone_transform = method_pointer(animator, "GetBoneTransform", 1);
+    g_methods.get_pixel_width = method_pointer(camera, "get_pixelWidth", 0);
+    g_methods.get_pixel_height = method_pointer(camera, "get_pixelHeight", 0);
     bridge_log("bridge: animator %p, GetBoneTransform %p", animator,
                g_methods.get_bone_transform);
     bridge_log("bridge: methods transform %p position %p main %p project %p",
@@ -363,7 +367,7 @@ static double now_seconds(void) {
 }
 
 // Fills out[] with screen-space segments: x1,y1,x2,y2 per bone pair.
-int bridge_skeleton(float *out, int max_segments) {
+int bridge_skeleton(float *out, int max_segments, float screen_width, float screen_height) {
     if (!g_resolved || g_target == 0 || g_methods.get_bone_transform == NULL ||
         g_methods.world_to_screen == NULL || g_camera == NULL) {
         return 0;
@@ -378,6 +382,22 @@ int bridge_skeleton(float *out, int max_segments) {
         return 0;
     }
     const uint64_t camera = read_pointer((uintptr_t)g_camera + 0x10);
+
+    // The game may render at a higher resolution than the window (upscaling),
+    // so WorldToScreenPoint's pixels are scaled back to the swapchain size.
+    float scale_x = 1.0f;
+    float scale_y = 1.0f;
+    if (g_methods.get_pixel_width != NULL && g_methods.get_pixel_height != NULL &&
+        screen_width > 0.0f && screen_height > 0.0f) {
+        const float pixel_width = (float)win_call1(g_methods.get_pixel_width,
+                                                   (uint64_t)(uintptr_t)g_camera);
+        const float pixel_height = (float)win_call1(g_methods.get_pixel_height,
+                                                    (uint64_t)(uintptr_t)g_camera);
+        if (pixel_width > 1.0f && pixel_height > 1.0f) {
+            scale_x = screen_width / pixel_width;
+            scale_y = screen_height / pixel_height;
+        }
+    }
 
     const size_t pair_count = sizeof(kBonePairs) / sizeof(kBonePairs[0]);
     int written = 0;
@@ -401,8 +421,8 @@ int bridge_skeleton(float *out, int max_segments) {
                 valid = 0;
                 break;
             }
-            segment[endpoint * 2] = projected[0];
-            segment[endpoint * 2 + 1] = projected[1];
+            segment[endpoint * 2] = projected[0] * scale_x;
+            segment[endpoint * 2 + 1] = projected[1] * scale_y;
         }
         if (!valid) {
             continue;

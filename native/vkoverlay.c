@@ -488,7 +488,7 @@ static bool tracing(void) {
     return enabled == 1;
 }
 
-static void update_bridge(void) {
+static void update_bridge(uint32_t screen_width, uint32_t screen_height) {
     static int started = -1;
     if (started < 0) {
         const char *value = getenv("PHASMO_VK_BRIDGE");
@@ -548,7 +548,8 @@ static void update_bridge(void) {
         bridge_set_target(target);
         bridge_poll();
         float segments[21][4] = {};
-        const int count = bridge_skeleton(&segments[0][0], 21);
+        const int count = bridge_skeleton(&segments[0][0], 21, (float)screen_width,
+                                          (float)screen_height);
         pthread_mutex_lock(&g_hud_mutex);
         memcpy(g_segments, segments, sizeof(segments));
         g_segment_count = count;
@@ -643,7 +644,9 @@ static int prepare_skeleton_points(int *xs, int *ys, int max_points, uint32_t sw
 
 static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int fps) {
     start_state_thread();
-    update_bridge();
+    if (chain != NULL) {
+        update_bridge(chain->extent.width, chain->extent.height);
+    }
     static int trace_budget = 20;
     const bool trace = tracing() && trace_budget-- > 0;
     if (trace) {
