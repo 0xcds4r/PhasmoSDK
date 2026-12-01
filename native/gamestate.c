@@ -22,6 +22,8 @@
 #define CLASS_STATIC_FIELDS 0xB8
 
 #define NETWORK_LOCAL_PLAYER 0x28
+#define NETWORK_LOCAL_PLAYER_CONTROLLER 0x30
+#define LOCAL_PLAYER_CAMERA 0x30
 #define PLAYER_CURRENT_ROOM 0x48
 #define ROOM_NAME 0x80
 
@@ -294,6 +296,12 @@ void gamestate_poll(GameState *state) {
         }
     }
     state->player_object = (unsigned long long)player;
+    const uintptr_t local_player =
+        g_network_static != 0 ? read_u64(read_u64(g_network_static) + NETWORK_LOCAL_PLAYER_CONTROLLER)
+                              : 0;
+    if (local_player != 0) {
+        state->camera = (unsigned long long)read_u64(local_player + LOCAL_PLAYER_CAMERA);
+    }
     if (player != 0) {
         room_name(read_u64(player + PLAYER_CURRENT_ROOM), state->player_room,
                   sizeof(state->player_room));

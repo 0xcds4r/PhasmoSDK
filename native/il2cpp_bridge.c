@@ -198,6 +198,7 @@ static int g_resolved = 0;
 
 // Written by the bridge thread, read by the presenting thread.
 static volatile unsigned long long g_target = 0;
+static volatile unsigned long long g_camera_override = 0;
 static volatile int g_have_screen = 0;
 static float g_screen[3] = {0.0f, 0.0f, 0.0f};
 static float g_world[3] = {0.0f, 0.0f, 0.0f};
@@ -338,7 +339,9 @@ void bridge_poll(void) {
     float position[3] = {0.0f, 0.0f, 0.0f};
     win_call2(g_methods.get_position, transform_native, (uint64_t)(uintptr_t)position);
 
-    if (g_camera == NULL || (++g_camera_ticks % 20) == 0) {
+    if (g_camera_override != 0) {
+        g_camera = (void *)(uintptr_t)g_camera_override;
+    } else if (g_camera == NULL || (++g_camera_ticks % 20) == 0) {
         g_camera = (void *)win_call0(g_methods.get_main);
     }
     if (g_camera == NULL) {
@@ -549,6 +552,10 @@ int bridge_start_contract(void) {
 }
 
 void bridge_set_target(unsigned long long object) { g_target = object; }
+
+// UnionOf: the player's own camera. Camera.main is not the rendering camera in
+// this build (its projection put the ghost 9000 px off a 1850 px image).
+void bridge_set_camera(unsigned long long camera) { g_camera_override = camera; }
 
 int bridge_visible(void) { return g_have_screen; }
 

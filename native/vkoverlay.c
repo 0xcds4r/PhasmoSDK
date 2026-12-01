@@ -222,6 +222,7 @@ static float g_segments[21][4];
 static int g_segment_count = 0;
 static int g_bone_count = 0;
 static unsigned long long g_bridge_ghost = 0;
+static unsigned long long g_player_camera = 0;
 
 static void hud_set_line(int index, const char *text) {
     if (index < 0 || index >= HUD_MAX_LINES) {
@@ -266,6 +267,7 @@ static void *state_thread(void *argument) {
         pthread_mutex_lock(&g_hud_mutex);
         g_bridge_target = state.ghost_object != 0 ? state.ghost_object : state.player_object;
         g_bridge_ghost = state.ghost_object;
+        g_player_camera = state.camera;
         pthread_mutex_unlock(&g_hud_mutex);
         sleep(1);
     }
@@ -544,6 +546,9 @@ static void update_bridge(uint32_t screen_width, uint32_t screen_height) {
 
     // Only touch il2cpp once the ghost exists. Doing it for the player as soon
     // as the lobby loads made the game hang on the "Initializing..." screen.
+    if (g_player_camera != 0) {
+        bridge_set_camera(g_player_camera);
+    }
     if (ghost != 0) {
         bridge_set_target(target);
         bridge_poll();

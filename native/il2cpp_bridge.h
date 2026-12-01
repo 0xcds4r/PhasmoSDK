@@ -7,6 +7,9 @@ void bridge_poll(void);
 
 void bridge_set_target(unsigned long long object);
 
+// Camera object to project with (the player's), instead of Camera.main.
+void bridge_set_camera(unsigned long long camera);
+
 // Calls ServerManager.StartGame() to start a contract from the menu.
 int bridge_start_contract(void);
 

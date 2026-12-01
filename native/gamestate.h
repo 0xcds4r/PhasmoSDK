@@ -14,6 +14,7 @@ typedef struct {
     int ready;
     unsigned long long ghost_object;
     unsigned long long player_object;
+    unsigned long long camera;
 } GameState;
 
 // Opens /proc/self/mem and resolves the classes. Expensive (a few seconds, one
