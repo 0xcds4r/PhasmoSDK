@@ -169,6 +169,8 @@ static void *method_pointer(void *klass, const char *name, int argc) {
     return (void *)(uintptr_t)pointer;
 }
 
+static void pick_player_camera(void);
+
 typedef struct {
     void *get_transform;
     void *get_position;
@@ -200,6 +202,8 @@ static int g_resolved = 0;
 static volatile unsigned long long g_target = 0;
 static volatile unsigned long long g_camera_override = 0;
 static volatile unsigned long long g_player = 0;
+static void *g_camera_class = NULL;
+static int g_camera_picked = 0;
 static volatile int g_have_screen = 0;
 static float g_screen[3] = {0.0f, 0.0f, 0.0f};
 static float g_world[3] = {0.0f, 0.0f, 0.0f};
@@ -262,6 +266,7 @@ static int resolve_il2cpp(void) {
     void *camera = (void *)win_call3(g_exports.class_from_name, (uint64_t)(uintptr_t)core_image,
                                      (uint64_t)(uintptr_t)"UnityEngine",
                                      (uint64_t)(uintptr_t)"Camera");
+    g_camera_class = camera;
     if (component == NULL || transform == NULL || camera == NULL) {
         bridge_log("bridge: classes missing %p %p %p", component, transform, camera);
         return 0;
@@ -342,9 +347,17 @@ void bridge_poll(void) {
     float position[3] = {0.0f, 0.0f, 0.0f};
     win_call2(g_methods.get_position, transform_native, (uint64_t)(uintptr_t)position);
 
-    if (g_camera_override != 0) {
-        g_camera = (void *)(uintptr_t)g_camera_override;
-    } else if (g_camera == NULL || (++g_camera_ticks % 20) == 0) {
+    if (!g_camera_picked) {
+        static double last_pick = 0.0;
+        static int attempts = 0;
+        const double now_pick = now_seconds();
+        if (attempts < 6 && now_pick - last_pick > 5.0) {
+            last_pick = now_pick;
+            ++attempts;
+            pick_player_camera();
+        }
+    }
+    if (g_camera == NULL) {
         g_camera = (void *)win_call0(g_methods.get_main);
     }
     if (g_camera == NULL) {
@@ -477,6 +490,102 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
         ++written;
     }
     return written;
+}
+
+// Collects managed objects of class `klass` that own a live native object.
+static int find_instances_of(void *klass, uintptr_t *out, int capacity) {
+    if (g_mem < 0 || klass == NULL || out == NULL) {
+        return 0;
+    }
+    uint8_t *buffer = malloc(32u * 1024u * 1024u);
+    if (buffer == NULL) {
+        return 0;
+    }
+    int found = 0;
+    FILE *maps = fopen("/proc/self/maps", "r");
+    if (maps != NULL) {
+        char line[512];
+        while (found < capacity && fgets(line, sizeof(line), maps) != NULL) {
+            unsigned long start = 0;
+            unsigned long end = 0;
+            char perms[8] = "";
+            if (sscanf(line, "%lx-%lx %7s", &start, &end, perms) != 3 || strchr(perms, 'w') == NULL) {
+                continue;
+            }
+            for (uintptr_t position = start; position < end && found < capacity;) {
+                const size_t size = (end - position) < (32u * 1024u * 1024u)
+                                        ? (size_t)(end - position)
+                                        : (32u * 1024u * 1024u);
+                if (!read_mem(position, buffer, size)) {
+                    break;
+                }
+                const uint64_t wanted = (uint64_t)(uintptr_t)klass;
+                for (size_t offset = 0; offset + 8 <= size; offset += 8) {
+                    uint64_t value = 0;
+                    memcpy(&value, buffer + offset, sizeof(value));
+                    if (value != wanted) {
+                        continue;
+                    }
+                    const uintptr_t candidate = position + offset;
+                    if (read_pointer(candidate + 0x10) != 0) {
+                        out[found++] = candidate;
+                        if (found >= capacity) {
+                            break;
+                        }
+                    }
+                }
+                position += size;
+            }
+        }
+        fclose(maps);
+    }
+    free(buffer);
+    return found;
+}
+
+// Picks the camera whose transform sits closest to the player: that is the
+// first person camera. Camera.main returned garbage here, so the instance is
+// found by scanning for objects of the Camera class.
+static void pick_player_camera(void) {
+    if (g_camera_picked || g_camera_class == NULL || g_player == 0) {
+        return;
+    }
+    const uint64_t player_transform = win_call1(g_methods.get_transform, g_player);
+    if (player_transform == 0) {
+        return;
+    }
+    float player_position[3] = {0.0f, 0.0f, 0.0f};
+    win_call2(g_methods.get_position, read_pointer((uintptr_t)player_transform + 0x10),
+              (uint64_t)(uintptr_t)player_position);
+
+    uintptr_t candidates[32];
+    const int count = find_instances_of(g_camera_class, candidates, 32);
+    float best_distance = 4.0f;
+    void *best = NULL;
+    for (int i = 0; i < count; ++i) {
+        const uint64_t transform = win_call1(g_methods.get_transform, candidates[i]);
+        if (transform == 0) {
+            continue;
+        }
+        float position[3] = {0.0f, 0.0f, 0.0f};
+        win_call2(g_methods.get_position, read_pointer((uintptr_t)transform + 0x10),
+                  (uint64_t)(uintptr_t)position);
+        const float dx = position[0] - player_position[0];
+        const float dy = position[1] - player_position[1];
+        const float dz = position[2] - player_position[2];
+        const float distance = dx * dx + dy * dy + dz * dz;
+        bridge_log("camera candidate %p at %.2f %.2f %.2f (d2 %.2f)", (void *)candidates[i],
+                   position[0], position[1], position[2], distance);
+        if (distance < best_distance) {
+            best_distance = distance;
+            best = (void *)candidates[i];
+        }
+    }
+    if (best != NULL) {
+        g_camera = best;
+        g_camera_picked = 1;
+        bridge_log("camera: picked %p (d2 %.2f)", best, best_distance);
+    }
 }
 
 // Scans writable memory for the first managed object whose class pointer is
