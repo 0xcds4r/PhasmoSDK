@@ -428,6 +428,12 @@ void Worker() {
         return;
     }
 
+    // Our worker is a thread the game does not know about. Every managed call
+    // it makes (Validate, the version getters) needs a runtime thread state,
+    // otherwise the GC sees foreign frames and the damage shows up later, e.g.
+    // a scene that never finishes loading or audio that stops.
+    pha::il2cpp::api::ThreadAttach();
+
     const pha::Sdk::Version version = pha::Sdk::GetVersion();
     Log("Phasmophobia %s | Unity %s | build %s", version.game.c_str(), version.unity.c_str(),
         version.build_guid.c_str());
