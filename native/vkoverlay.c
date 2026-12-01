@@ -639,6 +639,39 @@ static int prepare_skeleton_points(int *xs, int *ys, int max_points, uint32_t sw
             ++points;
         }
     }
+
+    // Nothing landed on screen: the ghost is outside the frustum. Mark the
+    // screen edge in its direction so there is always visible feedback.
+    if (points == 0) {
+        float sum_x = 0.0f;
+        float sum_y = 0.0f;
+        int samples = 0;
+        for (int i = 0; i < count; ++i) {
+            sum_x += segments[i][0];
+            sum_y += (float)swapchain_height - segments[i][1];
+            ++samples;
+        }
+        if (samples > 0) {
+            int x = (int)(sum_x / (float)samples);
+            int y = (int)(sum_y / (float)samples);
+            if (x < 12) x = 12;
+            if (y < 12) y = 12;
+            if (x > (int)swapchain_width - 12) x = (int)swapchain_width - 12;
+            if (y > (int)swapchain_height - 12) y = (int)swapchain_height - 12;
+            for (int dy = -5; dy <= 5; ++dy) {
+                for (int dx = -5; dx <= 5; ++dx) {
+                    if (dx * dx + dy * dy > 25) {
+                        continue;
+                    }
+                    canvas_plot(x + dx, y + dy, 255, 200, 60);
+                }
+            }
+            xs[0] = x;
+            ys[0] = y;
+            points = 1;
+            return points | 0x100;  // marker, not a joint: drawn with a bigger box
+        }
+    }
     return points;
 }
 
@@ -757,8 +790,9 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
     // Skeleton: one small copy per joint.
     int bone_x[48];
     int bone_y[48];
-    const int bone_count = prepare_skeleton_points(bone_x, bone_y, 48, chain->extent.width,
-                                                   chain->extent.height);
+    const int bone_raw = prepare_skeleton_points(bone_x, bone_y, 48, chain->extent.width,
+                                                 chain->extent.height);
+    const int bone_count = bone_raw & 0xFF;
     if (bone_count > 0 && g_device.FlushMappedMemoryRanges != NULL) {
         VkMappedMemoryRange canvas_range = {
             .sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,
