@@ -14,8 +14,6 @@
 #include <backends/imgui_impl_dx11.h>
 #include <backends/imgui_impl_win32.h>
 
-#include "il2cpp/Api.h"
-
 namespace pha::platform {
 namespace {
 
@@ -196,10 +194,6 @@ void RenderFrame(IDXGISwapChain* swap_chain) {
 
 HRESULT STDMETHODCALLTYPE PresentHook(IDXGISwapChain* swap_chain, UINT sync_interval, UINT flags) {
     if (!g_broken.load(std::memory_order_relaxed)) {
-        // Attach this (render) thread once: everything below may call managed
-        // code from the draw callback.
-        il2cpp::api::ThreadAttach();
-
         if (!g_initialised && !Initialise(swap_chain)) {
             g_broken = true;
             Log("d3d11: overlay disabled after a failed initialisation");

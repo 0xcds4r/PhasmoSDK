@@ -115,6 +115,33 @@ own `Player.log` until it says `Loaded Level: Main Menu` (and only after this
 launch started, so a stale log is ignored). Hooking Present or the window
 procedure during the loading screen leaves the game stuck at `Initializing`.
 
+### Reading state without injecting a DLL
+
+`tools/external_read.py` reads the game from outside. Under Proton the game is
+an ordinary Linux process, so `/proc/<pid>/mem` covers everything the SDK reads
+and nothing is loaded into the game:
+
+```
+$ tools/external_read.py --watch
+Network: klass=0x31bb6a20 static_fields=0x682ac660
+player=0x77bc8e00 room=Outside dead=0 dying=0
+```
+
+It resolves a class without the il2cpp API:
+
+1. the mapped `global-metadata.dat` gives the address of every `"Network"`
+   string occurrence (and the heap is scanned as a fallback);
+2. writable memory is scanned for an `Il2CppClass` whose `name` points at one
+   of them;
+3. the candidate is confirmed by self-consistency - `static_fields` must hold
+   an object whose `klass` is that very class - which also yields the singleton;
+4. everything after that is plain field reads at the offsets from
+   `src/game/types/Game/*.h`.
+
+The first resolution costs a full scan (a few seconds, 3.5 GB in this build);
+afterwards a snapshot is a handful of reads. Positions are not available this
+way: they live in Unity's native `Transform`, not in managed memory.
+
 ### Naming unknown fields from behaviour
 
 `phasmosdk.watch` next to the log turns the overlay into a naming aid. Every

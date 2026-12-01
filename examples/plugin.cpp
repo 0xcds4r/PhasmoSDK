@@ -206,7 +206,7 @@ void DrawHud() {
     // The overlay window only exists after the first rendered frame, so the
     // main-thread tick is installed here rather than by the worker.
     static bool tick_installed = false;
-    if (!tick_installed) {
+    if (!tick_installed && !FileMarker("phasmosdk.notick")) {
         tick_installed = pha::platform::InstallMainThreadTick(50, &UpdateHud);
         if (tick_installed) {
             Log("overlay: managed domain %p", pha::il2cpp::api::Domain());
