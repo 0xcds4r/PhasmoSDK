@@ -20,6 +20,8 @@
 #include <fcntl.h>
 #include <stdarg.h>
 #include <stdint.h>
+#include "hde64.h"
+
 #include <math.h>
 #include <sys/mman.h>
 #include <stdio.h>
@@ -813,14 +815,15 @@ static int install_camera_hook(void) {
     const uint8_t *target = (const uint8_t *)render;
     int length = 0;
     while (length < 12) {
-        const int step = instruction_length(target + length);
-        if (step <= 0) {
-            bridge_log("hook: cannot decode prologue at +%d (bytes %02x %02x %02x %02x)", length,
+        hde64s decoded;
+        const unsigned int step = hde64_disasm(target + length, &decoded);
+        if (step == 0 || (decoded.flags & F_ERROR) != 0) {
+            bridge_log("hook: hde64 failed at +%d (bytes %02x %02x %02x %02x)", length,
                        target[length], target[length + 1], target[length + 2],
                        target[length + 3]);
             return 0;
         }
-        length += step;
+        length += (int)step;
         if (length > 32) {
             bridge_log("hook: prologue too long");
             return 0;
