@@ -14,6 +14,7 @@
 #include <fcntl.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <time.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
@@ -330,14 +331,23 @@ void gamestate_keep_stamina(unsigned long long player) {
         !read_mem(stamina + 0x40, &maximum, sizeof(maximum))) {
         return;
     }
-    static float logged_current = -1.0f;
-    static float logged_maximum = -1.0f;
-    if (current != logged_current || maximum != logged_maximum) {
-        logged_current = current;
-        logged_maximum = maximum;
+    static double last_log = 0.0;
+    struct timespec now_ts;
+    clock_gettime(CLOCK_MONOTONIC, &now_ts);
+    const double now = (double)now_ts.tv_sec + now_ts.tv_nsec / 1e9;
+    if (now - last_log > 1.0) {
+        last_log = now;
+        float extra[2] = {0.0f, 0.0f};
+        read_mem(stamina + 0x44, &extra[0], sizeof(float));
+        read_mem(stamina + 0x48, &extra[1], sizeof(float));
+        unsigned char flags[10] = {0};
+        read_mem(stamina + 0x30, flags, sizeof(flags));
         FILE *file = fopen("/tmp/phasmosdk-vk.log", "a");
         if (file != NULL) {
-            fprintf(file, "stamina: current %.2f max %.2f\n", current, maximum);
+            fprintf(file,
+                    "stamina: 3c %.2f 40 %.2f 44 %.2f 48 %.2f flags %u%u%u%u%u%u%u%u%u%u\n",
+                    current, maximum, extra[0], extra[1], flags[0], flags[1], flags[2],
+                    flags[3], flags[4], flags[5], flags[6], flags[7], flags[8], flags[9]);
             fclose(file);
         }
     }

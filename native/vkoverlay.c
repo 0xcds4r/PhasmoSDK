@@ -168,8 +168,8 @@ static VkLayerDeviceCreateInfo *device_chain_info(const VkDeviceCreateInfo *info
 // here, so the canvas matches that and the copies need no offset math.
 #define CANVAS_WIDTH 1920
 #define CANVAS_HEIGHT 1200
-#define PANEL_MAX_WIDTH 640
-#define PANEL_MAX_HEIGHT 160
+#define PANEL_MAX_WIDTH 1400
+#define PANEL_MAX_HEIGHT 200
 
 static void put_pixel(int x, int y, uint8_t r, uint8_t g, uint8_t b) {
     if (x < 0 || y < 0 || x >= PANEL_MAX_WIDTH || y >= PANEL_MAX_HEIGHT) {
@@ -230,6 +230,10 @@ static volatile int g_esp = 1;
 static volatile int g_sprint = 0;
 static unsigned long long g_player_camera = 0;
 static unsigned long long g_player_object = 0;
+static char g_state_room[64] = "-";
+static char g_state_ghost[128] = "-";
+static char g_state_ghost_room[64] = "-";
+static int g_state_hunting = 0;
 
 // F6 panel, F7 skeleton, F9 infinite sprint.
 static void hotkeys_poll(void) {
@@ -299,10 +303,15 @@ static void *state_thread(void *argument) {
             gamestate_tick();
             retry_in = 5;
         }
-        hud_set_linef(1, "Room: %s", state.have_player ? state.player_room : "-");
-        hud_set_linef(2, "Ghost: %s", state.have_ghost ? state.ghost : "-");
-        hud_set_linef(3, "Ghost room: %s%s", state.have_ghost ? state.ghost_room : "-",
-                      state.hunting ? "  HUNTING" : "");
+        pthread_mutex_lock(&g_hud_mutex);
+        snprintf(g_state_room, sizeof(g_state_room), "%s",
+                 state.have_player ? state.player_room : "-");
+        snprintf(g_state_ghost, sizeof(g_state_ghost), "%s",
+                 state.have_ghost ? state.ghost : "-");
+        snprintf(g_state_ghost_room, sizeof(g_state_ghost_room), "%s",
+                 state.have_ghost ? state.ghost_room : "-");
+        g_state_hunting = state.hunting;
+        pthread_mutex_unlock(&g_hud_mutex);
         pthread_mutex_lock(&g_hud_mutex);
         g_bridge_target = state.ghost_object != 0 ? state.ghost_object : state.player_object;
         g_bridge_ghost = state.ghost_object;
@@ -320,9 +329,7 @@ static void start_state_thread(void) {
         return;
     }
     started = 1;
-    hud_set_line(1, "Room: ...");
-    hud_set_line(2, "Ghost: ...");
-    hud_set_line(3, "Ghost room: ...");
+
     pthread_t thread;
     if (pthread_create(&thread, NULL, state_thread, NULL) == 0) {
         pthread_detach(thread);
@@ -607,12 +614,10 @@ static void update_bridge(uint32_t screen_width, uint32_t screen_height) {
         g_segment_count = count;
         g_bone_count = count;
         pthread_mutex_unlock(&g_hud_mutex);
-        hud_set_linef(4, "Bones: %d", count);
     } else if (!g_esp) {
         pthread_mutex_lock(&g_hud_mutex);
         g_segment_count = 0;
         pthread_mutex_unlock(&g_hud_mutex);
-        hud_set_line(4, "Bones: hidden");
     }
 }
 
@@ -815,7 +820,21 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
 
     int panel_width = 0;
     int panel_height = 0;
-    hud_set_linef(0, "FPS %d", fps > 0 ? fps : 0);
+    char room[64];
+    char ghost_name[128];
+    char ghost_room[64];
+    int hunting = 0;
+    pthread_mutex_lock(&g_hud_mutex);
+    snprintf(room, sizeof(room), "%s", g_state_room);
+    snprintf(ghost_name, sizeof(ghost_name), "%s", g_state_ghost);
+    snprintf(ghost_room, sizeof(ghost_room), "%s", g_state_ghost_room);
+    hunting = g_state_hunting;
+    pthread_mutex_unlock(&g_hud_mutex);
+    hud_set_linef(0, "FPS %d | Room: %s | Ghost: %s | Ghost room: %s%s", fps > 0 ? fps : 0,
+                  room, ghost_name, ghost_room, hunting ? " HUNTING" : "");
+    hud_set_linef(1, "[F6] info %s | [F7] skeleton %s | [F9] sprint %s | bones %d",
+                  g_panel_visible ? "ON" : "OFF", g_esp ? "ON" : "OFF",
+                  g_sprint ? "ON" : "OFF", g_bone_count);
     hotkeys_poll();
     if (!g_panel_visible) {
         panel_width = 0;
