@@ -134,9 +134,19 @@ game never sees a new module:
 ```
 
 It hooks `vkQueuePresentKHR`, draws into the swapchain with a buffer -> image
-copy and reads the game's memory through `/proc/self/mem`. No il2cpp call is
-made from the presenting thread except the bone queries, and those only run
-once a contract has loaded.
+copy and reads the game's memory through `/proc/self/mem`.
+
+The presenting thread makes **no managed call per frame**. Unity is only touched
+from the game's own main thread: the layer swaps the function pointer in
+`LocalPCPlayer.Update`'s `MethodInfo` and drains a job queue there, where the
+target poll and the bone collection run. The presenting thread reads the cached
+result and only projects it with the camera's matrices, which are plain memory
+reads.
+
+Scheduling: the layer raises the process to `nice -10` and widens the CPU
+affinity (safe, always on). A real-time presenting thread is available behind
+`PHASMO_RT=1`, but off by default - it turns brief lock contention with the main
+thread into a hang.
 
 Hotkeys (`/dev/input/event*`, evdev - work regardless of pointer lock):
 
