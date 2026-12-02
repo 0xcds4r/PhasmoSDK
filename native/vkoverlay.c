@@ -879,6 +879,14 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
                                 VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0, NULL, 0, NULL, 1,
                                 &to_transfer);
 
+    // The panel can be wider than the current swapchain (the window starts small
+    // and is resized), and an imageOffset/extent outside the image is invalid.
+    if (panel_width > (int)chain->extent.width - 8) {
+        panel_width = (int)chain->extent.width - 8;
+    }
+    if (panel_height > (int)chain->extent.height - 8) {
+        panel_height = (int)chain->extent.height - 8;
+    }
     if (panel_width > 0 && panel_height > 0) {
         VkBufferImageCopy region = {
             .bufferOffset = 0,
