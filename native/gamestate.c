@@ -367,7 +367,12 @@ void gamestate_keep_stamina(unsigned long long player) {
             fclose(file);
         }
     }
-    if (maximum > 0.01f && maximum <= 1000.0f && current >= -0.01f && current < maximum) {
+    // Setting a Photon-synced value every frame floods the network session, so
+    // the top-up runs at 2 Hz and only when it actually dropped.
+    static double last_write = 0.0;
+    if (maximum > 0.01f && maximum <= 1000.0f && current >= -0.01f && current < maximum &&
+        now - last_write > 0.5) {
+        last_write = now;
         const int fd = open("/proc/self/mem", O_RDWR);
         if (fd >= 0) {
             pwrite(fd, &maximum, sizeof(maximum), (off_t)(stamina + 0x3c));
