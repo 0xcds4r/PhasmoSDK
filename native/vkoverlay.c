@@ -553,10 +553,9 @@ static void update_bridge(uint32_t screen_width, uint32_t screen_height) {
 
     // Only touch il2cpp once the ghost exists. Doing it for the player as soon
     // as the lobby loads made the game hang on the "Initializing..." screen.
-    // The camera read from LocalPlayer+0x30 projected even the player off
-    // screen, so the field is not the rendering camera. The bridge instead
-    // scans for the Camera instance closest to the player.
-    (void)g_player_camera;
+    if (g_player_camera != 0) {
+        bridge_set_camera(g_player_camera);
+    }
     pthread_mutex_lock(&g_hud_mutex);
     const unsigned long long player_object = g_player_object;
     pthread_mutex_unlock(&g_hud_mutex);

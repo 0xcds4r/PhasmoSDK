@@ -765,13 +765,17 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
     }
 
     // The hooked camera is exact; the hand written view stays as a fallback.
-    const int have_camera =
-        camera_hook_value != 0 && camera_is_player && g_methods.world_to_screen != NULL;
+    // A real Camera object (Network -> LocalPlayer -> camera) wins over both
+    // the hook and the hand written view: Unity's own projection is exact.
+    const uint64_t camera_object =
+        g_camera_override != 0 ? g_camera_override
+                               : (camera_hook_value != 0 && camera_is_player ? camera_hook_value : 0);
+    const int have_camera = camera_object != 0 && g_methods.world_to_screen != NULL;
     uint64_t camera_native = 0;
     float camera_scale_x = 1.0f;
     float camera_scale_y = 1.0f;
     if (have_camera) {
-        camera_native = read_pointer((uintptr_t)camera_hook_value + 0x10);
+        camera_native = read_pointer((uintptr_t)camera_object + 0x10);
         if (g_methods.get_pixel_width != NULL && g_methods.get_pixel_height != NULL) {
             const float pixel_width =
                 (float)(int32_t)win_call1(g_methods.get_pixel_width, camera_native);
