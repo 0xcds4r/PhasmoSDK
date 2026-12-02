@@ -69,6 +69,12 @@ wrappers (`Renderer`, `Rigidbody`, `Animator`, `Light`, `TMP_Text`,
 
 ## Running inside the game (Linux / Proton)
 
+Two paths exist: the injected Windows plugin (below) and the Linux Vulkan layer
+(`./run.sh --vk`, see the next subsection). On the build this repository was
+last verified against, **injecting any PE module breaks the game** - audio dies
+and contracts never finish loading - so the layer is the one that works
+end-to-end.
+
 `run.sh` cross-compiles a Windows plugin and injector with mingw, launches the
 game through Steam/Proton and injects the plugin:
 
@@ -114,6 +120,58 @@ Injection waits for the game, not for its process: `run.sh` polls the game's
 own `Player.log` until it says `Loaded Level: Main Menu` (and only after this
 launch started, so a stale log is ignored). Hooking Present or the window
 procedure during the loading screen leaves the game stuck at `Initializing`.
+
+### Vulkan layer (recommended on this build)
+
+Injecting any PE module breaks this Proton build: a 7 KB no-op DLL already
+kills the audio and leaves contracts at 0%, whether it goes through
+`LoadLibrary`, a manual map or an APC. The Linux layer avoids the module list
+entirely - it is an ordinary `LD_PRELOAD` library plus a Vulkan layer, so the
+game never sees a new module:
+
+```
+./run.sh --vk
+```
+
+It hooks `vkQueuePresentKHR`, draws into the swapchain with a buffer -> image
+copy and reads the game's memory through `/proc/self/mem`. No il2cpp call is
+made from the presenting thread except the bone queries, and those only run
+once a contract has loaded.
+
+Hotkeys (`/dev/input/event*`, evdev - work regardless of pointer lock):
+
+| key | action |
+| --- | --- |
+| `F6` | hide/show the status panel |
+| `F7` | ghost skeleton on/off |
+| `F9` | infinite sprint on/off |
+
+The panel is two lines:
+
+```
+FPS 74 | contract | Room: Outside | Ghost: Phantom (Robert Douglas) | Ghost room: Basement
+[F6] info ON | [F7] skeleton ON | [F9] sprint ON | bones 21
+```
+
+The phase is derived from memory alone: no `Network.instance` is the menu, no
+`LevelController` the lobby, a level without a spawned ghost is loading, a level
+with a ghost is a contract, and `Player.isDead` marks a dead player.
+
+Ghost skeleton: `GhostAI -> GhostModel -> Animator`, bone world positions are
+collected at 25 Hz (5 Hz during a hunt) and projected **every frame** with the
+camera's own `worldToCameraMatrix` / `projectionMatrix`, which are located inside
+the native `Camera` object. Positions that come from the camera's matrices match
+the rendered view exactly, pitch included.
+
+Infinite sprint: `LocalPlayer+0x98` is a `PCStamina`; `+0x40` is
+`currentStamina` (0..3), topped back up at 10 Hz.
+
+Every pointer cached by the once-a-second state poll is a destroyed shell after
+a scene change, so the layer checks `klass`, `m_CachedPtr` and the mapped native
+object before any call into the game (`object_alive`, `native_alive`,
+`class_name_contains`). Input never touches the game: Unity's `Input`/`Cursor`
+crash this build from the presenting thread, an attached worker and a subclassed
+window procedure alike.
 
 ### Injection methods, quietest first
 
