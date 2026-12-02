@@ -614,7 +614,13 @@ static void update_bridge(uint32_t screen_width, uint32_t screen_height) {
         ghost_seen = now_seconds();
     }
     const int settled = ghost != 0 && ghost_seen != 0.0 && now_seconds() - ghost_seen > 4.0;
-    if (settled && g_esp) {
+    // The skeleton is rebuilt at 10 Hz: every bone is a managed call from the
+    // presenting thread, and hammering the runtime 70 times a second is what
+    // occasionally wedged the game.
+    static double last_skeleton = 0.0;
+    const double skeleton_now = now_seconds();
+    if (settled && g_esp && skeleton_now - last_skeleton > 0.1) {
+        last_skeleton = skeleton_now;
         bridge_set_target(target);
         bridge_poll();
         float segments[21][4] = {};
