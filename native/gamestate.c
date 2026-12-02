@@ -333,7 +333,7 @@ void gamestate_keep_stamina(unsigned long long player) {
     // Never write into an unexpected object: a stale/wrong pointer here is a
     // memory corruption, and that is what took the game down.
     const char *name = class_name_of(stamina);
-    if (name == NULL || strstr(name, "PlayerStamina") == NULL) {
+    if (name == NULL || strstr(name, "Stamina") == NULL) {
         static int logged = 0;
         if (!logged) {
             logged = 1;
@@ -372,18 +372,10 @@ void gamestate_keep_stamina(unsigned long long player) {
             fclose(file);
         }
     }
-    // Setting a Photon-synced value every frame floods the network session, so
-    // the top-up runs at 2 Hz and only when it actually dropped.
-    static double last_write = 0.0;
-    if (maximum > 0.01f && maximum <= 1000.0f && current >= -0.01f && current < maximum &&
-        now - last_write > 0.5) {
-        last_write = now;
-        const int fd = open("/proc/self/mem", O_RDWR);
-        if (fd >= 0) {
-            pwrite(fd, &maximum, sizeof(maximum), (off_t)(stamina + 0x3c));
-            close(fd);
-        }
-    }
+    // Diagnostic pass: log only, no writes until the right field is known.
+    (void)now;
+    (void)current;
+    (void)maximum;
 }
 
 void gamestate_tick(void) {
