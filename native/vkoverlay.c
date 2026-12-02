@@ -160,7 +160,7 @@ static VkLayerDeviceCreateInfo *device_chain_info(const VkDeviceCreateInfo *info
 #include "font8x8_basic.h"
 #include "evdevinput.h"
 
-#define TEXT_SCALE 2
+#define TEXT_SCALE 1
 #define GLYPH_PX 8
 #define LINE_HEIGHT (GLYPH_PX * TEXT_SCALE + 2)
 #define PANEL_PADDING 8
@@ -920,7 +920,8 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
             .bufferRowLength = PANEL_MAX_WIDTH,
             .bufferImageHeight = 0,
             .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
-            .imageOffset = {8, 8, 0},
+            // Bottom-left corner of the screen.
+            .imageOffset = {8, (int)chain->extent.height - panel_height - 8, 0},
             .imageExtent = {(uint32_t)panel_width, (uint32_t)panel_height, 1},
         };
         g_device.CmdCopyBufferToImage(g_device.command, g_device.buffer, image,
