@@ -242,6 +242,7 @@ static volatile int g_esp = 1;
 static volatile int g_sprint = 0;
 static volatile int g_bright = 0;
 static int g_light_count = 0;
+static int g_light_watch = 0;
 static unsigned long long g_player_camera = 0;
 static unsigned long long g_player_object = 0;
 static char g_state_room[64] = "-";
@@ -262,6 +263,7 @@ static void hotkeys_poll(void) {
             evdevinput_watch(65);  // KEY_F7
             evdevinput_watch(67);  // KEY_F9
             evdevinput_watch(68);  // KEY_F10
+            g_light_watch = getenv("PHASMO_LIGHT_WATCH") != NULL ? 1 : 0;
         }
     }
     if (!g_hotkey_ready) {
@@ -277,15 +279,16 @@ static void hotkeys_poll(void) {
         g_sprint = !g_sprint;
     }
     if (evdevinput_take(68)) {  // KEY_F10
-        // Disabled: scanning raw memory for Light components and calling
-        // get_transform on the candidates takes the game down (false positives),
-        // and the managed Light setters crash as well. Kept behind an env var for
-        // further experiments only.
         g_bright = !g_bright;
-        // The dump crashed the game twice: raw-memory "Light" candidates are not
-        // live objects, and get_transform on them is fatal. Disabled until the
-        // light is reached through the player's own object graph instead.
         log_line("brightness: unavailable in this build");
+    }
+    if (g_light_watch) {
+        static double last_watch = 0.0;
+        const double watch_now = now_seconds();
+        if (watch_now - last_watch > 1.0) {
+            last_watch = watch_now;
+            bridge_light_watch();
+        }
     }
     if (g_sprint) {
         gamestate_keep_stamina(g_player_object);

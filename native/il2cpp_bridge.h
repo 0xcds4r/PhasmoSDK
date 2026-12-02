@@ -18,7 +18,7 @@ void bridge_menu_tick(void);
 
 // Brightness cheat: find the volume profiles' ColorAdjustments and raise their
 // post exposure (memory writes only, no managed calls).
-int bridge_torch_light(int enabled);
+void bridge_light_watch(void);
 int bridge_lights_scan(void);
 void bridge_lights_set(int enabled);
 int bridge_brightness_scan(void);

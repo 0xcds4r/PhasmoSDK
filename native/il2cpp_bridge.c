@@ -1773,77 +1773,48 @@ void bridge_lights_set(int enabled) {
     bridge_log("lights: %s %d", enabled ? "boosted" : "restored", applied);
 }
 
-// Read-only dump of every Light within a few metres of the player, with the
-// floats of its native object. The managed Light setters crash this build, so the
-// fields have to be identified and then written directly.
-int bridge_torch_light(int enabled) {
-    (void)enabled;
-    if (!g_resolved) {
-        bridge_log("light: bridge not resolved (no contract yet)");
-        return 0;
+// Read-only watch of the player's torch Light native object. The managed setters
+// crash this build, so the intensity field has to be identified from its
+// behaviour: run with PHASMO_LIGHT_WATCH=1, toggle the flashlight in game, and the
+// float that changes is m_Intensity.
+void bridge_light_watch(void) {
+    if (!g_resolved || g_player == 0 || !object_alive(g_player)) {
+        return;
     }
-    if (g_player == 0 || !object_alive(g_player)) {
-        bridge_log("light: player object unavailable");
-        return 0;
+    const uint64_t flashlight = read_pointer((uintptr_t)g_player + 0x170);
+    if (!object_alive(flashlight)) {
+        return;
     }
-    if (g_light_class == NULL) {
-        bridge_log("light: Light class not resolved");
-        return 0;
+    const uint64_t torch = read_pointer((uintptr_t)flashlight + 0x38);
+    if (!object_alive(torch)) {
+        return;
     }
-    const uint64_t player_transform = win_call1(g_methods.get_transform, g_player);
-    if (player_transform == 0) {
-        bridge_log("light: player transform unavailable");
-        return 0;
+    const uint64_t light = read_pointer((uintptr_t)torch + 0x3d8);
+    const uint64_t native = object_alive(light) ? read_pointer((uintptr_t)light + 0x10) : 0;
+    if (!native_alive(native)) {
+        return;
     }
-    float player_position[3] = {0.0f, 0.0f, 0.0f};
-    win_call2(g_methods.get_position, read_pointer((uintptr_t)player_transform + 0x10),
-              (uint64_t)(uintptr_t)player_position);
-
-    if (g_region_count == 0) {
-        load_regions();
-    }
-    uintptr_t candidates[64];
-    const int found = find_instances_of(g_light_class, candidates, 64);
-    int near = 0;
-    for (int i = 0; i < found; ++i) {
-        if (!class_name_contains(candidates[i], "Light") || !object_alive(candidates[i])) {
-            continue;
-        }
-        const uint64_t transform = win_call1(g_methods.get_transform, candidates[i]);
-        if (transform == 0) {
-            continue;
-        }
-        const uint64_t transform_native = read_pointer((uintptr_t)transform + 0x10);
-        if (!native_alive(transform_native)) {
-            continue;
-        }
-        float position[3] = {0.0f, 0.0f, 0.0f};
-        win_call2(g_methods.get_position, transform_native, (uint64_t)(uintptr_t)position);
-        const float dx = position[0] - player_position[0];
-        const float dy = position[1] - player_position[1];
-        const float dz = position[2] - player_position[2];
-        const float distance = sqrtf(dx * dx + dy * dy + dz * dz);
-        if (distance > 6.0f) {
-            continue;
-        }
-        ++near;
-        const uint64_t native = read_pointer(candidates[i] + 0x10);
-        bridge_log("light: %p native %p at %.2f %.2f %.2f (d %.2f)", (void *)candidates[i],
-                   (void *)native, position[0], position[1], position[2], distance);
-        uint8_t data[0x300];
-        if (native_alive(native) && read_mem((uintptr_t)native, data, sizeof(data))) {
-            for (size_t offset = 0; offset + 4 <= sizeof(data); offset += 4) {
-                float value = 0.0f;
-                memcpy(&value, data + offset, sizeof(value));
-                if (!(value == value) || value < 0.05f || value > 300.0f) {
-                    continue;
-                }
-                bridge_log("light:   +0x%zx = %.3f", offset, value);
+    float start = 0.0f;
+    read_mem((uintptr_t)torch + 0x448, &start, sizeof(start));
+    char line[1024] = "";
+    size_t used = 0;
+    used += snprintf(line + used, sizeof(line) - used, "lightwatch: native %p start %.3f",
+                     (void *)native, start);
+    uint8_t data[0x300];
+    if (read_mem((uintptr_t)native, data, sizeof(data))) {
+        for (size_t offset = 0; offset + 4 <= sizeof(data); offset += 4) {
+            float value = 0.0f;
+            memcpy(&value, data + offset, sizeof(value));
+            if (!(value == value) || value < 0.001f || value > 300.0f) {
+                continue;
             }
+            if (used + 24 >= sizeof(line)) {
+                break;
+            }
+            used += snprintf(line + used, sizeof(line) - used, " %zx=%.3f", offset, value);
         }
     }
-    bridge_log("light: %d of %d candidates within 6 m", near, found);
-    return near;
+    bridge_log("%s", line);
 }
 
 int bridge_brightness_scan(void) {
