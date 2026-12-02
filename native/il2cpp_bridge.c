@@ -1778,11 +1778,21 @@ void bridge_lights_set(int enabled) {
 // fields have to be identified and then written directly.
 int bridge_torch_light(int enabled) {
     (void)enabled;
-    if (!g_resolved || g_player == 0 || !object_alive(g_player) || g_light_class == NULL) {
+    if (!g_resolved) {
+        bridge_log("light: bridge not resolved (no contract yet)");
+        return 0;
+    }
+    if (g_player == 0 || !object_alive(g_player)) {
+        bridge_log("light: player object unavailable");
+        return 0;
+    }
+    if (g_light_class == NULL) {
+        bridge_log("light: Light class not resolved");
         return 0;
     }
     const uint64_t player_transform = win_call1(g_methods.get_transform, g_player);
     if (player_transform == 0) {
+        bridge_log("light: player transform unavailable");
         return 0;
     }
     float player_position[3] = {0.0f, 0.0f, 0.0f};
