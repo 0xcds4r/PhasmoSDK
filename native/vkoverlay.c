@@ -281,7 +281,13 @@ static void hotkeys_poll(void) {
     if (evdevinput_take(68)) {  // KEY_F10
         g_bright = !g_bright;
         const int torch = bridge_torch_light(g_bright);
-        const int clip = bridge_clip_light(g_bright);
+        // The camera light is not reachable: the ClipDistanceController instances
+        // found in memory do not carry a Light at +0x50 in this build. Kept for
+        // experiments only.
+        int clip = 0;
+        if (getenv("PHASMO_CLIP_LIGHT") != NULL) {
+            clip = bridge_clip_light(g_bright);
+        }
         log_line("brightness: %s (torch %d, camera %d)", g_bright ? "on" : "off", torch, clip);
     }
     if (g_light_watch) {
