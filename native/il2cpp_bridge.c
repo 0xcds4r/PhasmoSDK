@@ -43,7 +43,7 @@ static double now_seconds(void);
 static int object_alive(uint64_t object);
 static int native_alive(uint64_t native);
 static int class_name_contains(uint64_t object, const char *needle);
-static void install_update_hook(void *update);
+static void install_update_hook(void *klass);
 static int find_instances_of(void *klass, uintptr_t *out, int capacity);
 
 static void bridge_log(const char *format, ...) {
@@ -728,12 +728,7 @@ static int resolve_il2cpp(void) {
                                               (uint64_t)(uintptr_t)"LocalPCPlayer")
                           : NULL;
         if (klass != NULL) {
-            void *update = method_pointer(klass, "Update", 0);
-            if (update != NULL) {
-                install_update_hook(update);
-            } else {
-                bridge_log("unityhook: LocalPCPlayer.Update not found");
-            }
+            install_update_hook(klass);
         } else {
             bridge_log("unityhook: LocalPCPlayer class not found");
         }
@@ -1060,6 +1055,7 @@ static int g_bone_cache_count = 0;
 static unsigned g_bone_generation = 0;
 static pthread_mutex_t g_bone_mutex = PTHREAD_MUTEX_INITIALIZER;
 static void *g_update_trampoline = NULL;
+static void *g_original_update = NULL;
 
 void bridge_request_bones(void) { g_job_bones = 1; }
 
@@ -1110,56 +1106,39 @@ static void MS_ABI_ATTR unity_update_detour(void *self) {
     ((UpdateThunk)g_update_trampoline)(self);
 }
 
-static void install_update_hook(void *update) {
-    if (update == NULL || g_update_trampoline != NULL) {
+// The hook is installed by swapping the function pointer inside the MethodInfo -
+// a data write, no code patching, so a prologue with RIP-relative instructions
+// cannot break. Unity invokes Update through this pointer.
+static void install_update_hook(void *klass) {
+    if (klass == NULL || g_update_trampoline != NULL) {
         return;
     }
-    const uint8_t *target = (const uint8_t *)update;
-    int length = 0;
-    while (length < 12) {
-        hde64s decoded;
-        const unsigned int step = hde64_disasm(target + length, &decoded);
-        if (step == 0 || (decoded.flags & F_ERROR) != 0) {
-            bridge_log("unityhook: decode failed at +%d", length);
-            return;
-        }
-        length += (int)step;
-        if (length > 32) {
-            bridge_log("unityhook: prologue too long");
-            return;
-        }
-    }
-    void *trampoline = mmap(NULL, 4096, PROT_READ | PROT_WRITE | PROT_EXEC,
-                            MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-    if (trampoline == MAP_FAILED) {
+    void *method = (void *)win_call3(g_exports.class_get_method_from_name,
+                                     (uint64_t)(uintptr_t)klass, (uint64_t)(uintptr_t)"Update",
+                                     0);
+    if (method == NULL) {
+        bridge_log("unityhook: Update MethodInfo not found");
         return;
     }
-    uint8_t *code = (uint8_t *)trampoline;
-    memcpy(code, target, (size_t)length);
-    code[length] = 0x48;
-    code[length + 1] = 0xB8;
-    const uint64_t resume = (uint64_t)(uintptr_t)(target + length);
-    memcpy(code + length + 2, &resume, sizeof(resume));
-    code[length + 10] = 0xFF;
-    code[length + 11] = 0xE0;
-    __builtin___clear_cache((char *)code, (char *)code + length + 12);
-
-    const long page = (long)((uintptr_t)target & ~0xFFFULL);
-    if (mprotect((void *)page, 0x2000, PROT_READ | PROT_WRITE | PROT_EXEC) != 0) {
-        bridge_log("unityhook: mprotect failed");
+    void *original = NULL;
+    if (!read_mem((uintptr_t)method, &original, sizeof(original)) || original == NULL) {
+        bridge_log("unityhook: Update has no method pointer");
         return;
     }
-    uint8_t patch[12] = {0x48, 0xB8};
-    const uint64_t detour = (uint64_t)(uintptr_t)&unity_update_detour;
-    memcpy(patch + 2, &detour, sizeof(detour));
-    patch[10] = 0xFF;
-    patch[11] = 0xE0;
-    memcpy((void *)target, patch, sizeof(patch));
-    mprotect((void *)page, 0x2000, PROT_READ | PROT_EXEC);
-    __builtin___clear_cache((char *)target, (char *)target + 12);
-    g_update_trampoline = trampoline;
-    bridge_log("unityhook: Update %p patched (%d bytes), trampoline %p", update, length,
-               trampoline);
+    g_original_update = original;
+    const int fd = open("/proc/self/mem", O_RDWR);
+    if (fd < 0) {
+        return;
+    }
+    void *detour = (void *)&unity_update_detour;
+    const ssize_t written = pwrite(fd, &detour, sizeof(detour), (off_t)(uintptr_t)method);
+    close(fd);
+    if (written != (ssize_t)sizeof(detour)) {
+        bridge_log("unityhook: writing the method pointer failed");
+        return;
+    }
+    g_update_trampoline = method;  // marks the hook as installed
+    bridge_log("unityhook: Update %p -> %p (was %p)", (void *)method, detour, original);
 }
 
 static int finite3(const float *value) {
