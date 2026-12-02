@@ -479,6 +479,30 @@ void gamestate_poll(GameState *state) {
         return;
     }
     state->hunting = read_u8(ghost_ai + GHOST_AI_HUNTING) != 0;
+    // Diagnostic: which byte actually flips when a hunt starts.
+    {
+        static uintptr_t prev_ghost = 0;
+        static uint8_t prev_flags[0x38];
+        uint8_t flags[0x38];
+        if (ghost_ai != prev_ghost) {
+            memset(prev_flags, 0xFF, sizeof(prev_flags));
+            prev_ghost = ghost_ai;
+        }
+        if (read_mem(ghost_ai + 0xe8, flags, sizeof(flags))) {
+            for (size_t i = 0; i < sizeof(flags); ++i) {
+                if (flags[i] == prev_flags[i]) {
+                    continue;
+                }
+                FILE *file = fopen("/tmp/phasmosdk-vk.log", "a");
+                if (file != NULL) {
+                    fprintf(file, "ghostflag: +0x%zx %u -> %u\n", 0xe8 + i,
+                            (unsigned)prev_flags[i], (unsigned)flags[i]);
+                    fclose(file);
+                }
+            }
+            memcpy(prev_flags, flags, sizeof(prev_flags));
+        }
+    }
 
     const uintptr_t info = read_u64(ghost_ai + GHOST_AI_INFO);
     if (info == 0) {
