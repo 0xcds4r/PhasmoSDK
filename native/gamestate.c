@@ -323,12 +323,13 @@ void gamestate_keep_stamina(unsigned long long player) {
     (void)player;
     // PlayerStamina lives on LocalPlayer, not on Player (Player+0x98 is the
     // FootstepController).
-    if (g_local_player == 0) {
-        return;
+    if (g_local_player == 0 || read_u64(g_local_player) == 0 ||
+        read_u64(g_local_player + 0x10) == 0) {
+        return;  // LocalPlayer is gone (left the contract)
     }
     const uintptr_t stamina = read_u64(g_local_player + 0x98);
-    if (stamina == 0) {
-        return;
+    if (stamina == 0 || read_u64(stamina) == 0 || read_u64(stamina + 0x10) == 0) {
+        return;  // destroyed PCStamina shell
     }
     // Never write into an unexpected object: a stale/wrong pointer here is a
     // memory corruption, and that is what took the game down.
