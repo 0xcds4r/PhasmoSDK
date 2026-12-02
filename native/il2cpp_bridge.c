@@ -943,94 +943,6 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
     }
 
     
-    // Validation: point 5 m straight ahead of the camera itself must project to
-    // the centre of the screen. This proves both the camera object and the
-    // WorldToScreenPoint call before any joint is drawn.
-    if (have_camera && camera_native != 0) {
-        static double last_validation = 0.0;
-        const double now_validation = now_seconds();
-        if (now_validation - last_validation > 2.0) {
-            last_validation = now_validation;
-            const uint64_t camera_transform = win_call1(g_methods.get_transform, camera_object);
-            if (camera_transform != 0) {
-                const uint64_t native_transform = read_pointer((uintptr_t)camera_transform + 0x10);
-                float camera_position[3] = {0.0f, 0.0f, 0.0f};
-                win_call2(g_methods.get_position, native_transform,
-                          (uint64_t)(uintptr_t)camera_position);
-                float camera_rotation[4] = {0.0f, 0.0f, 0.0f, 1.0f};
-                win_call2(g_methods.get_rotation, native_transform,
-                          (uint64_t)(uintptr_t)camera_rotation);
-                float camera_forward[3] = {0.0f, 0.0f, 1.0f};
-                rotate_by_quaternion(camera_rotation, (const float[3]){0.0f, 0.0f, 1.0f},
-                                     camera_forward);
-                const float test[3] = {camera_position[0] + camera_forward[0] * 5.0f,
-                                       camera_position[1] + camera_forward[1] * 5.0f,
-                                       camera_position[2] + camera_forward[2] * 5.0f};
-                dump_camera_matrices(camera_native, camera_position);
-                float projected[3] = {0.0f, 0.0f, 0.0f};
-                win_call4(g_methods.world_to_screen, camera_native, (uint64_t)(uintptr_t)test,
-                          0, (uint64_t)(uintptr_t)projected);
-                bridge_log("camera: %p native %p at %.2f %.2f %.2f fwd %.2f %.2f %.2f "
-                           "ahead -> %.0f,%.0f z %.2f",
-                           (void *)camera_object, (void *)camera_native, camera_position[0],
-                           camera_position[1], camera_position[2], camera_forward[0],
-                           camera_forward[1], camera_forward[2], projected[0], projected[1],
-                           projected[2]);
-            }
-        }
-    }
-
-    static uint64_t matrices_camera = 0;
-    static size_t view_offset = 0;
-    static size_t projection_offset = 0;
-    static int have_matrices = 0;
-    static float matrix_pixel_width = 0.0f;
-    static float matrix_pixel_height = 0.0f;
-    if (have_camera && camera_native != 0 && camera_native != matrices_camera) {
-        float camera_position[3] = {0.0f, 0.0f, 0.0f};
-        const uint64_t camera_transform = win_call1(g_methods.get_transform, camera_object);
-        if (camera_transform != 0) {
-            win_call2(g_methods.get_position, read_pointer((uintptr_t)camera_transform + 0x10),
-                      (uint64_t)(uintptr_t)camera_position);
-        }
-        have_matrices = camera_matrix_offsets(camera_native, &view_offset, &projection_offset,
-                                              camera_position);
-        matrices_camera = camera_native;
-        matrix_pixel_width = 0.0f;
-        if (have_matrices && g_methods.get_pixel_width != NULL) {
-            matrix_pixel_width =
-                (float)(int32_t)win_call1(g_methods.get_pixel_width, camera_native);
-            matrix_pixel_height =
-                (float)(int32_t)win_call1(g_methods.get_pixel_height, camera_native);
-            bridge_log("camera: matrices at view +0x%zx proj +0x%zx, pixel %.0fx%.0f",
-                       view_offset, projection_offset, matrix_pixel_width,
-                       matrix_pixel_height);
-            // Self check: five metres along the view matrix forward must land in
-            // the middle of the camera image.
-            float view_check[16];
-            float projection_check[16];
-            if (read_mem((uintptr_t)camera_native + view_offset, view_check,
-                         sizeof(view_check)) &&
-                read_mem((uintptr_t)camera_native + projection_offset, projection_check,
-                         sizeof(projection_check))) {
-                const float forward[3] = {-view_check[2], -view_check[6], -view_check[10]};
-                const float ahead[3] = {camera_position[0] + forward[0] * 5.0f,
-                                        camera_position[1] + forward[1] * 5.0f,
-                                        camera_position[2] + forward[2] * 5.0f};
-                float check_x = 0.0f;
-                float check_y = 0.0f;
-                const int ok = project_with_matrices(
-                    view_check, projection_check, matrix_pixel_width, matrix_pixel_height,
-                    ahead, &check_x, &check_y);
-                bridge_log("camera: forward check -> %.0f,%.0f (expect %.0f,%.0f) %s",
-                           check_x, check_y, matrix_pixel_width * 0.5f,
-                           matrix_pixel_height * 0.5f, ok ? "ok" : "behind");
-            }
-        } else {
-            bridge_log("camera: matrices not found on %p", (void *)camera_native);
-        }
-    }
-
     const float tan_half = tanf(g_fov_degrees * 3.14159265f / 360.0f);
     const float aspect = screen_height > 0.0f ? screen_width / screen_height : 1.0f;
 
@@ -1097,8 +1009,12 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
             last_raw_x = projected_x;
             last_raw_y = projected_y;
             if (i == 0 && endpoint == 0) {
-                bridge_log("bone0 world %.2f %.2f %.2f -> %.0f,%.0f", world[0], world[1],
-                           world[2], projected_x, projected_y);
+                static double last_bone_log = 0.0;
+                if (now_seconds() - last_bone_log > 2.0) {
+                    last_bone_log = now_seconds();
+                    bridge_log("bone0 world %.2f %.2f %.2f -> %.0f,%.0f", world[0], world[1],
+                               world[2], projected_x, projected_y);
+                }
             }
             segment[endpoint * 2] = projected_x;
             segment[endpoint * 2 + 1] = projected_y;

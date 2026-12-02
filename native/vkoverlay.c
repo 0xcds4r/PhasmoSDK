@@ -632,7 +632,10 @@ static int prepare_skeleton_points(int *xs, int *ys, int max_points, uint32_t sw
     for (int i = 0; i < count && points < max_points; ++i) {
         for (int endpoint = 0; endpoint < 2 && points < max_points; ++endpoint) {
             const int x = (int)segments[i][endpoint * 2];
-            const int y = (int)((float)swapchain_height - segments[i][endpoint * 2 + 1]);
+            // bridge_skeleton returns top-left origin coordinates (it flips the
+            // NDC y itself); flipping again here mirrored the whole skeleton
+            // vertically, which put a ghost standing on the floor in the sky.
+            const int y = (int)segments[i][endpoint * 2 + 1];
             if (x < BONE_DOT || y < BONE_DOT || x >= (int)swapchain_width - BONE_DOT ||
                 y >= (int)swapchain_height - BONE_DOT) {
                 continue;
@@ -666,7 +669,7 @@ static int prepare_skeleton_points(int *xs, int *ys, int max_points, uint32_t sw
         int samples = 0;
         for (int i = 0; i < count; ++i) {
             sum_x += segments[i][0];
-            sum_y += (float)swapchain_height - segments[i][1];
+            sum_y += segments[i][1];
             ++samples;
         }
         if (samples > 0) {
