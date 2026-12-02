@@ -370,19 +370,28 @@ void gamestate_poll(GameState *state) {
         }
         const uintptr_t journal = read_u64(local_player + 0x28);
         if (journal != 0) {
-            const unsigned a = read_u64(journal + 0x38) & 0xFF;
-            const unsigned b = (read_u64(journal + 0x38) >> 8) & 0xFF;
-            static uintptr_t logged_journal = 0;
-            static unsigned logged_a = 255, logged_b = 255;
-            if (journal != logged_journal || a != logged_a || b != logged_b) {
-                logged_journal = journal;
-                logged_a = a;
-                logged_b = b;
-                FILE *file = fopen("/tmp/phasmosdk-vk.log", "a");
-                if (file != NULL) {
-                    fprintf(file, "journal: %p 0x38=%u 0x39=%u\n", (void *)journal, a, b);
-                    fclose(file);
+            // Diff the object byte by byte: a journal-open flag shows up as a
+            // byte toggling between 0 and 1 when J is pressed.
+            static uintptr_t prev_object = 0;
+            static uint8_t prev[0x140];
+            uint8_t current[0x140];
+            if (journal != prev_object) {
+                memset(prev, 0, sizeof(prev));
+                prev_object = journal;
+            }
+            if (read_mem(journal + 0x18, current, sizeof(current))) {
+                for (size_t i = 0; i < sizeof(current); ++i) {
+                    if (current[i] == prev[i]) {
+                        continue;
+                    }
+                    FILE *file = fopen("/tmp/phasmosdk-vk.log", "a");
+                    if (file != NULL) {
+                        fprintf(file, "journal: +0x%zx %u -> %u\n", 0x18 + i,
+                                (unsigned)prev[i], (unsigned)current[i]);
+                        fclose(file);
+                    }
                 }
+                memcpy(prev, current, sizeof(prev));
             }
         }
     }
