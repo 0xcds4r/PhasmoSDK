@@ -479,6 +479,10 @@ void gamestate_poll(GameState *state) {
         return;
     }
     state->hunting = read_u8(ghost_ai + GHOST_AI_HUNTING) != 0;
+    // GhostAI.lastInteractionPoint is an inline Vector3 at +0x124.
+    if (read_mem(ghost_ai + 0x124, state->interaction, sizeof(state->interaction))) {
+        state->have_interaction = 1;
+    }
     const uintptr_t info = read_u64(ghost_ai + GHOST_AI_INFO);
     if (info == 0) {
         return;

@@ -21,6 +21,8 @@ typedef struct {
     char ghost_room[48];
     int hunting;
     int journal_open;
+    int have_interaction;
+    float interaction[3];
     int have_player;
     int have_ghost;
     int ready;
