@@ -277,12 +277,10 @@ static void hotkeys_poll(void) {
         g_sprint = !g_sprint;
     }
     if (evdevinput_take(68)) {  // KEY_F10
-        g_bright = !g_bright;
-        if (g_bright && g_light_count == 0) {
-            g_light_count = bridge_lights_scan();
-        }
-        bridge_lights_set(g_bright);
-        log_line("brightness: %s (%d lights)", g_bright ? "on" : "off", g_light_count);
+        // Disabled: the Light scan/getter crashes this build, the URP volume is
+        // not re-evaluated after an external write, and the Vulkan render pass
+        // takes the driver down. See the README before enabling any of them.
+        log_line("brightness: unavailable in this build");
     }
     if (g_sprint) {
         gamestate_keep_stamina(g_player_object);
