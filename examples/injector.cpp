@@ -11,6 +11,8 @@
 #include <windows.h>
 #include <tlhelp32.h>
 
+void* ManualMap(HANDLE process, const char* dll_path, const char* log_prefix);
+
 #pragma comment(lib, "ntdll.lib")
 
 namespace {
@@ -325,6 +327,19 @@ int main(int argc, char** argv) {
     if (process == nullptr) {
         std::fprintf(stderr, "phasmo-injector: OpenProcess failed (%lu)\n", GetLastError());
         return 3;
+    }
+
+    // Optional loader-free mapping: no LoadLibrary, no loader notification.
+    char manual_env[8] = {};
+    if (GetEnvironmentVariableA("PHASMO_MANUAL_MAP", manual_env, sizeof(manual_env)) > 0 &&
+        manual_env[0] == '1') {
+        void* base = ManualMap(process, dll, "phasmo-injector");
+        LogLine("manual map of %s -> %p", dll, base);
+        if (base != nullptr) {
+            std::printf("phasmo-injector: manually mapped %s at %p\n", dll, base);
+        }
+        CloseHandle(process);
+        return base != nullptr ? 0 : 8;
     }
 
     const SIZE_T size = std::strlen(dll) + 1;

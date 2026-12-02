@@ -22,12 +22,14 @@ PLAYER_LOG="$COMPAT/pfx/drive_c/users/steamuser/AppData/LocalLow/Kinetic Games/P
 
 DRAW=0
 NOOP=0
+MAP=0
 MODE=run
 for arg in "$@"; do
     case "$arg" in
         --draw) DRAW=1 ;;
         --noop) NOOP=1 ;;
         --noopmin) NOOP=2 ;;
+        --map) MAP=1 ;;
         --no-launch) MODE=inject ;;
         --build) MODE=build ;;
         --log) MODE=log ;;
@@ -195,7 +197,12 @@ inject() {
             -o "$BUILD/PhasmoNoopMin.dll" "$ROOT/examples/noop_min.c" -lkernel32 || exit 1
         dll_win="Z:$(printf '%s' "$BUILD/PhasmoNoopMin.dll" | sed 's|/|\\|g')"
     fi
-    echo "injecting $dll_win"
+    if [[ "${MAP:-0}" == "1" ]]; then
+        export PHASMO_MANUAL_MAP=1
+        echo "injecting (manual map) $dll_win"
+    else
+        echo "injecting $dll_win"
+    fi
     "$proton" run "$BUILD/phasmo-injector.exe" "$dll_win"
 }
 

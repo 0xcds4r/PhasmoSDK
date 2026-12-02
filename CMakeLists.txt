@@ -71,7 +71,7 @@ if(PHA_BUILD_PLUGIN)
         target_link_options(PhasmoNoop PRIVATE -static -static-libgcc -static-libstdc++)
     endif()
 
-    add_executable(phasmo-injector examples/injector.cpp)
+    add_executable(phasmo-injector examples/injector.cpp examples/manual_map.cpp)
 
     # The injected DLL must not depend on mingw's runtime DLLs: they are not in
     # the game's search path, so LoadLibraryA would fail.
