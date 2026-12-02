@@ -308,6 +308,15 @@ static void *utf8_iat_address(const char *module_needle, const char *dll_name,
 
 // --- il2cpp helpers ---------------------------------------------------------
 
+// MethodInfo* itself (il2cpp_runtime_invoke needs this, not the code pointer).
+static void *method_info(void *klass, const char *name, int argc) {
+    if (klass == NULL) {
+        return NULL;
+    }
+    return (void *)win_call3(g_exports.class_get_method_from_name, (uint64_t)klass,
+                             (uint64_t)(uintptr_t)name, (uint64_t)argc);
+}
+
 static void *method_pointer(void *klass, const char *name, int argc) {
     if (klass == NULL) {
         return NULL;
@@ -1100,7 +1109,7 @@ static int apply_fullbright(int enabled) {
         return 0;
     }
     if (enabled && g_fb_count == 0) {
-        void *method = method_pointer(g_object_class, "FindObjectsOfType", 1);
+        void *method = method_info(g_object_class, "FindObjectsOfType", 1);
         if (method == NULL || g_exports.runtime_invoke == NULL ||
             g_exports.class_get_type == NULL) {
             bridge_log("fullbright: FindObjectsOfType unavailable");
