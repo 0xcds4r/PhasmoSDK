@@ -565,7 +565,10 @@ static void update_bridge(uint32_t screen_width, uint32_t screen_height) {
         bridge_set_player(player_object);
     }
     menu_set_objects(g_player_object, ghost);
-    menu_allow(1);
+    // Resolving il2cpp / polling Input from the presenting thread while the
+    // lobby is still streaming kills this build, so the menu only goes live once
+    // a contract has a ghost (the point where the bridge is already resolved).
+    menu_allow(ghost != 0 || getenv("PHASMO_MENU_TEST") != NULL);
     menu_update((int)screen_width, (int)screen_height);
     if (ghost != 0 && menu_esp()) {
         bridge_set_target(target);

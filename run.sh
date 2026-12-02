@@ -234,7 +234,7 @@ vk_layer() {
     proton="$(default_proton)" || { echo "Proton not found" >&2; exit 1; }
     cc -shared -fPIC -O2 -o "$ROOT/build-native/libphasmovk_overlay.so" \
         "$ROOT/native/vkoverlay.c" "$ROOT/native/gamestate.c" \
-        "$ROOT/native/il2cpp_bridge.c" "$ROOT/native/menu.c" "$ROOT/native/x11input.c" "$ROOT/native/winabi.S" \
+        "$ROOT/native/il2cpp_bridge.c" "$ROOT/native/menu.c" "$ROOT/native/winabi.S" \
         "$ROOT/native/camera_hook.S" "$ROOT/native/hde64.c" \
         -ldl -lpthread -lm || exit 1
     cp "$ROOT/native/VK_LAYER_PHASMO_overlay.x86_64.json" "$ROOT/build-native/"

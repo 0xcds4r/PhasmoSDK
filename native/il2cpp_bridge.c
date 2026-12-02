@@ -349,6 +349,8 @@ typedef struct {
     void *cursor_set_visible;
     void *input_key_down;
     void *input_mouse_down;
+    void *input_key;
+    void *input_mouse;
     void *input_mouse_position;
 } Methods;
 
@@ -517,6 +519,8 @@ static int resolve_il2cpp(void) {
     g_methods.input_key_down = method_pointer(input_class, "GetKeyDownInt", 1);
     g_methods.input_mouse_down = method_pointer(input_class, "GetMouseButtonDown", 1);
     g_methods.input_mouse_position = method_pointer(input_class, "get_mousePosition", 0);
+    g_methods.input_key = method_pointer(input_class, "GetKeyInt", 1);
+    g_methods.input_mouse = method_pointer(input_class, "GetMouseButton", 1);
     bridge_log("bridge: menu api lock %p visible %p key %p mouse %p pos %p",
                g_methods.cursor_set_lock, g_methods.cursor_set_visible,
                g_methods.input_key_down, g_methods.input_mouse_down,
@@ -1491,32 +1495,45 @@ void bridge_set_target(unsigned long long object) { g_target = object; }
 // Menu input via Unity's API. Returns 1 when F8 was pressed this frame; fills the
 // cursor position (Unity screen pixels, bottom-left origin) and the left click.
 int bridge_menu_poll(float *x, float *y, int *clicked) {
-    // The menu works in the lobby too, where the skeleton path never runs, so
-    // the metadata is resolved here as well.
     static double last_try = 0.0;
     if (!g_resolved && now_seconds() - last_try > 1.0) {
         last_try = now_seconds();
         resolve_il2cpp();
     }
-    static int f8_down = 0;
-    int pressed = 0;
-    if (getenv("PHASMO_MENU_NOINPUT") != NULL) {
+    if (!g_resolved) {
         return 0;
     }
-    if (g_methods.input_key_down != NULL) {
-        const int down = (int)(win_call1(g_methods.input_key_down, 289) & 0xFF);  // KeyCode.F8
+    // 10 Hz: the input getters are managed calls, and hammering them from the
+    // presenting thread races with Unity's own input update.
+    static double last_poll = 0.0;
+    const double now = now_seconds();
+    if (now - last_poll < 0.1) {
+        return 0;
+    }
+    last_poll = now;
+
+    static int f8_down = 0;
+    static int button_down = 0;
+    int pressed = 0;
+    int click = 0;
+    if (g_methods.input_key != NULL) {
+        const int down = (int)(win_call1(g_methods.input_key, 289) & 0xFF);  // KeyCode.F8
         pressed = down && !f8_down;
         f8_down = down;
     }
+    if (g_methods.input_mouse != NULL) {
+        const int down = (int)(win_call1(g_methods.input_mouse, 0) & 0xFF);
+        click = down && !button_down;
+        button_down = down;
+    }
     if (g_methods.input_mouse_position != NULL && x != NULL && y != NULL) {
-        // Vector3 is 12 bytes: MS x64 returns it through a hidden pointer.
         float position[3] = {0.0f, 0.0f, 0.0f};
         win_call1(g_methods.input_mouse_position, (uint64_t)(uintptr_t)position);
         *x = position[0];
         *y = position[1];
     }
-    if (g_methods.input_mouse_down != NULL && clicked != NULL) {
-        *clicked = (int)(win_call1(g_methods.input_mouse_down, 0) & 0xFF);
+    if (clicked != NULL) {
+        *clicked = click;
     }
     return pressed;
 }
