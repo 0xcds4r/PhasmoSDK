@@ -41,6 +41,7 @@
 static double now_seconds(void);
 static int object_alive(uint64_t object);
 static int native_alive(uint64_t native);
+static int class_name_contains(uint64_t object, const char *needle);
 
 static void bridge_log(const char *format, ...) {
     FILE *file = fopen("/tmp/phasmosdk-vk.log", "a");
