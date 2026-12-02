@@ -1109,47 +1109,68 @@ static int apply_fullbright(int enabled) {
         return 0;
     }
     if (enabled && g_fb_count == 0) {
-        // Direct call to the compiled method: static, one Type argument, returns
-        // Object[]. This is the same mechanism the skeleton uses, no runtime
-        // invoke and no thread state required.
-        void *method = method_pointer(g_object_class, "FindObjectsOfType", 1);
-        if (method == NULL || g_exports.class_get_type == NULL) {
-            bridge_log("fullbright: FindObjectsOfType unavailable");
+        // Walk the player's hierarchy and grab the Light component of every node
+        // through GetComponentFastPath - no allocation, no FindObjectsOfType.
+        if (g_player == 0 || !object_alive(g_player) || g_methods.get_component_fast == NULL ||
+            g_exports.class_get_type == NULL) {
+            bridge_log("fullbright: cannot walk the hierarchy");
             return 0;
         }
-        bridge_log("fullbright: invoking FindObjectsOfType %p", method);
+        const uint64_t start_transform = win_call1(g_methods.get_transform, g_player);
+        if (start_transform == 0) {
+            return 0;
+        }
+        uint64_t root = start_transform;
+        for (int i = 0; i < 64; ++i) {
+            const uint64_t parent = win_call1(g_methods.get_parent, root);
+            if (parent == 0) {
+                break;
+            }
+            root = parent;
+        }
         void *type = (void *)win_call1(g_exports.class_get_type, (uint64_t)g_light_class);
         if (type == NULL) {
             bridge_log("fullbright: no System.Type for Light");
             return 0;
         }
-        void *array = (void *)win_call1(method, (uint64_t)(uintptr_t)type);
-        bridge_log("fullbright: FindObjectsOfType -> %p", array);
-        if (array == NULL) {
-            return 0;
-        }
-        int32_t length = 0;
-        if (!read_mem((uintptr_t)array + 0x18, &length, sizeof(length)) || length < 0 ||
-            length > 4096) {
-            bridge_log("fullbright: unexpected array length %d", length);
-            return 0;
-        }
-        for (int32_t i = 0; i < length && g_fb_count < 96; ++i) {
-            const uint64_t component = read_pointer((uintptr_t)array + 0x20 + (size_t)i * 8);
-            if (component == 0 || !class_name_contains(component, "Light") ||
-                !object_alive(component)) {
-                continue;
+        bridge_log("fullbright: walking from %p", (void *)root);
+        uint64_t stack[512];
+        int stack_size = 0;
+        stack[stack_size++] = root;
+        int visited = 0;
+        while (stack_size > 0 && g_fb_count < 96 && visited < 600) {
+            const uint64_t transform = stack[--stack_size];
+            ++visited;
+            const uint64_t game_object = win_call1(g_methods.get_game_object, transform);
+            if (game_object != 0) {
+                void *component = NULL;
+                win_call3(g_methods.get_component_fast, game_object, (uint64_t)(uintptr_t)type,
+                          (uint64_t)(uintptr_t)&component);
+                if (component != NULL && class_name_contains((uint64_t)component, "Light") &&
+                    object_alive((uint64_t)component)) {
+                    const uint64_t native = read_pointer((uintptr_t)component + 0x10);
+                    if (native_alive(native)) {
+                        g_fb_lights[g_fb_count] = native;
+                        read_mem((uintptr_t)native + 0xc8, &g_fb_intensity[g_fb_count],
+                                 sizeof(float));
+                        read_mem((uintptr_t)native + 0xcc, &g_fb_range[g_fb_count],
+                                 sizeof(float));
+                        ++g_fb_count;
+                    }
+                }
             }
-            const uint64_t native = read_pointer((uintptr_t)component + 0x10);
-            if (!native_alive(native)) {
-                continue;
+            int children = 0;
+            if (g_methods.get_child_count != NULL) {
+                children = (int)(win_call1(g_methods.get_child_count, transform) & 0xFFFF);
             }
-            g_fb_lights[g_fb_count] = native;
-            read_mem((uintptr_t)native + 0xc8, &g_fb_intensity[g_fb_count], sizeof(float));
-            read_mem((uintptr_t)native + 0xcc, &g_fb_range[g_fb_count], sizeof(float));
-            ++g_fb_count;
+            for (int i = 0; i < children && stack_size < 512; ++i) {
+                const uint64_t child = win_call2(g_methods.get_child, transform, (uint64_t)i);
+                if (child != 0) {
+                    stack[stack_size++] = child;
+                }
+            }
         }
-        bridge_log("fullbright: %d lights", g_fb_count);
+        bridge_log("fullbright: %d lights in %d nodes", g_fb_count, visited);
     }
     if (g_fb_count == 0) {
         return 0;
