@@ -227,7 +227,11 @@ int brightness_init(VkDevice device, const VkAllocationCallbacks *allocator,
     LOAD(DestroyFramebuffer, DestroyFramebuffer);
 #undef LOAD
     if (g_brightness.CreateShaderModule == NULL || g_brightness.CreateGraphicsPipelines == NULL ||
-        g_brightness.CmdDraw == NULL || g_brightness.CmdBeginRenderPass == NULL) {
+        g_brightness.CmdDraw == NULL || g_brightness.CmdBeginRenderPass == NULL ||
+        g_brightness.CmdEndRenderPass == NULL || g_brightness.CmdBindPipeline == NULL ||
+        g_brightness.CmdPushConstants == NULL || g_brightness.CmdSetViewport == NULL ||
+        g_brightness.CmdSetScissor == NULL || g_brightness.CreateRenderPass == NULL ||
+        g_brightness.CreatePipelineLayout == NULL || g_brightness.CreateFramebuffer == NULL) {
         g_brightness.device = VK_NULL_HANDLE;
         return 0;
     }

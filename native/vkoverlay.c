@@ -1042,7 +1042,18 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
                                       VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
     }
 
-    if (g_bright && g_device.CreateImageView != NULL) {
+    // Off by default: the render pass still kills this driver, see the README.
+    static int brightness_pass_enabled = -1;
+    if (brightness_pass_enabled < 0) {
+        brightness_pass_enabled = getenv("PHASMO_BRIGHT_VK") != NULL ? 1 : 0;
+    }
+    if (g_bright && brightness_pass_enabled && g_device.CreateImageView != NULL) {
+        static int usage_logged = 0;
+        if (!usage_logged) {
+            usage_logged = 1;
+            log_line("brightness: swapchain usage 0x%x color_attachment=%d", chain->usage,
+                     (chain->usage & VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT) != 0);
+        }
         if (chain->views[image_index] == VK_NULL_HANDLE) {
             VkImageViewCreateInfo view_info = {
                 .sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO,
@@ -1255,7 +1266,7 @@ static VKAPI_ATTR VkResult VKAPI_CALL overlay_CreateSwapchainKHR(
     // when the image was created with TRANSFER_DST usage. DXVK asks for
     // COLOR_ATTACHMENT only, so the flag is added on the way through.
     VkSwapchainCreateInfoKHR patched = *create_info;
-    patched.imageUsage |= VK_IMAGE_USAGE_TRANSFER_DST_BIT;
+    patched.imageUsage |= VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT;
     VkResult result = g_device.CreateSwapchainKHR(device, &patched, allocator, swapchain);
     if (result == VK_SUCCESS) {
         Chain *chain = &g_chains[g_chain_count % MAX_CHAINS];
