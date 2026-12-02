@@ -1343,6 +1343,24 @@ static int class_name_contains(uint64_t object, const char *needle) {
     return strstr(buffer, needle) != NULL;
 }
 
+// Managed class name of an object, for diagnostics ("GameObject", "Transform"...).
+static const char *object_class_name(uint64_t object) {
+    static char buffer[64];
+    if (object == 0) {
+        return "-";
+    }
+    const uint64_t klass = read_pointer((uintptr_t)object);
+    if (klass == 0) {
+        return "?";
+    }
+    const uint64_t name = read_pointer((uintptr_t)klass + 0x10);
+    if (name == 0 || !read_mem((uintptr_t)name, buffer, sizeof(buffer) - 1)) {
+        return "?";
+    }
+    buffer[sizeof(buffer) - 1] = '\0';
+    return buffer;
+}
+
 // Native side of a managed component: usable only while the pointer is mapped.
 static int native_alive(uint64_t native) {
     return native != 0 && in_region((uintptr_t)native, 0, 0) && readable((uintptr_t)native, 8);
@@ -1900,21 +1918,13 @@ void bridge_hierarchy_dump(void) {
     }
     const uint64_t camera = g_camera_override;
     bridge_log("hier: camera %p", (void *)camera);
-    for (unsigned off = 0x10; off <= 0x40; off += 8) {
+    uint64_t game_object = 0;
+    for (unsigned off = 0x10; off <= 0x80; off += 8) {
         const uint64_t value = read_pointer((uintptr_t)camera + off);
         bridge_log("hier:   camera+0x%02x = %p %s", off, (void *)value,
-                   value != 0 ? (class_name_contains(value, "GameObject")
-                                     ? "GameObject"
-                                     : (class_name_contains(value, "Transform") ? "Transform"
-                                                                                : "?"))
-                              : "-");
-    }
-    uint64_t game_object = 0;
-    for (unsigned off = 0x10; off <= 0x40; off += 8) {
-        const uint64_t value = read_pointer((uintptr_t)camera + off);
-        if (value != 0 && class_name_contains(value, "GameObject")) {
+                   object_class_name(value));
+        if (game_object == 0 && value != 0 && class_name_contains(value, "GameObject")) {
             game_object = value;
-            break;
         }
     }
     if (game_object == 0) {
@@ -1922,20 +1932,13 @@ void bridge_hierarchy_dump(void) {
         return;
     }
     bridge_log("hier: gameObject %p", (void *)game_object);
-    for (unsigned off = 0x10; off <= 0x50; off += 8) {
+    uint64_t transform = 0;
+    for (unsigned off = 0x10; off <= 0x80; off += 8) {
         const uint64_t value = read_pointer((uintptr_t)game_object + off);
         bridge_log("hier:   go+0x%02x = %p %s", off, (void *)value,
-                   value != 0 ? (class_name_contains(value, "Transform")
-                                     ? "Transform"
-                                     : (class_name_contains(value, "Light") ? "Light" : "?"))
-                              : "-");
-    }
-    uint64_t transform = 0;
-    for (unsigned off = 0x10; off <= 0x50; off += 8) {
-        const uint64_t value = read_pointer((uintptr_t)game_object + off);
-        if (value != 0 && class_name_contains(value, "Transform")) {
+                   object_class_name(value));
+        if (transform == 0 && value != 0 && class_name_contains(value, "Transform")) {
             transform = value;
-            break;
         }
     }
     if (transform == 0) {
@@ -1947,9 +1950,7 @@ void bridge_hierarchy_dump(void) {
     for (unsigned off = 0x10; off <= 0x80; off += 8) {
         const uint64_t value = read_pointer((uintptr_t)native + off);
         bridge_log("hier:   native+0x%02x = %p %s", off, (void *)value,
-                   value != 0 ? (class_name_contains(value, "Transform") ? "Transform"
-                                                                         : "?")
-                              : "-");
+                   object_class_name(value));
     }
 }
 
