@@ -356,8 +356,15 @@ int main(int argc, char** argv) {
     // thing any process-level scanner looks at. Threads only run APCs when
     // they enter an alertable wait, so this falls back to CreateRemoteThread
     // when nothing has fired in a few seconds.
+    // APCs are opt-in. Queueing LoadLibraryA on every game thread deadlocks the
+    // loader when one of them is mid-operation (audio, networking, asset
+    // streaming): the contract then sits at 0% and audio dies. A single remote
+    // thread is the safe default.
+    char apc_env[8] = {};
+    const bool want_apc = GetEnvironmentVariableA("PHASMO_APC", apc_env, sizeof(apc_env)) > 0 &&
+                          apc_env[0] == '1';
     bool apc_queued = false;
-    {
+    if (want_apc) {
         HANDLE snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD, 0);
         if (snapshot != INVALID_HANDLE_VALUE) {
             THREADENTRY32 entry = {};
