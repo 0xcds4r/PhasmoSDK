@@ -902,18 +902,35 @@ static int project_with_matrices(const float view[16], const float projection[16
     return 1;
 }
 
+// A managed component is only usable while its native object exists: after a
+// contract ends the ghost objects stay in memory as destroyed shells, and a
+// native call on one of those kills the game.
+static int object_alive(uint64_t object) {
+    if (object == 0 || !in_region((uintptr_t)object, 0, 0)) {
+        return 0;
+    }
+    const uint64_t klass = read_pointer((uintptr_t)object);
+    if (klass == 0 || !in_region((uintptr_t)klass, 0, 0)) {
+        return 0;
+    }
+    return read_pointer((uintptr_t)object + 0x10) != 0;
+}
+
 int bridge_skeleton(float *out, int max_segments, float screen_width, float screen_height) {
     if (!g_resolved || g_target == 0 || g_methods.get_bone_transform == NULL ||
         g_methods.get_rotation == NULL) {
         return 0;
     }
+    if (!object_alive(g_target) || !object_alive(g_player)) {
+        return 0;
+    }
     // GhostAI -> GhostModel -> Animator
     const uint64_t model = read_pointer((uintptr_t)g_target + 0x60);
-    if (model == 0) {
+    if (!object_alive(model)) {
         return 0;
     }
     const uint64_t animator = read_pointer((uintptr_t)model + 0x50);
-    if (animator == 0) {
+    if (!object_alive(animator)) {
         return 0;
     }
     load_fov();

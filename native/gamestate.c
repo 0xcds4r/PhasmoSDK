@@ -496,7 +496,8 @@ void gamestate_poll(GameState *state) {
               sizeof(state->ghost_room));
 
     const uintptr_t ghost_ai = read_u64(level + LEVEL_CURRENT_GHOST);
-    if (ghost_ai == 0) {
+    if (ghost_ai == 0 || read_u64(ghost_ai + 0x10) == 0) {
+        // Destroyed shell from the previous contract, or not spawned yet.
         return;
     }
     state->hunting = read_u8(ghost_ai + GHOST_AI_HUNTING) != 0;
