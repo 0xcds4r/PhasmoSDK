@@ -711,19 +711,20 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
     float rotation[4] = {0.0f, 0.0f, 0.0f, 1.0f};
     win_call2(g_methods.get_rotation, read_pointer((uintptr_t)view_transform + 0x10),
               (uint64_t)(uintptr_t)rotation);
-    // The transform's quaternion is local->world; the view needs world->local,
-    // i.e. the conjugate. With the wrong one the joints rotate with the camera
-    // (and roll diagonally) instead of staying on the ghost.
-    rotation[0] = -rotation[0];
-    rotation[1] = -rotation[1];
-    rotation[2] = -rotation[2];
+
     if (view_transform == player_transform) {
         eye[1] += 1.6f;  // body transform only: approximate the eye height
     }
     float forward[3] = {0.0f, 0.0f, 1.0f};
     float up[3] = {0.0f, 1.0f, 0.0f};
     rotate_by_quaternion(rotation, (const float[3]){0.0f, 0.0f, 1.0f}, forward);
-    rotate_by_quaternion(rotation, (const float[3]){0.0f, 1.0f, 0.0f}, up);
+    // Unity's WorldToScreenPoint uses the camera's view matrix, which has no
+    // roll. Taking `up` from the head transform picks up its roll and tilted the
+    // joints diagonally, so the basis is built from the world up instead:
+    // right = worldUp x forward, up = forward x right.
+    up[0] = 0.0f;
+    up[1] = 1.0f;
+    up[2] = 0.0f;
 
     float right[3] = {
         up[1] * forward[2] - up[2] * forward[1],
