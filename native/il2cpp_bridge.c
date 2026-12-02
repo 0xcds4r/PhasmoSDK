@@ -1060,10 +1060,21 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
     // LocalPlayer+0x30 is not the rendering camera (its projection puts every
     // joint behind the camera). Only the hooked camera, validated to sit at the
     // player, is trusted; otherwise the hand written view is used.
-    const uint64_t camera_object =
+    uint64_t camera_object =
         g_camera_override != 0
             ? g_camera_override
             : ((camera_hook_value != 0 && camera_is_player) ? camera_hook_value : 0);
+    // The camera is destroyed when the level is unloaded, and its pointer stays
+    // in the state cache for up to a second.
+    if (camera_object != 0 && !object_alive(camera_object)) {
+        camera_object = 0;
+    }
+    if (camera_object == 0) {
+        static uint64_t dead_camera = 0;
+        if (g_camera_override != 0 && g_camera_override != dead_camera) {
+            dead_camera = g_camera_override;
+        }
+    }
     const int have_camera = camera_object != 0 && g_methods.world_to_screen != NULL;
     uint64_t camera_native = 0;
     float camera_scale_x = 1.0f;

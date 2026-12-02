@@ -449,29 +449,6 @@ void gamestate_poll(GameState *state) {
         const uintptr_t journal = read_u64(local_player + 0x28);
         if (journal != 0) {
             state->journal_open = read_u8(journal + 0xb0) != 0;
-            // Diff the object byte by byte: a journal-open flag shows up as a
-            // byte toggling between 0 and 1 when J is pressed.
-            static uintptr_t prev_object = 0;
-            static uint8_t prev[0x140];
-            uint8_t current[0x140];
-            if (journal != prev_object) {
-                memset(prev, 0, sizeof(prev));
-                prev_object = journal;
-            }
-            if (read_mem(journal + 0x18, current, sizeof(current))) {
-                for (size_t i = 0; i < sizeof(current); ++i) {
-                    if (current[i] == prev[i]) {
-                        continue;
-                    }
-                    FILE *file = fopen("/tmp/phasmosdk-vk.log", "a");
-                    if (file != NULL) {
-                        fprintf(file, "journal: +0x%zx %u -> %u\n", 0x18 + i,
-                                (unsigned)prev[i], (unsigned)current[i]);
-                        fclose(file);
-                    }
-                }
-                memcpy(prev, current, sizeof(prev));
-            }
         }
     }
     if (player != 0) {
