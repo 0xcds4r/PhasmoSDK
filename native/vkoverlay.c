@@ -158,7 +158,7 @@ static VkLayerDeviceCreateInfo *device_chain_info(const VkDeviceCreateInfo *info
 // --- text ---------------------------------------------------------------
 
 #include "font8x8_basic.h"
-#include "menu.h"
+#include "evdevinput.h"
 
 #define TEXT_SCALE 2
 #define GLYPH_PX 8
@@ -224,8 +224,39 @@ static float g_segments[21][4];
 static int g_segment_count = 0;
 static int g_bone_count = 0;
 static unsigned long long g_bridge_ghost = 0;
+static int g_hotkey_ready = 0;
+static int g_panel_visible = 1;
+static volatile int g_esp = 1;
+static volatile int g_sprint = 0;
 static unsigned long long g_player_camera = 0;
 static unsigned long long g_player_object = 0;
+
+// F6 panel, F7 skeleton, F9 infinite sprint.
+static void hotkeys_poll(void) {
+    if (!g_hotkey_ready) {
+        g_hotkey_ready = evdevinput_init();
+        if (g_hotkey_ready) {
+            evdevinput_watch(64);  // KEY_F6
+            evdevinput_watch(65);  // KEY_F7
+            evdevinput_watch(67);  // KEY_F9
+        }
+    }
+    if (!g_hotkey_ready) {
+        return;
+    }
+    if (evdevinput_take(64)) {
+        g_panel_visible = !g_panel_visible;
+    }
+    if (evdevinput_take(65)) {
+        g_esp = !g_esp;
+    }
+    if (evdevinput_take(67)) {
+        g_sprint = !g_sprint;
+    }
+    if (g_sprint) {
+        gamestate_keep_stamina(g_player_object);
+    }
+}
 
 static void hud_set_line(int index, const char *text) {
     if (index < 0 || index >= HUD_MAX_LINES) {
@@ -272,7 +303,6 @@ static void *state_thread(void *argument) {
         hud_set_linef(2, "Ghost: %s", state.have_ghost ? state.ghost : "-");
         hud_set_linef(3, "Ghost room: %s%s", state.have_ghost ? state.ghost_room : "-",
                       state.hunting ? "  HUNTING" : "");
-        menu_set_journal(state.journal_open);
         pthread_mutex_lock(&g_hud_mutex);
         g_bridge_target = state.ghost_object != 0 ? state.ghost_object : state.player_object;
         g_bridge_ghost = state.ghost_object;
@@ -565,16 +595,8 @@ static void update_bridge(uint32_t screen_width, uint32_t screen_height) {
     if (player_object != 0) {
         bridge_set_player(player_object);
     }
-    menu_set_objects(g_player_object, ghost);
-    // Resolving il2cpp / polling Input from the presenting thread while the
-    // lobby is still streaming kills this build, so the menu only goes live once
-    // a contract has a ghost (the point where the bridge is already resolved).
-    // il2cpp must not be resolved while the lobby is streaming (it kills this
-    // build), so the menu goes live only once a contract has a ghost - the path
-    // where the bridge is already resolved and stable.
-    menu_allow(1);
-    menu_update((int)screen_width, (int)screen_height);
-    if (ghost != 0 && menu_esp()) {
+    hotkeys_poll();
+    if (ghost != 0 && g_esp) {
         bridge_set_target(target);
         bridge_poll();
         float segments[21][4] = {};
@@ -586,7 +608,7 @@ static void update_bridge(uint32_t screen_width, uint32_t screen_height) {
         g_bone_count = count;
         pthread_mutex_unlock(&g_hud_mutex);
         hud_set_linef(4, "Bones: %d", count);
-    } else if (!menu_esp()) {
+    } else if (!g_esp) {
         pthread_mutex_lock(&g_hud_mutex);
         g_segment_count = 0;
         pthread_mutex_unlock(&g_hud_mutex);
@@ -794,7 +816,13 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
     int panel_width = 0;
     int panel_height = 0;
     hud_set_linef(0, "FPS %d", fps > 0 ? fps : 0);
-    rasterize_panel(&panel_width, &panel_height);
+    hotkeys_poll();
+    if (!g_panel_visible) {
+        panel_width = 0;
+        panel_height = 0;
+    } else {
+        rasterize_panel(&panel_width, &panel_height);
+    }
     if (g_device.FlushMappedMemoryRanges != NULL) {
         VkMappedMemoryRange mapped = {
             .sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,
@@ -832,18 +860,20 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
                                 VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0, NULL, 0, NULL, 1,
                                 &to_transfer);
 
-    VkBufferImageCopy region = {
-        .bufferOffset = 0,
-        // Rows in the staging buffer are PANEL_MAX_WIDTH wide; without this
-        // the copy would read them as panel_width and smear the text.
-        .bufferRowLength = PANEL_MAX_WIDTH,
-        .bufferImageHeight = 0,
-        .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
-        .imageOffset = {8, 8, 0},
-        .imageExtent = {(uint32_t)panel_width, (uint32_t)panel_height, 1},
-    };
-    g_device.CmdCopyBufferToImage(g_device.command, g_device.buffer, image,
-                                  VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
+    if (panel_width > 0 && panel_height > 0) {
+        VkBufferImageCopy region = {
+            .bufferOffset = 0,
+            // Rows in the staging buffer are PANEL_MAX_WIDTH wide; without this
+            // the copy would read them as panel_width and smear the text.
+            .bufferRowLength = PANEL_MAX_WIDTH,
+            .bufferImageHeight = 0,
+            .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
+            .imageOffset = {8, 8, 0},
+            .imageExtent = {(uint32_t)panel_width, (uint32_t)panel_height, 1},
+        };
+        g_device.CmdCopyBufferToImage(g_device.command, g_device.buffer, image,
+                                      VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
+    }
 
     VkImageMemoryBarrier to_present = to_transfer;
     to_present.srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
@@ -890,42 +920,6 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         };
         g_device.CmdCopyBufferToImage(g_device.command, g_device.canvas, image,
                                       VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &bone_region);
-    }
-
-    int menu_x = 0;
-    int menu_y = 0;
-    int menu_w = 0;
-    int menu_h = 0;
-    if (menu_rasterize((int)chain->extent.width, (int)chain->extent.height, &menu_x, &menu_y,
-                       &menu_w, &menu_h)) {
-        if (g_device.FlushMappedMemoryRanges != NULL) {
-            VkMappedMemoryRange canvas_range = {
-                .sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,
-                .memory = g_device.canvas_memory,
-                .offset = 0,
-                .size = VK_WHOLE_SIZE,
-            };
-            g_device.FlushMappedMemoryRanges(g_device.device, 1, &canvas_range);
-        }
-        if (menu_x + menu_w > (int)chain->extent.width) {
-            menu_w = (int)chain->extent.width - menu_x;
-        }
-        if (menu_y + menu_h > (int)chain->extent.height) {
-            menu_h = (int)chain->extent.height - menu_y;
-        }
-        if (menu_x >= 0 && menu_y >= 0 && menu_w > 0 && menu_h > 0) {
-            VkBufferImageCopy menu_region = {
-                .bufferOffset = (VkDeviceSize)((menu_y * CANVAS_WIDTH + menu_x) * 4),
-                .bufferRowLength = CANVAS_WIDTH,
-                .bufferImageHeight = 0,
-                .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
-                .imageOffset = {menu_x, menu_y, 0},
-                .imageExtent = {(uint32_t)menu_w, (uint32_t)menu_h, 1},
-            };
-            g_device.CmdCopyBufferToImage(g_device.command, g_device.canvas, image,
-                                          VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1,
-                                          &menu_region);
-        }
     }
 
     if (g_device.EndCommandBuffer(g_device.command) != VK_SUCCESS) {

@@ -12,8 +12,9 @@ extern "C" {
 
 int evdevinput_init(void);
 
-// Rising edge of F8, consumed by the caller.
-int evdevinput_f8_pressed(void);
+// Register a key code for edge detection and consume its rising edge.
+void evdevinput_watch(int code);
+int evdevinput_take(int code);
 
 // Accumulated relative mouse motion and the left-button edge.
 void evdevinput_take_mouse(int *dx, int *dy, int *clicked);

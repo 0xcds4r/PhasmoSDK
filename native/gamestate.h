@@ -30,5 +30,8 @@ void gamestate_poll(GameState *state);
 // called again later. Expensive: call a few seconds apart while unresolved.
 void gamestate_tick(void);
 
+// Keeps the player's stamina topped up (infinite sprint) while `player` is live.
+void gamestate_keep_stamina(unsigned long long player);
+
 // Logs the player's object graph with class names (memory reads only).
 void gamestate_dump_player(void);

@@ -15,6 +15,10 @@
 
 static int g_fds[MAX_DEVICES];
 static int g_count;
+#define WATCHED_KEYS 8
+static int g_watched[WATCHED_KEYS];
+static volatile int g_watched_pending[WATCHED_KEYS];
+static int g_watched_count;
 static volatile int g_f8;
 static volatile int g_click;
 static volatile int g_dx;
@@ -57,6 +61,19 @@ static void *reader_thread(void *argument) {
                     // keyboard + virtual), so presses are debounced.
                     static long last_f8 = 0;
                     static long last_click = 0;
+                    static long last_key[WATCHED_KEYS];
+                    if (event->value == 1) {
+                        for (int w = 0; w < g_watched_count; ++w) {
+                            if (g_watched[w] != event->code) {
+                                continue;
+                            }
+                            const long stamp = now_ms();
+                            if (stamp - last_key[w] > 300) {
+                                last_key[w] = stamp;
+                                g_watched_pending[w] = 1;
+                            }
+                        }
+                    }
                     if (event->code == KEY_F8 && event->value == 1) {
                         const long stamp = now_ms();
                         if (stamp - last_f8 > 300) {
@@ -126,10 +143,19 @@ int evdevinput_init(void) {
     return 1;
 }
 
-int evdevinput_f8_pressed(void) {
-    if (g_f8) {
-        g_f8 = 0;
-        return 1;
+void evdevinput_watch(int code) {
+    if (g_watched_count >= WATCHED_KEYS) {
+        return;
+    }
+    g_watched[g_watched_count++] = code;
+}
+
+int evdevinput_take(int code) {
+    for (int w = 0; w < g_watched_count; ++w) {
+        if (g_watched[w] == code && g_watched_pending[w]) {
+            g_watched_pending[w] = 0;
+            return 1;
+        }
     }
     return 0;
 }

@@ -316,6 +316,40 @@ void gamestate_dump_player(void) {
     fclose(file);
 }
 
+void gamestate_keep_stamina(unsigned long long player) {
+    if (player == 0) {
+        return;
+    }
+    const uintptr_t stamina = read_u64((uintptr_t)player + 0x98);
+    if (stamina == 0) {
+        return;
+    }
+    float current = 0.0f;
+    float maximum = 0.0f;
+    if (!read_mem(stamina + 0x3c, &current, sizeof(current)) ||
+        !read_mem(stamina + 0x40, &maximum, sizeof(maximum))) {
+        return;
+    }
+    static float logged_current = -1.0f;
+    static float logged_maximum = -1.0f;
+    if (current != logged_current || maximum != logged_maximum) {
+        logged_current = current;
+        logged_maximum = maximum;
+        FILE *file = fopen("/tmp/phasmosdk-vk.log", "a");
+        if (file != NULL) {
+            fprintf(file, "stamina: current %.2f max %.2f\n", current, maximum);
+            fclose(file);
+        }
+    }
+    if (maximum > 0.0f && current < maximum) {
+        const int fd = open("/proc/self/mem", O_RDWR);
+        if (fd >= 0) {
+            pwrite(fd, &maximum, sizeof(maximum), (off_t)(stamina + 0x3c));
+            close(fd);
+        }
+    }
+}
+
 void gamestate_tick(void) {
     if (!g_initialised) {
         return;
