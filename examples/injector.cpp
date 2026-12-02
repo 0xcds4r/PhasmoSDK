@@ -392,18 +392,7 @@ int main(int argc, char** argv) {
     }
 
     LogLine("APC queued: %s", apc_queued ? "yes" : "no");
-    if (apc_queued) {
-        const char* file = std::strrchr(dll, '\\');
-        file = file != nullptr ? file + 1 : dll;
-        for (int attempt = 0; attempt < 50; ++attempt) {
-            Sleep(100);
-            void* base = TargetModuleBase(pid, file);
-            if (base != nullptr) {
-                module = static_cast<DWORD>(reinterpret_cast<uintptr_t>(base));
-                break;
-            }
-        }
-    }
+
 
     if (module == 0) {
         LogLine("APC did not fire, falling back to a remote thread");
@@ -444,11 +433,7 @@ int main(int argc, char** argv) {
     VirtualFreeEx(process, remote, 0, MEM_RELEASE);
 
     LogLine("injected into pid %lu, loader entry unlinked: %s", pid, hidden ? "yes" : "no");
-    if (hidden) {
-        // Verify through the target's own module list (Toolhelp walks the PEB).
-        LogLine("still visible in module list: %s",
-                IsModuleVisibleInTarget(pid, dll) ? "yes (problem)" : "no");
-    }
+
 
     CloseHandle(process);
     return 0;
