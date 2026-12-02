@@ -161,6 +161,7 @@ static VkLayerDeviceCreateInfo *device_chain_info(const VkDeviceCreateInfo *info
 #include "evdevinput.h"
 
 #define TEXT_SCALE 1
+#define CHAR_W (GLYPH_PX * TEXT_SCALE)
 #define GLYPH_PX 8
 #define LINE_HEIGHT (GLYPH_PX * TEXT_SCALE + 2)
 #define PANEL_PADDING 8
@@ -237,6 +238,9 @@ static char g_state_ghost[128] = "-";
 static char g_state_ghost_room[64] = "-";
 static int g_state_hunting = 0;
 static int g_state_phase = 0;
+static char g_notice_text[64] = "";
+static double g_notice_until = 0.0;
+static uint8_t g_notice_r = 255, g_notice_g = 255, g_notice_b = 255;
 
 // F6 panel, F7 skeleton, F9 infinite sprint.
 static void hotkeys_poll(void) {
@@ -313,6 +317,16 @@ static void *state_thread(void *argument) {
                  state.have_ghost ? state.ghost : "-");
         snprintf(g_state_ghost_room, sizeof(g_state_ghost_room), "%s",
                  state.have_ghost ? state.ghost_room : "-");
+        static int previous_hunting = 0;
+        if (state.hunting != previous_hunting) {
+            previous_hunting = state.hunting;
+            snprintf(g_notice_text, sizeof(g_notice_text), "%s",
+                     state.hunting ? "HUNT STARTED" : "HUNT ENDED");
+            g_notice_r = state.hunting ? 255 : 80;
+            g_notice_g = state.hunting ? 70 : 255;
+            g_notice_b = 70;
+            g_notice_until = now_seconds() + 2.5;
+        }
         g_state_hunting = state.hunting;
         g_state_phase = state.phase;
         pthread_mutex_unlock(&g_hud_mutex);
@@ -704,7 +718,11 @@ static void add_bone_tile(int *xs, int *ys, int *sizes, int *points, int max_poi
     }
     for (int dy = -half; dy <= half; ++dy) {
         for (int dx = -half; dx <= half; ++dx) {
-            canvas_plot(x + dx, y + dy, 60, 255, 90);
+            if (g_state_hunting) {
+                canvas_plot(x + dx, y + dy, 255, 60, 60);
+            } else {
+                canvas_plot(x + dx, y + dy, 60, 255, 90);
+            }
         }
     }
     xs[*points] = x;
@@ -785,6 +803,63 @@ static int prepare_skeleton_points(int *xs, int *ys, int *sizes, int max_points,
     return points;
 }
 
+static void canvas_text(int origin_x, int origin_y, const char *value, uint8_t r, uint8_t g,
+                        uint8_t b) {
+    int x = origin_x;
+    for (const char *cursor = value; *cursor != 0; ++cursor) {
+        const unsigned char character = (unsigned char)*cursor;
+        const char *glyph = font8x8_basic[character < 128 ? character : '?'];
+        for (int row = 0; row < GLYPH_PX; ++row) {
+            for (int column = 0; column < GLYPH_PX; ++column) {
+                if ((glyph[row] & (1 << column)) == 0) {
+                    continue;
+                }
+                for (int dy = 0; dy < TEXT_SCALE; ++dy) {
+                    for (int dx = 0; dx < TEXT_SCALE; ++dx) {
+                        canvas_plot(x + column * TEXT_SCALE + dx, origin_y + row * TEXT_SCALE + dy,
+                                    r, g, b);
+                    }
+                }
+            }
+        }
+        x += CHAR_W;
+    }
+}
+
+// Returns 1 when a notification rect was drawn into the canvas.
+static int rasterize_notice(uint32_t screen_width, int *out_x, int *out_y, int *out_w,
+                            int *out_h) {
+    if (g_notice_text[0] == 0 || now_seconds() > g_notice_until) {
+        return 0;
+    }
+    const int text_pixels = (int)strlen(g_notice_text) * CHAR_W;
+    const int padding = 10;
+    const int width = text_pixels + padding * 2;
+    const int height = GLYPH_PX * TEXT_SCALE + padding * 2;
+    int x = ((int)screen_width - width) / 2;
+    int y = 60;
+    if (x < 8) {
+        x = 8;
+    }
+    if (y + height > 300) {
+        return 0;
+    }
+    for (int dy = 0; dy < height; ++dy) {
+        for (int dx = 0; dx < width; ++dx) {
+            const int border = (dx == 0 || dy == 0 || dx == width - 1 || dy == height - 1);
+            canvas_plot(x + dx, y + dy, border ? 120 : 14, border ? 40 : 16,
+                        border ? 40 : 22);
+        }
+    }
+    canvas_text(x + padding, y + padding, g_notice_text, g_notice_r, g_notice_g,
+                g_notice_b);
+    *out_x = x;
+    *out_y = y;
+    *out_w = width;
+    *out_h = height;
+    return 1;
+}
+
 static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int fps) {
     start_state_thread();
     if (chain != NULL) {
@@ -857,9 +932,15 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
     hud_set_linef(0, "FPS %d | %s | Room: %s | Ghost: %s | Ghost room: %s%s",
                   fps > 0 ? fps : 0, phase_name, room, ghost_name, ghost_room,
                   hunting ? " HUNTING" : "");
-    hud_set_linef(1, "[F6] info %s | [F7] skeleton %s | [F9] sprint %s | bones %d",
-                  g_panel_visible ? "ON" : "OFF", g_esp ? "ON" : "OFF",
-                  g_sprint ? "ON" : "OFF", g_bone_count);
+    if (g_bone_count > 0) {
+        hud_set_linef(1, "[F6] info %s | [F7] skeleton %s | [F9] sprint %s | bones %d",
+                      g_panel_visible ? "ON" : "OFF", g_esp ? "ON" : "OFF",
+                      g_sprint ? "ON" : "OFF", g_bone_count);
+    } else {
+        hud_set_linef(1, "[F6] info %s | [F7] skeleton %s | [F9] sprint %s",
+                      g_panel_visible ? "ON" : "OFF", g_esp ? "ON" : "OFF",
+                      g_sprint ? "ON" : "OFF");
+    }
     hotkeys_poll();
     if (!g_panel_visible) {
         panel_width = 0;
@@ -992,6 +1073,36 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         };
         g_device.CmdCopyBufferToImage(g_device.command, g_device.canvas, image,
                                       VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &bone_region);
+    }
+
+    int notice_x = 0;
+    int notice_y = 0;
+    int notice_w = 0;
+    int notice_h = 0;
+    if (rasterize_notice(chain->extent.width, &notice_x, &notice_y, &notice_w, &notice_h)) {
+        if (g_device.FlushMappedMemoryRanges != NULL) {
+            VkMappedMemoryRange canvas_range = {
+                .sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,
+                .memory = g_device.canvas_memory,
+                .offset = 0,
+                .size = VK_WHOLE_SIZE,
+            };
+            g_device.FlushMappedMemoryRanges(g_device.device, 1, &canvas_range);
+        }
+        if (notice_w > 0 && notice_h > 0 && notice_x + notice_w <= (int)chain->extent.width &&
+            notice_y + notice_h <= (int)chain->extent.height) {
+            VkBufferImageCopy notice_region = {
+                .bufferOffset = (VkDeviceSize)((notice_y * CANVAS_WIDTH + notice_x) * 4),
+                .bufferRowLength = CANVAS_WIDTH,
+                .bufferImageHeight = 0,
+                .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
+                .imageOffset = {notice_x, notice_y, 0},
+                .imageExtent = {(uint32_t)notice_w, (uint32_t)notice_h, 1},
+            };
+            g_device.CmdCopyBufferToImage(g_device.command, g_device.canvas, image,
+                                          VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1,
+                                          &notice_region);
+        }
     }
 
     if (g_device.EndCommandBuffer(g_device.command) != VK_SUCCESS) {
