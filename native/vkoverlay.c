@@ -18,6 +18,7 @@
 #include <stdlib.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <math.h>
 #include <string.h>
 #include <time.h>
 
@@ -612,10 +613,40 @@ static void canvas_line(int x0, int y0, int x1, int y1, uint8_t r, uint8_t g, ui
     }
 }
 
-// Paints a small square at every projected bone and returns the points. One
-// copy per point keeps the rest of the frame untouched (a full-region copy
-// would overwrite the scene, since buffer->image copies cannot blend).
+// Paints the skeleton into the canvas and returns the squares to copy. buffer ->
+// image copies cannot blend, so every copied square must be fully covered by the
+// stroke: the bones are drawn as overlapping 7x7 tiles along each segment, which
+// reads as one continuous ~7 px line.
 #define BONE_DOT 7
+#define BONE_STEP 4
+#define SKELETON_MAX_TILES 512
+
+static void add_bone_tile(int *xs, int *ys, int *points, int max_points, int x, int y,
+                          uint32_t swapchain_width, uint32_t swapchain_height) {
+    if (*points >= max_points) {
+        return;
+    }
+    if (x < BONE_DOT || y < BONE_DOT || x >= (int)swapchain_width - BONE_DOT ||
+        y >= (int)swapchain_height - BONE_DOT) {
+        return;
+    }
+    for (int k = 0; k < *points; ++k) {
+        const int dx = xs[k] - x;
+        const int dy = ys[k] - y;
+        if (dx * dx + dy * dy <= 4) {
+            return;  // already painted, the copy would be redundant
+        }
+    }
+    for (int dy = -BONE_DOT / 2; dy <= BONE_DOT / 2; ++dy) {
+        for (int dx = -BONE_DOT / 2; dx <= BONE_DOT / 2; ++dx) {
+            canvas_plot(x + dx, y + dy, 60, 255, 90);
+        }
+    }
+    xs[*points] = x;
+    ys[*points] = y;
+    ++*points;
+}
+
 static int prepare_skeleton_points(int *xs, int *ys, int max_points, uint32_t swapchain_width,
                                    uint32_t swapchain_height) {
     float segments[21][4];
@@ -629,35 +660,26 @@ static int prepare_skeleton_points(int *xs, int *ys, int max_points, uint32_t sw
     }
 
     int points = 0;
-    for (int i = 0; i < count && points < max_points; ++i) {
-        for (int endpoint = 0; endpoint < 2 && points < max_points; ++endpoint) {
-            const int x = (int)segments[i][endpoint * 2];
-            // bridge_skeleton returns top-left origin coordinates (it flips the
-            // NDC y itself); flipping again here mirrored the whole skeleton
-            // vertically, which put a ghost standing on the floor in the sky.
-            const int y = (int)segments[i][endpoint * 2 + 1];
-            if (x < BONE_DOT || y < BONE_DOT || x >= (int)swapchain_width - BONE_DOT ||
-                y >= (int)swapchain_height - BONE_DOT) {
-                continue;
-            }
-            int duplicate = 0;
-            for (int k = 0; k < points; ++k) {
-                if (xs[k] == x && ys[k] == y) {
-                    duplicate = 1;
-                    break;
-                }
-            }
-            if (duplicate) {
-                continue;
-            }
-            for (int dy = -BONE_DOT / 2; dy <= BONE_DOT / 2; ++dy) {
-                for (int dx = -BONE_DOT / 2; dx <= BONE_DOT / 2; ++dx) {
-                    canvas_plot(x + dx, y + dy, 60, 255, 90);
-                }
-            }
-            xs[points] = x;
-            ys[points] = y;
-            ++points;
+    for (int i = 0; i < count; ++i) {
+        const float x0f = segments[i][0];
+        const float y0f = segments[i][1];
+        const float x1f = segments[i][2];
+        const float y1f = segments[i][3];
+        add_bone_tile(xs, ys, &points, max_points, (int)x0f, (int)y0f, swapchain_width,
+                      swapchain_height);
+        add_bone_tile(xs, ys, &points, max_points, (int)x1f, (int)y1f, swapchain_width,
+                      swapchain_height);
+        const float dx = x1f - x0f;
+        const float dy = y1f - y0f;
+        const float length = sqrtf(dx * dx + dy * dy);
+        int steps = (int)(length / (float)BONE_STEP);
+        if (steps < 1) {
+            steps = 1;
+        }
+        for (int step = 1; step < steps; ++step) {
+            const float t = (float)step / (float)steps;
+            add_bone_tile(xs, ys, &points, max_points, (int)(x0f + dx * t),
+                          (int)(y0f + dy * t), swapchain_width, swapchain_height);
         }
     }
 
@@ -690,7 +712,7 @@ static int prepare_skeleton_points(int *xs, int *ys, int max_points, uint32_t sw
             xs[0] = x;
             ys[0] = y;
             points = 1;
-            return points | 0x100;  // marker, not a joint: drawn with a bigger box
+            return points | 0x4000;  // marker, not a joint
         }
     }
     return points;
@@ -809,11 +831,11 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
                                 &to_present);
 
     // Skeleton: one small copy per joint.
-    int bone_x[48];
-    int bone_y[48];
-    const int bone_raw = prepare_skeleton_points(bone_x, bone_y, 48, chain->extent.width,
-                                                 chain->extent.height);
-    const int bone_count = bone_raw & 0xFF;
+    int bone_x[SKELETON_MAX_TILES];
+    int bone_y[SKELETON_MAX_TILES];
+    const int bone_raw = prepare_skeleton_points(bone_x, bone_y, SKELETON_MAX_TILES,
+                                                 chain->extent.width, chain->extent.height);
+    const int bone_count = bone_raw & 0x3FFF;
     if (bone_count > 0 && g_device.FlushMappedMemoryRanges != NULL) {
         VkMappedMemoryRange canvas_range = {
             .sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,
@@ -825,7 +847,7 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
     }
     static int bone_trace = 0;
     if (bone_trace++ < 5) {
-        log_line("bones: %d points of %d segments, extent %ux%u, canvas %p, first %d,%d",
+        log_line("bones: %d tiles of %d segments, extent %ux%u, canvas %p, first %d,%d",
                  bone_count, g_segment_count, chain->extent.width, chain->extent.height,
                  (void *)g_device.canvas_pixels, bone_count > 0 ? bone_x[0] : -1,
                  bone_count > 0 ? bone_y[0] : -1);
