@@ -280,7 +280,8 @@ static void hotkeys_poll(void) {
     }
     if (evdevinput_take(68)) {  // KEY_F10
         g_bright = !g_bright;
-        log_line("brightness: unavailable in this build");
+        const int ok = bridge_torch_light(g_bright);
+        log_line("brightness: %s%s", g_bright ? "on" : "off", ok ? "" : " (no torch)");
     }
     if (g_light_watch) {
         static double last_watch = 0.0;

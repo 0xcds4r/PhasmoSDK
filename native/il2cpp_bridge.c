@@ -1773,6 +1773,54 @@ void bridge_lights_set(int enabled) {
     bridge_log("lights: %s %d", enabled ? "boosted" : "restored", applied);
 }
 
+// Boosts the player's torch Light by writing the native fields directly. The
+// dump showed +0xc8 == Torch.startIntensity (1.800) and +0xcc/+0x1e8 == 15.000
+// (the range), so those are written instead of calling the crashing setters.
+int bridge_torch_light(int enabled) {
+    if (!g_resolved) {
+        bridge_log("torch: bridge not resolved");
+        return 0;
+    }
+    if (g_player == 0 || !object_alive(g_player)) {
+        bridge_log("torch: player unavailable");
+        return 0;
+    }
+    const uint64_t flashlight = read_pointer((uintptr_t)g_player + 0x170);
+    if (!object_alive(flashlight)) {
+        bridge_log("torch: no flashlight component");
+        return 0;
+    }
+    const uint64_t torch = read_pointer((uintptr_t)flashlight + 0x38);
+    if (!object_alive(torch)) {
+        bridge_log("torch: nothing equipped");
+        return 0;
+    }
+    const uint64_t light = read_pointer((uintptr_t)torch + 0x3d8);
+    const uint64_t native = object_alive(light) ? read_pointer((uintptr_t)light + 0x10) : 0;
+    if (!native_alive(native)) {
+        bridge_log("torch: native light missing");
+        return 0;
+    }
+    float start = 1.8f;
+    read_mem((uintptr_t)torch + 0x448, &start, sizeof(start));
+    if (start <= 0.0f || start > 100.0f) {
+        start = 1.8f;
+    }
+    const float intensity = enabled ? 25.0f : start;
+    const float range = enabled ? 120.0f : 15.0f;
+    const int fd = open("/proc/self/mem", O_RDWR);
+    if (fd < 0) {
+        return 0;
+    }
+    pwrite(fd, &intensity, sizeof(intensity), (off_t)(native + 0xc8));
+    pwrite(fd, &range, sizeof(range), (off_t)(native + 0xcc));
+    pwrite(fd, &range, sizeof(range), (off_t)(native + 0x1e8));
+    close(fd);
+    bridge_log("torch: native %p intensity %.2f range %.0f (%s)", (void *)native, intensity,
+               range, enabled ? "boosted" : "restored");
+    return 1;
+}
+
 // Read-only watch of the player's torch Light native object. The managed setters
 // crash this build, so the intensity field has to be identified from its
 // behaviour: run with PHASMO_LIGHT_WATCH=1, toggle the flashlight in game, and the
