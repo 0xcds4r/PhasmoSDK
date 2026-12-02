@@ -29,26 +29,126 @@ bool ReadFileBytes(const char* path, std::vector<unsigned char>* out) {
     return read == out->size();
 }
 
-// Resolves an imported module and its export. System DLLs are at identical
-// bases across the prefix under Wine, so the address found here is valid in the
-// target.
-void* ResolveExport(const char* module_name, const char* function_name, WORD ordinal) {
+struct RemoteModule {
+    ULONGLONG base = 0;
+    ULONGLONG size = 0;
+};
+
+// Reads the target's PEB loader list (no Toolhelp: it suspends the process).
+bool FindRemoteModule(HANDLE process, const char* name, RemoteModule* out) {
+    using NtQueryInformationProcessFn = LONG(WINAPI*)(HANDLE, ULONG, PVOID, ULONG, PULONG);
+    static auto query = reinterpret_cast<NtQueryInformationProcessFn>(
+        GetProcAddress(GetModuleHandleA("ntdll.dll"), "NtQueryInformationProcess"));
+    if (query == nullptr) {
+        return false;
+    }
+    struct ProcessBasicInformation {
+        LONG exit_status;
+        PVOID peb_base_address;
+        ULONG_PTR affinity_mask;
+        LONG base_priority;
+        ULONG_PTR unique_process_id;
+        ULONG_PTR inherited_from_unique_process_id;
+    } info = {};
+    if (query(process, 0, &info, sizeof(info), nullptr) != 0 || info.peb_base_address == nullptr) {
+        return false;
+    }
+    struct ListEntry {
+        ListEntry* forward;
+        ListEntry* backward;
+    };
+    struct UnicodeString {
+        USHORT length;
+        USHORT maximum_length;
+        PWSTR buffer;
+    };
+    struct ModuleEntry {
+        ListEntry load_order;
+        ListEntry memory_order;
+        ListEntry init_order;
+        ULONGLONG base;
+        ULONGLONG entry_point;
+        ULONG size;
+        ULONG flags;
+        USHORT load_count;
+        USHORT tls_index;
+        ListEntry hash_links;
+        ULONG time_date_stamp;
+        UnicodeString full_name;
+        UnicodeString base_name;
+    };
+    BYTE peb[0x40] = {};
+    if (!ReadProcessMemory(process, info.peb_base_address, peb, sizeof(peb), nullptr)) {
+        return false;
+    }
+    const ULONGLONG ldr = *reinterpret_cast<ULONGLONG*>(peb + 0x18);
+    if (ldr == 0) {
+        return false;
+    }
+    // LDR_DATA_TABLE_ENTRY.InLoadOrderLinks is the first member; the list head
+    // sits at PebLdrData + 0x10.
+    ListEntry head = {};
+    if (!ReadProcessMemory(process, reinterpret_cast<void*>(ldr + 0x10), &head, sizeof(head),
+                           nullptr)) {
+        return false;
+    }
+    ULONGLONG node = reinterpret_cast<ULONGLONG>(head.forward);
+    for (int guard = 0; guard < 512 && node != ldr + 0x10; ++guard) {
+        ModuleEntry entry = {};
+        if (!ReadProcessMemory(process, reinterpret_cast<void*>(node), &entry, sizeof(entry),
+                               nullptr)) {
+            return false;
+        }
+        if (entry.base_name.buffer != nullptr && entry.base_name.length > 0) {
+            wchar_t buffer[128] = {};
+            const size_t bytes = entry.base_name.length < sizeof(buffer) - 2
+                                     ? entry.base_name.length
+                                     : sizeof(buffer) - 2;
+            if (ReadProcessMemory(process, entry.base_name.buffer, buffer, bytes, nullptr)) {
+                char narrow[128] = {};
+                WideCharToMultiByte(CP_ACP, 0, buffer, -1, narrow, sizeof(narrow), nullptr, nullptr);
+                if (_stricmp(narrow, name) == 0) {
+                    out->base = entry.base;
+                    out->size = entry.size;
+                    return true;
+                }
+            }
+        }
+        node = reinterpret_cast<ULONGLONG>(entry.load_order.forward);
+    }
+    return false;
+}
+
+// Resolves an import to the address the *target* uses: export RVA from our own
+// copy of the module plus the target's module base.
+ULONGLONG ResolveExportFor(HANDLE process, const char* module_name, const char* function_name,
+                           WORD ordinal) {
     char name[MAX_PATH] = {};
     std::snprintf(name, sizeof(name), "%s", module_name);
-    HMODULE module = GetModuleHandleA(name);
-    if (module == nullptr && std::strncmp(name, "api-ms-win-crt", 14) == 0) {
-        module = GetModuleHandleA("ucrtbase.dll");
+    const char* local_name = name;
+    if (_strnicmp(name, "api-ms-win-crt", 14) == 0) {
+        local_name = "ucrtbase.dll";
     }
-    if (module == nullptr) {
-        module = LoadLibraryA(name);
+    HMODULE local = GetModuleHandleA(local_name);
+    if (local == nullptr) {
+        local = LoadLibraryA(local_name);
     }
-    if (module == nullptr) {
-        return nullptr;
+    if (local == nullptr) {
+        return 0;
     }
-    if (function_name != nullptr && function_name[0] != '\0') {
-        return reinterpret_cast<void*>(GetProcAddress(module, function_name));
+    FARPROC function = function_name != nullptr && function_name[0] != '\0'
+                           ? GetProcAddress(local, function_name)
+                           : GetProcAddress(local, MAKEINTRESOURCEA(ordinal));
+    if (function == nullptr) {
+        return 0;
     }
-    return reinterpret_cast<void*>(GetProcAddress(module, MAKEINTRESOURCEA(ordinal)));
+    RemoteModule remote_module;
+    if (!FindRemoteModule(process, local_name, &remote_module)) {
+        return 0;
+    }
+    const ULONGLONG rva = reinterpret_cast<ULONGLONG>(function) -
+                          reinterpret_cast<ULONGLONG>(local);
+    return remote_module.base + rva;
 }
 
 bool ApplyRelocations(unsigned char* local, size_t image_size, ULONGLONG image_base,
@@ -88,7 +188,7 @@ bool ApplyRelocations(unsigned char* local, size_t image_size, ULONGLONG image_b
     return true;
 }
 
-void PatchImports(unsigned char* local, ULONGLONG load_base) {
+void PatchImports(HANDLE process, unsigned char* local, ULONGLONG load_base) {
     auto* dos = reinterpret_cast<IMAGE_DOS_HEADER*>(local);
     auto* nt = reinterpret_cast<IMAGE_NT_HEADERS64*>(local + dos->e_lfanew);
     const auto& directory = nt->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_IMPORT];
@@ -106,13 +206,14 @@ void PatchImports(unsigned char* local, ULONGLONG load_base) {
         for (; name_thunk->u1.AddressOfData != 0; ++thunk, ++name_thunk) {
             void* address = nullptr;
             if ((name_thunk->u1.Ordinal & IMAGE_ORDINAL_FLAG64) != 0) {
-                address = ResolveExport(module_name, nullptr,
-                                        static_cast<WORD>(name_thunk->u1.Ordinal & 0xFFFF));
+                address = reinterpret_cast<void*>(ResolveExportFor(
+                    process, module_name, nullptr,
+                    static_cast<WORD>(name_thunk->u1.Ordinal & 0xFFFF)));
             } else {
                 auto* by_name = reinterpret_cast<IMAGE_IMPORT_BY_NAME*>(
                     local + name_thunk->u1.AddressOfData);
-                address = ResolveExport(module_name,
-                                        reinterpret_cast<const char*>(by_name->Name), 0);
+                address = reinterpret_cast<void*>(ResolveExportFor(
+                    process, module_name, reinterpret_cast<const char*>(by_name->Name), 0));
             }
             // Same-base assumption across the prefix: the address resolved here
             // is the one the target uses as well.
@@ -156,7 +257,7 @@ void* ManualMap(HANDLE process, const char* dll_path, const char* log_prefix) {
     const ULONGLONG load_base = reinterpret_cast<ULONGLONG>(remote);
 
     ApplyRelocations(image.data(), image_size, image_base, load_base);
-    PatchImports(image.data(), load_base);
+    PatchImports(process, image.data(), load_base);
 
     const SIZE_T headers = nt->OptionalHeader.SizeOfHeaders;
     if (!WriteProcessMemory(process, remote, image.data(), headers, nullptr)) {
