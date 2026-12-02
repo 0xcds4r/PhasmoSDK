@@ -13,7 +13,7 @@
 #include <unistd.h>
 
 #include "il2cpp_bridge.h"
-#include "xcbinput.h"
+#include "evdevinput.h"
 
 
 // Defined in vkoverlay.c (font8x8_basic.h defines the array, not a reference).
@@ -348,12 +348,13 @@ static void handle_click(int screen_w, int screen_h) {
 
 void menu_update(int screen_w, int screen_h) {
     static int forced = -1;
-    static int xcb_ready = -1;
+    static int input_ready = -1;
+    static int was_open = 0;
     if (forced < 0) {
         forced = getenv("PHASMO_MENU_FORCE") != NULL ? 1 : 0;
     }
-    if (xcb_ready < 0) {
-        xcb_ready = xcbinput_init();
+    if (input_ready < 0) {
+        input_ready = evdevinput_init();
     }
     if (forced) {
         g_open = 1;
@@ -361,7 +362,7 @@ void menu_update(int screen_w, int screen_h) {
         g_cursor_y = screen_h / 2;
         return;
     }
-    if (xcb_ready && xcbinput_f8_pressed()) {
+    if (input_ready && evdevinput_f8_pressed()) {
         g_f8_open = !g_f8_open;
         FILE *log = fopen("/tmp/phasmosdk-vk.log", "a");
         if (log != NULL) {
@@ -370,20 +371,25 @@ void menu_update(int screen_w, int screen_h) {
         }
     }
     g_open = g_f8_open || (g_journal && g_allow);
+    int dx = 0;
+    int dy = 0;
+    int clicked = 0;
+    if (input_ready) {
+        evdevinput_take_mouse(&dx, &dy, &clicked);
+    }
     if (!g_open) {
+        was_open = 0;
         g_cursor_x = -1;
         g_cursor_y = -1;
         return;
     }
-    if (xcb_ready) {
-        if (!xcbinput_cursor(screen_w, screen_h, &g_cursor_x, &g_cursor_y)) {
-            g_cursor_x = screen_w / 2;
-            g_cursor_y = screen_h / 2;
-        }
-    } else {
+    if (!was_open) {
+        was_open = 1;
         g_cursor_x = screen_w / 2;
         g_cursor_y = screen_h / 2;
     }
+    g_cursor_x += dx;
+    g_cursor_y += dy;
     if (g_cursor_x < 0) {
         g_cursor_x = 0;
     }
@@ -397,7 +403,7 @@ void menu_update(int screen_w, int screen_h) {
         g_cursor_y = screen_h - 1;
     }
     update_hover(screen_w, screen_h);
-    if (xcb_ready && xcbinput_left_clicked()) {
+    if (clicked) {
         handle_click(screen_w, screen_h);
     }
 }

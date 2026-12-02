@@ -572,7 +572,7 @@ static void update_bridge(uint32_t screen_width, uint32_t screen_height) {
     // il2cpp must not be resolved while the lobby is streaming (it kills this
     // build), so the menu goes live only once a contract has a ghost - the path
     // where the bridge is already resolved and stable.
-    menu_allow(ghost != 0);
+    menu_allow(1);
     menu_update((int)screen_width, (int)screen_height);
     if (ghost != 0 && menu_esp()) {
         bridge_set_target(target);

@@ -1,0 +1,134 @@
+#include "evdevinput.h"
+
+#include <fcntl.h>
+#include <linux/input.h>
+#include <poll.h>
+#include <pthread.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+#include <sys/ioctl.h>
+#include <unistd.h>
+
+#define MAX_DEVICES 32
+
+static int g_fds[MAX_DEVICES];
+static int g_count;
+static volatile int g_f8;
+static volatile int g_click;
+static volatile int g_dx;
+static volatile int g_dy;
+static int g_started;
+
+static void *reader_thread(void *argument) {
+    (void)argument;
+    struct pollfd fds[MAX_DEVICES];
+    for (;;) {
+        for (int i = 0; i < g_count; ++i) {
+            fds[i].fd = g_fds[i];
+            fds[i].events = POLLIN;
+            fds[i].revents = 0;
+        }
+        const int ready = poll(fds, (nfds_t)g_count, 100);
+        if (ready <= 0) {
+            continue;
+        }
+        for (int i = 0; i < g_count; ++i) {
+            if ((fds[i].revents & POLLIN) == 0) {
+                continue;
+            }
+            struct input_event events[64];
+            const ssize_t bytes = read(g_fds[i], events, sizeof(events));
+            if (bytes <= 0) {
+                continue;
+            }
+            const size_t count = (size_t)bytes / sizeof(events[0]);
+            for (size_t k = 0; k < count; ++k) {
+                const struct input_event *event = &events[k];
+                if (event->type == EV_KEY) {
+                    if (event->code == KEY_F8 && event->value == 1) {
+                        g_f8 = 1;
+                    } else if (event->code == BTN_LEFT && event->value == 1) {
+                        g_click = 1;
+                    }
+                } else if (event->type == EV_REL) {
+                    if (event->code == REL_X) {
+                        g_dx += event->value;
+                    } else if (event->code == REL_Y) {
+                        g_dy += event->value;
+                    }
+                }
+            }
+        }
+    }
+    return NULL;
+}
+
+int evdevinput_init(void) {
+    if (g_started) {
+        return 1;
+    }
+    g_started = 1;
+    for (int index = 0; index < MAX_DEVICES && g_count < MAX_DEVICES; ++index) {
+        char path[32];
+        snprintf(path, sizeof(path), "/dev/input/event%d", index);
+        const int fd = open(path, O_RDONLY | O_NONBLOCK);
+        if (fd < 0) {
+            continue;
+        }
+        unsigned long capabilities[(EV_MAX + 8 * sizeof(unsigned long)) /
+                                   (8 * sizeof(unsigned long))] = {0};
+        if (ioctl(fd, EVIOCGBIT(0, sizeof(capabilities)), capabilities) < 0) {
+            close(fd);
+            continue;
+        }
+        const int has_key = (capabilities[EV_KEY / (8 * sizeof(unsigned long))] >>
+                             (EV_KEY % (8 * sizeof(unsigned long)))) & 1;
+        const int has_rel = (capabilities[EV_REL / (8 * sizeof(unsigned long))] >>
+                             (EV_REL % (8 * sizeof(unsigned long)))) & 1;
+        if (!has_key && !has_rel) {
+            close(fd);
+            continue;
+        }
+        g_fds[g_count++] = fd;
+    }
+    FILE *log = fopen("/tmp/phasmosdk-vk.log", "a");
+    if (log != NULL) {
+        fprintf(log, "evdevinput: %d devices\n", g_count);
+        fclose(log);
+    }
+    if (g_count == 0) {
+        return 0;
+    }
+    pthread_t thread;
+    if (pthread_create(&thread, NULL, reader_thread, NULL) == 0) {
+        pthread_detach(thread);
+    }
+    return 1;
+}
+
+int evdevinput_f8_pressed(void) {
+    if (g_f8) {
+        g_f8 = 0;
+        return 1;
+    }
+    return 0;
+}
+
+void evdevinput_take_mouse(int *dx, int *dy, int *clicked) {
+    if (dx != NULL) {
+        *dx = g_dx;
+        g_dx = 0;
+    }
+    if (dy != NULL) {
+        *dy = g_dy;
+        g_dy = 0;
+    }
+    if (clicked != NULL) {
+        *clicked = 0;
+        if (g_click) {
+            g_click = 0;
+            *clicked = 1;
+        }
+    }
+}
