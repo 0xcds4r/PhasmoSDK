@@ -14,6 +14,7 @@
 
 #include "il2cpp_bridge.h"
 #include "evdevinput.h"
+#include "xcbinput.h"
 
 
 // Defined in vkoverlay.c (font8x8_basic.h defines the array, not a reference).
@@ -349,12 +350,16 @@ static void handle_click(int screen_w, int screen_h) {
 void menu_update(int screen_w, int screen_h) {
     static int forced = -1;
     static int input_ready = -1;
+    static int absolute_ready = -1;
     static int was_open = 0;
     if (forced < 0) {
         forced = getenv("PHASMO_MENU_FORCE") != NULL ? 1 : 0;
     }
     if (input_ready < 0) {
         input_ready = evdevinput_init();
+    }
+    if (absolute_ready < 0) {
+        absolute_ready = xcbinput_init();
     }
     if (forced) {
         g_open = 1;
@@ -385,11 +390,19 @@ void menu_update(int screen_w, int screen_h) {
     }
     if (!was_open) {
         was_open = 1;
-        g_cursor_x = screen_w / 2;
-        g_cursor_y = screen_h / 2;
+        if (!xcbinput_cursor(screen_w, screen_h, &g_cursor_x, &g_cursor_y)) {
+            g_cursor_x = screen_w / 2;
+            g_cursor_y = screen_h / 2;
+        }
     }
-    g_cursor_x += dx;
-    g_cursor_y += dy;
+    // While the journal is open the game releases the pointer, so the absolute
+    // X position is exact and the drawn cursor matches the real one. With the
+    // pointer locked, only the raw deltas are available.
+    if (!g_journal || !absolute_ready ||
+        !xcbinput_cursor(screen_w, screen_h, &g_cursor_x, &g_cursor_y)) {
+        g_cursor_x += dx;
+        g_cursor_y += dy;
+    }
     if (g_cursor_x < 0) {
         g_cursor_x = 0;
     }

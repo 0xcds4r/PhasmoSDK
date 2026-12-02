@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <sys/ioctl.h>
+#include <time.h>
 #include <unistd.h>
 
 #define MAX_DEVICES 32
@@ -19,6 +20,12 @@ static volatile int g_click;
 static volatile int g_dx;
 static volatile int g_dy;
 static int g_started;
+
+static long now_ms(void) {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (long)ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
+}
 
 static void *reader_thread(void *argument) {
     (void)argument;
@@ -46,10 +53,22 @@ static void *reader_thread(void *argument) {
             for (size_t k = 0; k < count; ++k) {
                 const struct input_event *event = &events[k];
                 if (event->type == EV_KEY) {
+                    // Several devices can report the same key (physical
+                    // keyboard + virtual), so presses are debounced.
+                    static long last_f8 = 0;
+                    static long last_click = 0;
                     if (event->code == KEY_F8 && event->value == 1) {
-                        g_f8 = 1;
+                        const long stamp = now_ms();
+                        if (stamp - last_f8 > 300) {
+                            last_f8 = stamp;
+                            g_f8 = 1;
+                        }
                     } else if (event->code == BTN_LEFT && event->value == 1) {
-                        g_click = 1;
+                        const long stamp = now_ms();
+                        if (stamp - last_click > 200) {
+                            last_click = stamp;
+                            g_click = 1;
+                        }
                     }
                 } else if (event->type == EV_REL) {
                     if (event->code == REL_X) {
