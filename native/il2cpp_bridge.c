@@ -501,12 +501,11 @@ static int resolve_il2cpp(void) {
                             ? (void *)win_call1(g_exports.assembly_get_image,
                                                 (uint64_t)(uintptr_t)input_assembly)
                             : NULL;
-    void *cursor_class = input_image != NULL
-                             ? (void *)win_call3(g_exports.class_from_name,
-                                                 (uint64_t)(uintptr_t)input_image,
-                                                 (uint64_t)(uintptr_t)"UnityEngine",
-                                                 (uint64_t)(uintptr_t)"Cursor")
-                             : NULL;
+    // Cursor lives in CoreModule (Input is in InputLegacyModule).
+    void *cursor_class = (void *)win_call3(g_exports.class_from_name,
+                                           (uint64_t)(uintptr_t)core_image,
+                                           (uint64_t)(uintptr_t)"UnityEngine",
+                                           (uint64_t)(uintptr_t)"Cursor");
     void *input_class = input_image != NULL
                             ? (void *)win_call3(g_exports.class_from_name,
                                                 (uint64_t)(uintptr_t)input_image,
@@ -1501,6 +1500,9 @@ int bridge_menu_poll(float *x, float *y, int *clicked) {
     }
     static int f8_down = 0;
     int pressed = 0;
+    if (getenv("PHASMO_MENU_NOINPUT") != NULL) {
+        return 0;
+    }
     if (g_methods.input_key_down != NULL) {
         const int down = (int)(win_call1(g_methods.input_key_down, 289) & 0xFF);  // KeyCode.F8
         pressed = down && !f8_down;
@@ -1517,6 +1519,12 @@ int bridge_menu_poll(float *x, float *y, int *clicked) {
         *clicked = (int)(win_call1(g_methods.input_mouse_down, 0) & 0xFF);
     }
     return pressed;
+}
+
+void bridge_menu_prepare(void) {
+    if (!g_resolved) {
+        resolve_il2cpp();
+    }
 }
 
 // Unlocks and shows the OS cursor (or restores the locked/hidden state).

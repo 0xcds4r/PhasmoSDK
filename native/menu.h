@@ -6,6 +6,9 @@ extern "C" {
 #endif
 
 void menu_set_objects(unsigned long long player, unsigned long long ghost);
+// The Unity metadata is only touched once a level is loaded: resolving it while
+// the lobby is still streaming kills this build.
+void menu_allow(int allow);
 void menu_update(int screen_w, int screen_h);
 int menu_open(void);
 int menu_esp(void);

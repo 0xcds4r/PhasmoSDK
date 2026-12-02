@@ -13,6 +13,7 @@
 #include <unistd.h>
 
 #include "il2cpp_bridge.h"
+#include "x11input.h"
 
 // Defined in vkoverlay.c (font8x8_basic.h defines the array, not a reference).
 extern char font8x8_basic[128][8];
@@ -71,6 +72,7 @@ static unsigned long long g_player = 0;
 static unsigned long long g_ghost = 0;
 
 static int g_open = 0;
+static int g_allow = 0;
 static int g_esp = 1;
 static int g_tab = TAB_PLAYER;
 
@@ -259,6 +261,8 @@ static void field_apply(const Field *field, int delta) {
 
 // --- input ------------------------------------------------------------------
 
+void menu_allow(int allow) { g_allow = allow; }
+
 void menu_set_objects(unsigned long long player, unsigned long long ghost) {
     pthread_mutex_lock(&g_lock);
     g_player = player;
@@ -339,13 +343,32 @@ static void handle_click(int screen_w, int screen_h) {
 }
 
 void menu_update(int screen_w, int screen_h) {
-    float mouse_x = 0.0f;
-    float mouse_y = 0.0f;
-    int clicked = 0;
-    const int toggle = bridge_menu_poll(&mouse_x, &mouse_y, &clicked);
+    static int input_ready = 0;
+    if (!input_ready) {
+        input_ready = 1;
+        x11input_init();
+    }
+    if (!g_allow) {
+        if (g_open) {
+            g_open = 0;
+            bridge_menu_cursor(0);
+        }
+        g_cursor_x = -1;
+        g_cursor_y = -1;
+        return;
+    }
+    const int toggle = x11input_f8_pressed();
     if (toggle) {
         g_open = !g_open;
+        if (g_open) {
+            bridge_menu_prepare();
+        }
         bridge_menu_cursor(g_open);
+        FILE *log = fopen("/tmp/phasmosdk-vk.log", "a");
+        if (log != NULL) {
+            fprintf(log, "menu: %s\n", g_open ? "open" : "closed");
+            fclose(log);
+        }
         if (g_open) {
             g_cursor_x = screen_w / 2;
             g_cursor_y = screen_h / 2;
@@ -356,11 +379,13 @@ void menu_update(int screen_w, int screen_h) {
         g_cursor_y = -1;
         return;
     }
-    // The game may re-lock the cursor every frame, so the state is re-applied.
-    bridge_menu_cursor(1);
-    // Unity's mousePosition has a bottom-left origin; the canvas is top-left.
-    g_cursor_x = (int)mouse_x;
-    g_cursor_y = screen_h - (int)mouse_y;
+    // The game may re-lock the cursor, so the state is re-applied a few times a
+    // second (the setter is a managed call: keep it rare).
+    static int cursor_tick = 0;
+    if (cursor_tick++ % 20 == 0) {
+        bridge_menu_cursor(1);
+    }
+    x11input_cursor(screen_w, screen_h, &g_cursor_x, &g_cursor_y);
     if (g_cursor_x < 0) {
         g_cursor_x = 0;
     }
@@ -374,7 +399,7 @@ void menu_update(int screen_w, int screen_h) {
         g_cursor_y = screen_h - 1;
     }
     update_hover(screen_w, screen_h);
-    if (clicked) {
+    if (x11input_left_clicked()) {
         handle_click(screen_w, screen_h);
     }
 }
