@@ -168,12 +168,9 @@ static int looks_like_object(uintptr_t candidate, void *klass) {
     if (native == 0 || !in_region(native, 0, 0) || !readable(native, 8)) {
         return 0;
     }
-    // The native object starts with a vtable pointer into an executable module
-    // (UnityPlayer). Random data almost never satisfies all of this.
-    const uintptr_t vtable = read_pointer(native);
-    if (vtable == 0 || !in_region(vtable, 1, 0) || !readable(vtable, 16)) {
-        return 0;
-    }
+    // Unity's native objects do not always start with a plain vtable pointer,
+    // so the vtable check is only advisory: the klass + native checks are what
+    // make a candidate plausible.
     return 1;
 }
 
