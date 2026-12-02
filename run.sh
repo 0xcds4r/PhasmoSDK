@@ -27,6 +27,7 @@ for arg in "$@"; do
     case "$arg" in
         --draw) DRAW=1 ;;
         --noop) NOOP=1 ;;
+        --noopmin) NOOP=2 ;;
         --no-launch) MODE=inject ;;
         --build) MODE=build ;;
         --log) MODE=log ;;
@@ -189,6 +190,10 @@ inject() {
 
     if [[ "${NOOP:-0}" == "1" ]]; then
         dll_win="Z:$(printf '%s' "$BUILD/PhasmoNoop.dll" | sed 's|/|\\|g')"
+    elif [[ "${NOOP:-0}" == "2" ]]; then
+        x86_64-w64-mingw32-gcc -shared -nostdlib -Wl,--entry,DllMain \
+            -o "$BUILD/PhasmoNoopMin.dll" "$ROOT/examples/noop_min.c" -lkernel32 || exit 1
+        dll_win="Z:$(printf '%s' "$BUILD/PhasmoNoopMin.dll" | sed 's|/|\\|g')"
     fi
     echo "injecting $dll_win"
     "$proton" run "$BUILD/phasmo-injector.exe" "$dll_win"
