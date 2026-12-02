@@ -43,6 +43,12 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
 // Two-phase skeleton: collect world-space bone pairs (managed calls, 25 Hz) and
 // project them with the current camera (pure math, every frame).
 int bridge_collect_bones(float *out_world, int max_pairs);
+
+// Post bone collection to the main-thread hook and read the last result. The
+// presenting thread never calls managed code.
+void bridge_request_bones(void);
+void bridge_prepare(void);
+int bridge_cached_bones(float *out, int max_pairs, unsigned *generation);
 int bridge_project_bones(const float *world, int pairs, float *out, int max_segments,
                          float screen_width, float screen_height);
 int bridge_visible(void);

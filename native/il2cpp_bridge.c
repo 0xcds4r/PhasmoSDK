@@ -23,6 +23,7 @@
 #include "hde64.h"
 
 #include <math.h>
+#include <pthread.h>
 #include <sys/mman.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -42,6 +43,7 @@ static double now_seconds(void);
 static int object_alive(uint64_t object);
 static int native_alive(uint64_t native);
 static int class_name_contains(uint64_t object, const char *needle);
+static void install_update_hook(void *update);
 static int find_instances_of(void *klass, uintptr_t *out, int capacity);
 
 static void bridge_log(const char *format, ...) {
@@ -710,6 +712,32 @@ static int resolve_il2cpp(void) {
     if (g_region_count == 0) {
         load_regions();
     }
+    // Hook the main-thread update so managed calls can be queued from the render
+    // thread.
+    {
+        void *assembly = (void *)win_call2(g_exports.domain_assembly_open, 0,
+                                           (uint64_t)(uintptr_t)"Assembly-CSharp.dll");
+        void *image = assembly != NULL
+                          ? (void *)win_call1(g_exports.assembly_get_image,
+                                              (uint64_t)(uintptr_t)assembly)
+                          : NULL;
+        void *klass = image != NULL
+                          ? (void *)win_call3(g_exports.class_from_name,
+                                              (uint64_t)(uintptr_t)image,
+                                              (uint64_t)(uintptr_t)"",
+                                              (uint64_t)(uintptr_t)"LocalPCPlayer")
+                          : NULL;
+        if (klass != NULL) {
+            void *update = method_pointer(klass, "Update", 0);
+            if (update != NULL) {
+                install_update_hook(update);
+            } else {
+                bridge_log("unityhook: LocalPCPlayer.Update not found");
+            }
+        } else {
+            bridge_log("unityhook: LocalPCPlayer class not found");
+        }
+    }
     g_resolved = 1;
     return 1;
 }
@@ -1021,6 +1049,119 @@ static int object_alive(uint64_t object) {
     return read_pointer((uintptr_t)object + 0x10) != 0;
 }
 
+// --- main-thread trampoline --------------------------------------------------
+// The present thread must not call managed code. Bone collection is queued and
+// executed from a hook on LocalPCPlayer.Update, which Unity calls on the main
+// thread every frame.
+
+static volatile int g_job_bones = 0;
+static float g_bone_cache[21 * 6];
+static int g_bone_cache_count = 0;
+static unsigned g_bone_generation = 0;
+static pthread_mutex_t g_bone_mutex = PTHREAD_MUTEX_INITIALIZER;
+static void *g_update_trampoline = NULL;
+
+void bridge_request_bones(void) { g_job_bones = 1; }
+
+// Resolves the runtime and installs the main-thread hook. Called once from the
+// presenting thread at the first skeleton request; afterwards every managed call
+// happens on the hooked thread.
+void bridge_prepare(void) {
+    if (!g_resolved) {
+        resolve_il2cpp();
+    }
+}
+
+int bridge_cached_bones(float *out, int max_pairs, unsigned *generation) {
+    pthread_mutex_lock(&g_bone_mutex);
+    int count = g_bone_cache_count;
+    if (generation != NULL) {
+        *generation = g_bone_generation;
+    }
+    if (count > max_pairs) {
+        count = max_pairs;
+    }
+    if (out != NULL && count > 0) {
+        memcpy(out, g_bone_cache, (size_t)count * 6 * sizeof(float));
+    }
+    pthread_mutex_unlock(&g_bone_mutex);
+    return count;
+}
+
+static void run_jobs(void) {
+    if (!g_job_bones) {
+        return;
+    }
+    g_job_bones = 0;
+    bridge_poll();
+    float world[21 * 6];
+    const int pairs = bridge_collect_bones(world, 21);
+    pthread_mutex_lock(&g_bone_mutex);
+    memcpy(g_bone_cache, world, sizeof(world));
+    g_bone_cache_count = pairs;
+    ++g_bone_generation;
+    pthread_mutex_unlock(&g_bone_mutex);
+}
+
+typedef void (*UpdateThunk)(void *self);
+
+static void MS_ABI_ATTR unity_update_detour(void *self) {
+    run_jobs();
+    ((UpdateThunk)g_update_trampoline)(self);
+}
+
+static void install_update_hook(void *update) {
+    if (update == NULL || g_update_trampoline != NULL) {
+        return;
+    }
+    const uint8_t *target = (const uint8_t *)update;
+    int length = 0;
+    while (length < 12) {
+        hde64s decoded;
+        const unsigned int step = hde64_disasm(target + length, &decoded);
+        if (step == 0 || (decoded.flags & F_ERROR) != 0) {
+            bridge_log("unityhook: decode failed at +%d", length);
+            return;
+        }
+        length += (int)step;
+        if (length > 32) {
+            bridge_log("unityhook: prologue too long");
+            return;
+        }
+    }
+    void *trampoline = mmap(NULL, 4096, PROT_READ | PROT_WRITE | PROT_EXEC,
+                            MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    if (trampoline == MAP_FAILED) {
+        return;
+    }
+    uint8_t *code = (uint8_t *)trampoline;
+    memcpy(code, target, (size_t)length);
+    code[length] = 0x48;
+    code[length + 1] = 0xB8;
+    const uint64_t resume = (uint64_t)(uintptr_t)(target + length);
+    memcpy(code + length + 2, &resume, sizeof(resume));
+    code[length + 10] = 0xFF;
+    code[length + 11] = 0xE0;
+    __builtin___clear_cache((char *)code, (char *)code + length + 12);
+
+    const long page = (long)((uintptr_t)target & ~0xFFFULL);
+    if (mprotect((void *)page, 0x2000, PROT_READ | PROT_WRITE | PROT_EXEC) != 0) {
+        bridge_log("unityhook: mprotect failed");
+        return;
+    }
+    uint8_t patch[12] = {0x48, 0xB8};
+    const uint64_t detour = (uint64_t)(uintptr_t)&unity_update_detour;
+    memcpy(patch + 2, &detour, sizeof(detour));
+    patch[10] = 0xFF;
+    patch[11] = 0xE0;
+    memcpy((void *)target, patch, sizeof(patch));
+    mprotect((void *)page, 0x2000, PROT_READ | PROT_EXEC);
+    __builtin___clear_cache((char *)target, (char *)target + 12);
+    g_update_trampoline = trampoline;
+    bridge_log("unityhook: Update %p patched (%d bytes), trampoline %p", update, length,
+               trampoline);
+}
+
 static int finite3(const float *value) {
     return isfinite(value[0]) && isfinite(value[1]) && isfinite(value[2]);
 }
@@ -1107,174 +1248,21 @@ int bridge_collect_bones(float *out_world, int max_pairs) {
 // that is what keeps the skeleton glued to the camera instead of lagging behind.
 int bridge_project_bones(const float *world, int pairs, float *out, int max_segments,
                          float screen_width, float screen_height) {
-    if (!g_resolved || world == NULL || pairs <= 0 || !object_alive(g_player)) {
+    if (!g_resolved || world == NULL || pairs <= 0) {
         return 0;
     }
-    // The player's own transform only carries the body yaw; the pitch lives on
-    // the head object (Player+0x38), whose transform is the view.
-    const uint64_t player_transform =
-        g_player != 0 ? win_call1(g_methods.get_transform, g_player) : 0;
-    if (player_transform == 0 || g_methods.get_rotation == NULL) {
-        return 0;
-    }
-    const uint64_t player_transform_native =
-        player_transform != 0 ? read_pointer((uintptr_t)player_transform + 0x10) : 0;
-    if (!native_alive(player_transform_native)) {
-        return 0;
-    }
-    float player_position[3] = {0.0f, 0.0f, 0.0f};
-    win_call2(g_methods.get_position, player_transform_native,
-              (uint64_t)(uintptr_t)player_position);
-    uint64_t view_transform = player_transform;
-    // The head object route is disabled: even a structurally verified pointer
-    // passed to GameObject.get_transform_Injected killed the game the moment
-    // the player reached the house. The body transform plus a fixed eye height
-    // is used instead - it renders reliably, at the cost of ignoring pitch.
-    // Player+0x50 is declared as a Transform in the metadata and can be read
-    // directly, with no call into the runtime. If it is the head/camera rig it
-    // carries the pitch, which the body transform lacks.
-    // Player+0x70 is a NetworkedHeadMountedSocket whose attachTransform (0x28)
-    // is the head rig - it carries the pitch. Both are plain managed
-    // references, so no call into the runtime is needed to reach it.
-    // Player+0x80 is a Transform in the metadata and sits at the head: it is the
-    // camera transform (0x50 turned out to be the map icon). The head socket is
-    // the fallback.
-    uint64_t candidate_transform = g_player != 0 ? read_pointer(g_player + 0x80) : 0;
-    const uint64_t socket = g_player != 0 ? read_pointer(g_player + 0x70) : 0;
-    if (socket != 0 && in_region(socket, 0, 0) && readable(socket, 0x20)) {
-        const uint64_t socket_klass = read_pointer(socket);
-        if (socket_klass != 0 && in_region(socket_klass, 0, 0)) {
-            candidate_transform = read_pointer(socket + 0x28);
-        }
-    }
-    if (candidate_transform == 0 || !in_region(candidate_transform, 0, 0) ||
-        !readable(candidate_transform, 0x18)) {
-        candidate_transform = 0;
-    }
-    if (candidate_transform == 0 && socket != 0 && in_region(socket, 0, 0) &&
-        readable(socket, 0x20)) {
-        const uint64_t socket_klass = read_pointer(socket);
-        if (socket_klass != 0 && in_region(socket_klass, 0, 0)) {
-            candidate_transform = read_pointer(socket + 0x28);
-        }
-    }
-    if (candidate_transform != 0 && object_alive(candidate_transform)) {
-        const uint64_t native = read_pointer(candidate_transform + 0x10);
-        if (native_alive(native)) {
-            view_transform = candidate_transform;
-            static double last_view_log = 0.0;
-            const double now_view = now_seconds();
-            if (now_view - last_view_log > 3.0) {
-                last_view_log = now_view;
-                float probe[3] = {0.0f, 0.0f, 0.0f};
-                win_call2(g_methods.get_position, native, (uint64_t)(uintptr_t)probe);
-                bridge_log("view transform %p at %.2f %.2f %.2f (player %.2f %.2f %.2f)",
-                           (void *)candidate_transform, probe[0], probe[1], probe[2],
-                           player_position[0], player_position[1], player_position[2]);
-            }
-        }
-    }
-
-    const uint64_t view_native =
-        view_transform != 0 ? read_pointer((uintptr_t)view_transform + 0x10) : 0;
-    if (!native_alive(view_native)) {
-        return 0;
-    }
-    float eye[3] = {0.0f, 0.0f, 0.0f};
-    win_call2(g_methods.get_position, view_native, (uint64_t)(uintptr_t)eye);
-    float rotation[4] = {0.0f, 0.0f, 0.0f, 1.0f};
-    win_call2(g_methods.get_rotation, view_native, (uint64_t)(uintptr_t)rotation);
-
-    if (view_transform == player_transform) {
-        eye[1] += 1.6f;  // body transform only: approximate the eye height
-    }
-    float forward[3] = {0.0f, 0.0f, 1.0f};
-    float up[3] = {0.0f, 1.0f, 0.0f};
-    rotate_by_quaternion(rotation, (const float[3]){0.0f, 0.0f, 1.0f}, forward);
-    // Unity's WorldToScreenPoint uses the camera's view matrix, which has no
-    // roll. Taking `up` from the head transform picks up its roll and tilted the
-    // joints diagonally, so the basis is built from the world up instead:
-    // right = worldUp x forward, up = forward x right.
-    up[0] = 0.0f;
-    up[1] = 1.0f;
-    up[2] = 0.0f;
-
-    float right[3] = {
-        up[1] * forward[2] - up[2] * forward[1],
-        up[2] * forward[0] - up[0] * forward[2],
-        up[0] * forward[1] - up[1] * forward[0],
-    };
-    const float right_length =
-        sqrtf(right[0] * right[0] + right[1] * right[1] + right[2] * right[2]);
-    if (right_length < 0.001f) {
-        return 0;
-    }
-    right[0] /= right_length;
-    right[1] /= right_length;
-    right[2] /= right_length;
-
-
-    static double last_camera_check = 0.0;
-    static int camera_is_player = 1;
-    const double now_camera = now_seconds();
-    if (camera_hook_value != 0 && object_alive(camera_hook_value) &&
-        now_camera - last_camera_check > 0.5) {
-        last_camera_check = now_camera;
-        float camera_position[3] = {0.0f, 0.0f, 0.0f};
-        const uint64_t camera_transform =
-            win_call1(g_methods.get_transform, (uint64_t)camera_hook_value);
-        if (camera_transform != 0) {
-            win_call2(g_methods.get_position, read_pointer((uintptr_t)camera_transform + 0x10),
-                      (uint64_t)(uintptr_t)camera_position);
-            const float dx = camera_position[0] - eye[0];
-            const float dy = camera_position[1] - eye[1];
-            const float dz = camera_position[2] - eye[2];
-            camera_is_player = (dx * dx + dy * dy + dz * dz) < 9.0f;
-        } else {
-            camera_is_player = 0;
-        }
-    }
-
-    // The hooked camera is exact; the hand written view stays as a fallback.
-    // A real Camera object (Network -> LocalPlayer -> camera) wins over both
-    // the hook and the hand written view: Unity's own projection is exact.
-    // LocalPlayer+0x30 is not the rendering camera (its projection puts every
-    // joint behind the camera). Only the hooked camera, validated to sit at the
-    // player, is trusted; otherwise the hand written view is used.
-    uint64_t camera_object =
-        g_camera_override != 0
-            ? g_camera_override
-            : ((camera_hook_value != 0 && camera_is_player) ? camera_hook_value : 0);
-    // The camera is destroyed when the level is unloaded, and its pointer stays
-    // in the state cache for up to a second.
+    // Only memory reads here: the presenting thread must not call into Unity.
+    uint64_t camera_object = g_camera_override;
     if (camera_object != 0 && !object_alive(camera_object)) {
         camera_object = 0;
     }
     if (camera_object == 0) {
-        static uint64_t dead_camera = 0;
-        if (g_camera_override != 0 && g_camera_override != dead_camera) {
-            dead_camera = g_camera_override;
-        }
+        return 0;
     }
-    const int have_camera = camera_object != 0 && g_methods.world_to_screen != NULL;
-    uint64_t camera_native = 0;
-    float camera_scale_x = 1.0f;
-    float camera_scale_y = 1.0f;
-    if (have_camera) {
-        camera_native = read_pointer((uintptr_t)camera_object + 0x10);
-        if (g_methods.get_pixel_width != NULL && g_methods.get_pixel_height != NULL) {
-            const float pixel_width =
-                (float)(int32_t)win_call1(g_methods.get_pixel_width, camera_native);
-            const float pixel_height =
-                (float)(int32_t)win_call1(g_methods.get_pixel_height, camera_native);
-            if (pixel_width > 1.0f && pixel_height > 1.0f) {
-                camera_scale_x = screen_width / pixel_width;
-                camera_scale_y = screen_height / pixel_height;
-            }
-        }
+    const uint64_t camera_native = read_pointer((uintptr_t)camera_object + 0x10);
+    if (!native_alive(camera_native)) {
+        return 0;
     }
-
-    
 
     static uint64_t matrices_camera = 0;
     static size_t view_offset = 0;
@@ -1282,13 +1270,21 @@ int bridge_project_bones(const float *world, int pairs, float *out, int max_segm
     static int have_matrices = 0;
     static float matrix_pixel_width = 0.0f;
     static float matrix_pixel_height = 0.0f;
-    if (have_camera && camera_native != 0 && camera_native != matrices_camera) {
+    if (camera_native != matrices_camera) {
+        // One managed call per camera change: the position is only used to
+        // validate the matrix candidate.
         float camera_position[3] = {0.0f, 0.0f, 0.0f};
         const uint64_t camera_transform = win_call1(g_methods.get_transform, camera_object);
-        if (camera_transform != 0) {
-            win_call2(g_methods.get_position, read_pointer((uintptr_t)camera_transform + 0x10),
-                      (uint64_t)(uintptr_t)camera_position);
+        if (camera_transform == 0) {
+            return 0;
         }
+        const uint64_t camera_transform_native =
+            read_pointer((uintptr_t)camera_transform + 0x10);
+        if (!native_alive(camera_transform_native)) {
+            return 0;
+        }
+        win_call2(g_methods.get_position, camera_transform_native,
+                  (uint64_t)(uintptr_t)camera_position);
         have_matrices = camera_matrix_offsets(camera_native, &view_offset, &projection_offset,
                                               camera_position);
         matrices_camera = camera_native;
@@ -1300,59 +1296,19 @@ int bridge_project_bones(const float *world, int pairs, float *out, int max_segm
             bridge_log("camera: matrices at view +0x%zx proj +0x%zx, pixel %.0fx%.0f",
                        view_offset, projection_offset, matrix_pixel_width,
                        matrix_pixel_height);
-            // Self check: five metres along the view matrix forward must land in
-            // the middle of the camera image.
-            float view_check[16];
-            float projection_check[16];
-            if (read_mem((uintptr_t)camera_native + view_offset, view_check,
-                         sizeof(view_check)) &&
-                read_mem((uintptr_t)camera_native + projection_offset, projection_check,
-                         sizeof(projection_check))) {
-                const float check_forward[3] = {-view_check[2], -view_check[6],
-                                                -view_check[10]};
-                const float ahead[3] = {camera_position[0] + check_forward[0] * 5.0f,
-                                        camera_position[1] + check_forward[1] * 5.0f,
-                                        camera_position[2] + check_forward[2] * 5.0f};
-                float check_x = 0.0f;
-                float check_y = 0.0f;
-                const int ok = project_with_matrices(
-                    view_check, projection_check, matrix_pixel_width, matrix_pixel_height,
-                    ahead, &check_x, &check_y);
-                bridge_log("camera: forward check -> %.0f,%.0f (expect %.0f,%.0f) %s",
-                           check_x, check_y, matrix_pixel_width * 0.5f,
-                           matrix_pixel_height * 0.5f, ok ? "ok" : "behind");
-            }
-        } else {
-            bridge_log("camera: matrices not found on %p", (void *)camera_native);
         }
     }
-
-    const float tan_half = tanf(g_fov_degrees * 3.14159265f / 360.0f);
-    const float aspect = screen_height > 0.0f ? screen_width / screen_height : 1.0f;
-
-    // Self check: a point straight ahead must land in the middle of the screen.
-    static double last_check = 0.0;
-    const double now_check = now_seconds();
-    if (now_check - last_check > 3.0) {
-        last_check = now_check;
-        const float ahead[3] = {eye[0] + forward[0] * 5.0f, eye[1] + forward[1] * 5.0f,
-                                eye[2] + forward[2] * 5.0f};
-        float sx = 0.0f;
-        float sy = 0.0f;
-        if (project_view(eye, right, up, forward, tan_half, aspect, screen_width, screen_height,
-                         ahead, &sx, &sy)) {
-            bridge_log("view: centre %.0f,%.0f (expect %.0f,%.0f) fov %.0f", sx, sy,
-                       screen_width * 0.5f, screen_height * 0.5f, g_fov_degrees);
-        }
+    if (!have_matrices || matrix_pixel_width < 1.0f || matrix_pixel_height < 1.0f) {
+        return 0;
     }
 
     float view_matrix[16];
     float projection_matrix[16];
-    const int matrices_ready =
-        have_matrices && camera_native != 0 &&
-        read_mem((uintptr_t)camera_native + view_offset, view_matrix, sizeof(view_matrix)) &&
-        read_mem((uintptr_t)camera_native + projection_offset, projection_matrix,
-                 sizeof(projection_matrix));
+    if (!read_mem((uintptr_t)camera_native + view_offset, view_matrix, sizeof(view_matrix)) ||
+        !read_mem((uintptr_t)camera_native + projection_offset, projection_matrix,
+                  sizeof(projection_matrix))) {
+        return 0;
+    }
 
     int written = 0;
     for (int i = 0; i < pairs && written < max_segments; ++i) {
@@ -1363,25 +1319,16 @@ int bridge_project_bones(const float *world, int pairs, float *out, int max_segm
         float screen[4] = {0.0f, 0.0f, 0.0f, 0.0f};
         int valid = 1;
         for (int endpoint = 0; endpoint < 2; ++endpoint) {
-            float projected_x = 0.0f;
-            float projected_y = 0.0f;
-            if (matrices_ready) {
-                float pixel_x = 0.0f;
-                float pixel_y = 0.0f;
-                if (!project_with_matrices(view_matrix, projection_matrix, matrix_pixel_width,
-                                           matrix_pixel_height, pair + endpoint * 3, &pixel_x,
-                                           &pixel_y)) {
-                    valid = 0;
-                    break;
-                }
-                projected_x = pixel_x * (screen_width / matrix_pixel_width);
-                projected_y = pixel_y * (screen_height / matrix_pixel_height);
-            } else if (!project_view(eye, right, up, forward, tan_half, aspect, screen_width,
-                                     screen_height, pair + endpoint * 3, &projected_x,
-                                     &projected_y)) {
+            float pixel_x = 0.0f;
+            float pixel_y = 0.0f;
+            if (!project_with_matrices(view_matrix, projection_matrix, matrix_pixel_width,
+                                       matrix_pixel_height, pair + endpoint * 3, &pixel_x,
+                                       &pixel_y)) {
                 valid = 0;
                 break;
             }
+            const float projected_x = pixel_x * (screen_width / matrix_pixel_width);
+            const float projected_y = pixel_y * (screen_height / matrix_pixel_height);
             if (!isfinite(projected_x) || !isfinite(projected_y) ||
                 projected_x < -10000.0f || projected_x > 10000.0f ||
                 projected_y < -10000.0f || projected_y > 10000.0f) {
