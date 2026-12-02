@@ -297,12 +297,20 @@ static void *state_thread(void *argument) {
     gamestate_init();
     int retry_in = 0;
     int dumps = 0;
+    int test_notice = getenv("PHASMO_NOTICE_TEST") != NULL ? 1 : 0;
     for (;;) {
         GameState state;
         gamestate_poll(&state);
         if (dumps < 2 && state.have_player) {
             gamestate_dump_player();
             ++dumps;
+        }
+        if (test_notice && state.have_player) {
+            snprintf(g_notice_text, sizeof(g_notice_text), "%s", "HUNT STARTED");
+            g_notice_r = 255;
+            g_notice_g = 70;
+            g_notice_b = 70;
+            g_notice_until = now_seconds() + 10.0;
         }
         if (!state.ready && retry_in-- <= 0) {
             // The level controller only exists inside a contract; keep looking
@@ -326,6 +334,7 @@ static void *state_thread(void *argument) {
             g_notice_g = state.hunting ? 70 : 255;
             g_notice_b = 70;
             g_notice_until = now_seconds() + 2.5;
+            log_line("notice: %s", state.hunting ? "HUNT STARTED" : "HUNT ENDED");
         }
         g_state_hunting = state.hunting;
         g_state_phase = state.phase;
@@ -803,8 +812,8 @@ static int prepare_skeleton_points(int *xs, int *ys, int *sizes, int max_points,
     return points;
 }
 
-static void canvas_text(int origin_x, int origin_y, const char *value, uint8_t r, uint8_t g,
-                        uint8_t b) {
+static void canvas_text_scaled(int origin_x, int origin_y, const char *value, int scale,
+                               uint8_t r, uint8_t g, uint8_t b) {
     int x = origin_x;
     for (const char *cursor = value; *cursor != 0; ++cursor) {
         const unsigned char character = (unsigned char)*cursor;
@@ -814,15 +823,15 @@ static void canvas_text(int origin_x, int origin_y, const char *value, uint8_t r
                 if ((glyph[row] & (1 << column)) == 0) {
                     continue;
                 }
-                for (int dy = 0; dy < TEXT_SCALE; ++dy) {
-                    for (int dx = 0; dx < TEXT_SCALE; ++dx) {
-                        canvas_plot(x + column * TEXT_SCALE + dx, origin_y + row * TEXT_SCALE + dy,
-                                    r, g, b);
+                for (int dy = 0; dy < scale; ++dy) {
+                    for (int dx = 0; dx < scale; ++dx) {
+                        canvas_plot(x + column * scale + dx, origin_y + row * scale + dy, r, g,
+                                    b);
                     }
                 }
             }
         }
-        x += CHAR_W;
+        x += GLYPH_PX * scale;
     }
 }
 
@@ -832,10 +841,11 @@ static int rasterize_notice(uint32_t screen_width, int *out_x, int *out_y, int *
     if (g_notice_text[0] == 0 || now_seconds() > g_notice_until) {
         return 0;
     }
-    const int text_pixels = (int)strlen(g_notice_text) * CHAR_W;
+    const int scale = 2;
+    const int text_pixels = (int)strlen(g_notice_text) * GLYPH_PX * scale;
     const int padding = 10;
     const int width = text_pixels + padding * 2;
-    const int height = GLYPH_PX * TEXT_SCALE + padding * 2;
+    const int height = GLYPH_PX * scale + padding * 2;
     int x = ((int)screen_width - width) / 2;
     int y = 60;
     if (x < 8) {
@@ -851,8 +861,8 @@ static int rasterize_notice(uint32_t screen_width, int *out_x, int *out_y, int *
                         border ? 40 : 22);
         }
     }
-    canvas_text(x + padding, y + padding, g_notice_text, g_notice_r, g_notice_g,
-                g_notice_b);
+    canvas_text_scaled(x + padding, y + padding, g_notice_text, scale, g_notice_r,
+                       g_notice_g, g_notice_b);
     *out_x = x;
     *out_y = y;
     *out_w = width;
