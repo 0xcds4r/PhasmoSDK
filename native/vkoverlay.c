@@ -603,7 +603,16 @@ static void update_bridge(uint32_t screen_width, uint32_t screen_height) {
         bridge_set_player(player_object);
     }
     hotkeys_poll();
-    if (ghost != 0 && g_esp) {
+    // Give the scene a few seconds to settle: resolving il2cpp and calling into
+    // it while a level is still streaming is what this build does not survive.
+    static double ghost_seen = 0.0;
+    if (ghost == 0) {
+        ghost_seen = 0.0;
+    } else if (ghost_seen == 0.0) {
+        ghost_seen = now_seconds();
+    }
+    const int settled = ghost != 0 && ghost_seen != 0.0 && now_seconds() - ghost_seen > 4.0;
+    if (settled && g_esp) {
         bridge_set_target(target);
         bridge_poll();
         float segments[21][4] = {};
@@ -614,7 +623,7 @@ static void update_bridge(uint32_t screen_width, uint32_t screen_height) {
         g_segment_count = count;
         g_bone_count = count;
         pthread_mutex_unlock(&g_hud_mutex);
-    } else if (!g_esp) {
+    } else {
         pthread_mutex_lock(&g_hud_mutex);
         g_segment_count = 0;
         pthread_mutex_unlock(&g_hud_mutex);
