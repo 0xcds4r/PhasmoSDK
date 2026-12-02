@@ -325,6 +325,22 @@ void gamestate_keep_stamina(unsigned long long player) {
     if (stamina == 0) {
         return;
     }
+    // Never write into an unexpected object: a stale/wrong pointer here is a
+    // memory corruption, and that is what took the game down.
+    const char *name = class_name_of(stamina);
+    if (name == NULL || strstr(name, "PlayerStamina") == NULL) {
+        static int logged = 0;
+        if (!logged) {
+            logged = 1;
+            FILE *file = fopen("/tmp/phasmosdk-vk.log", "a");
+            if (file != NULL) {
+                fprintf(file, "stamina: unexpected class %s at %p\n", name ? name : "?",
+                        (void *)stamina);
+                fclose(file);
+            }
+        }
+        return;
+    }
     float current = 0.0f;
     float maximum = 0.0f;
     if (!read_mem(stamina + 0x3c, &current, sizeof(current)) ||
@@ -351,7 +367,7 @@ void gamestate_keep_stamina(unsigned long long player) {
             fclose(file);
         }
     }
-    if (maximum > 0.0f && current < maximum) {
+    if (maximum > 0.01f && maximum <= 1000.0f && current >= -0.01f && current < maximum) {
         const int fd = open("/proc/self/mem", O_RDWR);
         if (fd >= 0) {
             pwrite(fd, &maximum, sizeof(maximum), (off_t)(stamina + 0x3c));
