@@ -424,6 +424,7 @@ typedef struct {
     void *get_parent;
     void *get_game_object;
     void *get_name;
+    void *get_component_fast;
     void *light_get_intensity;
     void *light_set_intensity;
     void *light_set_range;
@@ -590,6 +591,11 @@ static int resolve_il2cpp(void) {
     g_methods.gameobject_get_transform =
         method_pointer(game_object, "get_transform_Injected", 1);
     g_game_object_class = game_object;
+    // GetComponentFastPath(Type, IntPtr result): the native fast path writes the
+    // component pointer into the passed slot - no managed allocation, no
+    // runtime_invoke (which needs an attached thread and crashes here).
+    g_methods.get_component_fast =
+        method_pointer(game_object, "GetComponentFastPath", 2);
     // Menu input through Unity's own API: no Win32, no raw input hooks.
     void *input_assembly = (void *)win_call2(g_exports.domain_assembly_open, 0,
                                              (uint64_t)(uintptr_t)"UnityEngine.InputLegacyModule.dll");
@@ -2044,18 +2050,14 @@ static void collect_scene_light(uint64_t transform, const char *name, int depth,
                          strstr(name, "HeadLight") != NULL ||
                          strstr(name, "HeadLightSource") != NULL)) {
         const uint64_t game_object = win_call1(g_methods.get_game_object, transform);
-        if (game_object != 0 && g_game_object_class != NULL && g_light_class != NULL &&
-            g_exports.runtime_invoke != NULL && g_exports.class_get_type != NULL) {
-            void *method = method_pointer(g_game_object_class, "GetComponent", 1);
-            if (method != NULL) {
+        if (game_object != 0 && g_methods.get_component_fast != NULL &&
+            g_exports.class_get_type != NULL && g_light_class != NULL) {
+            {
                 void *type = (void *)win_call1(g_exports.class_get_type, (uint64_t)g_light_class);
-                void *params[1] = {type};
-                void *exception = NULL;
-                void *component = (void *)win_call4(g_exports.runtime_invoke,
-                                                    (uint64_t)(uintptr_t)method, game_object,
-                                                    (uint64_t)(uintptr_t)params,
-                                                    (uint64_t)(uintptr_t)&exception);
-                if (component != NULL && exception == NULL) {
+                void *component = NULL;
+                win_call3(g_methods.get_component_fast, game_object, (uint64_t)(uintptr_t)type,
+                          (uint64_t)(uintptr_t)&component);
+                if (component != NULL) {
                     const uint64_t native = read_pointer((uintptr_t)component + 0x10);
                     if (native_alive(native)) {
                         g_scene_lights[g_scene_light_count] = (uint64_t)component;
