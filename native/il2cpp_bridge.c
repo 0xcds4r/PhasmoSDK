@@ -1905,11 +1905,17 @@ int bridge_clip_light(int enabled) {
         const int found = find_instances_of(g_clip_class, candidates, 16);
         bridge_log("clip: %d candidates", found);
         for (int i = 0; i < found && g_clip_light_native == 0; ++i) {
+            const uint64_t field = read_pointer(candidates[i] + 0x50);
+            bridge_log("clip: [%d] %p name? %s +0x50 %p %s", i, (void *)candidates[i],
+                       class_name_contains(candidates[i], "Clip") ? "Clip*" : "other",
+                       (void *)field,
+                       field != 0 ? (class_name_contains(field, "Light") ? "Light" : "other")
+                                  : "-");
             if (!class_name_contains(candidates[i], "ClipDistanceController") ||
                 !object_alive(candidates[i])) {
                 continue;
             }
-            const uint64_t light = read_pointer(candidates[i] + 0x50);
+            const uint64_t light = field;
             if (!object_alive(light) || !class_name_contains(light, "Light")) {
                 continue;
             }
