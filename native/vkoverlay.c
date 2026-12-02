@@ -177,9 +177,10 @@ static void put_pixel(int x, int y, uint8_t r, uint8_t g, uint8_t b) {
         return;
     }
     uint8_t *pixel = g_device.pixels + ((size_t)y * PANEL_MAX_WIDTH + x) * 4;
-    pixel[0] = r;
+    // B8G8R8A8_UNORM
+    pixel[0] = b;
     pixel[1] = g;
-    pixel[2] = b;
+    pixel[2] = r;
     pixel[3] = 255;
 }
 
@@ -647,7 +648,7 @@ static void update_bridge(uint32_t screen_width, uint32_t screen_height) {
         pthread_mutex_lock(&g_hud_mutex);
         g_segment_count = 0;
         pthread_mutex_unlock(&g_hud_mutex);
-    } else if (skeleton_now - last_skeleton > (g_state_hunting ? 0.2 : 0.04)) {
+    } else if (skeleton_now - last_skeleton > (g_state_hunting ? 0.08 : 0.04)) {
         last_skeleton = skeleton_now;
         bridge_set_target(target);
         bridge_poll();
@@ -665,9 +666,10 @@ static void canvas_plot(int x, int y, uint8_t r, uint8_t g, uint8_t b) {
         return;
     }
     uint8_t *pixel = g_device.canvas_pixels + ((size_t)y * CANVAS_WIDTH + x) * 4;
-    pixel[0] = r;
+    // The swapchain image is B8G8R8A8_UNORM; storing RGB here swapped red/blue.
+    pixel[0] = b;
     pixel[1] = g;
-    pixel[2] = b;
+    pixel[2] = r;
     pixel[3] = 255;
 }
 
