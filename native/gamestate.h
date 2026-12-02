@@ -9,6 +9,7 @@ typedef struct {
     char ghost[64];
     char ghost_room[48];
     int hunting;
+    int journal_open;
     int have_player;
     int have_ghost;
     int ready;

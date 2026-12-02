@@ -14,6 +14,7 @@
 
 #include "il2cpp_bridge.h"
 #include "menuinput.h"
+#include "xcbinput.h"
 
 // Defined in vkoverlay.c (font8x8_basic.h defines the array, not a reference).
 extern char font8x8_basic[128][8];
@@ -73,6 +74,7 @@ static unsigned long long g_ghost = 0;
 
 static int g_open = 0;
 static int g_allow = 0;
+static volatile int g_journal = 0;
 static int g_esp = 1;
 static int g_tab = TAB_PLAYER;
 
@@ -262,6 +264,7 @@ static void field_apply(const Field *field, int delta) {
 // --- input ------------------------------------------------------------------
 
 void menu_allow(int allow) { g_allow = allow; }
+void menu_set_journal(int open) { g_journal = open; }
 
 void menu_set_objects(unsigned long long player, unsigned long long ghost) {
     pthread_mutex_lock(&g_lock);
@@ -344,45 +347,30 @@ static void handle_click(int screen_w, int screen_h) {
 
 void menu_update(int screen_w, int screen_h) {
     static int forced = -1;
-    static int input_ready = 0;
+    static int xcb_ready = -1;
     if (forced < 0) {
         forced = getenv("PHASMO_MENU_FORCE") != NULL ? 1 : 0;
     }
-    if (forced) {
-        g_open = 1;
+    if (xcb_ready < 0) {
+        xcb_ready = xcbinput_init();
     }
 
-    if (!g_allow) {
-        g_open = 0;
-        g_cursor_x = -1;
-        g_cursor_y = -1;
-        return;
-    }
-    if (!forced && !input_ready) {
-        // Window-procedure subclassing is opt-in: it is still being evaluated.
-        input_ready = getenv("PHASMO_MENU_TIMER") != NULL ? menuinput_enable() : 0;
-    }
-    const int toggle = forced ? 0 : menuinput_f8_pressed();
-    if (toggle) {
-        g_open = !g_open;
-        bridge_menu_cursor(g_open);
-        FILE *log = fopen("/tmp/phasmosdk-vk.log", "a");
-        if (log != NULL) {
-            fprintf(log, "menu: %s\n", g_open ? "open" : "closed");
-            fclose(log);
-        }
-        if (g_open) {
-            g_cursor_x = screen_w / 2;
-            g_cursor_y = screen_h / 2;
-        }
-    }
+    // The journal opens with the game's own cursor, nothing needs unlocking:
+    // the menu is simply visible while the journal is open.
+    g_open = forced || (g_journal && g_allow);
     if (!g_open) {
         g_cursor_x = -1;
         g_cursor_y = -1;
         return;
     }
-    if (!forced) {
-        menuinput_cursor(screen_w, screen_h, &g_cursor_x, &g_cursor_y);
+    if (forced) {
+        g_cursor_x = screen_w / 2;
+        g_cursor_y = screen_h / 2;
+        return;
+    }
+    if (xcb_ready && !xcbinput_cursor(screen_w, screen_h, &g_cursor_x, &g_cursor_y)) {
+        g_cursor_x = screen_w / 2;
+        g_cursor_y = screen_h / 2;
     }
     if (g_cursor_x < 0) {
         g_cursor_x = 0;
@@ -397,7 +385,7 @@ void menu_update(int screen_w, int screen_h) {
         g_cursor_y = screen_h - 1;
     }
     update_hover(screen_w, screen_h);
-    if (!forced && menuinput_clicked()) {
+    if (xcb_ready && xcbinput_left_clicked()) {
         handle_click(screen_w, screen_h);
     }
 }

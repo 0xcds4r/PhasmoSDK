@@ -370,6 +370,7 @@ void gamestate_poll(GameState *state) {
         }
         const uintptr_t journal = read_u64(local_player + 0x28);
         if (journal != 0) {
+            state->journal_open = read_u8(journal + 0xb0) != 0;
             // Diff the object byte by byte: a journal-open flag shows up as a
             // byte toggling between 0 and 1 when J is pressed.
             static uintptr_t prev_object = 0;

@@ -272,6 +272,7 @@ static void *state_thread(void *argument) {
         hud_set_linef(2, "Ghost: %s", state.have_ghost ? state.ghost : "-");
         hud_set_linef(3, "Ghost room: %s%s", state.have_ghost ? state.ghost_room : "-",
                       state.hunting ? "  HUNTING" : "");
+        menu_set_journal(state.journal_open);
         pthread_mutex_lock(&g_hud_mutex);
         g_bridge_target = state.ghost_object != 0 ? state.ghost_object : state.player_object;
         g_bridge_ghost = state.ghost_object;
@@ -571,7 +572,7 @@ static void update_bridge(uint32_t screen_width, uint32_t screen_height) {
     // il2cpp must not be resolved while the lobby is streaming (it kills this
     // build), so the menu goes live only once a contract has a ghost - the path
     // where the bridge is already resolved and stable.
-    menu_allow(ghost != 0 || getenv("PHASMO_MENU_TEST") != NULL);
+    menu_allow(ghost != 0);
     menu_update((int)screen_width, (int)screen_height);
     if (ghost != 0 && menu_esp()) {
         bridge_set_target(target);
