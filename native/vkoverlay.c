@@ -277,10 +277,11 @@ static void hotkeys_poll(void) {
         g_sprint = !g_sprint;
     }
     if (evdevinput_take(68)) {  // KEY_F10
-        // Disabled: the Light scan/getter crashes this build, the URP volume is
-        // not re-evaluated after an external write, and the Vulkan render pass
-        // takes the driver down. See the README before enabling any of them.
-        log_line("brightness: unavailable in this build");
+        // A single existing light (the player's torch) instead of a scan: one
+        // managed setter per toggle, attached to the player already.
+        g_bright = !g_bright;
+        const int ok = bridge_torch_light(g_bright);
+        log_line("brightness: %s%s", g_bright ? "on" : "off", ok ? "" : " (no torch)");
     }
     if (g_sprint) {
         gamestate_keep_stamina(g_player_object);

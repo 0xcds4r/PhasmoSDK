@@ -419,6 +419,8 @@ typedef struct {
     void *input_mouse;
     void *light_get_intensity;
     void *light_set_intensity;
+    void *light_set_range;
+    void *light_set_enabled;
     void *input_mouse_position;
 } Methods;
 
@@ -626,6 +628,8 @@ static int resolve_il2cpp(void) {
                                           (uint64_t)(uintptr_t)"Light");
     g_methods.light_get_intensity = method_pointer(light_class, "get_intensity", 0);
     g_methods.light_set_intensity = method_pointer(light_class, "set_intensity", 1);
+    g_methods.light_set_range = method_pointer(light_class, "set_range", 1);
+    g_methods.light_set_enabled = method_pointer(light_class, "set_enabled", 1);
     g_light_class = light_class;
     bridge_log("bridge: Light class %p get %p set %p", light_class,
                g_methods.light_get_intensity, g_methods.light_set_intensity);
@@ -1767,6 +1771,52 @@ void bridge_lights_set(int enabled) {
         ++applied;
     }
     bridge_log("lights: %s %d", enabled ? "boosted" : "restored", applied);
+}
+
+// The player's torch light, used as an always-on lamp attached to the player.
+// PCPlayer+0x170 NetworkedPCFlashlight, +0x38 Torch, Torch+0x3d8 myLight.
+int bridge_torch_light(int enabled) {
+    if (!g_resolved || g_player == 0 || !object_alive(g_player)) {
+        return 0;
+    }
+    const uint64_t flashlight = read_pointer((uintptr_t)g_player + 0x170);
+    if (!object_alive(flashlight)) {
+        return 0;
+    }
+    const uint64_t torch = read_pointer((uintptr_t)flashlight + 0x38);
+    if (!object_alive(torch)) {
+        return 0;
+    }
+    const uint64_t light = read_pointer((uintptr_t)torch + 0x3d8);
+    if (!object_alive(light)) {
+        return 0;
+    }
+    float start = 1.0f;
+    read_mem((uintptr_t)torch + 0x448, &start, sizeof(start));
+    if (start <= 0.0f || start > 100.0f) {
+        start = 1.0f;
+    }
+    if (enabled) {
+        if (g_methods.light_set_enabled != NULL) {
+            win_call2(g_methods.light_set_enabled, light, 1);
+        }
+        if (g_methods.light_set_range != NULL) {
+            win_call2_f(g_methods.light_set_range, light, 120.0f);
+        }
+        if (g_methods.light_set_intensity != NULL) {
+            win_call2_f(g_methods.light_set_intensity, light, 25.0f);
+        }
+    } else {
+        if (g_methods.light_set_intensity != NULL) {
+            win_call2_f(g_methods.light_set_intensity, light, start);
+        }
+        if (g_methods.light_set_range != NULL) {
+            win_call2_f(g_methods.light_set_range, light, 12.0f);
+        }
+    }
+    bridge_log("torch light %p: %s (start %.2f)", (void *)light,
+               enabled ? "boosted" : "restored", start);
+    return 1;
 }
 
 int bridge_brightness_scan(void) {
