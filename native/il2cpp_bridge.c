@@ -1054,7 +1054,6 @@ static float g_bone_cache[21 * 6];
 static int g_bone_cache_count = 0;
 static unsigned g_bone_generation = 0;
 static pthread_mutex_t g_bone_mutex = PTHREAD_MUTEX_INITIALIZER;
-static void *g_update_trampoline = NULL;
 static void *g_original_update = NULL;
 
 void bridge_request_bones(void) { g_job_bones = 1; }
@@ -1103,14 +1102,14 @@ typedef void (*UpdateThunk)(void *self);
 
 static void MS_ABI_ATTR unity_update_detour(void *self) {
     run_jobs();
-    ((UpdateThunk)g_update_trampoline)(self);
+    ((UpdateThunk)g_original_update)(self);
 }
 
 // The hook is installed by swapping the function pointer inside the MethodInfo -
 // a data write, no code patching, so a prologue with RIP-relative instructions
 // cannot break. Unity invokes Update through this pointer.
 static void install_update_hook(void *klass) {
-    if (klass == NULL || g_update_trampoline != NULL) {
+    if (klass == NULL || g_original_update != NULL) {
         return;
     }
     void *method = (void *)win_call3(g_exports.class_get_method_from_name,
@@ -1137,7 +1136,6 @@ static void install_update_hook(void *klass) {
         bridge_log("unityhook: writing the method pointer failed");
         return;
     }
-    g_update_trampoline = method;  // marks the hook as installed
     bridge_log("unityhook: Update %p -> %p (was %p)", (void *)method, detour, original);
 }
 
