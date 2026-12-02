@@ -2081,6 +2081,14 @@ static void collect_scene_light(uint64_t transform, const char *name, int depth,
         const uint64_t game_object = win_call1(g_methods.get_game_object, transform);
         if (game_object != 0) {
             {
+                for (unsigned off = 0x10; off <= 0x80; off += 8) {
+                    const uint64_t value = read_pointer((uintptr_t)game_object + off);
+                    if (value == 0) {
+                        continue;
+                    }
+                    bridge_log("scenelight:   %s go+0x%02x = %p %s", name, off,
+                               (void *)value, object_class_name(value));
+                }
                 void *component = (void *)find_light_component(game_object);
                 if (component != NULL) {
                     const uint64_t native = read_pointer((uintptr_t)component + 0x10);
