@@ -317,11 +317,16 @@ void gamestate_dump_player(void) {
     fclose(file);
 }
 
+static uintptr_t g_local_player = 0;
+
 void gamestate_keep_stamina(unsigned long long player) {
-    if (player == 0) {
+    (void)player;
+    // PlayerStamina lives on LocalPlayer, not on Player (Player+0x98 is the
+    // FootstepController).
+    if (g_local_player == 0) {
         return;
     }
-    const uintptr_t stamina = read_u64((uintptr_t)player + 0x98);
+    const uintptr_t stamina = read_u64(g_local_player + 0x98);
     if (stamina == 0) {
         return;
     }
@@ -413,6 +418,7 @@ void gamestate_poll(GameState *state) {
     const uintptr_t local_player =
         g_network_static != 0 ? read_u64(read_u64(g_network_static) + NETWORK_LOCAL_PLAYER_CONTROLLER)
                               : 0;
+    g_local_player = local_player;
     if (local_player != 0) {
         state->camera = (unsigned long long)read_u64(local_player + LOCAL_PLAYER_CAMERA);
         // Diagnostic: LocalPlayer object graph with class names.
