@@ -2075,38 +2075,31 @@ static void collect_scene_light(uint64_t transform, const char *name, int depth,
     if (transform == 0 || *budget <= 0 || depth > 5 || g_scene_light_count >= 8) {
         return;
     }
-    if (name != NULL && (strstr(name, "AreaLight") != NULL ||
-                         strstr(name, "HeadLight") != NULL ||
-                         strstr(name, "HeadLightSource") != NULL)) {
-        const uint64_t game_object = win_call1(g_methods.get_game_object, transform);
-        if (game_object != 0) {
-            {
-                for (unsigned off = 0x10; off <= 0x80; off += 8) {
-                    const uint64_t value = read_pointer((uintptr_t)game_object + off);
-                    if (value == 0) {
-                        continue;
-                    }
-                    bridge_log("scenelight:   %s go+0x%02x = %p %s", name, off,
-                               (void *)value, object_class_name(value));
+    const uint64_t game_object = win_call1(g_methods.get_game_object, transform);
+    if (game_object != 0) {
+        const uint64_t component = find_light_component(game_object);
+        if (component != 0) {
+            int duplicate = 0;
+            for (int i = 0; i < g_scene_light_count; ++i) {
+                if (g_scene_lights[i] == component) {
+                    duplicate = 1;
+                    break;
                 }
-                void *component = (void *)find_light_component(game_object);
-                if (component != NULL) {
-                    const uint64_t native = read_pointer((uintptr_t)component + 0x10);
-                    if (native_alive(native)) {
-                        g_scene_lights[g_scene_light_count] = (uint64_t)component;
-                        g_scene_light_native[g_scene_light_count] = native;
-                        read_mem((uintptr_t)native + 0xc8,
-                                 &g_scene_light_intensity[g_scene_light_count],
-                                 sizeof(float));
-                        read_mem((uintptr_t)native + 0xcc,
-                                 &g_scene_light_range[g_scene_light_count], sizeof(float));
-                        bridge_log("scenelight: %s native %p intensity %.2f range %.2f",
-                                   name, (void *)native,
-                                   g_scene_light_intensity[g_scene_light_count],
-                                   g_scene_light_range[g_scene_light_count]);
-                        ++g_scene_light_count;
-                    }
-                }
+            }
+            const uint64_t native =
+                duplicate == 0 ? read_pointer((uintptr_t)component + 0x10) : 0;
+            if (!duplicate && native_alive(native)) {
+                g_scene_lights[g_scene_light_count] = component;
+                g_scene_light_native[g_scene_light_count] = native;
+                read_mem((uintptr_t)native + 0xc8, &g_scene_light_intensity[g_scene_light_count],
+                         sizeof(float));
+                read_mem((uintptr_t)native + 0xcc, &g_scene_light_range[g_scene_light_count],
+                         sizeof(float));
+                bridge_log("scenelight: %s native %p intensity %.2f range %.2f",
+                           name != NULL && name[0] != 0 ? name : "?", (void *)native,
+                           g_scene_light_intensity[g_scene_light_count],
+                           g_scene_light_range[g_scene_light_count]);
+                ++g_scene_light_count;
             }
         }
     }
