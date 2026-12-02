@@ -1109,25 +1109,32 @@ static int apply_fullbright(int enabled) {
         return 0;
     }
     if (enabled && g_fb_count == 0) {
-        void *method = method_info(g_object_class, "FindObjectsOfType", 1);
-        if (method == NULL || g_exports.runtime_invoke == NULL ||
-            g_exports.class_get_type == NULL) {
+        // Direct call to the compiled method: static, one Type argument, returns
+        // Object[]. This is the same mechanism the skeleton uses, no runtime
+        // invoke and no thread state required.
+        void *method = method_pointer(g_object_class, "FindObjectsOfType", 1);
+        if (method == NULL || g_exports.class_get_type == NULL) {
             bridge_log("fullbright: FindObjectsOfType unavailable");
             return 0;
         }
+        bridge_log("fullbright: invoking FindObjectsOfType %p", method);
         void *type = (void *)win_call1(g_exports.class_get_type, (uint64_t)g_light_class);
-        void *params[1] = {type};
-        void *exception = NULL;
-        void *array = (void *)win_call4(g_exports.runtime_invoke,
-                                        (uint64_t)(uintptr_t)method, 0,
-                                        (uint64_t)(uintptr_t)params,
-                                        (uint64_t)(uintptr_t)&exception);
-        if (array == NULL || exception != NULL) {
-            bridge_log("fullbright: FindObjectsOfType failed");
+        if (type == NULL) {
+            bridge_log("fullbright: no System.Type for Light");
+            return 0;
+        }
+        void *array = (void *)win_call1((uint64_t)(uintptr_t)method,
+                                        (uint64_t)(uintptr_t)type);
+        bridge_log("fullbright: FindObjectsOfType -> %p", array);
+        if (array == NULL) {
             return 0;
         }
         int32_t length = 0;
-        read_mem((uintptr_t)array + 0x18, &length, sizeof(length));
+        if (!read_mem((uintptr_t)array + 0x18, &length, sizeof(length)) || length < 0 ||
+            length > 4096) {
+            bridge_log("fullbright: unexpected array length %d", length);
+            return 0;
+        }
         for (int32_t i = 0; i < length && g_fb_count < 96; ++i) {
             const uint64_t component = read_pointer((uintptr_t)array + 0x20 + (size_t)i * 8);
             if (component == 0 || !class_name_contains(component, "Light") ||
