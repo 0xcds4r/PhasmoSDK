@@ -359,7 +359,8 @@ void menu_update(int screen_w, int screen_h) {
         return;
     }
     if (!forced && !input_ready) {
-        input_ready = menuinput_enable();
+        // Window-procedure subclassing is opt-in: it is still being evaluated.
+        input_ready = getenv("PHASMO_MENU_TIMER") != NULL ? menuinput_enable() : 0;
     }
     const int toggle = forced ? 0 : menuinput_f8_pressed();
     if (toggle) {

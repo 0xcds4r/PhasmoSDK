@@ -350,6 +350,41 @@ void gamestate_poll(GameState *state) {
                               : 0;
     if (local_player != 0) {
         state->camera = (unsigned long long)read_u64(local_player + LOCAL_PLAYER_CAMERA);
+        // Diagnostic: LocalPlayer object graph with class names.
+        {
+            static uintptr_t logged_local = 0;
+            if (local_player != logged_local) {
+                logged_local = local_player;
+                FILE *file = fopen("/tmp/phasmosdk-vk.log", "a");
+                if (file != NULL) {
+                    fprintf(file, "local: %p\n", (void *)local_player);
+                    for (unsigned off = 0x18; off <= 0x80; off += 8) {
+                        const uintptr_t value = read_u64(local_player + off);
+                        const char *name = value != 0 ? class_name_of(value) : NULL;
+                        fprintf(file, "local:   +0x%02x -> %p %s\n", off, (void *)value,
+                                name != NULL ? name : "");
+                    }
+                    fclose(file);
+                }
+            }
+        }
+        const uintptr_t journal = read_u64(local_player + 0x28);
+        if (journal != 0) {
+            const unsigned a = read_u64(journal + 0x38) & 0xFF;
+            const unsigned b = (read_u64(journal + 0x38) >> 8) & 0xFF;
+            static uintptr_t logged_journal = 0;
+            static unsigned logged_a = 255, logged_b = 255;
+            if (journal != logged_journal || a != logged_a || b != logged_b) {
+                logged_journal = journal;
+                logged_a = a;
+                logged_b = b;
+                FILE *file = fopen("/tmp/phasmosdk-vk.log", "a");
+                if (file != NULL) {
+                    fprintf(file, "journal: %p 0x38=%u 0x39=%u\n", (void *)journal, a, b);
+                    fclose(file);
+                }
+            }
+        }
     }
     if (player != 0) {
         room_name(read_u64(player + PLAYER_CURRENT_ROOM), state->player_room,
