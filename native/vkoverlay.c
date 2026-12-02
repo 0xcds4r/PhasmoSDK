@@ -253,7 +253,6 @@ static uint8_t g_notice_r = 255, g_notice_g = 255, g_notice_b = 255;
 
 // F6 panel, F7 skeleton, F9 infinite sprint.
 static int g_hierarchy_dump = 0;
-static int g_scene_on = 0;
 static int g_hierarchy_env = -1;
 
 static void hotkeys_poll(void) {
@@ -266,7 +265,6 @@ static void hotkeys_poll(void) {
             evdevinput_watch(64);  // KEY_F6
             evdevinput_watch(65);  // KEY_F7
             evdevinput_watch(67);  // KEY_F9
-            evdevinput_watch(68);  // KEY_F10
 
         }
     }
@@ -284,11 +282,6 @@ static void hotkeys_poll(void) {
     }
     if (g_sprint) {
         gamestate_keep_stamina(g_player_object);
-    }
-    if (evdevinput_take(68)) {  // KEY_F10
-        g_scene_on = !g_scene_on;
-        const int count = bridge_scene_lights(g_scene_on);
-        log_line("scenelight: %s (%d lights)", g_scene_on ? "on" : "off", count);
     }
     if (g_hierarchy_env) {
         static double last_hier = 0.0;
@@ -979,15 +972,13 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
                   fps > 0 ? fps : 0, phase_name, room, ghost_name, ghost_room,
                   hunting ? " HUNTING" : "");
     if (g_bone_count > 0) {
-        hud_set_linef(1,
-                      "[F6] info %s | [F7] skeleton %s | [F9] sprint %s | [F10] light %s | "
-                      "bones %d",
+        hud_set_linef(1, "[F6] info %s | [F7] skeleton %s | [F9] sprint %s | bones %d",
                       g_panel_visible ? "ON" : "OFF", g_esp ? "ON" : "OFF",
-                      g_sprint ? "ON" : "OFF", g_scene_on ? "ON" : "OFF", g_bone_count);
+                      g_sprint ? "ON" : "OFF", g_bone_count);
     } else {
-        hud_set_linef(1, "[F6] info %s | [F7] skeleton %s | [F9] sprint %s | [F10] light %s",
+        hud_set_linef(1, "[F6] info %s | [F7] skeleton %s | [F9] sprint %s",
                       g_panel_visible ? "ON" : "OFF", g_esp ? "ON" : "OFF",
-                      g_sprint ? "ON" : "OFF", g_scene_on ? "ON" : "OFF");
+                      g_sprint ? "ON" : "OFF");
     }
     hotkeys_poll();
     if (!g_panel_visible) {
