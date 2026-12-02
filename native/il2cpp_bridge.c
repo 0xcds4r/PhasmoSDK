@@ -1123,8 +1123,7 @@ static int apply_fullbright(int enabled) {
             bridge_log("fullbright: no System.Type for Light");
             return 0;
         }
-        void *array = (void *)win_call1((uint64_t)(uintptr_t)method,
-                                        (uint64_t)(uintptr_t)type);
+        void *array = (void *)win_call1(method, (uint64_t)(uintptr_t)type);
         bridge_log("fullbright: FindObjectsOfType -> %p", array);
         if (array == NULL) {
             return 0;
