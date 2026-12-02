@@ -162,7 +162,6 @@ static VkLayerDeviceCreateInfo *device_chain_info(const VkDeviceCreateInfo *info
 
 #include "font8x8_basic.h"
 #include "evdevinput.h"
-#include "brightness.h"
 
 #define TEXT_SCALE 1
 #define CHAR_W (GLYPH_PX * TEXT_SCALE)
@@ -240,9 +239,7 @@ static int g_hotkey_ready = 0;
 static int g_panel_visible = 1;
 static volatile int g_esp = 1;
 static volatile int g_sprint = 0;
-static volatile int g_bright = 0;
-static int g_light_count = 0;
-static int g_light_watch = 0;
+
 static unsigned long long g_player_camera = 0;
 static unsigned long long g_player_object = 0;
 static char g_state_room[64] = "-";
@@ -262,8 +259,7 @@ static void hotkeys_poll(void) {
             evdevinput_watch(64);  // KEY_F6
             evdevinput_watch(65);  // KEY_F7
             evdevinput_watch(67);  // KEY_F9
-            evdevinput_watch(68);  // KEY_F10
-            g_light_watch = getenv("PHASMO_LIGHT_WATCH") != NULL ? 1 : 0;
+
         }
     }
     if (!g_hotkey_ready) {
@@ -277,26 +273,6 @@ static void hotkeys_poll(void) {
     }
     if (evdevinput_take(67)) {
         g_sprint = !g_sprint;
-    }
-    if (evdevinput_take(68)) {  // KEY_F10
-        g_bright = !g_bright;
-        const int torch = bridge_torch_light(g_bright);
-        // The camera light is not reachable: the ClipDistanceController instances
-        // found in memory do not carry a Light at +0x50 in this build. Kept for
-        // experiments only.
-        int clip = 0;
-        if (getenv("PHASMO_CLIP_LIGHT") != NULL) {
-            clip = bridge_clip_light(g_bright);
-        }
-        log_line("brightness: %s (torch %d, camera %d)", g_bright ? "on" : "off", torch, clip);
-    }
-    if (g_light_watch) {
-        static double last_watch = 0.0;
-        const double watch_now = now_seconds();
-        if (watch_now - last_watch > 1.0) {
-            last_watch = watch_now;
-            bridge_light_watch();
-        }
     }
     if (g_sprint) {
         gamestate_keep_stamina(g_player_object);
@@ -982,16 +958,13 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
                   fps > 0 ? fps : 0, phase_name, room, ghost_name, ghost_room,
                   hunting ? " HUNTING" : "");
     if (g_bone_count > 0) {
-        hud_set_linef(1,
-                      "[F6] info %s | [F7] skeleton %s | [F9] sprint %s | [F10] bright %s | "
-                      "bones %d",
+        hud_set_linef(1, "[F6] info %s | [F7] skeleton %s | [F9] sprint %s | bones %d",
                       g_panel_visible ? "ON" : "OFF", g_esp ? "ON" : "OFF",
-                      g_sprint ? "ON" : "OFF", g_bright ? "ON" : "OFF", g_bone_count);
+                      g_sprint ? "ON" : "OFF", g_bone_count);
     } else {
-        hud_set_linef(1,
-                      "[F6] info %s | [F7] skeleton %s | [F9] sprint %s | [F10] bright %s",
+        hud_set_linef(1, "[F6] info %s | [F7] skeleton %s | [F9] sprint %s",
                       g_panel_visible ? "ON" : "OFF", g_esp ? "ON" : "OFF",
-                      g_sprint ? "ON" : "OFF", g_bright ? "ON" : "OFF");
+                      g_sprint ? "ON" : "OFF");
     }
     hotkeys_poll();
     if (!g_panel_visible) {
@@ -1061,51 +1034,10 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
                                       VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
     }
 
-    // Off by default: the render pass still kills this driver, see the README.
-    static int brightness_pass_enabled = -1;
-    if (brightness_pass_enabled < 0) {
-        brightness_pass_enabled = getenv("PHASMO_BRIGHT_VK") != NULL ? 1 : 0;
-    }
-    if (g_bright && brightness_pass_enabled && g_device.CreateImageView != NULL) {
-        static int usage_logged = 0;
-        if (!usage_logged) {
-            usage_logged = 1;
-            log_line("brightness: swapchain usage 0x%x color_attachment=%d", chain->usage,
-                     (chain->usage & VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT) != 0);
-        }
-        if (chain->views[image_index] == VK_NULL_HANDLE) {
-            VkImageViewCreateInfo view_info = {
-                .sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO,
-                .image = image,
-                .viewType = VK_IMAGE_VIEW_TYPE_2D,
-                .format = chain->format,
-                .subresourceRange = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1},
-            };
-            g_device.CreateImageView(g_device.device, &view_info, NULL,
-                                     &chain->views[image_index]);
-        }
-        if (chain->views[image_index] != VK_NULL_HANDLE) {
-            VkImageMemoryBarrier to_color = to_transfer;
-            to_color.srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
-            to_color.dstAccessMask = VK_ACCESS_COLOR_ATTACHMENT_READ_BIT |
-                                     VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
-            to_color.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
-            to_color.newLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
-            g_device.CmdPipelineBarrier(g_device.command,
-                                        VK_PIPELINE_STAGE_TRANSFER_BIT,
-                                        VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, 0, 0,
-                                        NULL, 0, NULL, 1, &to_color);
-            brightness_init(g_device.device, NULL, g_device.gdpa);
-            brightness_draw(g_device.command, chain->format, chain->extent,
-                            chain->views[image_index]);
-        }
-    }
-
     VkImageMemoryBarrier to_present = to_transfer;
     to_present.srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
     to_present.dstAccessMask = 0;
-    to_present.oldLayout = g_bright ? VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL
-                                    : VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+    to_present.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
     to_present.newLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
     g_device.CmdPipelineBarrier(g_device.command, VK_PIPELINE_STAGE_TRANSFER_BIT,
                                 VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, 0, 0, NULL, 0, NULL, 1,
