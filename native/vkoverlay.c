@@ -162,6 +162,7 @@ static VkLayerDeviceCreateInfo *device_chain_info(const VkDeviceCreateInfo *info
 
 #include "font8x8_basic.h"
 #include "evdevinput.h"
+#include "perf.h"
 
 #define TEXT_SCALE 1
 #define CHAR_W (GLYPH_PX * TEXT_SCALE)
@@ -901,6 +902,7 @@ static int rasterize_notice(uint32_t screen_width, int *out_x, int *out_y, int *
 
 static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int fps) {
     start_state_thread();
+    perf_apply_thread();
     if (chain != NULL) {
         update_bridge(chain->extent.width, chain->extent.height);
     }
@@ -1372,6 +1374,7 @@ static VKAPI_ATTR VkResult VKAPI_CALL overlay_CreateInstance(
         return result;
     }
     g_next_instance_proc = next_proc;
+    perf_apply_process();
     log_line("overlay: instance %p", (void *)*instance);
     return VK_SUCCESS;
 }
