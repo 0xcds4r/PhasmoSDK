@@ -89,7 +89,14 @@ void perf_apply_process(void) {
 
 void perf_apply_thread(void) {
     static int applied = 0;
-    if (applied || !perf_enabled()) {
+    static int rt_enabled = -1;
+    if (rt_enabled < 0) {
+        // Off by default: a real-time presenting thread turns brief lock
+        // contention with the main thread (GC, scene load) into a full hang.
+        const char *value = getenv("PHASMO_RT");
+        rt_enabled = (value != NULL && value[0] == '1') ? 1 : 0;
+    }
+    if (applied || !perf_enabled() || !rt_enabled) {
         return;
     }
     applied = 1;
