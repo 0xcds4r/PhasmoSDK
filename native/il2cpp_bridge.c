@@ -1773,49 +1773,48 @@ void bridge_lights_set(int enabled) {
     bridge_log("lights: %s %d", enabled ? "boosted" : "restored", applied);
 }
 
-// The player's torch light, used as an always-on lamp attached to the player.
-// PCPlayer+0x170 NetworkedPCFlashlight, +0x38 Torch, Torch+0x3d8 myLight.
+// Read-only dump of the player's torch Light native object. The managed setters
+// crash this build, so the fields have to be found and written directly.
 int bridge_torch_light(int enabled) {
+    (void)enabled;
     if (!g_resolved || g_player == 0 || !object_alive(g_player)) {
         return 0;
     }
     const uint64_t flashlight = read_pointer((uintptr_t)g_player + 0x170);
     if (!object_alive(flashlight)) {
+        bridge_log("torch: no flashlight component");
         return 0;
     }
     const uint64_t torch = read_pointer((uintptr_t)flashlight + 0x38);
     if (!object_alive(torch)) {
+        bridge_log("torch: nothing equipped");
         return 0;
     }
     const uint64_t light = read_pointer((uintptr_t)torch + 0x3d8);
     if (!object_alive(light)) {
+        bridge_log("torch: light missing");
+        return 0;
+    }
+    const uint64_t native = read_pointer((uintptr_t)light + 0x10);
+    if (!native_alive(native)) {
+        bridge_log("torch: native light missing");
         return 0;
     }
     float start = 1.0f;
     read_mem((uintptr_t)torch + 0x448, &start, sizeof(start));
-    if (start <= 0.0f || start > 100.0f) {
-        start = 1.0f;
-    }
-    if (enabled) {
-        if (g_methods.light_set_enabled != NULL) {
-            win_call2(g_methods.light_set_enabled, light, 1);
-        }
-        if (g_methods.light_set_range != NULL) {
-            win_call2_f(g_methods.light_set_range, light, 120.0f);
-        }
-        if (g_methods.light_set_intensity != NULL) {
-            win_call2_f(g_methods.light_set_intensity, light, 25.0f);
-        }
-    } else {
-        if (g_methods.light_set_intensity != NULL) {
-            win_call2_f(g_methods.light_set_intensity, light, start);
-        }
-        if (g_methods.light_set_range != NULL) {
-            win_call2_f(g_methods.light_set_range, light, 12.0f);
+    bridge_log("torch: light %p native %p startIntensity %.3f", (void *)light,
+               (void *)native, start);
+    uint8_t data[0x400];
+    if (read_mem((uintptr_t)native, data, sizeof(data))) {
+        for (size_t offset = 0; offset + 4 <= sizeof(data); offset += 4) {
+            float value = 0.0f;
+            memcpy(&value, data + offset, sizeof(value));
+            if (!(value == value) || value < 0.05f || value > 300.0f) {
+                continue;
+            }
+            bridge_log("torch: native +0x%zx = %.3f", offset, value);
         }
     }
-    bridge_log("torch light %p: %s (start %.2f)", (void *)light,
-               enabled ? "boosted" : "restored", start);
     return 1;
 }
 
