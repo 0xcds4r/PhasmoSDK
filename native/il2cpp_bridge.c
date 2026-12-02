@@ -1656,21 +1656,54 @@ typedef struct {
     int value_offset;
     uint8_t original_override;
     float original_value;
+    float enabled_value;
 } BrightnessTarget;
 
-static BrightnessTarget g_brightness[8];
+static BrightnessTarget g_brightness[16];
 static int g_brightness_count = 0;
 
 static int sane_float(float value) {
-    return value == value && value > -10.0f && value < 10.0f;
+    return value == value && value > -1000.0f && value < 1000.0f;
+}
+
+// Adds one ColorAdjustments parameter (post exposure or contrast) to the list.
+static void add_brightness_target(uint64_t parameter, float enabled_value) {
+    if (g_brightness_count >= 16 || parameter == 0) {
+        return;
+    }
+    if (!class_name_contains(parameter, "FloatParameter")) {
+        return;
+    }
+    float at18 = 0.0f;
+    float at14 = 0.0f;
+    read_mem((uintptr_t)parameter + 0x18, &at18, sizeof(at18));
+    read_mem((uintptr_t)parameter + 0x14, &at14, sizeof(at14));
+    int value_offset = 0;
+    if (sane_float(at18)) {
+        value_offset = 0x18;
+    } else if (sane_float(at14)) {
+        value_offset = 0x14;
+    }
+    if (value_offset == 0) {
+        return;
+    }
+    BrightnessTarget *target = &g_brightness[g_brightness_count++];
+    target->parameter = parameter;
+    target->value_offset = value_offset;
+    unsigned char override_state = 0;
+    read_mem((uintptr_t)parameter + 0x10, &override_state, sizeof(override_state));
+    target->original_override = override_state;
+    read_mem((uintptr_t)parameter + value_offset, &target->original_value,
+             sizeof(target->original_value));
+    target->enabled_value = enabled_value;
+    bridge_log("brightness: %p param %p off 0x%x original %.2f -> %.2f",
+               (void *)parameter, (void *)parameter, value_offset,
+               target->original_value, enabled_value);
 }
 
 int bridge_brightness_scan(void) {
     g_brightness_count = 0;
-    if (!g_resolved) {
-        return 0;
-    }
-    if (g_color_adjustments_class == NULL || g_mem < 0) {
+    if (!g_resolved || g_color_adjustments_class == NULL || g_mem < 0) {
         return 0;
     }
     if (g_region_count == 0) {
@@ -1678,48 +1711,20 @@ int bridge_brightness_scan(void) {
     }
     uintptr_t candidates[32];
     const int found = find_instances_of(g_color_adjustments_class, candidates, 32);
-    for (int i = 0; i < found && g_brightness_count < 8; ++i) {
+    for (int i = 0; i < found && g_brightness_count < 16; ++i) {
         if (!class_name_contains(candidates[i], "ColorAdjustments")) {
             continue;
         }
-        const uint64_t parameter = read_pointer(candidates[i] + 0x38);  // postExposure
-        if (parameter == 0 || !class_name_contains(parameter, "FloatParameter")) {
-            continue;
-        }
-        float min_value = 0.0f;
-        float max_value = 0.0f;
-        read_mem((uintptr_t)parameter + 0x20, &min_value, sizeof(min_value));
-        read_mem((uintptr_t)parameter + 0x24, &max_value, sizeof(max_value));
-        float at18 = 0.0f;
-        float at14 = 0.0f;
-        read_mem((uintptr_t)parameter + 0x18, &at18, sizeof(at18));
-        read_mem((uintptr_t)parameter + 0x14, &at14, sizeof(at14));
-        int value_offset = 0;
-        if (sane_float(at18)) {
-            value_offset = 0x18;
-        } else if (sane_float(at14)) {
-            value_offset = 0x14;
-        }
-        bridge_log("brightness: %p param %p min %.2f max %.2f v18 %.2f v14 %.2f off 0x%x",
-                   (void *)candidates[i], (void *)parameter, min_value, max_value, at18, at14,
-                   value_offset);
-        if (value_offset == 0) {
-            continue;
-        }
-        BrightnessTarget *target = &g_brightness[g_brightness_count++];
-        target->parameter = parameter;
-        target->value_offset = value_offset;
-        unsigned char override_state = 0;
-        read_mem((uintptr_t)parameter + 0x10, &override_state, sizeof(override_state));
-        target->original_override = override_state;
-        read_mem((uintptr_t)parameter + value_offset, &target->original_value,
-                 sizeof(target->original_value));
+        // +0x38 postExposure, +0x40 contrast (ColorAdjustments layout).
+        add_brightness_target(read_pointer(candidates[i] + 0x38), 4.0f);
+        add_brightness_target(read_pointer(candidates[i] + 0x40), 100.0f);
     }
-    bridge_log("brightness: %d targets", g_brightness_count);
+    bridge_log("brightness: %d parameters (exposure + contrast)", g_brightness_count);
     return g_brightness_count;
 }
 
-void bridge_brightness_set(int enabled, float exposure) {
+void bridge_brightness_set(int enabled, float unused) {
+    (void)unused;
     const int fd = open("/proc/self/mem", O_RDWR);
     if (fd < 0) {
         return;
@@ -1730,7 +1735,7 @@ void bridge_brightness_set(int enabled, float exposure) {
             continue;
         }
         const unsigned char override_state = enabled ? 1 : target->original_override;
-        const float value = enabled ? exposure : target->original_value;
+        const float value = enabled ? target->enabled_value : target->original_value;
         pwrite(fd, &override_state, sizeof(override_state), (off_t)(target->parameter + 0x10));
         pwrite(fd, &value, sizeof(value), (off_t)(target->parameter + target->value_offset));
     }
