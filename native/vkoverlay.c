@@ -280,8 +280,9 @@ static void hotkeys_poll(void) {
     }
     if (evdevinput_take(68)) {  // KEY_F10
         g_bright = !g_bright;
-        const int ok = bridge_torch_light(g_bright);
-        log_line("brightness: %s%s", g_bright ? "on" : "off", ok ? "" : " (no torch)");
+        const int torch = bridge_torch_light(g_bright);
+        const int clip = bridge_clip_light(g_bright);
+        log_line("brightness: %s (torch %d, camera %d)", g_bright ? "on" : "off", torch, clip);
     }
     if (g_light_watch) {
         static double last_watch = 0.0;

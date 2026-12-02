@@ -468,6 +468,10 @@ static int g_attached = 0;
 static void *g_win_create_thread;
 static void *g_color_adjustments_class;
 static void *g_light_class;
+static void *g_clip_class;
+static uint64_t g_clip_light_native;
+static float g_clip_intensity;
+static float g_clip_range;
 static int g_camera_picked = 0;
 static volatile int g_have_screen = 0;
 static float g_screen[3] = {0.0f, 0.0f, 0.0f};
@@ -626,6 +630,27 @@ static int resolve_il2cpp(void) {
                                           (uint64_t)(uintptr_t)core_image,
                                           (uint64_t)(uintptr_t)"UnityEngine",
                                           (uint64_t)(uintptr_t)"Light");
+    {
+        void *assembly = (void *)win_call2(g_exports.domain_assembly_open, 0,
+                                           (uint64_t)(uintptr_t)"Assembly-CSharp.dll");
+        void *image = assembly != NULL
+                          ? (void *)win_call1(g_exports.assembly_get_image,
+                                              (uint64_t)(uintptr_t)assembly)
+                          : NULL;
+        if (image != NULL) {
+            g_clip_class = (void *)win_call3(g_exports.class_from_name,
+                                             (uint64_t)(uintptr_t)image,
+                                             (uint64_t)(uintptr_t)"",
+                                             (uint64_t)(uintptr_t)"ClipDistanceController");
+            if (g_clip_class == NULL) {
+                g_clip_class = (void *)win_call3(g_exports.class_from_name,
+                                                 (uint64_t)(uintptr_t)image,
+                                                 (uint64_t)(uintptr_t)"Game",
+                                                 (uint64_t)(uintptr_t)"ClipDistanceController");
+            }
+        }
+        bridge_log("bridge: ClipDistanceController class %p", g_clip_class);
+    }
     g_methods.light_get_intensity = method_pointer(light_class, "get_intensity", 0);
     g_methods.light_set_intensity = method_pointer(light_class, "set_intensity", 1);
     g_methods.light_set_range = method_pointer(light_class, "set_range", 1);
@@ -1863,6 +1888,57 @@ void bridge_light_watch(void) {
         }
     }
     bridge_log("%s", line);
+}
+
+// The camera-attached light of ClipDistanceController (the faint light that shows
+// up near geometry). Found by a one-time read-only scan; the Light native layout
+// is the same as the torch's (+0xc8 intensity, +0xcc range).
+int bridge_clip_light(int enabled) {
+    if (!g_resolved || g_clip_class == NULL) {
+        return 0;
+    }
+    if (enabled && g_clip_light_native == 0) {
+        if (g_region_count == 0) {
+            load_regions();
+        }
+        uintptr_t candidates[16];
+        const int found = find_instances_of(g_clip_class, candidates, 16);
+        bridge_log("clip: %d candidates", found);
+        for (int i = 0; i < found && g_clip_light_native == 0; ++i) {
+            if (!class_name_contains(candidates[i], "ClipDistanceController") ||
+                !object_alive(candidates[i])) {
+                continue;
+            }
+            const uint64_t light = read_pointer(candidates[i] + 0x50);
+            if (!object_alive(light) || !class_name_contains(light, "Light")) {
+                continue;
+            }
+            const uint64_t native = read_pointer((uintptr_t)light + 0x10);
+            if (!native_alive(native)) {
+                continue;
+            }
+            read_mem((uintptr_t)native + 0xc8, &g_clip_intensity, sizeof(g_clip_intensity));
+            read_mem((uintptr_t)native + 0xcc, &g_clip_range, sizeof(g_clip_range));
+            g_clip_light_native = native;
+            bridge_log("clip: light %p native %p intensity %.2f range %.2f",
+                       (void *)light, (void *)native, g_clip_intensity, g_clip_range);
+        }
+    }
+    if (g_clip_light_native == 0) {
+        return 0;
+    }
+    const float intensity = enabled ? 12.0f : g_clip_intensity;
+    const float range = enabled ? 120.0f : g_clip_range;
+    const int fd = open("/proc/self/mem", O_RDWR);
+    if (fd < 0) {
+        return 0;
+    }
+    pwrite(fd, &intensity, sizeof(intensity), (off_t)(g_clip_light_native + 0xc8));
+    pwrite(fd, &range, sizeof(range), (off_t)(g_clip_light_native + 0xcc));
+    close(fd);
+    bridge_log("clip: %s intensity %.2f range %.0f", enabled ? "boosted" : "restored",
+               intensity, range);
+    return 1;
 }
 
 int bridge_brightness_scan(void) {

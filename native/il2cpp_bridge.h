@@ -20,6 +20,7 @@ void bridge_menu_tick(void);
 // post exposure (memory writes only, no managed calls).
 void bridge_light_watch(void);
 int bridge_torch_light(int enabled);
+int bridge_clip_light(int enabled);
 int bridge_lights_scan(void);
 void bridge_lights_set(int enabled);
 int bridge_brightness_scan(void);
