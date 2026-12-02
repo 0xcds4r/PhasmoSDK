@@ -619,7 +619,11 @@ static void update_bridge(uint32_t screen_width, uint32_t screen_height) {
     // occasionally wedged the game.
     static double last_skeleton = 0.0;
     const double skeleton_now = now_seconds();
-    if (settled && g_esp && skeleton_now - last_skeleton > 0.1) {
+    if (!settled || !g_esp) {
+        pthread_mutex_lock(&g_hud_mutex);
+        g_segment_count = 0;
+        pthread_mutex_unlock(&g_hud_mutex);
+    } else if (skeleton_now - last_skeleton > 0.1) {
         last_skeleton = skeleton_now;
         bridge_set_target(target);
         bridge_poll();
@@ -630,10 +634,6 @@ static void update_bridge(uint32_t screen_width, uint32_t screen_height) {
         memcpy(g_segments, segments, sizeof(segments));
         g_segment_count = count;
         g_bone_count = count;
-        pthread_mutex_unlock(&g_hud_mutex);
-    } else {
-        pthread_mutex_lock(&g_hud_mutex);
-        g_segment_count = 0;
         pthread_mutex_unlock(&g_hud_mutex);
     }
 }
