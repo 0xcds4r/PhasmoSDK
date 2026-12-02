@@ -16,6 +16,11 @@ void bridge_menu_cursor(int open);
 void bridge_menu_prepare(void);
 void bridge_menu_tick(void);
 
+// Brightness cheat: find the volume profiles' ColorAdjustments and raise their
+// post exposure (memory writes only, no managed calls).
+int bridge_brightness_scan(void);
+void bridge_brightness_set(int enabled, float exposure);
+
 // Camera object to project with (the player's), instead of Camera.main.
 void bridge_set_camera(unsigned long long camera);
 

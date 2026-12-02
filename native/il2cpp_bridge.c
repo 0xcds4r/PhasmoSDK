@@ -42,6 +42,7 @@ static double now_seconds(void);
 static int object_alive(uint64_t object);
 static int native_alive(uint64_t native);
 static int class_name_contains(uint64_t object, const char *needle);
+static int find_instances_of(void *klass, uintptr_t *out, int capacity);
 
 static void bridge_log(const char *format, ...) {
     FILE *file = fopen("/tmp/phasmosdk-vk.log", "a");
@@ -461,6 +462,7 @@ static volatile unsigned long long g_player = 0;
 static void *g_camera_class = NULL;
 static int g_attached = 0;
 static void *g_win_create_thread;
+static void *g_color_adjustments_class;
 static int g_camera_picked = 0;
 static volatile int g_have_screen = 0;
 static float g_screen[3] = {0.0f, 0.0f, 0.0f};
@@ -589,6 +591,23 @@ static int resolve_il2cpp(void) {
     bridge_log("bridge: menu input keyInt %p keyDown %p mouseButton %p",
                g_methods.input_key, g_methods.input_key_down, g_methods.input_mouse);
     g_methods.input_mouse = method_pointer(input_class, "GetMouseButton", 1);
+    // Brightness (F10): UnityEngine.Rendering.Universal.ColorAdjustments, the
+    // post-exposure parameter of the game's volume profiles.
+    {
+        void *urp = (void *)win_call2(g_exports.domain_assembly_open, 0,
+                                      (uint64_t)(uintptr_t)"Unity.RenderPipelines.Universal.Runtime.dll");
+        void *urp_image = urp != NULL
+                              ? (void *)win_call1(g_exports.assembly_get_image,
+                                                  (uint64_t)(uintptr_t)urp)
+                              : NULL;
+        g_color_adjustments_class =
+            urp_image != NULL
+                ? (void *)win_call3(g_exports.class_from_name, (uint64_t)(uintptr_t)urp_image,
+                                    (uint64_t)(uintptr_t)"UnityEngine.Rendering.Universal",
+                                    (uint64_t)(uintptr_t)"ColorAdjustments")
+                : NULL;
+        bridge_log("bridge: ColorAdjustments class %p", g_color_adjustments_class);
+    }
     g_win_create_thread = utf8_iat_address(
         "UnityPlayer.dll", "KERNEL32.dll", "CreateThread");
     bridge_log("bridge: menu thread CreateThread %p", g_win_create_thread);
@@ -1628,6 +1647,94 @@ int bridge_find_camera(float screen_width, float screen_height) {
         return 1;
     }
     return 0;
+}
+
+// --- brightness (F10) -------------------------------------------------------
+
+typedef struct {
+    uint64_t parameter;
+    int value_offset;
+    uint8_t original_override;
+    float original_value;
+} BrightnessTarget;
+
+static BrightnessTarget g_brightness[8];
+static int g_brightness_count = 0;
+
+static int sane_float(float value) {
+    return value == value && value > -10.0f && value < 10.0f;
+}
+
+int bridge_brightness_scan(void) {
+    g_brightness_count = 0;
+    if (!g_resolved) {
+        return 0;
+    }
+    if (g_color_adjustments_class == NULL || g_mem < 0) {
+        return 0;
+    }
+    if (g_region_count == 0) {
+        load_regions();
+    }
+    uintptr_t candidates[32];
+    const int found = find_instances_of(g_color_adjustments_class, candidates, 32);
+    for (int i = 0; i < found && g_brightness_count < 8; ++i) {
+        if (!class_name_contains(candidates[i], "ColorAdjustments")) {
+            continue;
+        }
+        const uint64_t parameter = read_pointer(candidates[i] + 0x38);  // postExposure
+        if (parameter == 0 || !class_name_contains(parameter, "FloatParameter")) {
+            continue;
+        }
+        float min_value = 0.0f;
+        float max_value = 0.0f;
+        read_mem((uintptr_t)parameter + 0x20, &min_value, sizeof(min_value));
+        read_mem((uintptr_t)parameter + 0x24, &max_value, sizeof(max_value));
+        float at18 = 0.0f;
+        float at14 = 0.0f;
+        read_mem((uintptr_t)parameter + 0x18, &at18, sizeof(at18));
+        read_mem((uintptr_t)parameter + 0x14, &at14, sizeof(at14));
+        int value_offset = 0;
+        if (sane_float(at18)) {
+            value_offset = 0x18;
+        } else if (sane_float(at14)) {
+            value_offset = 0x14;
+        }
+        bridge_log("brightness: %p param %p min %.2f max %.2f v18 %.2f v14 %.2f off 0x%x",
+                   (void *)candidates[i], (void *)parameter, min_value, max_value, at18, at14,
+                   value_offset);
+        if (value_offset == 0) {
+            continue;
+        }
+        BrightnessTarget *target = &g_brightness[g_brightness_count++];
+        target->parameter = parameter;
+        target->value_offset = value_offset;
+        unsigned char override_state = 0;
+        read_mem((uintptr_t)parameter + 0x10, &override_state, sizeof(override_state));
+        target->original_override = override_state;
+        read_mem((uintptr_t)parameter + value_offset, &target->original_value,
+                 sizeof(target->original_value));
+    }
+    bridge_log("brightness: %d targets", g_brightness_count);
+    return g_brightness_count;
+}
+
+void bridge_brightness_set(int enabled, float exposure) {
+    const int fd = open("/proc/self/mem", O_RDWR);
+    if (fd < 0) {
+        return;
+    }
+    for (int i = 0; i < g_brightness_count; ++i) {
+        const BrightnessTarget *target = &g_brightness[i];
+        if (read_pointer((uintptr_t)target->parameter) == 0) {
+            continue;
+        }
+        const unsigned char override_state = enabled ? 1 : target->original_override;
+        const float value = enabled ? exposure : target->original_value;
+        pwrite(fd, &override_state, sizeof(override_state), (off_t)(target->parameter + 0x10));
+        pwrite(fd, &value, sizeof(value), (off_t)(target->parameter + target->value_offset));
+    }
+    close(fd);
 }
 
 void bridge_set_target(unsigned long long object) { g_target = object; }

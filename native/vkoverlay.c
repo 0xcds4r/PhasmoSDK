@@ -236,6 +236,7 @@ static int g_hotkey_ready = 0;
 static int g_panel_visible = 1;
 static volatile int g_esp = 1;
 static volatile int g_sprint = 0;
+static volatile int g_bright = 0;
 static unsigned long long g_player_camera = 0;
 static unsigned long long g_player_object = 0;
 static char g_state_room[64] = "-";
@@ -255,6 +256,7 @@ static void hotkeys_poll(void) {
             evdevinput_watch(64);  // KEY_F6
             evdevinput_watch(65);  // KEY_F7
             evdevinput_watch(67);  // KEY_F9
+            evdevinput_watch(68);  // KEY_F10
         }
     }
     if (!g_hotkey_ready) {
@@ -268,6 +270,18 @@ static void hotkeys_poll(void) {
     }
     if (evdevinput_take(67)) {
         g_sprint = !g_sprint;
+    }
+    if (evdevinput_take(68)) {  // KEY_F10
+        g_bright = !g_bright;
+        if (g_bright) {
+            const int targets = bridge_brightness_scan();
+            bridge_brightness_set(targets > 0 ? 1 : 0, 4.0f);
+            log_line("brightness: %s (%d profiles)", targets > 0 ? "on" : "no target",
+                     targets);
+        } else {
+            bridge_brightness_set(0, 0.0f);
+            log_line("brightness: off");
+        }
     }
     if (g_sprint) {
         gamestate_keep_stamina(g_player_object);
@@ -949,17 +963,20 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         phase >= 0 && phase < (int)(sizeof(kPhaseNames) / sizeof(kPhaseNames[0]))
             ? kPhaseNames[phase]
             : "unknown";
-    hud_set_linef(0, "FPS %d | %s | Room: %s | Ghost: %s | Ghost room: %s%s",
+    hud_set_linef(0, "FPS %d | %s | Room: %s | Ghost: %s | Fav room: %s%s",
                   fps > 0 ? fps : 0, phase_name, room, ghost_name, ghost_room,
                   hunting ? " HUNTING" : "");
     if (g_bone_count > 0) {
-        hud_set_linef(1, "[F6] info %s | [F7] skeleton %s | [F9] sprint %s | bones %d",
+        hud_set_linef(1,
+                      "[F6] info %s | [F7] skeleton %s | [F9] sprint %s | [F10] bright %s | "
+                      "bones %d",
                       g_panel_visible ? "ON" : "OFF", g_esp ? "ON" : "OFF",
-                      g_sprint ? "ON" : "OFF", g_bone_count);
+                      g_sprint ? "ON" : "OFF", g_bright ? "ON" : "OFF", g_bone_count);
     } else {
-        hud_set_linef(1, "[F6] info %s | [F7] skeleton %s | [F9] sprint %s",
+        hud_set_linef(1,
+                      "[F6] info %s | [F7] skeleton %s | [F9] sprint %s | [F10] bright %s",
                       g_panel_visible ? "ON" : "OFF", g_esp ? "ON" : "OFF",
-                      g_sprint ? "ON" : "OFF");
+                      g_sprint ? "ON" : "OFF", g_bright ? "ON" : "OFF");
     }
     hotkeys_poll();
     if (!g_panel_visible) {
