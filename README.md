@@ -166,6 +166,15 @@ the rendered view exactly, pitch included.
 Infinite sprint: `LocalPlayer+0x98` is a `PCStamina`; `+0x40` is
 `currentStamina` (0..3), topped back up at 10 Hz.
 
+Brightness is **not** available in this build. All four routes were tried and
+documented: the URP volume parameters (`ColorAdjustments.postExposure`/`contrast`)
+are written but the volume stack is not re-evaluated, boosting `Light` components
+crashes during the scan/getter, the X11 gamma ramp has no effect under the
+Wayland compositor, and a full-screen Vulkan render pass loses the device on this
+driver. `F10` logs that it is unavailable instead of touching any of them. The
+code for the first three is kept in `native/il2cpp_bridge.c` and
+`native/brightness.c` for the next attempt.
+
 Every pointer cached by the once-a-second state poll is a destroyed shell after
 a scene change, so the layer checks `klass`, `m_CachedPtr` and the mapped native
 object before any call into the game (`object_alive`, `native_alive`,
