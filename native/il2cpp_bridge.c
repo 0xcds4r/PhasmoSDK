@@ -32,6 +32,12 @@
 
 #include "winabi.h"
 
+#if defined(__x86_64__)
+#define MS_ABI_ATTR __attribute__((ms_abi))
+#else
+#define MS_ABI_ATTR
+#endif
+
 static double now_seconds(void);
 
 static void bridge_log(const char *format, ...) {
@@ -236,6 +242,62 @@ static uint32_t export_rva(const char *name) {
     return 0;
 }
 
+// Address of an import already resolved by the Wine loader (nothing patched).
+static void *utf8_iat_address(const char *module_needle, const char *dll_name,
+                              const char *function_name) {
+    const uintptr_t image = find_module_base(module_needle);
+    if (image == 0) {
+        return NULL;
+    }
+    const uint32_t pe_offset = read_u32(image + 0x3C);
+    if (pe_offset == 0 || read_u32(image + pe_offset) != 0x00004550) {
+        return NULL;
+    }
+    const uintptr_t optional = image + pe_offset + 24;
+    if (read_u16(optional) != 0x20B) {
+        return NULL;
+    }
+    const uint32_t imports = read_u32(optional + 120);
+    if (imports == 0) {
+        return NULL;
+    }
+    for (uintptr_t descriptor = image + imports;; descriptor += 20) {
+        const uint32_t original = read_u32(descriptor);
+        const uint32_t name_rva = read_u32(descriptor + 12);
+        const uint32_t first_thunk = read_u32(descriptor + 16);
+        if (name_rva == 0 || first_thunk == 0) {
+            break;
+        }
+        char module[128] = "";
+        if (!read_mem(image + name_rva, module, sizeof(module) - 1)) {
+            break;
+        }
+        if (strcasecmp(module, dll_name) != 0) {
+            continue;
+        }
+        uintptr_t thunk = image + (original != 0 ? original : first_thunk);
+        for (uint32_t index = 0;; ++index) {
+            uint64_t entry = 0;
+            if (!read_mem(thunk + index * 8, &entry, sizeof(entry)) || entry == 0) {
+                break;
+            }
+            if ((entry & 0x8000000000000000ULL) != 0) {
+                continue;
+            }
+            char imported[128] = "";
+            if (!read_mem(image + (uint32_t)entry + 2, imported, sizeof(imported) - 1)) {
+                continue;
+            }
+            if (strcmp(imported, function_name) == 0) {
+                void *value = NULL;
+                read_mem(image + first_thunk + index * 8, &value, sizeof(value));
+                return value;
+            }
+        }
+    }
+    return NULL;
+}
+
 // --- il2cpp helpers ---------------------------------------------------------
 
 static void *method_pointer(void *klass, const char *name, int argc) {
@@ -395,6 +457,7 @@ static volatile unsigned long long g_camera_override = 0;
 static volatile unsigned long long g_player = 0;
 static void *g_camera_class = NULL;
 static int g_attached = 0;
+static void *g_win_create_thread;
 static int g_camera_picked = 0;
 static volatile int g_have_screen = 0;
 static float g_screen[3] = {0.0f, 0.0f, 0.0f};
@@ -520,7 +583,12 @@ static int resolve_il2cpp(void) {
     g_methods.input_mouse_down = method_pointer(input_class, "GetMouseButtonDown", 1);
     g_methods.input_mouse_position = method_pointer(input_class, "get_mousePosition", 0);
     g_methods.input_key = method_pointer(input_class, "GetKeyInt", 1);
+    bridge_log("bridge: menu input keyInt %p keyDown %p mouseButton %p",
+               g_methods.input_key, g_methods.input_key_down, g_methods.input_mouse);
     g_methods.input_mouse = method_pointer(input_class, "GetMouseButton", 1);
+    g_win_create_thread = utf8_iat_address(
+        "UnityPlayer.dll", "KERNEL32.dll", "CreateThread");
+    bridge_log("bridge: menu thread CreateThread %p", g_win_create_thread);
     bridge_log("bridge: menu api lock %p visible %p key %p mouse %p pos %p",
                g_methods.cursor_set_lock, g_methods.cursor_set_visible,
                g_methods.input_key_down, g_methods.input_mouse_down,
@@ -1494,52 +1562,93 @@ void bridge_set_target(unsigned long long object) { g_target = object; }
 
 // Menu input via Unity's API. Returns 1 when F8 was pressed this frame; fills the
 // cursor position (Unity screen pixels, bottom-left origin) and the left click.
+// The input getters are managed calls that must not run on the presenting
+// thread (that crashes this build). A thread created with Win32 CreateThread has
+// a TEB, so it can be attached to the runtime like the Windows plugin's worker,
+// and it polls UnityEngine.Input safely. The presenting thread only reads the
+// atomics it publishes.
+static volatile int g_menu_f8;
+static volatile int g_menu_click;
+static volatile float g_menu_pos_x;
+static volatile float g_menu_pos_y;
+static volatile int g_menu_open_request = -1;
+static volatile int g_menu_applied = -1;
+static volatile int g_menu_thread_live;
+
+static uint32_t MS_ABI_ATTR menu_thread_entry(void *argument) {
+    (void)argument;
+    if (g_exports.thread_attach != NULL && g_domain != 0) {
+        win_call1(g_exports.thread_attach, g_domain);
+    }
+    g_menu_thread_live = 1;
+    bridge_log("menu thread: attached");
+    int f8_down = 0;
+    int button_down = 0;
+    for (;;) {
+        const int request = g_menu_open_request;
+        if (request != g_menu_applied) {
+            g_menu_applied = request;
+            if (g_methods.cursor_set_lock != NULL) {
+                win_call1(g_methods.cursor_set_lock, request ? 0 : 1);
+            }
+            if (g_methods.cursor_set_visible != NULL) {
+                win_call1(g_methods.cursor_set_visible, request ? 1 : 0);
+            }
+        }
+        if (g_methods.input_key != NULL) {
+            const int down = (int)(win_call1(g_methods.input_key, 289) & 0xFF);
+            if (down && !f8_down) {
+                g_menu_f8 = 1;
+            }
+            f8_down = down;
+        }
+        if (g_methods.input_mouse != NULL) {
+            const int down = (int)(win_call1(g_methods.input_mouse, 0) & 0xFF);
+            if (down && !button_down) {
+                g_menu_click = 1;
+            }
+            button_down = down;
+        }
+        if (g_methods.input_mouse_position != NULL) {
+            float position[3] = {0.0f, 0.0f, 0.0f};
+            win_call1(g_methods.input_mouse_position, (uint64_t)(uintptr_t)position);
+            g_menu_pos_x = position[0];
+            g_menu_pos_y = position[1];
+        }
+        usleep(100000);
+    }
+    return 0;
+}
+
+static void start_menu_thread(void) {
+    static int started = 0;
+    if (started || g_win_create_thread == NULL) {
+        return;
+    }
+    started = 1;
+    win_call6(g_win_create_thread, 0, 0, (uint64_t)(uintptr_t)&menu_thread_entry, 0, 0, 0);
+}
+
 int bridge_menu_poll(float *x, float *y, int *clicked) {
-    // Resolving il2cpp while a scene is still streaming kills this build, so the
-    // first attempt waits until the game has been up for a while.
-    static double first_call = 0.0;
-    static double last_try = 0.0;
-    const double now = now_seconds();
-    if (first_call == 0.0) {
-        first_call = now;
-    }
-    if (!g_resolved && now - first_call > 25.0 && now - last_try > 1.0) {
-        last_try = now;
-        resolve_il2cpp();
-    }
     if (!g_resolved) {
         return 0;
     }
-    // 10 Hz: the input getters are managed calls, and hammering them from the
-    // presenting thread races with Unity's own input update.
-    static double last_poll = 0.0;
-    if (now - last_poll < 0.1) {
-        return 0;
-    }
-    last_poll = now;
-
-    static int f8_down = 0;
-    static int button_down = 0;
+    start_menu_thread();
     int pressed = 0;
-    int click = 0;
-    if (g_methods.input_key != NULL) {
-        const int down = (int)(win_call1(g_methods.input_key, 289) & 0xFF);  // KeyCode.F8
-        pressed = down && !f8_down;
-        f8_down = down;
-    }
-    if (g_methods.input_mouse != NULL) {
-        const int down = (int)(win_call1(g_methods.input_mouse, 0) & 0xFF);
-        click = down && !button_down;
-        button_down = down;
-    }
-    if (g_methods.input_mouse_position != NULL && x != NULL && y != NULL) {
-        float position[3] = {0.0f, 0.0f, 0.0f};
-        win_call1(g_methods.input_mouse_position, (uint64_t)(uintptr_t)position);
-        *x = position[0];
-        *y = position[1];
+    if (g_menu_f8) {
+        g_menu_f8 = 0;
+        pressed = 1;
     }
     if (clicked != NULL) {
-        *clicked = click;
+        *clicked = 0;
+        if (g_menu_click) {
+            g_menu_click = 0;
+            *clicked = 1;
+        }
+    }
+    if (x != NULL && y != NULL) {
+        *x = g_menu_pos_x;
+        *y = g_menu_pos_y;
     }
     return pressed;
 }
@@ -1551,14 +1660,7 @@ void bridge_menu_prepare(void) {
 }
 
 // Unlocks and shows the OS cursor (or restores the locked/hidden state).
-void bridge_menu_cursor(int open) {
-    if (g_methods.cursor_set_lock != NULL) {
-        win_call1(g_methods.cursor_set_lock, open ? 0 : 1);  // None / Locked
-    }
-    if (g_methods.cursor_set_visible != NULL) {
-        win_call1(g_methods.cursor_set_visible, open ? 1 : 0);
-    }
-}
+void bridge_menu_cursor(int open) { g_menu_open_request = open ? 1 : 0; }
 
 // UnionOf: the player's own camera. Camera.main is not the rendering camera in
 // this build (its projection put the ghost 9000 px off a 1850 px image).

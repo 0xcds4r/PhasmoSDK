@@ -381,11 +381,9 @@ void menu_update(int screen_w, int screen_h) {
         g_cursor_y = -1;
         return;
     }
-    // The game may re-lock the cursor, so the state is re-applied a few times a
-    // second (the setter is a managed call: keep it rare).
-    {
-
-    }
+    // Unity's mousePosition has a bottom-left origin; the canvas is top-left.
+    g_cursor_x = (int)mouse_x;
+    g_cursor_y = screen_h - (int)mouse_y;
     if (g_cursor_x < 0) {
         g_cursor_x = 0;
     }
