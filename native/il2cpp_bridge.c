@@ -2039,6 +2039,35 @@ void bridge_hierarchy_dump(void) {
     log_transform_node(root, 0, &budget);
 }
 
+// Finds the Light component of a GameObject by reading its managed object:
+// GameObjects keep an array of ComponentPair { Component*; int classID; }.
+static uint64_t find_light_component(uint64_t game_object) {
+    for (unsigned off = 0x10; off <= 0x80; off += 8) {
+        const uint64_t value = read_pointer((uintptr_t)game_object + off);
+        if (value == 0) {
+            continue;
+        }
+        if (class_name_contains(value, "Light") && object_alive(value)) {
+            return value;
+        }
+        int32_t length = 0;
+        if (!read_mem((uintptr_t)value + 0x18, &length, sizeof(length))) {
+            continue;
+        }
+        if (length <= 0 || length > 64) {
+            continue;
+        }
+        for (int i = 0; i < length; ++i) {
+            const uint64_t element = read_pointer((uintptr_t)value + 0x20 + (size_t)i * 8);
+            if (element != 0 && class_name_contains(element, "Light") &&
+                object_alive(element)) {
+                return element;
+            }
+        }
+    }
+    return 0;
+}
+
 // Walks the player's hierarchy and collects the Light components named
 // PCAreaLight / PCHeadLight. GetComponent goes through il2cpp_runtime_invoke so a
 // managed exception cannot unwind into our frames.
@@ -2050,13 +2079,9 @@ static void collect_scene_light(uint64_t transform, const char *name, int depth,
                          strstr(name, "HeadLight") != NULL ||
                          strstr(name, "HeadLightSource") != NULL)) {
         const uint64_t game_object = win_call1(g_methods.get_game_object, transform);
-        if (game_object != 0 && g_methods.get_component_fast != NULL &&
-            g_exports.class_get_type != NULL && g_light_class != NULL) {
+        if (game_object != 0) {
             {
-                void *type = (void *)win_call1(g_exports.class_get_type, (uint64_t)g_light_class);
-                void *component = NULL;
-                win_call3(g_methods.get_component_fast, game_object, (uint64_t)(uintptr_t)type,
-                          (uint64_t)(uintptr_t)&component);
+                void *component = (void *)find_light_component(game_object);
                 if (component != NULL) {
                     const uint64_t native = read_pointer((uintptr_t)component + 0x10);
                     if (native_alive(native)) {
