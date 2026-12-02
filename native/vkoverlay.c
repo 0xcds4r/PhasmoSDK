@@ -255,7 +255,6 @@ static uint8_t g_notice_r = 255, g_notice_g = 255, g_notice_b = 255;
 
 // F6 panel, F7 skeleton, F9 infinite sprint.
 static int g_hierarchy_dump = 0;
-static int g_fb_on = 0;
 static int g_hierarchy_env = -1;
 
 static void hotkeys_poll(void) {
@@ -268,7 +267,6 @@ static void hotkeys_poll(void) {
             evdevinput_watch(64);  // KEY_F6
             evdevinput_watch(65);  // KEY_F7
             evdevinput_watch(67);  // KEY_F9
-            evdevinput_watch(68);  // KEY_F10
 
         }
     }
@@ -280,11 +278,6 @@ static void hotkeys_poll(void) {
     }
     if (evdevinput_take(65)) {
         g_esp = !g_esp;
-    }
-    if (evdevinput_take(68)) {  // KEY_F10
-        g_fb_on = !g_fb_on;
-        bridge_request_fullbright(g_fb_on);
-        log_line("fullbright: %s requested", g_fb_on ? "on" : "off");
     }
     if (evdevinput_take(67)) {
         g_sprint = !g_sprint;
@@ -994,15 +987,13 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
                   fps > 0 ? fps : 0, phase_name, room, ghost_name, ghost_room,
                   hunting ? " HUNTING" : "");
     if (g_bone_count > 0) {
-        hud_set_linef(1,
-                      "[F6] info %s | [F7] skeleton %s | [F9] sprint %s | [F10] light %s | "
-                      "bones %d",
+        hud_set_linef(1, "[F6] info %s | [F7] skeleton %s | [F9] sprint %s | bones %d",
                       g_panel_visible ? "ON" : "OFF", g_esp ? "ON" : "OFF",
-                      g_sprint ? "ON" : "OFF", g_fb_on ? "ON" : "OFF", g_bone_count);
+                      g_sprint ? "ON" : "OFF", g_bone_count);
     } else {
-        hud_set_linef(1, "[F6] info %s | [F7] skeleton %s | [F9] sprint %s | [F10] light %s",
+        hud_set_linef(1, "[F6] info %s | [F7] skeleton %s | [F9] sprint %s",
                       g_panel_visible ? "ON" : "OFF", g_esp ? "ON" : "OFF",
-                      g_sprint ? "ON" : "OFF", g_fb_on ? "ON" : "OFF");
+                      g_sprint ? "ON" : "OFF");
     }
     hotkeys_poll();
     if (!g_panel_visible) {
