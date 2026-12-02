@@ -1495,9 +1495,16 @@ void bridge_set_target(unsigned long long object) { g_target = object; }
 // Menu input via Unity's API. Returns 1 when F8 was pressed this frame; fills the
 // cursor position (Unity screen pixels, bottom-left origin) and the left click.
 int bridge_menu_poll(float *x, float *y, int *clicked) {
+    // Resolving il2cpp while a scene is still streaming kills this build, so the
+    // first attempt waits until the game has been up for a while.
+    static double first_call = 0.0;
     static double last_try = 0.0;
-    if (!g_resolved && now_seconds() - last_try > 1.0) {
-        last_try = now_seconds();
+    const double now = now_seconds();
+    if (first_call == 0.0) {
+        first_call = now;
+    }
+    if (!g_resolved && now - first_call > 25.0 && now - last_try > 1.0) {
+        last_try = now;
         resolve_il2cpp();
     }
     if (!g_resolved) {
@@ -1506,7 +1513,6 @@ int bridge_menu_poll(float *x, float *y, int *clicked) {
     // 10 Hz: the input getters are managed calls, and hammering them from the
     // presenting thread races with Unity's own input update.
     static double last_poll = 0.0;
-    const double now = now_seconds();
     if (now - last_poll < 0.1) {
         return 0;
     }
