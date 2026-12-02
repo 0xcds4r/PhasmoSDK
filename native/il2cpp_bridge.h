@@ -22,6 +22,7 @@ void bridge_light_watch(void);
 int bridge_torch_light(int enabled);
 int bridge_clip_light(int enabled);
 void bridge_hierarchy_dump(void);
+int bridge_scene_lights(int enabled);
 int bridge_lights_scan(void);
 void bridge_lights_set(int enabled);
 int bridge_brightness_scan(void);

@@ -70,6 +70,8 @@ typedef struct {
     void *assembly_get_image;
     void *class_from_name;
     void *class_get_method_from_name;
+    void *runtime_invoke;
+    void *class_get_type;
 } Exports;
 
 static Exports g_exports;
@@ -474,6 +476,12 @@ static void *g_win_create_thread;
 static void *g_color_adjustments_class;
 static void *g_light_class;
 static void *g_clip_class;
+static void *g_game_object_class;
+static uint64_t g_scene_lights[8];
+static uint64_t g_scene_light_native[8];
+static float g_scene_light_intensity[8];
+static float g_scene_light_range[8];
+static int g_scene_light_count;
 static uint64_t g_clip_light_native;
 static float g_clip_intensity;
 static float g_clip_range;
@@ -501,6 +509,8 @@ static int resolve_il2cpp(void) {
     g_exports.class_from_name = (void *)(g_module + export_rva("il2cpp_class_from_name"));
     g_exports.class_get_method_from_name =
         (void *)(g_module + export_rva("il2cpp_class_get_method_from_name"));
+    g_exports.runtime_invoke = (void *)(g_module + export_rva("il2cpp_runtime_invoke"));
+    g_exports.class_get_type = (void *)(g_module + export_rva("il2cpp_class_get_type"));
 
     if (g_exports.domain_get == NULL || g_exports.thread_attach == NULL ||
         g_exports.domain_assembly_open == NULL || g_exports.assembly_get_image == NULL ||
@@ -572,12 +582,14 @@ static int resolve_il2cpp(void) {
     // Must be the _Injected form: the managed getters need a thread state and
     // crashed the game, exactly like ServerManager.StartGame did.
     g_methods.get_rotation = method_pointer(transform, "get_rotation_Injected", 2);
+    g_game_object_class = NULL;
     void *game_object = (void *)win_call3(g_exports.class_from_name,
                                           (uint64_t)(uintptr_t)core_image,
                                           (uint64_t)(uintptr_t)"UnityEngine",
                                           (uint64_t)(uintptr_t)"GameObject");
     g_methods.gameobject_get_transform =
         method_pointer(game_object, "get_transform_Injected", 1);
+    g_game_object_class = game_object;
     // Menu input through Unity's own API: no Win32, no raw input hooks.
     void *input_assembly = (void *)win_call2(g_exports.domain_assembly_open, 0,
                                              (uint64_t)(uintptr_t)"UnityEngine.InputLegacyModule.dll");
@@ -2019,6 +2031,116 @@ void bridge_hierarchy_dump(void) {
     bridge_log("hier: root of the camera is %p", (void *)root);
     int budget = 200;
     log_transform_node(root, 0, &budget);
+}
+
+// Walks the player's hierarchy and collects the Light components named
+// PCAreaLight / PCHeadLight. GetComponent goes through il2cpp_runtime_invoke so a
+// managed exception cannot unwind into our frames.
+static void collect_scene_light(uint64_t transform, const char *name, int depth, int *budget) {
+    if (transform == 0 || *budget <= 0 || depth > 5 || g_scene_light_count >= 8) {
+        return;
+    }
+    if (name != NULL && (strstr(name, "AreaLight") != NULL ||
+                         strstr(name, "HeadLight") != NULL ||
+                         strstr(name, "HeadLightSource") != NULL)) {
+        const uint64_t game_object = win_call1(g_methods.get_game_object, transform);
+        if (game_object != 0 && g_game_object_class != NULL && g_light_class != NULL &&
+            g_exports.runtime_invoke != NULL && g_exports.class_get_type != NULL) {
+            void *method = method_pointer(g_game_object_class, "GetComponent", 1);
+            if (method != NULL) {
+                void *type = (void *)win_call1(g_exports.class_get_type, (uint64_t)g_light_class);
+                void *params[1] = {type};
+                void *exception = NULL;
+                void *component = (void *)win_call4(g_exports.runtime_invoke,
+                                                    (uint64_t)(uintptr_t)method, game_object,
+                                                    (uint64_t)(uintptr_t)params,
+                                                    (uint64_t)(uintptr_t)&exception);
+                if (component != NULL && exception == NULL) {
+                    const uint64_t native = read_pointer((uintptr_t)component + 0x10);
+                    if (native_alive(native)) {
+                        g_scene_lights[g_scene_light_count] = (uint64_t)component;
+                        g_scene_light_native[g_scene_light_count] = native;
+                        read_mem((uintptr_t)native + 0xc8,
+                                 &g_scene_light_intensity[g_scene_light_count],
+                                 sizeof(float));
+                        read_mem((uintptr_t)native + 0xcc,
+                                 &g_scene_light_range[g_scene_light_count], sizeof(float));
+                        bridge_log("scenelight: %s native %p intensity %.2f range %.2f",
+                                   name, (void *)native,
+                                   g_scene_light_intensity[g_scene_light_count],
+                                   g_scene_light_range[g_scene_light_count]);
+                        ++g_scene_light_count;
+                    }
+                }
+            }
+        }
+    }
+    int children = 0;
+    if (g_methods.get_child_count != NULL) {
+        children = (int)(win_call1(g_methods.get_child_count, transform) & 0xFFFF);
+    }
+    for (int i = 0; i < children && *budget > 0; ++i) {
+        const uint64_t child = win_call2(g_methods.get_child, transform, (uint64_t)i);
+        if (child == 0) {
+            continue;
+        }
+        --*budget;
+        char child_name[128] = "";
+        const uint64_t child_game_object = win_call1(g_methods.get_game_object, child);
+        if (child_game_object != 0 && g_methods.get_name != NULL) {
+            read_il2cpp_string(win_call1(g_methods.get_name, child_game_object), child_name,
+                               sizeof(child_name));
+        }
+        collect_scene_light(child, child_name, depth + 1, budget);
+    }
+}
+
+int bridge_scene_lights(int enabled) {
+    if (!g_resolved || g_camera_override == 0 || !object_alive(g_camera_override)) {
+        return 0;
+    }
+    if (enabled && g_scene_light_count == 0) {
+        const uint64_t camera_transform =
+            win_call1(g_methods.get_transform, g_camera_override);
+        if (camera_transform == 0) {
+            return 0;
+        }
+        uint64_t root = camera_transform;
+        for (int i = 0; i < 64; ++i) {
+            const uint64_t parent = win_call1(g_methods.get_parent, root);
+            if (parent == 0) {
+                break;
+            }
+            root = parent;
+        }
+        int budget = 400;
+        char root_name[128] = "";
+        const uint64_t root_object = win_call1(g_methods.get_game_object, root);
+        if (root_object != 0) {
+            read_il2cpp_string(win_call1(g_methods.get_name, root_object), root_name,
+                               sizeof(root_name));
+        }
+        bridge_log("scenelight: scanning from %s", root_name);
+        collect_scene_light(root, root_name, 0, &budget);
+        bridge_log("scenelight: %d found", g_scene_light_count);
+    }
+    if (g_scene_light_count == 0) {
+        return 0;
+    }
+    const int fd = open("/proc/self/mem", O_RDWR);
+    if (fd < 0) {
+        return 0;
+    }
+    for (int i = 0; i < g_scene_light_count; ++i) {
+        const float intensity = enabled ? 20.0f : g_scene_light_intensity[i];
+        const float range = enabled ? 120.0f : g_scene_light_range[i];
+        pwrite(fd, &intensity, sizeof(intensity), (off_t)(g_scene_light_native[i] + 0xc8));
+        pwrite(fd, &range, sizeof(range), (off_t)(g_scene_light_native[i] + 0xcc));
+    }
+    close(fd);
+    bridge_log("scenelight: %s %d lights", enabled ? "boosted" : "restored",
+               g_scene_light_count);
+    return g_scene_light_count;
 }
 
 // The camera-attached light of ClipDistanceController (the faint light that shows
