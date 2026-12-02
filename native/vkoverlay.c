@@ -826,8 +826,14 @@ static int prepare_skeleton_points(int *xs, int *ys, int *sizes, int max_points,
         float sum_y = 0.0f;
         int samples = 0;
         for (int i = 0; i < count; ++i) {
-            sum_x += segments[i][0];
-            sum_y += segments[i][1];
+            const float x = segments[i][0];
+            const float y = segments[i][1];
+            if (!(x == x) || !(y == y) || x < -10000.0f || x > 10000.0f ||
+                y < -10000.0f || y > 10000.0f) {
+                continue;
+            }
+            sum_x += x;
+            sum_y += y;
             ++samples;
         }
         if (samples > 0) {

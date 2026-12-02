@@ -1052,9 +1052,12 @@ int bridge_collect_bones(float *out_world, int max_pairs) {
     if (ghost_transform == 0) {
         return 0;
     }
+    const uint64_t ghost_native = read_pointer((uintptr_t)ghost_transform + 0x10);
+    if (!native_alive(ghost_native)) {
+        return 0;
+    }
     float ghost_position[3] = {0.0f, 0.0f, 0.0f};
-    win_call2(g_methods.get_position, read_pointer((uintptr_t)ghost_transform + 0x10),
-              (uint64_t)(uintptr_t)ghost_position);
+    win_call2(g_methods.get_position, ghost_native, (uint64_t)(uintptr_t)ghost_position);
     if (!finite3(ghost_position)) {
         return 0;
     }
