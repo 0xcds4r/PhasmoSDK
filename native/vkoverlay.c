@@ -615,40 +615,43 @@ static void canvas_line(int x0, int y0, int x1, int y1, uint8_t r, uint8_t g, ui
 
 // Paints the skeleton into the canvas and returns the squares to copy. buffer ->
 // image copies cannot blend, so every copied square must be fully covered by the
-// stroke: the bones are drawn as overlapping 7x7 tiles along each segment, which
-// reads as one continuous ~7 px line.
-#define BONE_DOT 7
-#define BONE_STEP 4
-#define SKELETON_MAX_TILES 512
+// stroke. Bones are drawn as overlapping 3x3 tiles (a thin continuous line) and
+// the joints as 5x5 dots, which keeps the ghost readable instead of a green blob.
+#define BONE_LINE 3
+#define BONE_JOINT 5
+#define BONE_STEP 2
+#define SKELETON_MAX_TILES 768
 
-static void add_bone_tile(int *xs, int *ys, int *points, int max_points, int x, int y,
-                          uint32_t swapchain_width, uint32_t swapchain_height) {
+static void add_bone_tile(int *xs, int *ys, int *sizes, int *points, int max_points, int x, int y,
+                          int size, uint32_t swapchain_width, uint32_t swapchain_height) {
     if (*points >= max_points) {
         return;
     }
-    if (x < BONE_DOT || y < BONE_DOT || x >= (int)swapchain_width - BONE_DOT ||
-        y >= (int)swapchain_height - BONE_DOT) {
+    const int half = size / 2;
+    if (x < half || y < half || x >= (int)swapchain_width - half ||
+        y >= (int)swapchain_height - half) {
         return;
     }
     for (int k = 0; k < *points; ++k) {
         const int dx = xs[k] - x;
         const int dy = ys[k] - y;
-        if (dx * dx + dy * dy <= 4) {
+        if (dx * dx + dy * dy <= 1 && sizes[k] >= size) {
             return;  // already painted, the copy would be redundant
         }
     }
-    for (int dy = -BONE_DOT / 2; dy <= BONE_DOT / 2; ++dy) {
-        for (int dx = -BONE_DOT / 2; dx <= BONE_DOT / 2; ++dx) {
+    for (int dy = -half; dy <= half; ++dy) {
+        for (int dx = -half; dx <= half; ++dx) {
             canvas_plot(x + dx, y + dy, 60, 255, 90);
         }
     }
     xs[*points] = x;
     ys[*points] = y;
+    sizes[*points] = size;
     ++*points;
 }
 
-static int prepare_skeleton_points(int *xs, int *ys, int max_points, uint32_t swapchain_width,
-                                   uint32_t swapchain_height) {
+static int prepare_skeleton_points(int *xs, int *ys, int *sizes, int max_points,
+                                   uint32_t swapchain_width, uint32_t swapchain_height) {
     float segments[21][4];
     int count = 0;
     pthread_mutex_lock(&g_hud_mutex);
@@ -665,10 +668,6 @@ static int prepare_skeleton_points(int *xs, int *ys, int max_points, uint32_t sw
         const float y0f = segments[i][1];
         const float x1f = segments[i][2];
         const float y1f = segments[i][3];
-        add_bone_tile(xs, ys, &points, max_points, (int)x0f, (int)y0f, swapchain_width,
-                      swapchain_height);
-        add_bone_tile(xs, ys, &points, max_points, (int)x1f, (int)y1f, swapchain_width,
-                      swapchain_height);
         const float dx = x1f - x0f;
         const float dy = y1f - y0f;
         const float length = sqrtf(dx * dx + dy * dy);
@@ -678,9 +677,13 @@ static int prepare_skeleton_points(int *xs, int *ys, int max_points, uint32_t sw
         }
         for (int step = 1; step < steps; ++step) {
             const float t = (float)step / (float)steps;
-            add_bone_tile(xs, ys, &points, max_points, (int)(x0f + dx * t),
-                          (int)(y0f + dy * t), swapchain_width, swapchain_height);
+            add_bone_tile(xs, ys, sizes, &points, max_points, (int)(x0f + dx * t),
+                          (int)(y0f + dy * t), BONE_LINE, swapchain_width, swapchain_height);
         }
+        add_bone_tile(xs, ys, sizes, &points, max_points, (int)x0f, (int)y0f, BONE_JOINT,
+                      swapchain_width, swapchain_height);
+        add_bone_tile(xs, ys, sizes, &points, max_points, (int)x1f, (int)y1f, BONE_JOINT,
+                      swapchain_width, swapchain_height);
     }
 
     // Nothing landed on screen: the ghost is outside the frustum. Mark the
@@ -711,6 +714,7 @@ static int prepare_skeleton_points(int *xs, int *ys, int max_points, uint32_t sw
             }
             xs[0] = x;
             ys[0] = y;
+            sizes[0] = 11;
             points = 1;
             return points | 0x4000;  // marker, not a joint
         }
@@ -833,7 +837,8 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
     // Skeleton: one small copy per joint.
     int bone_x[SKELETON_MAX_TILES];
     int bone_y[SKELETON_MAX_TILES];
-    const int bone_raw = prepare_skeleton_points(bone_x, bone_y, SKELETON_MAX_TILES,
+    int bone_size[SKELETON_MAX_TILES];
+    const int bone_raw = prepare_skeleton_points(bone_x, bone_y, bone_size, SKELETON_MAX_TILES,
                                                  chain->extent.width, chain->extent.height);
     const int bone_count = bone_raw & 0x3FFF;
     if (bone_count > 0 && g_device.FlushMappedMemoryRanges != NULL) {
@@ -853,14 +858,15 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
                  bone_count > 0 ? bone_y[0] : -1);
     }
     for (int i = 0; i < bone_count; ++i) {
+        const int half = bone_size[i] / 2;
         VkBufferImageCopy bone_region = {
-            .bufferOffset = (VkDeviceSize)(((bone_y[i] - BONE_DOT / 2) * CANVAS_WIDTH +
-                                            (bone_x[i] - BONE_DOT / 2)) * 4),
+            .bufferOffset = (VkDeviceSize)(((bone_y[i] - half) * CANVAS_WIDTH +
+                                            (bone_x[i] - half)) * 4),
             .bufferRowLength = CANVAS_WIDTH,
             .bufferImageHeight = 0,
             .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
-            .imageOffset = {bone_x[i] - BONE_DOT / 2, bone_y[i] - BONE_DOT / 2, 0},
-            .imageExtent = {BONE_DOT, BONE_DOT, 1},
+            .imageOffset = {bone_x[i] - half, bone_y[i] - half, 0},
+            .imageExtent = {(uint32_t)bone_size[i], (uint32_t)bone_size[i], 1},
         };
         g_device.CmdCopyBufferToImage(g_device.command, g_device.canvas, image,
                                       VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &bone_region);

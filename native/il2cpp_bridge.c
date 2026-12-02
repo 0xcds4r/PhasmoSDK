@@ -349,13 +349,31 @@ typedef struct {
 
 // HumanBodyBones pairs drawn as the skeleton, same table the public cheat uses.
 static const int kBonePairs[][2] = {
-    {10, 9},   {9, 8},   {8, 7},   {7, 6},   {6, 3},    // head..hips
-    {17, 18}, {18, 20}, {20, 22},                        // left arm
-    {16, 19}, {19, 21}, {21, 23},                        // right arm
-    {1, 4},   {4, 5},   {5, 13},                         // left leg + toes
-    {2, 7},   {7, 8},   {8, 10},                         // spine chain
-    {14, 15}, {15, 16},                                  // right leg
-    {24, 10}, {25, 10}, {26, 10},                        // eyes + jaw
+    // HumanBodyBones as this Unity build numbers them: UpperChest = 54,
+    // Neck = 9, Head = 10, shoulders from 11. Arms, legs, head and spine only -
+    // the old table connected unrelated bones (hand to toes, jaw to neck) and
+    // the ESP looked like a green blob.
+    {10, 9},   // head - neck
+    {9, 54},   // neck - upper chest
+    {54, 8},   // upper chest - chest
+    {8, 7},    // chest - spine
+    {7, 0},    // spine - hips
+    {8, 11},   // chest - left shoulder
+    {11, 13},  // left shoulder - left upper arm
+    {13, 15},  // left upper arm - left lower arm
+    {15, 17},  // left lower arm - left hand
+    {8, 12},   // chest - right shoulder
+    {12, 14},  // right shoulder - right upper arm
+    {14, 16},  // right upper arm - right lower arm
+    {16, 18},  // right lower arm - right hand
+    {0, 1},    // hips - left upper leg
+    {1, 3},    // left upper leg - left lower leg
+    {3, 5},    // left lower leg - left foot
+    {5, 19},   // left foot - left toes
+    {0, 2},    // hips - right upper leg
+    {2, 4},    // right upper leg - right lower leg
+    {4, 6},    // right lower leg - right foot
+    {6, 20},   // right foot - right toes
 };
 
 static Methods g_methods;
