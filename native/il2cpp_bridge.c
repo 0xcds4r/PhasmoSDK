@@ -917,15 +917,13 @@ static int object_alive(uint64_t object) {
     return read_pointer((uintptr_t)object + 0x10) != 0;
 }
 
-int bridge_skeleton(float *out, int max_segments, float screen_width, float screen_height) {
-    if (!g_resolved || g_target == 0 || g_methods.get_bone_transform == NULL ||
-        g_methods.get_rotation == NULL) {
+int bridge_collect_bones(float *out_world, int max_pairs) {
+    if (!g_resolved || g_target == 0 || g_methods.get_bone_transform == NULL) {
         return 0;
     }
     if (!object_alive(g_target) || !object_alive(g_player)) {
         return 0;
     }
-    // GhostAI -> GhostModel -> Animator
     const uint64_t model = read_pointer((uintptr_t)g_target + 0x60);
     if (!object_alive(model)) {
         return 0;
@@ -934,7 +932,43 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
     if (!object_alive(animator)) {
         return 0;
     }
-    load_fov();
+    const size_t pair_count = sizeof(kBonePairs) / sizeof(kBonePairs[0]);
+    int pairs = 0;
+    for (size_t i = 0; i < pair_count && pairs < (size_t)max_pairs; ++i) {
+        float world[6] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+        int valid = 1;
+        for (int endpoint = 0; endpoint < 2; ++endpoint) {
+            const uint64_t bone = win_call2(g_methods.get_bone_transform, animator,
+                                            (uint64_t)kBonePairs[i][endpoint]);
+            if (bone == 0) {
+                valid = 0;
+                break;
+            }
+            const uint64_t bone_native = read_pointer((uintptr_t)bone + 0x10);
+            if (bone_native == 0) {
+                valid = 0;
+                break;
+            }
+            win_call2(g_methods.get_position, bone_native,
+                      (uint64_t)(uintptr_t)&world[endpoint * 3]);
+        }
+        if (!valid) {
+            continue;
+        }
+        memcpy(out_world + pairs * 6, world, sizeof(world));
+        ++pairs;
+    }
+    return pairs;
+}
+
+// Projects cached world-space bone pairs. Only memory reads and arithmetic, so
+// it can run every frame while the bones themselves are recollected at 25 Hz -
+// that is what keeps the skeleton glued to the camera instead of lagging behind.
+int bridge_project_bones(const float *world, int pairs, float *out, int max_segments,
+                         float screen_width, float screen_height) {
+    if (!g_resolved || world == NULL || pairs <= 0) {
+        return 0;
+    }
     // The player's own transform only carries the body yaw; the pitch lives on
     // the head object (Player+0x38), whose transform is the view.
     const uint64_t player_transform =
@@ -1165,95 +1199,55 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
         }
     }
 
-    // Temporary trace: the crash lands right after the first bone segment.
-    bridge_log("skeleton: start animator %p", (void *)animator);
-    const size_t pair_count = sizeof(kBonePairs) / sizeof(kBonePairs[0]);
+    float view_matrix[16];
+    float projection_matrix[16];
+    const int matrices_ready =
+        have_matrices && camera_native != 0 &&
+        read_mem((uintptr_t)camera_native + view_offset, view_matrix, sizeof(view_matrix)) &&
+        read_mem((uintptr_t)camera_native + projection_offset, projection_matrix,
+                 sizeof(projection_matrix));
+
     int written = 0;
-    float last_raw_x = 0.0f;
-    float last_raw_y = 0.0f;
-    for (size_t i = 0; i < pair_count && written < max_segments; ++i) {
-        float segment[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    for (int i = 0; i < pairs && written < max_segments; ++i) {
+        const float *pair = world + i * 6;
+        float screen[4] = {0.0f, 0.0f, 0.0f, 0.0f};
         int valid = 1;
         for (int endpoint = 0; endpoint < 2; ++endpoint) {
-            const uint64_t bone =
-                win_call2(g_methods.get_bone_transform, animator, (uint64_t)kBonePairs[i][endpoint]);
-            if (bone == 0) {
-                valid = 0;
-                break;
-            }
-            const uint64_t bone_native = read_pointer((uintptr_t)bone + 0x10);
-            float world[3] = {0.0f, 0.0f, 0.0f};
-            win_call2(g_methods.get_position, bone_native, (uint64_t)(uintptr_t)world);
             float projected_x = 0.0f;
             float projected_y = 0.0f;
-            float view_matrix[16];
-            float projection_matrix[16];
-            const int matrices_ready =
-                have_matrices && camera_native != 0 &&
-                read_mem((uintptr_t)camera_native + view_offset, view_matrix,
-                         sizeof(view_matrix)) &&
-                read_mem((uintptr_t)camera_native + projection_offset, projection_matrix,
-                         sizeof(projection_matrix));
             if (matrices_ready) {
                 float pixel_x = 0.0f;
                 float pixel_y = 0.0f;
                 if (!project_with_matrices(view_matrix, projection_matrix, matrix_pixel_width,
-                                           matrix_pixel_height, world, &pixel_x, &pixel_y)) {
+                                           matrix_pixel_height, pair + endpoint * 3, &pixel_x,
+                                           &pixel_y)) {
                     valid = 0;
                     break;
                 }
-                // Camera pixels -> swapchain pixels (the layer draws into its own
-                // extent, the camera renders at its own resolution).
                 projected_x = pixel_x * (screen_width / matrix_pixel_width);
                 projected_y = pixel_y * (screen_height / matrix_pixel_height);
             } else if (!project_view(eye, right, up, forward, tan_half, aspect, screen_width,
-                                     screen_height, world, &projected_x, &projected_y)) {
+                                     screen_height, pair + endpoint * 3, &projected_x,
+                                     &projected_y)) {
                 valid = 0;
                 break;
             }
-            last_raw_x = projected_x;
-            last_raw_y = projected_y;
-            if (i == 0 && endpoint == 0) {
-                static double last_bone_log = 0.0;
-                if (now_seconds() - last_bone_log > 2.0) {
-                    last_bone_log = now_seconds();
-                    bridge_log("bone0 world %.2f %.2f %.2f -> %.0f,%.0f", world[0], world[1],
-                               world[2], projected_x, projected_y);
-                }
-            }
-            segment[endpoint * 2] = projected_x;
-            segment[endpoint * 2 + 1] = projected_y;
+            screen[endpoint * 2] = projected_x;
+            screen[endpoint * 2 + 1] = projected_y;
         }
         if (!valid) {
             continue;
         }
-        static double last_log = 0.0;
-        static int logged = 0;
-        const double now = now_seconds();
-        if (now - last_log > 2.0) {
-            const uint64_t ghost_transform =
-                g_target != 0 ? win_call1(g_methods.get_transform, g_target) : 0;
-            float ghost_position[3] = {0.0f, 0.0f, 0.0f};
-            if (ghost_transform != 0) {
-                win_call2(g_methods.get_position,
-                          read_pointer((uintptr_t)ghost_transform + 0x10),
-                          (uint64_t)(uintptr_t)ghost_position);
-            }
-            bridge_log("ghost root %.2f %.2f %.2f camera %.2f %.2f %.2f",
-                       ghost_position[0], ghost_position[1], ghost_position[2], eye[0],
-                       eye[1], eye[2]);
-            last_log = now;
-            bridge_log("project: %.0f,%.0f (extent %.0fx%.0f) joints %d", last_raw_x,
-                       last_raw_y, screen_width, screen_height, written);
-            if (++logged > 6) {
-                // keep logging, the budget is just to show the format once
-            }
-        }
-        memcpy(out + written * 4, segment, sizeof(segment));
+        memcpy(out + written * 4, screen, sizeof(screen));
         ++written;
     }
-    bridge_log("skeleton: end %d", written);
     return written;
+}
+
+int bridge_skeleton(float *out, int max_segments, float screen_width, float screen_height) {
+    float world[21 * 6];
+    const int pairs = bridge_collect_bones(world, 21);
+    return bridge_project_bones(world, pairs, out, max_segments, screen_width, screen_height);
 }
 
 // Installs the inline hook on Camera.Render. Returns 1 on success.

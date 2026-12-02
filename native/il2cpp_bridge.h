@@ -27,5 +27,11 @@ int bridge_start_contract(void);
 
 // Screen-space skeleton segments (x1,y1,x2,y2) for the tracked ghost.
 int bridge_skeleton(float *out, int max_segments, float screen_width, float screen_height);
+
+// Two-phase skeleton: collect world-space bone pairs (managed calls, 25 Hz) and
+// project them with the current camera (pure math, every frame).
+int bridge_collect_bones(float *out_world, int max_pairs);
+int bridge_project_bones(const float *world, int pairs, float *out, int max_segments,
+                         float screen_width, float screen_height);
 int bridge_visible(void);
 void bridge_get_screen(float *screen_x, float *screen_y, float *world);

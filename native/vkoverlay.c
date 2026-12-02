@@ -221,6 +221,8 @@ static pthread_mutex_t g_hud_mutex = PTHREAD_MUTEX_INITIALIZER;
 // Object tracked by the il2cpp bridge (ghost when present, otherwise player).
 static unsigned long long g_bridge_target = 0;
 static float g_segments[21][4];
+static float g_bone_world[21 * 6];
+static int g_bone_world_count = 0;
 static int g_segment_count = 0;
 static int g_bone_count = 0;
 static unsigned long long g_bridge_ghost = 0;
@@ -626,13 +628,11 @@ static void update_bridge(uint32_t screen_width, uint32_t screen_height) {
         last_skeleton = skeleton_now;
         bridge_set_target(target);
         bridge_poll();
-        float segments[21][4] = {};
-        const int count = bridge_skeleton(&segments[0][0], 21, (float)screen_width,
-                                          (float)screen_height);
+        float world[21 * 6] = {};
+        const int pairs = bridge_collect_bones(world, 21);
         pthread_mutex_lock(&g_hud_mutex);
-        memcpy(g_segments, segments, sizeof(segments));
-        g_segment_count = count;
-        g_bone_count = count;
+        memcpy(g_bone_world, world, sizeof(world));
+        g_bone_world_count = pairs;
         pthread_mutex_unlock(&g_hud_mutex);
     }
 }
@@ -937,6 +937,25 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
                                 &to_present);
 
     // Skeleton: one small copy per joint.
+    {
+        // Re-project the cached bone pairs with this frame's camera so the
+        // skeleton tracks the view at full frame rate.
+        float world[21 * 6];
+        int pairs = 0;
+        pthread_mutex_lock(&g_hud_mutex);
+        memcpy(world, g_bone_world, sizeof(world));
+        pairs = g_bone_world_count;
+        pthread_mutex_unlock(&g_hud_mutex);
+        float segments[21][4] = {};
+        const int count = bridge_project_bones(world, pairs, &segments[0][0], 21,
+                                               (float)chain->extent.width,
+                                               (float)chain->extent.height);
+        pthread_mutex_lock(&g_hud_mutex);
+        memcpy(g_segments, segments, sizeof(segments));
+        g_segment_count = count;
+        g_bone_count = count;
+        pthread_mutex_unlock(&g_hud_mutex);
+    }
     int bone_x[SKELETON_MAX_TILES];
     int bone_y[SKELETON_MAX_TILES];
     int bone_size[SKELETON_MAX_TILES];
