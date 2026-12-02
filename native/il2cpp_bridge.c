@@ -1890,6 +1890,69 @@ void bridge_light_watch(void) {
     bridge_log("%s", line);
 }
 
+// Read-only dump of the camera's managed object graph (Component -> GameObject ->
+// Transform) and of the native Transform, to find the Light components the game
+// attaches around the player.
+void bridge_hierarchy_dump(void) {
+    if (!g_resolved || g_camera_override == 0 || !object_alive(g_camera_override)) {
+        bridge_log("hier: no camera");
+        return;
+    }
+    const uint64_t camera = g_camera_override;
+    bridge_log("hier: camera %p", (void *)camera);
+    for (unsigned off = 0x10; off <= 0x40; off += 8) {
+        const uint64_t value = read_pointer((uintptr_t)camera + off);
+        bridge_log("hier:   camera+0x%02x = %p %s", off, (void *)value,
+                   value != 0 ? (class_name_contains(value, "GameObject")
+                                     ? "GameObject"
+                                     : (class_name_contains(value, "Transform") ? "Transform"
+                                                                                : "?"))
+                              : "-");
+    }
+    uint64_t game_object = 0;
+    for (unsigned off = 0x10; off <= 0x40; off += 8) {
+        const uint64_t value = read_pointer((uintptr_t)camera + off);
+        if (value != 0 && class_name_contains(value, "GameObject")) {
+            game_object = value;
+            break;
+        }
+    }
+    if (game_object == 0) {
+        bridge_log("hier: no GameObject on the camera");
+        return;
+    }
+    bridge_log("hier: gameObject %p", (void *)game_object);
+    for (unsigned off = 0x10; off <= 0x50; off += 8) {
+        const uint64_t value = read_pointer((uintptr_t)game_object + off);
+        bridge_log("hier:   go+0x%02x = %p %s", off, (void *)value,
+                   value != 0 ? (class_name_contains(value, "Transform")
+                                     ? "Transform"
+                                     : (class_name_contains(value, "Light") ? "Light" : "?"))
+                              : "-");
+    }
+    uint64_t transform = 0;
+    for (unsigned off = 0x10; off <= 0x50; off += 8) {
+        const uint64_t value = read_pointer((uintptr_t)game_object + off);
+        if (value != 0 && class_name_contains(value, "Transform")) {
+            transform = value;
+            break;
+        }
+    }
+    if (transform == 0) {
+        bridge_log("hier: no Transform on the GameObject");
+        return;
+    }
+    const uint64_t native = read_pointer((uintptr_t)transform + 0x10);
+    bridge_log("hier: transform %p native %p", (void *)transform, (void *)native);
+    for (unsigned off = 0x10; off <= 0x80; off += 8) {
+        const uint64_t value = read_pointer((uintptr_t)native + off);
+        bridge_log("hier:   native+0x%02x = %p %s", off, (void *)value,
+                   value != 0 ? (class_name_contains(value, "Transform") ? "Transform"
+                                                                         : "?")
+                              : "-");
+    }
+}
+
 // The camera-attached light of ClipDistanceController (the faint light that shows
 // up near geometry). Found by a one-time read-only scan; the Light native layout
 // is the same as the torch's (+0xc8 intensity, +0xcc range).

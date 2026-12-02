@@ -252,7 +252,13 @@ static double g_notice_until = 0.0;
 static uint8_t g_notice_r = 255, g_notice_g = 255, g_notice_b = 255;
 
 // F6 panel, F7 skeleton, F9 infinite sprint.
+static int g_hierarchy_dump = 0;
+static int g_hierarchy_env = -1;
+
 static void hotkeys_poll(void) {
+    if (g_hierarchy_env < 0) {
+        g_hierarchy_env = getenv("PHASMO_HIER_DUMP") != NULL ? 1 : 0;
+    }
     if (!g_hotkey_ready) {
         g_hotkey_ready = evdevinput_init();
         if (g_hotkey_ready) {
@@ -276,6 +282,14 @@ static void hotkeys_poll(void) {
     }
     if (g_sprint) {
         gamestate_keep_stamina(g_player_object);
+    }
+    if (g_hierarchy_env) {
+        static double last_hier = 0.0;
+        const double hier_now = now_seconds();
+        if (hier_now - last_hier > 3.0) {
+            last_hier = hier_now;
+            bridge_hierarchy_dump();
+        }
     }
 }
 
