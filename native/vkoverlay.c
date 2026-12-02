@@ -158,6 +158,7 @@ static VkLayerDeviceCreateInfo *device_chain_info(const VkDeviceCreateInfo *info
 // --- text ---------------------------------------------------------------
 
 #include "font8x8_basic.h"
+#include "menu.h"
 
 #define TEXT_SCALE 2
 #define GLYPH_PX 8
@@ -563,7 +564,9 @@ static void update_bridge(uint32_t screen_width, uint32_t screen_height) {
     if (player_object != 0) {
         bridge_set_player(player_object);
     }
-    if (ghost != 0) {
+    menu_set_objects(g_player_object, ghost);
+    menu_update((int)screen_width, (int)screen_height);
+    if (ghost != 0 && menu_esp()) {
         bridge_set_target(target);
         bridge_poll();
         float segments[21][4] = {};
@@ -575,6 +578,11 @@ static void update_bridge(uint32_t screen_width, uint32_t screen_height) {
         g_bone_count = count;
         pthread_mutex_unlock(&g_hud_mutex);
         hud_set_linef(4, "Bones: %d", count);
+    } else if (!menu_esp()) {
+        pthread_mutex_lock(&g_hud_mutex);
+        g_segment_count = 0;
+        pthread_mutex_unlock(&g_hud_mutex);
+        hud_set_line(4, "Bones: hidden");
     }
 }
 
@@ -587,6 +595,10 @@ static void canvas_plot(int x, int y, uint8_t r, uint8_t g, uint8_t b) {
     pixel[1] = g;
     pixel[2] = b;
     pixel[3] = 255;
+}
+
+void overlay_canvas_pixel(int x, int y, uint8_t r, uint8_t g, uint8_t b) {
+    canvas_plot(x, y, r, g, b);
 }
 
 static void canvas_line(int x0, int y0, int x1, int y1, uint8_t r, uint8_t g, uint8_t b) {
@@ -870,6 +882,42 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         };
         g_device.CmdCopyBufferToImage(g_device.command, g_device.canvas, image,
                                       VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &bone_region);
+    }
+
+    int menu_x = 0;
+    int menu_y = 0;
+    int menu_w = 0;
+    int menu_h = 0;
+    if (menu_rasterize((int)chain->extent.width, (int)chain->extent.height, &menu_x, &menu_y,
+                       &menu_w, &menu_h)) {
+        if (g_device.FlushMappedMemoryRanges != NULL) {
+            VkMappedMemoryRange canvas_range = {
+                .sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,
+                .memory = g_device.canvas_memory,
+                .offset = 0,
+                .size = VK_WHOLE_SIZE,
+            };
+            g_device.FlushMappedMemoryRanges(g_device.device, 1, &canvas_range);
+        }
+        if (menu_x + menu_w > (int)chain->extent.width) {
+            menu_w = (int)chain->extent.width - menu_x;
+        }
+        if (menu_y + menu_h > (int)chain->extent.height) {
+            menu_h = (int)chain->extent.height - menu_y;
+        }
+        if (menu_x >= 0 && menu_y >= 0 && menu_w > 0 && menu_h > 0) {
+            VkBufferImageCopy menu_region = {
+                .bufferOffset = (VkDeviceSize)((menu_y * CANVAS_WIDTH + menu_x) * 4),
+                .bufferRowLength = CANVAS_WIDTH,
+                .bufferImageHeight = 0,
+                .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
+                .imageOffset = {menu_x, menu_y, 0},
+                .imageExtent = {(uint32_t)menu_w, (uint32_t)menu_h, 1},
+            };
+            g_device.CmdCopyBufferToImage(g_device.command, g_device.canvas, image,
+                                          VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1,
+                                          &menu_region);
+        }
     }
 
     if (g_device.EndCommandBuffer(g_device.command) != VK_SUCCESS) {

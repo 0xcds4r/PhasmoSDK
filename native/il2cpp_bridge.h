@@ -10,6 +10,10 @@ void bridge_set_target(unsigned long long object);
 // Scans for Camera objects and picks the one that projects the ghost on screen.
 int bridge_find_camera(float screen_width, float screen_height);
 
+// Menu input through Unity (Input/Cursor). Returns 1 when F8 was pressed.
+int bridge_menu_poll(float *x, float *y, int *clicked);
+void bridge_menu_cursor(int open);
+
 // Camera object to project with (the player's), instead of Camera.main.
 void bridge_set_camera(unsigned long long camera);
 

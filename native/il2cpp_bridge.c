@@ -345,6 +345,11 @@ typedef struct {
     void *gameobject_get_transform;
     void *get_pixel_width;
     void *get_pixel_height;
+    void *cursor_set_lock;
+    void *cursor_set_visible;
+    void *input_key_down;
+    void *input_mouse_down;
+    void *input_mouse_position;
 } Methods;
 
 // HumanBodyBones pairs drawn as the skeleton, same table the public cheat uses.
@@ -489,6 +494,34 @@ static int resolve_il2cpp(void) {
                                           (uint64_t)(uintptr_t)"GameObject");
     g_methods.gameobject_get_transform =
         method_pointer(game_object, "get_transform_Injected", 1);
+    // Menu input through Unity's own API: no Win32, no raw input hooks.
+    void *input_assembly = (void *)win_call2(g_exports.domain_assembly_open, 0,
+                                             (uint64_t)(uintptr_t)"UnityEngine.InputLegacyModule.dll");
+    void *input_image = input_assembly != NULL
+                            ? (void *)win_call1(g_exports.assembly_get_image,
+                                                (uint64_t)(uintptr_t)input_assembly)
+                            : NULL;
+    void *cursor_class = input_image != NULL
+                             ? (void *)win_call3(g_exports.class_from_name,
+                                                 (uint64_t)(uintptr_t)input_image,
+                                                 (uint64_t)(uintptr_t)"UnityEngine",
+                                                 (uint64_t)(uintptr_t)"Cursor")
+                             : NULL;
+    void *input_class = input_image != NULL
+                            ? (void *)win_call3(g_exports.class_from_name,
+                                                (uint64_t)(uintptr_t)input_image,
+                                                (uint64_t)(uintptr_t)"UnityEngine",
+                                                (uint64_t)(uintptr_t)"Input")
+                            : NULL;
+    g_methods.cursor_set_lock = method_pointer(cursor_class, "set_lockState", 1);
+    g_methods.cursor_set_visible = method_pointer(cursor_class, "set_visible", 1);
+    g_methods.input_key_down = method_pointer(input_class, "GetKeyDownInt", 1);
+    g_methods.input_mouse_down = method_pointer(input_class, "GetMouseButtonDown", 1);
+    g_methods.input_mouse_position = method_pointer(input_class, "get_mousePosition", 0);
+    bridge_log("bridge: menu api lock %p visible %p key %p mouse %p pos %p",
+               g_methods.cursor_set_lock, g_methods.cursor_set_visible,
+               g_methods.input_key_down, g_methods.input_mouse_down,
+               g_methods.input_mouse_position);
     g_methods.get_pixel_width = method_pointer(camera, "get_pixelWidth_Injected", 1);
     g_methods.get_pixel_height = method_pointer(camera, "get_pixelHeight_Injected", 1);
     bridge_log("bridge: pixel getters %p %p", g_methods.get_pixel_width,
@@ -1455,6 +1488,46 @@ int bridge_find_camera(float screen_width, float screen_height) {
 }
 
 void bridge_set_target(unsigned long long object) { g_target = object; }
+
+// Menu input via Unity's API. Returns 1 when F8 was pressed this frame; fills the
+// cursor position (Unity screen pixels, bottom-left origin) and the left click.
+int bridge_menu_poll(float *x, float *y, int *clicked) {
+    // The menu works in the lobby too, where the skeleton path never runs, so
+    // the metadata is resolved here as well.
+    static double last_try = 0.0;
+    if (!g_resolved && now_seconds() - last_try > 1.0) {
+        last_try = now_seconds();
+        resolve_il2cpp();
+    }
+    static int f8_down = 0;
+    int pressed = 0;
+    if (g_methods.input_key_down != NULL) {
+        const int down = (int)(win_call1(g_methods.input_key_down, 289) & 0xFF);  // KeyCode.F8
+        pressed = down && !f8_down;
+        f8_down = down;
+    }
+    if (g_methods.input_mouse_position != NULL && x != NULL && y != NULL) {
+        // Vector3 is 12 bytes: MS x64 returns it through a hidden pointer.
+        float position[3] = {0.0f, 0.0f, 0.0f};
+        win_call1(g_methods.input_mouse_position, (uint64_t)(uintptr_t)position);
+        *x = position[0];
+        *y = position[1];
+    }
+    if (g_methods.input_mouse_down != NULL && clicked != NULL) {
+        *clicked = (int)(win_call1(g_methods.input_mouse_down, 0) & 0xFF);
+    }
+    return pressed;
+}
+
+// Unlocks and shows the OS cursor (or restores the locked/hidden state).
+void bridge_menu_cursor(int open) {
+    if (g_methods.cursor_set_lock != NULL) {
+        win_call1(g_methods.cursor_set_lock, open ? 0 : 1);  // None / Locked
+    }
+    if (g_methods.cursor_set_visible != NULL) {
+        win_call1(g_methods.cursor_set_visible, open ? 1 : 0);
+    }
+}
 
 // UnionOf: the player's own camera. Camera.main is not the rendering camera in
 // this build (its projection put the ghost 9000 px off a 1850 px image).
