@@ -89,6 +89,8 @@ typedef struct {
     PFN_vkCreateFence CreateFence;
     PFN_vkWaitForFences WaitForFences;
     PFN_vkResetFences ResetFences;
+    PFN_vkCreateImageView CreateImageView;
+    PFN_vkDestroyImageView DestroyImageView;
 
     VkBuffer buffer;
     VkDeviceMemory memory;
@@ -112,6 +114,7 @@ typedef struct {
     uint32_t image_count;
     VkImageUsageFlags usage;
     VkImage images[MAX_IMAGES];
+    VkImageView views[MAX_IMAGES];
 } Chain;
 
 static Chain g_chains[MAX_CHAINS];
@@ -159,6 +162,7 @@ static VkLayerDeviceCreateInfo *device_chain_info(const VkDeviceCreateInfo *info
 
 #include "font8x8_basic.h"
 #include "evdevinput.h"
+#include "brightness.h"
 
 #define TEXT_SCALE 1
 #define CHAR_W (GLYPH_PX * TEXT_SCALE)
@@ -273,15 +277,7 @@ static void hotkeys_poll(void) {
     }
     if (evdevinput_take(68)) {  // KEY_F10
         g_bright = !g_bright;
-        if (g_bright) {
-            const int targets = bridge_brightness_scan();
-            bridge_brightness_set(targets > 0 ? 1 : 0, 4.0f);
-            log_line("brightness: %s (%d profiles)", targets > 0 ? "on" : "no target",
-                     targets);
-        } else {
-            bridge_brightness_set(0, 0.0f);
-            log_line("brightness: off");
-        }
+        log_line("brightness: %s", g_bright ? "on" : "off");
     }
     if (g_sprint) {
         gamestate_keep_stamina(g_player_object);
@@ -1046,10 +1042,40 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
                                       VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
     }
 
+    if (g_bright && g_device.CreateImageView != NULL) {
+        if (chain->views[image_index] == VK_NULL_HANDLE) {
+            VkImageViewCreateInfo view_info = {
+                .sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO,
+                .image = image,
+                .viewType = VK_IMAGE_VIEW_TYPE_2D,
+                .format = chain->format,
+                .subresourceRange = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1},
+            };
+            g_device.CreateImageView(g_device.device, &view_info, NULL,
+                                     &chain->views[image_index]);
+        }
+        if (chain->views[image_index] != VK_NULL_HANDLE) {
+            VkImageMemoryBarrier to_color = to_transfer;
+            to_color.srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
+            to_color.dstAccessMask = VK_ACCESS_COLOR_ATTACHMENT_READ_BIT |
+                                     VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
+            to_color.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+            to_color.newLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
+            g_device.CmdPipelineBarrier(g_device.command,
+                                        VK_PIPELINE_STAGE_TRANSFER_BIT,
+                                        VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, 0, 0,
+                                        NULL, 0, NULL, 1, &to_color);
+            brightness_init(g_device.device, NULL, g_device.gdpa);
+            brightness_draw(g_device.command, chain->format, chain->extent,
+                            chain->views[image_index]);
+        }
+    }
+
     VkImageMemoryBarrier to_present = to_transfer;
-    to_present.srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
+    to_present.srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
     to_present.dstAccessMask = 0;
-    to_present.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+    to_present.oldLayout = g_bright ? VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL
+                                    : VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
     to_present.newLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
     g_device.CmdPipelineBarrier(g_device.command, VK_PIPELINE_STAGE_TRANSFER_BIT,
                                 VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, 0, 0, NULL, 0, NULL, 1,
@@ -1254,6 +1280,19 @@ static VKAPI_ATTR void VKAPI_CALL overlay_DestroySwapchainKHR(VkDevice device,
         memset(chain, 0, sizeof(*chain));
     }
     if (g_device.DestroySwapchainKHR != NULL) {
+        for (int i = 0; i < g_chain_count; ++i) {
+            if (g_chains[i].handle != swapchain) {
+                continue;
+            }
+            for (uint32_t v = 0; v < g_chains[i].image_count; ++v) {
+                if (g_chains[i].views[v] != VK_NULL_HANDLE &&
+                    g_device.DestroyImageView != NULL) {
+                    g_device.DestroyImageView(device, g_chains[i].views[v], allocator);
+                }
+                g_chains[i].views[v] = VK_NULL_HANDLE;
+            }
+            break;
+        }
         g_device.DestroySwapchainKHR(device, swapchain, allocator);
     }
 }
@@ -1415,6 +1454,8 @@ static VKAPI_ATTR VkResult VKAPI_CALL overlay_CreateDevice(VkPhysicalDevice phys
     RESOLVE(CreateFence, CreateFence);
     RESOLVE(WaitForFences, WaitForFences);
     RESOLVE(ResetFences, ResetFences);
+    RESOLVE(CreateImageView, CreateImageView);
+    RESOLVE(DestroyImageView, DestroyImageView);
 #undef RESOLVE
 
     log_line("overlay: device %p present=%p", (void *)*device, (void *)g_next_present);
