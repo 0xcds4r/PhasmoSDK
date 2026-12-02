@@ -282,12 +282,10 @@ static void hotkeys_poll(void) {
         // and the managed Light setters crash as well. Kept behind an env var for
         // further experiments only.
         g_bright = !g_bright;
-        if (getenv("PHASMO_LIGHT_DUMP") != NULL) {
-            const int ok = bridge_torch_light(g_bright);
-            log_line("brightness: dump %s", ok ? "done" : "skipped");
-        } else {
-            log_line("brightness: unavailable in this build");
-        }
+        // The dump crashed the game twice: raw-memory "Light" candidates are not
+        // live objects, and get_transform on them is fatal. Disabled until the
+        // light is reached through the player's own object graph instead.
+        log_line("brightness: unavailable in this build");
     }
     if (g_sprint) {
         gamestate_keep_stamina(g_player_object);
