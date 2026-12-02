@@ -33,7 +33,7 @@
 #define GHOST_AI_INFO 0x38
 #define GHOST_IDENTITY 0x28
 #define GHOST_NAME 0x20
-#define GHOST_AI_HUNTING 0xF1
+#define GHOST_AI_HUNTING 0xF3
 
 #define STRING_LENGTH 0x10
 #define STRING_CHARS 0x14
@@ -479,50 +479,6 @@ void gamestate_poll(GameState *state) {
         return;
     }
     state->hunting = read_u8(ghost_ai + GHOST_AI_HUNTING) != 0;
-    {
-        static double last_flag_log = 0.0;
-        struct timespec flag_ts;
-        clock_gettime(CLOCK_MONOTONIC, &flag_ts);
-        const double flag_now = (double)flag_ts.tv_sec + flag_ts.tv_nsec / 1e9;
-        if (flag_now - last_flag_log > 2.0) {
-            last_flag_log = flag_now;
-            FILE *file = fopen("/tmp/phasmosdk-vk.log", "a");
-            if (file != NULL) {
-                fprintf(file, "huntflags: f0=%u f1=%u f2=%u f3=%u 108=%u 109=%u 10a=%u\n",
-                        (unsigned)read_u8(ghost_ai + 0xf0), (unsigned)read_u8(ghost_ai + 0xf1),
-                        (unsigned)read_u8(ghost_ai + 0xf2), (unsigned)read_u8(ghost_ai + 0xf3),
-                        (unsigned)read_u8(ghost_ai + 0x108),
-                        (unsigned)read_u8(ghost_ai + 0x109),
-                        (unsigned)read_u8(ghost_ai + 0x10a));
-                fclose(file);
-            }
-        }
-    }
-    // Diagnostic: which byte actually flips when a hunt starts.
-    {
-        static uintptr_t prev_ghost = 0;
-        static uint8_t prev_flags[0x38];
-        uint8_t flags[0x38];
-        if (ghost_ai != prev_ghost) {
-            memset(prev_flags, 0xFF, sizeof(prev_flags));
-            prev_ghost = ghost_ai;
-        }
-        if (read_mem(ghost_ai + 0xe8, flags, sizeof(flags))) {
-            for (size_t i = 0; i < sizeof(flags); ++i) {
-                if (flags[i] == prev_flags[i]) {
-                    continue;
-                }
-                FILE *file = fopen("/tmp/phasmosdk-vk.log", "a");
-                if (file != NULL) {
-                    fprintf(file, "ghostflag: +0x%zx %u -> %u\n", 0xe8 + i,
-                            (unsigned)prev_flags[i], (unsigned)flags[i]);
-                    fclose(file);
-                }
-            }
-            memcpy(prev_flags, flags, sizeof(prev_flags));
-        }
-    }
-
     const uintptr_t info = read_u64(ghost_ai + GHOST_AI_INFO);
     if (info == 0) {
         return;
