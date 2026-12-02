@@ -13,6 +13,7 @@
 #include <unistd.h>
 
 #include "il2cpp_bridge.h"
+#include "xcbinput.h"
 
 
 // Defined in vkoverlay.c (font8x8_basic.h defines the array, not a reference).
@@ -74,6 +75,7 @@ static unsigned long long g_ghost = 0;
 static int g_open = 0;
 static int g_allow = 0;
 static volatile int g_journal = 0;
+static int g_f8_open = 0;
 static int g_esp = 1;
 static int g_tab = TAB_PLAYER;
 
@@ -346,21 +348,58 @@ static void handle_click(int screen_w, int screen_h) {
 
 void menu_update(int screen_w, int screen_h) {
     static int forced = -1;
+    static int xcb_ready = -1;
     if (forced < 0) {
         forced = getenv("PHASMO_MENU_FORCE") != NULL ? 1 : 0;
     }
-    // Visible exactly while the in-game journal is open; the values are read
-    // live from memory. No input handling at all.
-    g_open = forced || (g_journal && g_allow);
+    if (xcb_ready < 0) {
+        xcb_ready = xcbinput_init();
+    }
+    if (forced) {
+        g_open = 1;
+        g_cursor_x = screen_w / 2;
+        g_cursor_y = screen_h / 2;
+        return;
+    }
+    if (xcb_ready && xcbinput_f8_pressed()) {
+        g_f8_open = !g_f8_open;
+        FILE *log = fopen("/tmp/phasmosdk-vk.log", "a");
+        if (log != NULL) {
+            fprintf(log, "menu: f8 %s\n", g_f8_open ? "open" : "closed");
+            fclose(log);
+        }
+    }
+    g_open = g_f8_open || (g_journal && g_allow);
     if (!g_open) {
         g_cursor_x = -1;
         g_cursor_y = -1;
         return;
     }
-    g_cursor_x = screen_w / 2;
-    g_cursor_y = screen_h / 2;
+    if (xcb_ready) {
+        if (!xcbinput_cursor(screen_w, screen_h, &g_cursor_x, &g_cursor_y)) {
+            g_cursor_x = screen_w / 2;
+            g_cursor_y = screen_h / 2;
+        }
+    } else {
+        g_cursor_x = screen_w / 2;
+        g_cursor_y = screen_h / 2;
+    }
+    if (g_cursor_x < 0) {
+        g_cursor_x = 0;
+    }
+    if (g_cursor_y < 0) {
+        g_cursor_y = 0;
+    }
+    if (g_cursor_x > screen_w - 1) {
+        g_cursor_x = screen_w - 1;
+    }
+    if (g_cursor_y > screen_h - 1) {
+        g_cursor_y = screen_h - 1;
+    }
     update_hover(screen_w, screen_h);
-    (void)screen_h;
+    if (xcb_ready && xcbinput_left_clicked()) {
+        handle_click(screen_w, screen_h);
+    }
 }
 
 // --- rasterization ----------------------------------------------------------
