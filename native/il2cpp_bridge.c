@@ -40,6 +40,7 @@
 
 static double now_seconds(void);
 static int object_alive(uint64_t object);
+static int native_alive(uint64_t native);
 
 static void bridge_log(const char *format, ...) {
     FILE *file = fopen("/tmp/phasmosdk-vk.log", "a");
@@ -646,6 +647,9 @@ void bridge_poll(void) {
         return;
     }
     const uint64_t transform_native = read_pointer((uintptr_t)transform + 0x10);
+    if (!native_alive(transform_native)) {
+        return;
+    }
     float position[3] = {0.0f, 0.0f, 0.0f};
     win_call2(g_methods.get_position, transform_native, (uint64_t)(uintptr_t)position);
 
@@ -924,6 +928,9 @@ int bridge_collect_bones(float *out_world, int max_pairs) {
     if (!object_alive(g_target) || !object_alive(g_player)) {
         return 0;
     }
+    if (!class_name_contains(g_target, "Ghost")) {
+        return 0;  // the cached target is the player, not a ghost
+    }
     const uint64_t model = read_pointer((uintptr_t)g_target + 0x60);
     if (!object_alive(model)) {
         return 0;
@@ -934,7 +941,7 @@ int bridge_collect_bones(float *out_world, int max_pairs) {
     }
     const size_t pair_count = sizeof(kBonePairs) / sizeof(kBonePairs[0]);
     int pairs = 0;
-    for (size_t i = 0; i < pair_count && pairs < (size_t)max_pairs; ++i) {
+    for (size_t i = 0; i < pair_count && pairs < max_pairs; ++i) {
         float world[6] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
         int valid = 1;
         for (int endpoint = 0; endpoint < 2; ++endpoint) {
@@ -945,7 +952,7 @@ int bridge_collect_bones(float *out_world, int max_pairs) {
                 break;
             }
             const uint64_t bone_native = read_pointer((uintptr_t)bone + 0x10);
-            if (bone_native == 0) {
+            if (!native_alive(bone_native)) {
                 valid = 0;
                 break;
             }
@@ -976,8 +983,13 @@ int bridge_project_bones(const float *world, int pairs, float *out, int max_segm
     if (player_transform == 0 || g_methods.get_rotation == NULL) {
         return 0;
     }
+    const uint64_t player_transform_native =
+        player_transform != 0 ? read_pointer((uintptr_t)player_transform + 0x10) : 0;
+    if (!native_alive(player_transform_native)) {
+        return 0;
+    }
     float player_position[3] = {0.0f, 0.0f, 0.0f};
-    win_call2(g_methods.get_position, read_pointer((uintptr_t)player_transform + 0x10),
+    win_call2(g_methods.get_position, player_transform_native,
               (uint64_t)(uintptr_t)player_position);
     uint64_t view_transform = player_transform;
     // The head object route is disabled: even a structurally verified pointer
@@ -1012,12 +1024,9 @@ int bridge_project_bones(const float *world, int pairs, float *out, int max_segm
             candidate_transform = read_pointer(socket + 0x28);
         }
     }
-    if (candidate_transform != 0 && in_region(candidate_transform, 0, 0) &&
-        readable(candidate_transform, 0x18)) {
-        const uint64_t klass = read_pointer(candidate_transform);
+    if (candidate_transform != 0 && object_alive(candidate_transform)) {
         const uint64_t native = read_pointer(candidate_transform + 0x10);
-        if (klass != 0 && in_region(klass, 0, 0) && native != 0 && in_region(native, 0, 0) &&
-            readable(native, 8)) {
+        if (native_alive(native)) {
             view_transform = candidate_transform;
             static double last_view_log = 0.0;
             const double now_view = now_seconds();
@@ -1032,12 +1041,15 @@ int bridge_project_bones(const float *world, int pairs, float *out, int max_segm
         }
     }
 
+    const uint64_t view_native =
+        view_transform != 0 ? read_pointer((uintptr_t)view_transform + 0x10) : 0;
+    if (!native_alive(view_native)) {
+        return 0;
+    }
     float eye[3] = {0.0f, 0.0f, 0.0f};
-    win_call2(g_methods.get_position, read_pointer((uintptr_t)view_transform + 0x10),
-              (uint64_t)(uintptr_t)eye);
+    win_call2(g_methods.get_position, view_native, (uint64_t)(uintptr_t)eye);
     float rotation[4] = {0.0f, 0.0f, 0.0f, 1.0f};
-    win_call2(g_methods.get_rotation, read_pointer((uintptr_t)view_transform + 0x10),
-              (uint64_t)(uintptr_t)rotation);
+    win_call2(g_methods.get_rotation, view_native, (uint64_t)(uintptr_t)rotation);
 
     if (view_transform == player_transform) {
         eye[1] += 1.6f;  // body transform only: approximate the eye height
@@ -1244,6 +1256,32 @@ int bridge_project_bones(const float *world, int pairs, float *out, int max_segm
     return written;
 }
 
+// Managed class name of an object, e.g. "GhostAI". Used to be sure a cached
+// pointer still refers to the type the code assumes.
+static int class_name_contains(uint64_t object, const char *needle) {
+    if (object == 0) {
+        return 0;
+    }
+    const uint64_t klass = read_pointer((uintptr_t)object);
+    if (klass == 0) {
+        return 0;
+    }
+    const uint64_t name = read_pointer((uintptr_t)klass + 0x10);
+    if (name == 0) {
+        return 0;
+    }
+    char buffer[64] = {0};
+    if (!read_mem((uintptr_t)name, buffer, sizeof(buffer) - 1)) {
+        return 0;
+    }
+    return strstr(buffer, needle) != NULL;
+}
+
+// Native side of a managed component: usable only while the pointer is mapped.
+static int native_alive(uint64_t native) {
+    return native != 0 && in_region((uintptr_t)native, 0, 0) && readable((uintptr_t)native, 8);
+}
+
 int bridge_skeleton(float *out, int max_segments, float screen_width, float screen_height) {
     float world[21 * 6];
     const int pairs = bridge_collect_bones(world, 21);
@@ -1392,8 +1430,13 @@ static void pick_player_camera(void) {
     if (player_transform == 0) {
         return;
     }
+    const uint64_t player_transform_native =
+        player_transform != 0 ? read_pointer((uintptr_t)player_transform + 0x10) : 0;
+    if (!native_alive(player_transform_native)) {
+        return;
+    }
     float player_position[3] = {0.0f, 0.0f, 0.0f};
-    win_call2(g_methods.get_position, read_pointer((uintptr_t)player_transform + 0x10),
+    win_call2(g_methods.get_position, player_transform_native,
               (uint64_t)(uintptr_t)player_position);
 
     uintptr_t candidates[32];
@@ -1515,7 +1558,7 @@ int bridge_start_contract(void) {
     }
     const uintptr_t instance = find_instance_of(klass);
     bridge_log("autostart: ServerManager %p instance %p", klass, (void *)instance);
-    if (instance == 0) {
+    if (instance == 0 || !object_alive(instance)) {
         return 0;
     }
     void *start_game = method_pointer(klass, "StartGame", 0);
