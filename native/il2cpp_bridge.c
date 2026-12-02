@@ -744,6 +744,11 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
     // The hook fires for every camera (UI, shadow, reflections...), so the
     // captured one is only trusted while its transform sits at the player's
     // head. Checked twice a second, cheap enough.
+    static int findcam_done = 0;
+    if (!findcam_done && g_target != 0) {
+        findcam_done = 1;
+        bridge_find_camera(screen_width, screen_height);
+    }
     static double last_camera_check = 0.0;
     static int camera_is_player = 1;
     const double now_camera = now_seconds();
@@ -771,7 +776,9 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
     // joint behind the camera). Only the hooked camera, validated to sit at the
     // player, is trusted; otherwise the hand written view is used.
     const uint64_t camera_object =
-        (camera_hook_value != 0 && camera_is_player) ? camera_hook_value : 0;
+        g_camera_override != 0
+            ? g_camera_override
+            : ((camera_hook_value != 0 && camera_is_player) ? camera_hook_value : 0);
     const int have_camera = camera_object != 0 && g_methods.world_to_screen != NULL;
     uint64_t camera_native = 0;
     float camera_scale_x = 1.0f;
@@ -1144,6 +1151,62 @@ int bridge_start_contract(void) {
     win_call1(start_game, instance);
     bridge_log("autostart: StartGame called");
     return 1;
+}
+
+// Finds every Camera object in memory (pure reads + vtable validation) and
+// logs how each one projects the tracked ghost: the real first person camera is
+// the one whose result lands on screen.
+int bridge_find_camera(float screen_width, float screen_height) {
+    if (g_camera_class == NULL || g_methods.world_to_screen == NULL || g_mem < 0) {
+        return 0;
+    }
+    if (g_region_count == 0) {
+        load_regions();
+    }
+    uintptr_t candidates[32];
+    const int count = find_instances_of(g_camera_class, candidates, 32);
+    bridge_log("findcam: %d camera objects", count);
+
+    const uint64_t ghost_transform =
+        g_target != 0 ? win_call1(g_methods.get_transform, g_target) : 0;
+    float ghost[3] = {0.0f, 0.0f, 0.0f};
+    if (ghost_transform != 0) {
+        win_call2(g_methods.get_position, read_pointer((uintptr_t)ghost_transform + 0x10),
+                  (uint64_t)(uintptr_t)ghost);
+    }
+
+    int best = -1;
+    for (int i = 0; i < count; ++i) {
+        const uint64_t native = read_pointer(candidates[i] + 0x10);
+        float projected[3] = {0.0f, 0.0f, 0.0f};
+        if (ghost_transform != 0) {
+            win_call4(g_methods.world_to_screen, native, (uint64_t)(uintptr_t)ghost, 0,
+                      (uint64_t)(uintptr_t)projected);
+        }
+        const int on_screen = projected[2] > 0.0f && projected[0] > 0.0f &&
+                              projected[0] < screen_width && projected[1] > 0.0f &&
+                              projected[1] < screen_height;
+        float camera_position[3] = {0.0f, 0.0f, 0.0f};
+        const uint64_t camera_transform = win_call1(g_methods.get_transform, candidates[i]);
+        if (camera_transform != 0) {
+            win_call2(g_methods.get_position,
+                      read_pointer((uintptr_t)camera_transform + 0x10),
+                      (uint64_t)(uintptr_t)camera_position);
+        }
+        bridge_log("findcam: %p native %p at %.2f %.2f %.2f ghost -> %.0f,%.0f z %.1f %s",
+                   (void *)candidates[i], (void *)native, camera_position[0],
+                   camera_position[1], camera_position[2], projected[0], projected[1],
+                   projected[2], on_screen ? "ON SCREEN" : "");
+        if (on_screen && best < 0) {
+            best = i;
+        }
+    }
+    if (best >= 0) {
+        g_camera_override = candidates[best];
+        bridge_log("findcam: picked %p", (void *)candidates[best]);
+        return 1;
+    }
+    return 0;
 }
 
 void bridge_set_target(unsigned long long object) { g_target = object; }

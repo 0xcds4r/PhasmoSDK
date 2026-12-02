@@ -7,6 +7,9 @@ void bridge_poll(void);
 
 void bridge_set_target(unsigned long long object);
 
+// Scans for Camera objects and picks the one that projects the ghost on screen.
+int bridge_find_camera(float screen_width, float screen_height);
+
 // Camera object to project with (the player's), instead of Camera.main.
 void bridge_set_camera(unsigned long long camera);
 
