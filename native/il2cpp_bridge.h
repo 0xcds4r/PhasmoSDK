@@ -14,6 +14,7 @@ int bridge_find_camera(float screen_width, float screen_height);
 int bridge_menu_poll(float *x, float *y, int *clicked);
 void bridge_menu_cursor(int open);
 void bridge_menu_prepare(void);
+void bridge_menu_tick(void);
 
 // Camera object to project with (the player's), instead of Camera.main.
 void bridge_set_camera(unsigned long long camera);

@@ -13,6 +13,7 @@
 #include <unistd.h>
 
 #include "il2cpp_bridge.h"
+#include "menuinput.h"
 
 // Defined in vkoverlay.c (font8x8_basic.h defines the array, not a reference).
 extern char font8x8_basic[128][8];
@@ -343,6 +344,7 @@ static void handle_click(int screen_w, int screen_h) {
 
 void menu_update(int screen_w, int screen_h) {
     static int forced = -1;
+    static int input_ready = 0;
     if (forced < 0) {
         forced = getenv("PHASMO_MENU_FORCE") != NULL ? 1 : 0;
     }
@@ -356,16 +358,13 @@ void menu_update(int screen_w, int screen_h) {
         g_cursor_y = -1;
         return;
     }
-    float mouse_x = 0.0f;
-    float mouse_y = 0.0f;
-    int clicked = 0;
-    int toggle = 0;
-    if (!forced) {
-        toggle = bridge_menu_poll(&mouse_x, &mouse_y, &clicked);
+    if (!forced && !input_ready) {
+        input_ready = menuinput_enable();
     }
+    const int toggle = forced ? 0 : menuinput_f8_pressed();
     if (toggle) {
         g_open = !g_open;
-
+        bridge_menu_cursor(g_open);
         FILE *log = fopen("/tmp/phasmosdk-vk.log", "a");
         if (log != NULL) {
             fprintf(log, "menu: %s\n", g_open ? "open" : "closed");
@@ -381,9 +380,9 @@ void menu_update(int screen_w, int screen_h) {
         g_cursor_y = -1;
         return;
     }
-    // Unity's mousePosition has a bottom-left origin; the canvas is top-left.
-    g_cursor_x = (int)mouse_x;
-    g_cursor_y = screen_h - (int)mouse_y;
+    if (!forced) {
+        menuinput_cursor(screen_w, screen_h, &g_cursor_x, &g_cursor_y);
+    }
     if (g_cursor_x < 0) {
         g_cursor_x = 0;
     }
@@ -397,7 +396,7 @@ void menu_update(int screen_w, int screen_h) {
         g_cursor_y = screen_h - 1;
     }
     update_hover(screen_w, screen_h);
-    if (clicked) {
+    if (!forced && menuinput_clicked()) {
         handle_click(screen_w, screen_h);
     }
 }

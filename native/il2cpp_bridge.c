@@ -1575,6 +1575,24 @@ static volatile int g_menu_open_request = -1;
 static volatile int g_menu_applied = -1;
 static volatile int g_menu_thread_live;
 
+// Main-thread tick (WM_TIMER): applies the cursor lock request and publishes
+// the pointer state. Unity's input APIs are only safe here.
+void bridge_menu_tick(void) {
+    if (!g_resolved) {
+        return;
+    }
+    const int request = g_menu_open_request;
+    if (request != g_menu_applied) {
+        g_menu_applied = request;
+        if (g_methods.cursor_set_lock != NULL) {
+            win_call1(g_methods.cursor_set_lock, request ? 0 : 1);  // None / Locked
+        }
+        if (g_methods.cursor_set_visible != NULL) {
+            win_call1(g_methods.cursor_set_visible, request ? 1 : 0);
+        }
+    }
+}
+
 static uint32_t MS_ABI_ATTR menu_thread_entry(void *argument) {
     (void)argument;
     if (g_exports.thread_attach != NULL && g_domain != 0) {
@@ -1582,39 +1600,8 @@ static uint32_t MS_ABI_ATTR menu_thread_entry(void *argument) {
     }
     g_menu_thread_live = 1;
     bridge_log("menu thread: attached");
-    int f8_down = 0;
-    int button_down = 0;
     for (;;) {
-        const int request = g_menu_open_request;
-        if (request != g_menu_applied) {
-            g_menu_applied = request;
-            if (g_methods.cursor_set_lock != NULL) {
-                win_call1(g_methods.cursor_set_lock, request ? 0 : 1);
-            }
-            if (g_methods.cursor_set_visible != NULL) {
-                win_call1(g_methods.cursor_set_visible, request ? 1 : 0);
-            }
-        }
-        if (g_methods.input_key != NULL) {
-            const int down = (int)(win_call1(g_methods.input_key, 289) & 0xFF);
-            if (down && !f8_down) {
-                g_menu_f8 = 1;
-            }
-            f8_down = down;
-        }
-        if (g_methods.input_mouse != NULL) {
-            const int down = (int)(win_call1(g_methods.input_mouse, 0) & 0xFF);
-            if (down && !button_down) {
-                g_menu_click = 1;
-            }
-            button_down = down;
-        }
-        if (g_methods.input_mouse_position != NULL) {
-            float position[3] = {0.0f, 0.0f, 0.0f};
-            win_call1(g_methods.input_mouse_position, (uint64_t)(uintptr_t)position);
-            g_menu_pos_x = position[0];
-            g_menu_pos_y = position[1];
-        }
+        bridge_menu_tick();
         usleep(100000);
     }
     return 0;
