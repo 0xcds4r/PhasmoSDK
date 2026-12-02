@@ -417,6 +417,11 @@ typedef struct {
     void *input_mouse_down;
     void *input_key;
     void *input_mouse;
+    void *get_child_count;
+    void *get_child;
+    void *get_parent;
+    void *get_game_object;
+    void *get_name;
     void *light_get_intensity;
     void *light_set_intensity;
     void *light_set_range;
@@ -659,6 +664,18 @@ static int resolve_il2cpp(void) {
     bridge_log("bridge: Light class %p get %p set %p", light_class,
                g_methods.light_get_intensity, g_methods.light_set_intensity);
 
+    g_methods.get_child_count = method_pointer(transform, "get_childCount", 0);
+    g_methods.get_child = method_pointer(transform, "GetChild", 1);
+    g_methods.get_parent = method_pointer(transform, "get_parent", 0);
+    g_methods.get_game_object = method_pointer(component, "get_gameObject", 0);
+    void *object_class = (void *)win_call3(g_exports.class_from_name,
+                                           (uint64_t)(uintptr_t)core_image,
+                                           (uint64_t)(uintptr_t)"UnityEngine",
+                                           (uint64_t)(uintptr_t)"Object");
+    g_methods.get_name = method_pointer(object_class, "get_name", 0);
+    bridge_log("bridge: hier methods count %p child %p parent %p go %p name %p",
+               g_methods.get_child_count, g_methods.get_child, g_methods.get_parent,
+               g_methods.get_game_object, g_methods.get_name);
     g_methods.get_pixel_width = method_pointer(camera, "get_pixelWidth_Injected", 1);
     g_methods.get_pixel_height = method_pointer(camera, "get_pixelHeight_Injected", 1);
     bridge_log("bridge: pixel getters %p %p", g_methods.get_pixel_width,
@@ -1344,6 +1361,34 @@ static int class_name_contains(uint64_t object, const char *needle) {
 }
 
 // Managed class name of an object, for diagnostics ("GameObject", "Transform"...).
+static void read_il2cpp_string(uint64_t string, char *out, size_t size) {
+    out[0] = '\0';
+    if (string == 0 || size < 2) {
+        return;
+    }
+    int32_t length = 0;
+    if (!read_mem((uintptr_t)string + 0x10, &length, sizeof(length))) {
+        return;
+    }
+    if (length <= 0 || length > 200) {
+        return;
+    }
+    const size_t bytes = (size_t)length * 2;
+    char buffer[512];
+    if (bytes >= sizeof(buffer)) {
+        return;
+    }
+    if (!read_mem((uintptr_t)string + 0x14, buffer, bytes)) {
+        return;
+    }
+    size_t index = 0;
+    for (int32_t i = 0; i < length && index + 1 < size; ++i) {
+        const unsigned char c = (unsigned char)buffer[i * 2];
+        out[index++] = (c >= 0x20 && c <= 0x7e) ? (char)c : '?';
+    }
+    out[index] = '\0';
+}
+
 static const char *object_class_name(uint64_t object) {
     static char buffer[64];
     if (object == 0) {
@@ -1916,65 +1961,64 @@ void bridge_light_watch(void) {
 // Read-only dump of the camera's managed object graph (Component -> GameObject ->
 // Transform) and of the native Transform, to find the Light components the game
 // attaches around the player.
+static void log_transform_node(uint64_t transform, int depth, int *budget) {
+    if (transform == 0 || *budget <= 0 || depth > 3) {
+        return;
+    }
+    --*budget;
+    char name[128] = "";
+    const uint64_t game_object =
+        g_methods.get_game_object != NULL
+            ? win_call1(g_methods.get_game_object, transform)
+            : 0;
+    if (game_object != 0 && g_methods.get_name != NULL) {
+        read_il2cpp_string(win_call1(g_methods.get_name, game_object), name, sizeof(name));
+    }
+    int children = 0;
+    if (g_methods.get_child_count != NULL) {
+        children = (int)(win_call1(g_methods.get_child_count, transform) & 0xFFFF);
+    }
+    bridge_log("hier: %*s%s (%d children)", depth * 2, "", name[0] ? name : "?", children);
+    for (int i = 0; i < children && *budget > 0; ++i) {
+        if (g_methods.get_child == NULL) {
+            break;
+        }
+        const uint64_t child = win_call2(g_methods.get_child, transform, (uint64_t)i);
+        if (child == 0) {
+            continue;
+        }
+        log_transform_node(child, depth + 1, budget);
+    }
+}
+
 void bridge_hierarchy_dump(void) {
     if (!g_resolved || g_camera_override == 0 || !object_alive(g_camera_override)) {
         bridge_log("hier: no camera");
         return;
     }
-    const uint64_t camera = g_camera_override;
-    const uint64_t native_camera = read_pointer((uintptr_t)camera + 0x10);
-    bridge_log("hier: camera %p native %p", (void *)camera, (void *)native_camera);
-    if (!native_alive(native_camera)) {
-        bridge_log("hier: native camera not mapped");
+    if (g_methods.get_game_object == NULL || g_methods.get_child_count == NULL ||
+        g_methods.get_child == NULL || g_methods.get_name == NULL ||
+        g_methods.get_parent == NULL) {
+        bridge_log("hier: methods missing");
         return;
     }
-    // The native Camera owns a pointer to its GameObject; find it by class name.
-    uint64_t game_object = 0;
-    unsigned game_object_offset = 0;
-    for (unsigned off = 0x10; off <= 0x400; off += 8) {
-        const uint64_t value = read_pointer((uintptr_t)native_camera + off);
-        if (value == 0) {
-            continue;
-        }
-        const char *name = object_class_name(value);
-        if (name[0] == '?' || name[0] == '-') {
-            continue;
-        }
-        bridge_log("hier:   native+0x%02x = %p %s", off, (void *)value, name);
-        if (game_object == 0 && strstr(name, "GameObject") != NULL) {
-            game_object = value;
-            game_object_offset = off;
-        }
-    }
-    if (game_object == 0) {
-        bridge_log("hier: no GameObject pointer in the native camera");
+    const uint64_t camera_transform = win_call1(g_methods.get_transform, g_camera_override);
+    if (camera_transform == 0) {
+        bridge_log("hier: camera has no transform");
         return;
     }
-    bridge_log("hier: gameObject %p at native+0x%x", (void *)game_object,
-               game_object_offset);
-    uint64_t transform = 0;
-    for (unsigned off = 0x10; off <= 0x80; off += 8) {
-        const uint64_t value = read_pointer((uintptr_t)game_object + off);
-        const char *name = object_class_name(value);
-        bridge_log("hier:   go+0x%02x = %p %s", off, (void *)value, name);
-        if (transform == 0 && value != 0 && strstr(name, "Transform") != NULL) {
-            transform = value;
+    // Climb to the scene root.
+    uint64_t root = camera_transform;
+    for (int i = 0; i < 64; ++i) {
+        const uint64_t parent = win_call1(g_methods.get_parent, root);
+        if (parent == 0) {
+            break;
         }
+        root = parent;
     }
-    if (transform == 0) {
-        bridge_log("hier: no Transform on the GameObject");
-        return;
-    }
-    const uint64_t native = read_pointer((uintptr_t)transform + 0x10);
-    bridge_log("hier: transform %p native %p", (void *)transform, (void *)native);
-    for (unsigned off = 0x10; off <= 0x100; off += 8) {
-        const uint64_t value = read_pointer((uintptr_t)native + off);
-        const char *name = object_class_name(value);
-        if (value == 0 || name[0] == '?' || name[0] == '-') {
-            continue;
-        }
-        bridge_log("hier:   native+0x%02x = %p %s", off, (void *)value, name);
-    }
+    bridge_log("hier: root of the camera is %p", (void *)root);
+    int budget = 200;
+    log_transform_node(root, 0, &budget);
 }
 
 // The camera-attached light of ClipDistanceController (the faint light that shows
