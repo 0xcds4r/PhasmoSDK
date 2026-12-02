@@ -943,6 +943,58 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
     }
 
     
+
+    static uint64_t matrices_camera = 0;
+    static size_t view_offset = 0;
+    static size_t projection_offset = 0;
+    static int have_matrices = 0;
+    static float matrix_pixel_width = 0.0f;
+    static float matrix_pixel_height = 0.0f;
+    if (have_camera && camera_native != 0 && camera_native != matrices_camera) {
+        float camera_position[3] = {0.0f, 0.0f, 0.0f};
+        const uint64_t camera_transform = win_call1(g_methods.get_transform, camera_object);
+        if (camera_transform != 0) {
+            win_call2(g_methods.get_position, read_pointer((uintptr_t)camera_transform + 0x10),
+                      (uint64_t)(uintptr_t)camera_position);
+        }
+        have_matrices = camera_matrix_offsets(camera_native, &view_offset, &projection_offset,
+                                              camera_position);
+        matrices_camera = camera_native;
+        if (have_matrices && g_methods.get_pixel_width != NULL) {
+            matrix_pixel_width =
+                (float)(int32_t)win_call1(g_methods.get_pixel_width, camera_native);
+            matrix_pixel_height =
+                (float)(int32_t)win_call1(g_methods.get_pixel_height, camera_native);
+            bridge_log("camera: matrices at view +0x%zx proj +0x%zx, pixel %.0fx%.0f",
+                       view_offset, projection_offset, matrix_pixel_width,
+                       matrix_pixel_height);
+            // Self check: five metres along the view matrix forward must land in
+            // the middle of the camera image.
+            float view_check[16];
+            float projection_check[16];
+            if (read_mem((uintptr_t)camera_native + view_offset, view_check,
+                         sizeof(view_check)) &&
+                read_mem((uintptr_t)camera_native + projection_offset, projection_check,
+                         sizeof(projection_check))) {
+                const float check_forward[3] = {-view_check[2], -view_check[6],
+                                                -view_check[10]};
+                const float ahead[3] = {camera_position[0] + check_forward[0] * 5.0f,
+                                        camera_position[1] + check_forward[1] * 5.0f,
+                                        camera_position[2] + check_forward[2] * 5.0f};
+                float check_x = 0.0f;
+                float check_y = 0.0f;
+                const int ok = project_with_matrices(
+                    view_check, projection_check, matrix_pixel_width, matrix_pixel_height,
+                    ahead, &check_x, &check_y);
+                bridge_log("camera: forward check -> %.0f,%.0f (expect %.0f,%.0f) %s",
+                           check_x, check_y, matrix_pixel_width * 0.5f,
+                           matrix_pixel_height * 0.5f, ok ? "ok" : "behind");
+            }
+        } else {
+            bridge_log("camera: matrices not found on %p", (void *)camera_native);
+        }
+    }
+
     const float tan_half = tanf(g_fov_degrees * 3.14159265f / 360.0f);
     const float aspect = screen_height > 0.0f ? screen_width / screen_height : 1.0f;
 
