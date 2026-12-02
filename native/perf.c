@@ -1,3 +1,4 @@
+#define _GNU_SOURCE
 #include "perf.h"
 
 #include <errno.h>
