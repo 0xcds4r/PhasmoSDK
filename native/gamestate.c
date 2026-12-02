@@ -346,12 +346,15 @@ void gamestate_keep_stamina(unsigned long long player) {
         }
         return;
     }
+    // PCStamina: +0x40 is the current stamina (drains 3.00 -> 0, recharges),
+    // +0x3c is a timer and +0x44 stays around 2.00.
+    float timer = 0.0f;
     float current = 0.0f;
-    float maximum = 0.0f;
-    if (!read_mem(stamina + 0x3c, &current, sizeof(current)) ||
-        !read_mem(stamina + 0x40, &maximum, sizeof(maximum))) {
+    if (!read_mem(stamina + 0x3c, &timer, sizeof(timer)) ||
+        !read_mem(stamina + 0x40, &current, sizeof(current))) {
         return;
     }
+    const float maximum = 3.0f;
     static double last_log = 0.0;
     struct timespec now_ts;
     clock_gettime(CLOCK_MONOTONIC, &now_ts);
@@ -366,16 +369,21 @@ void gamestate_keep_stamina(unsigned long long player) {
         FILE *file = fopen("/tmp/phasmosdk-vk.log", "a");
         if (file != NULL) {
             fprintf(file,
-                    "stamina: 3c %.2f 40 %.2f 44 %.2f 48 %.2f flags %u%u%u%u%u%u%u%u%u%u\n",
-                    current, maximum, extra[0], extra[1], flags[0], flags[1], flags[2],
+                    "stamina: timer %.2f current %.2f 44 %.2f 48 %.2f flags %u%u%u%u%u%u%u%u%u%u\n",
+                    timer, current, extra[0], extra[1], flags[0], flags[1], flags[2],
                     flags[3], flags[4], flags[5], flags[6], flags[7], flags[8], flags[9]);
             fclose(file);
         }
     }
-    // Diagnostic pass: log only, no writes until the right field is known.
-    (void)now;
-    (void)current;
-    (void)maximum;
+    static double last_write = 0.0;
+    if (current >= 0.0f && current < maximum && now - last_write > 0.1) {
+        last_write = now;
+        const int fd = open("/proc/self/mem", O_RDWR);
+        if (fd >= 0) {
+            pwrite(fd, &maximum, sizeof(maximum), (off_t)(stamina + 0x40));
+            close(fd);
+        }
+    }
 }
 
 void gamestate_tick(void) {
