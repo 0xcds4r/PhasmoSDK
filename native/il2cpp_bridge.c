@@ -340,6 +340,7 @@ typedef struct {
     void *world_to_screen;
     void *get_bone_transform;
     void *get_main_managed;
+    void *get_main_native;
     void *get_rotation;
     void *gameobject_get_transform;
     void *get_pixel_width;
@@ -442,6 +443,9 @@ static int resolve_il2cpp(void) {
     g_methods.get_position = method_pointer(transform, "get_position_Injected", 2);
     g_methods.get_main = method_pointer(camera, "get_main", 0);
     g_methods.get_main_managed = g_methods.get_main;
+    // get_main_Injected is the icall behind Camera.main and returns the native
+    // camera pointer directly - no managed thread state needed, unlike get_main.
+    g_methods.get_main_native = method_pointer(camera, "get_main_Injected", 0);
     // (IntPtr _unity_self, in Vector3 world, int eye, out Vector3 screen)
     g_methods.world_to_screen = method_pointer(camera, "WorldToScreenPoint_Injected", 4);
 
@@ -473,9 +477,9 @@ static int resolve_il2cpp(void) {
                g_methods.get_pixel_height);
     bridge_log("bridge: animator %p, GetBoneTransform %p", animator,
                g_methods.get_bone_transform);
-    bridge_log("bridge: methods transform %p position %p main %p project %p",
+    bridge_log("bridge: methods transform %p position %p main %p native %p project %p",
                g_methods.get_transform, g_methods.get_position, g_methods.get_main,
-               g_methods.world_to_screen);
+               g_methods.get_main_native, g_methods.world_to_screen);
     if (g_methods.get_transform == NULL || g_methods.get_position == NULL ||
         g_methods.get_main == NULL || g_methods.world_to_screen == NULL) {
         return 0;
@@ -624,6 +628,158 @@ static int project_view(const float eye[3], const float right[3], const float up
 }
 
 // Fills out[] with screen-space segments: x1,y1,x2,y2 per bone pair.
+
+// Scans the native Camera object for 4x4 matrices and logs them together with
+// the camera position implied by each of them. Pure memory reads.
+static void dump_camera_matrices(uint64_t native, const float camera_position[3]) {
+    static int dumped = 0;
+    if (dumped >= 2 || native == 0) {
+        return;
+    }
+    ++dumped;
+    uint8_t *data = malloc(0x4000);
+    if (data == NULL) {
+        return;
+    }
+    if (!read_mem((uintptr_t)native, data, 0x4000)) {
+        free(data);
+        return;
+    }
+    int views = 0;
+    int projections = 0;
+    for (size_t off = 0; off + 64 <= 0x4000; off += 4) {
+        float m[16];
+        memcpy(m, data + off, sizeof(m));
+        if (fabsf(m[15] - 1.0f) < 0.001f) {
+            // Rows as stored.
+            const float *r0 = m, *r1 = m + 4, *r2 = m + 8;
+            const float l0 = r0[0] * r0[0] + r0[1] * r0[1] + r0[2] * r0[2];
+            const float l1 = r1[0] * r1[0] + r1[1] * r1[1] + r1[2] * r1[2];
+            const float l2 = r2[0] * r2[0] + r2[1] * r2[1] + r2[2] * r2[2];
+            const float d01 = r0[0] * r1[0] + r0[1] * r1[1] + r0[2] * r1[2];
+            const float d02 = r0[0] * r2[0] + r0[1] * r2[1] + r0[2] * r2[2];
+            const float d12 = r1[0] * r2[0] + r1[1] * r2[1] + r1[2] * r2[2];
+            if (fabsf(l0 - 1.0f) < 0.01f && fabsf(l1 - 1.0f) < 0.01f &&
+                fabsf(l2 - 1.0f) < 0.01f && fabsf(d01) < 0.02f && fabsf(d02) < 0.02f &&
+                fabsf(d12) < 0.02f && views < 6) {
+                ++views;
+                // position = -R^T * t
+                const float px = -(r0[0] * m[3] + r1[0] * m[7] + r2[0] * m[11]);
+                const float py = -(r0[1] * m[3] + r1[1] * m[7] + r2[1] * m[11]);
+                const float pz = -(r0[2] * m[3] + r1[2] * m[7] + r2[2] * m[11]);
+                bridge_log("matrix@%zx rows-pos %.2f %.2f %.2f (cam %.2f %.2f %.2f)",
+                           off, px, py, pz, camera_position[0], camera_position[1],
+                           camera_position[2]);
+                bridge_log("matrix@%zx  %g %g %g %g | %g %g %g %g | %g %g %g %g | "
+                           "%g %g %g %g",
+                           off, m[0], m[1], m[2], m[3], m[4], m[5], m[6], m[7], m[8],
+                           m[9], m[10], m[11], m[12], m[13], m[14], m[15]);
+            }
+        }
+        if (fabsf(m[15]) < 0.001f && fabsf(m[11] + 1.0f) < 0.01f && projections < 4) {
+            ++projections;
+            bridge_log("proj@%zx  %g %g %g %g | %g %g %g %g | %g %g %g %g | %g %g %g %g",
+                       off, m[0], m[1], m[2], m[3], m[4], m[5], m[6], m[7], m[8], m[9],
+                       m[10], m[11], m[12], m[13], m[14], m[15]);
+        }
+    }
+    free(data);
+    bridge_log("matrix scan: %d view candidates, %d projection candidates", views,
+               projections);
+}
+
+
+// The native Camera keeps its worldToCameraMatrix and projectionMatrix inline;
+// both are found once by shape and then re-read per frame (they change with the
+// camera). Pure memory reads - no managed call is involved in projecting a
+// joint, which is what made WorldToScreenPoint unreliable from this thread.
+static int camera_matrix_offsets(uint64_t native, size_t *view_offset,
+                                 size_t *projection_offset, const float camera_position[3]) {
+    uint8_t *data = malloc(0x4000);
+    if (data == NULL) {
+        return 0;
+    }
+    if (!read_mem((uintptr_t)native, data, 0x4000)) {
+        free(data);
+        return 0;
+    }
+    int found_view = 0;
+    int found_projection = 0;
+    size_t view = 0;
+    size_t projection = 0;
+    for (size_t off = 0; off + 64 <= 0x4000; off += 4) {
+        float m[16];
+        memcpy(m, data + off, sizeof(m));
+        if (!found_view && fabsf(m[15] - 1.0f) < 0.001f) {
+            const float *r0 = m, *r1 = m + 4, *r2 = m + 8;
+            const float l0 = r0[0] * r0[0] + r0[1] * r0[1] + r0[2] * r0[2];
+            const float l1 = r1[0] * r1[0] + r1[1] * r1[1] + r1[2] * r1[2];
+            const float l2 = r2[0] * r2[0] + r2[1] * r2[1] + r2[2] * r2[2];
+            const float d01 = r0[0] * r1[0] + r0[1] * r1[1] + r0[2] * r1[2];
+            const float d02 = r0[0] * r2[0] + r0[1] * r2[1] + r0[2] * r2[2];
+            const float d12 = r1[0] * r2[0] + r1[1] * r2[1] + r1[2] * r2[2];
+            const int orthonormal = fabsf(l0 - 1.0f) < 0.01f && fabsf(l1 - 1.0f) < 0.01f &&
+                                    fabsf(l2 - 1.0f) < 0.01f && fabsf(d01) < 0.02f &&
+                                    fabsf(d02) < 0.02f && fabsf(d12) < 0.02f;
+            if (orthonormal) {
+                // Row-vector form: the translation lives in the last row. The
+                // camera's own position must satisfy p * R + t = 0.
+                const float px = -(m[0] * camera_position[0] + m[4] * camera_position[1] +
+                                   m[8] * camera_position[2]);
+                const float py = -(m[1] * camera_position[0] + m[5] * camera_position[1] +
+                                   m[9] * camera_position[2]);
+                const float pz = -(m[2] * camera_position[0] + m[6] * camera_position[1] +
+                                   m[10] * camera_position[2]);
+                const int matches = fabsf(px - m[12]) < 0.5f && fabsf(py - m[13]) < 0.5f &&
+                                    fabsf(pz - m[14]) < 0.5f;
+                if (matches) {
+                    found_view = 1;
+                    view = off;
+                }
+            }
+        }
+        if (!found_projection && fabsf(m[15]) < 0.001f && fabsf(m[11] + 1.0f) < 0.01f &&
+            fabsf(m[14]) > 0.0001f && m[0] > 0.01f && m[5] > 0.01f) {
+            found_projection = 1;
+            projection = off;
+        }
+    }
+    free(data);
+    if (!found_view || !found_projection) {
+        return 0;
+    }
+    *view_offset = view;
+    *projection_offset = projection;
+    return 1;
+}
+
+// Projects a world point through the camera's own matrices (row-vector form,
+// exactly how Unity builds them). Returns 0 when the point is behind the camera.
+static int project_with_matrices(const float view[16], const float projection[16],
+                                 float pixel_width, float pixel_height,
+                                 const float point[3], float *screen_x, float *screen_y) {
+    const float vx = view[0] * point[0] + view[4] * point[1] + view[8] * point[2] + view[12];
+    const float vy = view[1] * point[0] + view[5] * point[1] + view[9] * point[2] + view[13];
+    const float vz = view[2] * point[0] + view[6] * point[1] + view[10] * point[2] + view[14];
+    if (vz > -0.05f) {
+        return 0;  // Unity camera space looks down -Z
+    }
+    const float clip_x = projection[0] * vx + projection[4] * vy + projection[8] * vz +
+                         projection[12];
+    const float clip_y = projection[1] * vx + projection[5] * vy + projection[9] * vz +
+                         projection[13];
+    const float clip_w = projection[3] * vx + projection[7] * vy + projection[11] * vz +
+                         projection[15];
+    if (clip_w <= 0.0001f) {
+        return 0;
+    }
+    const float ndc_x = clip_x / clip_w;
+    const float ndc_y = clip_y / clip_w;
+    *screen_x = (ndc_x * 0.5f + 0.5f) * pixel_width;
+    *screen_y = (1.0f - (ndc_y * 0.5f + 0.5f)) * pixel_height;
+    return 1;
+}
+
 int bridge_skeleton(float *out, int max_segments, float screen_width, float screen_height) {
     if (!g_resolved || g_target == 0 || g_methods.get_bone_transform == NULL ||
         g_methods.get_rotation == NULL) {
@@ -738,14 +894,6 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
     right[2] /= right_length;
 
 
-    // The hook fires for every camera (UI, shadow, reflections...), so the
-    // captured one is only trusted while its transform sits at the player's
-    // head. Checked twice a second, cheap enough.
-    static int findcam_done = 0;
-    if (!findcam_done && g_target != 0) {
-        findcam_done = 1;
-        bridge_find_camera(screen_width, screen_height);
-    }
     static double last_camera_check = 0.0;
     static int camera_is_player = 1;
     const double now_camera = now_seconds();
@@ -794,6 +942,95 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
         }
     }
 
+    
+    // Validation: point 5 m straight ahead of the camera itself must project to
+    // the centre of the screen. This proves both the camera object and the
+    // WorldToScreenPoint call before any joint is drawn.
+    if (have_camera && camera_native != 0) {
+        static double last_validation = 0.0;
+        const double now_validation = now_seconds();
+        if (now_validation - last_validation > 2.0) {
+            last_validation = now_validation;
+            const uint64_t camera_transform = win_call1(g_methods.get_transform, camera_object);
+            if (camera_transform != 0) {
+                const uint64_t native_transform = read_pointer((uintptr_t)camera_transform + 0x10);
+                float camera_position[3] = {0.0f, 0.0f, 0.0f};
+                win_call2(g_methods.get_position, native_transform,
+                          (uint64_t)(uintptr_t)camera_position);
+                float camera_rotation[4] = {0.0f, 0.0f, 0.0f, 1.0f};
+                win_call2(g_methods.get_rotation, native_transform,
+                          (uint64_t)(uintptr_t)camera_rotation);
+                float camera_forward[3] = {0.0f, 0.0f, 1.0f};
+                rotate_by_quaternion(camera_rotation, (const float[3]){0.0f, 0.0f, 1.0f},
+                                     camera_forward);
+                const float test[3] = {camera_position[0] + camera_forward[0] * 5.0f,
+                                       camera_position[1] + camera_forward[1] * 5.0f,
+                                       camera_position[2] + camera_forward[2] * 5.0f};
+                dump_camera_matrices(camera_native, camera_position);
+                float projected[3] = {0.0f, 0.0f, 0.0f};
+                win_call4(g_methods.world_to_screen, camera_native, (uint64_t)(uintptr_t)test,
+                          0, (uint64_t)(uintptr_t)projected);
+                bridge_log("camera: %p native %p at %.2f %.2f %.2f fwd %.2f %.2f %.2f "
+                           "ahead -> %.0f,%.0f z %.2f",
+                           (void *)camera_object, (void *)camera_native, camera_position[0],
+                           camera_position[1], camera_position[2], camera_forward[0],
+                           camera_forward[1], camera_forward[2], projected[0], projected[1],
+                           projected[2]);
+            }
+        }
+    }
+
+    static uint64_t matrices_camera = 0;
+    static size_t view_offset = 0;
+    static size_t projection_offset = 0;
+    static int have_matrices = 0;
+    static float matrix_pixel_width = 0.0f;
+    static float matrix_pixel_height = 0.0f;
+    if (have_camera && camera_native != 0 && camera_native != matrices_camera) {
+        float camera_position[3] = {0.0f, 0.0f, 0.0f};
+        const uint64_t camera_transform = win_call1(g_methods.get_transform, camera_object);
+        if (camera_transform != 0) {
+            win_call2(g_methods.get_position, read_pointer((uintptr_t)camera_transform + 0x10),
+                      (uint64_t)(uintptr_t)camera_position);
+        }
+        have_matrices = camera_matrix_offsets(camera_native, &view_offset, &projection_offset,
+                                              camera_position);
+        matrices_camera = camera_native;
+        matrix_pixel_width = 0.0f;
+        if (have_matrices && g_methods.get_pixel_width != NULL) {
+            matrix_pixel_width =
+                (float)(int32_t)win_call1(g_methods.get_pixel_width, camera_native);
+            matrix_pixel_height =
+                (float)(int32_t)win_call1(g_methods.get_pixel_height, camera_native);
+            bridge_log("camera: matrices at view +0x%zx proj +0x%zx, pixel %.0fx%.0f",
+                       view_offset, projection_offset, matrix_pixel_width,
+                       matrix_pixel_height);
+            // Self check: five metres along the view matrix forward must land in
+            // the middle of the camera image.
+            float view_check[16];
+            float projection_check[16];
+            if (read_mem((uintptr_t)camera_native + view_offset, view_check,
+                         sizeof(view_check)) &&
+                read_mem((uintptr_t)camera_native + projection_offset, projection_check,
+                         sizeof(projection_check))) {
+                const float forward[3] = {-view_check[2], -view_check[6], -view_check[10]};
+                const float ahead[3] = {camera_position[0] + forward[0] * 5.0f,
+                                        camera_position[1] + forward[1] * 5.0f,
+                                        camera_position[2] + forward[2] * 5.0f};
+                float check_x = 0.0f;
+                float check_y = 0.0f;
+                const int ok = project_with_matrices(
+                    view_check, projection_check, matrix_pixel_width, matrix_pixel_height,
+                    ahead, &check_x, &check_y);
+                bridge_log("camera: forward check -> %.0f,%.0f (expect %.0f,%.0f) %s",
+                           check_x, check_y, matrix_pixel_width * 0.5f,
+                           matrix_pixel_height * 0.5f, ok ? "ok" : "behind");
+            }
+        } else {
+            bridge_log("camera: matrices not found on %p", (void *)camera_native);
+        }
+    }
+
     const float tan_half = tanf(g_fov_degrees * 3.14159265f / 360.0f);
     const float aspect = screen_height > 0.0f ? screen_width / screen_height : 1.0f;
 
@@ -832,16 +1069,26 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
             win_call2(g_methods.get_position, bone_native, (uint64_t)(uintptr_t)world);
             float projected_x = 0.0f;
             float projected_y = 0.0f;
-            if (have_camera && camera_native != 0) {
-                float projected[3] = {0.0f, 0.0f, 0.0f};
-                win_call4(g_methods.world_to_screen, camera_native, (uint64_t)(uintptr_t)world,
-                          0, (uint64_t)(uintptr_t)projected);
-                if (projected[2] <= 0.0f) {
+            float view_matrix[16];
+            float projection_matrix[16];
+            const int matrices_ready =
+                have_matrices && camera_native != 0 &&
+                read_mem((uintptr_t)camera_native + view_offset, view_matrix,
+                         sizeof(view_matrix)) &&
+                read_mem((uintptr_t)camera_native + projection_offset, projection_matrix,
+                         sizeof(projection_matrix));
+            if (matrices_ready) {
+                float pixel_x = 0.0f;
+                float pixel_y = 0.0f;
+                if (!project_with_matrices(view_matrix, projection_matrix, matrix_pixel_width,
+                                           matrix_pixel_height, world, &pixel_x, &pixel_y)) {
                     valid = 0;
                     break;
                 }
-                projected_x = projected[0] * camera_scale_x;
-                projected_y = screen_height - projected[1] * camera_scale_y;
+                // Camera pixels -> swapchain pixels (the layer draws into its own
+                // extent, the camera renders at its own resolution).
+                projected_x = pixel_x * (screen_width / matrix_pixel_width);
+                projected_y = pixel_y * (screen_height / matrix_pixel_height);
             } else if (!project_view(eye, right, up, forward, tan_half, aspect, screen_width,
                                      screen_height, world, &projected_x, &projected_y)) {
                 valid = 0;
@@ -849,6 +1096,10 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
             }
             last_raw_x = projected_x;
             last_raw_y = projected_y;
+            if (i == 0 && endpoint == 0) {
+                bridge_log("bone0 world %.2f %.2f %.2f -> %.0f,%.0f", world[0], world[1],
+                           world[2], projected_x, projected_y);
+            }
             segment[endpoint * 2] = projected_x;
             segment[endpoint * 2 + 1] = projected_y;
         }
@@ -859,6 +1110,17 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
         static int logged = 0;
         const double now = now_seconds();
         if (now - last_log > 2.0) {
+            const uint64_t ghost_transform =
+                g_target != 0 ? win_call1(g_methods.get_transform, g_target) : 0;
+            float ghost_position[3] = {0.0f, 0.0f, 0.0f};
+            if (ghost_transform != 0) {
+                win_call2(g_methods.get_position,
+                          read_pointer((uintptr_t)ghost_transform + 0x10),
+                          (uint64_t)(uintptr_t)ghost_position);
+            }
+            bridge_log("ghost root %.2f %.2f %.2f camera %.2f %.2f %.2f",
+                       ghost_position[0], ghost_position[1], ghost_position[2], eye[0],
+                       eye[1], eye[2]);
             last_log = now;
             bridge_log("project: %.0f,%.0f (extent %.0fx%.0f) joints %d", last_raw_x,
                        last_raw_y, screen_width, screen_height, written);
@@ -1229,3 +1491,6 @@ void bridge_get_screen(float *screen_x, float *screen_y, float *world) {
         world[2] = g_world[2];
     }
 }
+
+
+
