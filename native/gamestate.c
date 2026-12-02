@@ -267,6 +267,55 @@ void gamestate_init(void) {
     g_initialised = 1;
 }
 
+// Dumps the player's object graph with the class name of every field target:
+// pure memory reads, so it is safe inside the running game. The classifier is
+// what finds the Camera object without calling into il2cpp.
+static const char* class_name_of(uintptr_t object) {
+    static char buffer[64];
+    if (object == 0) {
+        return nullptr;
+    }
+    const uintptr_t klass = read_u64(object);
+    if (klass == 0) {
+        return nullptr;
+    }
+    const uintptr_t name = read_u64(klass + 0x10);
+    if (name == 0 || !read_mem(name, buffer, sizeof(buffer) - 1)) {
+        return nullptr;
+    }
+    buffer[sizeof(buffer) - 1] = '\0';
+    return buffer;
+}
+
+void gamestate_dump_player(void) {
+    if (g_network_static == 0) {
+        return;
+    }
+    const uintptr_t network = read_u64(g_network_static);
+    if (network == 0) {
+        return;
+    }
+    const uintptr_t player = read_u64(network + NETWORK_LOCAL_PLAYER);
+    if (player == 0) {
+        return;
+    }
+    FILE *file = fopen("/tmp/phasmosdk-vk.log", "a");
+    if (file == NULL) {
+        return;
+    }
+    fprintf(file, "graph: Player %p klass %s\n", (void *)player,
+            class_name_of(player) ? class_name_of(player) : "?");
+    static const int offsets[] = {0x18, 0x20, 0x28, 0x30, 0x38, 0x40, 0x48,
+                                  0x50, 0x58, 0x60, 0x68, 0x70, 0x78, 0x80};
+    for (size_t i = 0; i < sizeof(offsets) / sizeof(offsets[0]); ++i) {
+        const uintptr_t value = read_u64(player + offsets[i]);
+        const char *name = value ? class_name_of(value) : nullptr;
+        fprintf(file, "graph:   +0x%02x -> %p %s\n", offsets[i], (void *)value,
+                name ? name : "");
+    }
+    fclose(file);
+}
+
 void gamestate_tick(void) {
     if (!g_initialised) {
         return;

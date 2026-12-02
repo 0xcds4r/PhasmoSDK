@@ -28,3 +28,6 @@ void gamestate_poll(GameState *state);
 // controller outside a contract) cannot be confirmed yet, so this has to be
 // called again later. Expensive: call a few seconds apart while unresolved.
 void gamestate_tick(void);
+
+// Logs the player's object graph with class names (memory reads only).
+void gamestate_dump_player(void);

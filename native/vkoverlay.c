@@ -252,9 +252,14 @@ static void *state_thread(void *argument) {
     (void)argument;
     gamestate_init();
     int retry_in = 0;
+    int dumps = 0;
     for (;;) {
         GameState state;
         gamestate_poll(&state);
+        if (dumps < 2 && state.have_player) {
+            gamestate_dump_player();
+            ++dumps;
+        }
         if (!state.ready && retry_in-- <= 0) {
             // The level controller only exists inside a contract; keep looking
             // until it shows up, but do not scan every second.
