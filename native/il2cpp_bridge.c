@@ -39,6 +39,7 @@
 #endif
 
 static double now_seconds(void);
+static int object_alive(uint64_t object);
 
 static void bridge_log(const char *format, ...) {
     FILE *file = fopen("/tmp/phasmosdk-vk.log", "a");
@@ -636,7 +637,7 @@ void bridge_poll(void) {
     last = now;
 
     const unsigned long long target = g_target;
-    if (target == 0) {
+    if (target == 0 || !object_alive(target)) {
         return;
     }
 
