@@ -1165,6 +1165,8 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
         }
     }
 
+    // Temporary trace: the crash lands right after the first bone segment.
+    bridge_log("skeleton: start animator %p", (void *)animator);
     const size_t pair_count = sizeof(kBonePairs) / sizeof(kBonePairs[0]);
     int written = 0;
     float last_raw_x = 0.0f;
@@ -1250,6 +1252,7 @@ int bridge_skeleton(float *out, int max_segments, float screen_width, float scre
         memcpy(out + written * 4, segment, sizeof(segment));
         ++written;
     }
+    bridge_log("skeleton: end %d", written);
     return written;
 }
 
