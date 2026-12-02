@@ -224,7 +224,11 @@ static pthread_mutex_t g_hud_mutex = PTHREAD_MUTEX_INITIALIZER;
 static unsigned long long g_bridge_target = 0;
 static float g_segments[21][4];
 static float g_bone_world[21 * 6];
+static float g_bone_world_prev[21 * 6];
 static int g_bone_world_count = 0;
+static int g_bone_world_prev_count = 0;
+static double g_bone_time = 0.0;
+static double g_bone_time_prev = 0.0;
 static int g_segment_count = 0;
 static int g_bone_count = 0;
 static unsigned long long g_bridge_ghost = 0;
@@ -655,8 +659,12 @@ static void update_bridge(uint32_t screen_width, uint32_t screen_height) {
         float world[21 * 6] = {};
         const int pairs = bridge_collect_bones(world, 21);
         pthread_mutex_lock(&g_hud_mutex);
+        memcpy(g_bone_world_prev, g_bone_world, sizeof(g_bone_world_prev));
+        g_bone_world_prev_count = g_bone_world_count;
+        g_bone_time_prev = g_bone_time;
         memcpy(g_bone_world, world, sizeof(world));
         g_bone_world_count = pairs;
+        g_bone_time = skeleton_now;
         pthread_mutex_unlock(&g_hud_mutex);
     }
 }
@@ -1035,11 +1043,34 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         // Re-project the cached bone pairs with this frame's camera so the
         // skeleton tracks the view at full frame rate.
         float world[21 * 6];
+        float previous[21 * 6];
         int pairs = 0;
+        int previous_pairs = 0;
+        double current_time = 0.0;
+        double previous_time = 0.0;
         pthread_mutex_lock(&g_hud_mutex);
         memcpy(world, g_bone_world, sizeof(world));
+        memcpy(previous, g_bone_world_prev, sizeof(previous));
         pairs = g_bone_world_count;
+        previous_pairs = g_bone_world_prev_count;
+        current_time = g_bone_time;
+        previous_time = g_bone_time_prev;
         pthread_mutex_unlock(&g_hud_mutex);
+        // The ghost moves between two 25 Hz samples; extrapolate along the last
+        // step so a sprinting ghost does not leave the skeleton behind.
+        if (pairs > 0 && pairs == previous_pairs && current_time > previous_time) {
+            const double span = current_time - previous_time;
+            double ahead = (now_seconds() - current_time) / span;
+            if (ahead < 0.0) {
+                ahead = 0.0;
+            }
+            if (ahead > 1.0) {
+                ahead = 1.0;
+            }
+            for (int i = 0; i < pairs * 6; ++i) {
+                world[i] += (float)((world[i] - previous[i]) * ahead);
+            }
+        }
         float segments[21][4] = {};
         const int count = bridge_project_bones(world, pairs, &segments[0][0], 21,
                                                (float)chain->extent.width,
