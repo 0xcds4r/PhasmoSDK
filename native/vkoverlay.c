@@ -277,11 +277,17 @@ static void hotkeys_poll(void) {
         g_sprint = !g_sprint;
     }
     if (evdevinput_take(68)) {  // KEY_F10
-        // A single existing light (the player's torch) instead of a scan: one
-        // managed setter per toggle, attached to the player already.
+        // Disabled: scanning raw memory for Light components and calling
+        // get_transform on the candidates takes the game down (false positives),
+        // and the managed Light setters crash as well. Kept behind an env var for
+        // further experiments only.
         g_bright = !g_bright;
-        const int ok = bridge_torch_light(g_bright);
-        log_line("brightness: %s%s", g_bright ? "on" : "off", ok ? "" : " (no torch)");
+        if (getenv("PHASMO_LIGHT_DUMP") != NULL) {
+            const int ok = bridge_torch_light(g_bright);
+            log_line("brightness: dump %s", ok ? "done" : "skipped");
+        } else {
+            log_line("brightness: unavailable in this build");
+        }
     }
     if (g_sprint) {
         gamestate_keep_stamina(g_player_object);
