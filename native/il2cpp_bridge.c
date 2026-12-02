@@ -1098,7 +1098,7 @@ static void run_jobs(void) {
     pthread_mutex_unlock(&g_bone_mutex);
 }
 
-typedef void (*UpdateThunk)(void *self);
+typedef void(MS_ABI_ATTR *UpdateThunk)(void *self);
 
 static void MS_ABI_ATTR unity_update_detour(void *self) {
     run_jobs();
