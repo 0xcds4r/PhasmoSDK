@@ -480,6 +480,7 @@ static void *g_color_adjustments_class;
 static void *g_light_class;
 static void *g_clip_class;
 static void *g_game_object_class;
+static void *g_object_class;
 static uint64_t g_scene_lights[8];
 static uint64_t g_scene_light_native[8];
 static float g_scene_light_intensity[8];
@@ -692,6 +693,7 @@ static int resolve_il2cpp(void) {
                                            (uint64_t)(uintptr_t)core_image,
                                            (uint64_t)(uintptr_t)"UnityEngine",
                                            (uint64_t)(uintptr_t)"Object");
+    g_object_class = object_class;
     g_methods.get_name = method_pointer(object_class, "get_name", 0);
     bridge_log("bridge: hier methods count %p child %p parent %p go %p name %p",
                g_methods.get_child_count, g_methods.get_child, g_methods.get_parent,
@@ -1050,6 +1052,7 @@ static int object_alive(uint64_t object) {
 // thread every frame.
 
 static volatile int g_job_bones = 0;
+static volatile int g_job_fullbright = -1;
 static float g_bone_cache[21 * 6];
 static int g_bone_cache_count = 0;
 static unsigned g_bone_generation = 0;
@@ -1083,7 +1086,85 @@ int bridge_cached_bones(float *out, int max_pairs, unsigned *generation) {
     return count;
 }
 
+// --- fullbright (F10) -------------------------------------------------------
+
+static uint64_t g_fb_lights[96];
+static float g_fb_intensity[96];
+static float g_fb_range[96];
+static int g_fb_count = 0;
+
+void bridge_request_fullbright(int enabled) { g_job_fullbright = enabled ? 1 : 0; }
+
+static int apply_fullbright(int enabled) {
+    if (!g_resolved || g_light_class == NULL || g_object_class == NULL) {
+        return 0;
+    }
+    if (enabled && g_fb_count == 0) {
+        void *method = method_pointer(g_object_class, "FindObjectsOfType", 1);
+        if (method == NULL || g_exports.runtime_invoke == NULL ||
+            g_exports.class_get_type == NULL) {
+            bridge_log("fullbright: FindObjectsOfType unavailable");
+            return 0;
+        }
+        void *type = (void *)win_call1(g_exports.class_get_type, (uint64_t)g_light_class);
+        void *params[1] = {type};
+        void *exception = NULL;
+        void *array = (void *)win_call4(g_exports.runtime_invoke,
+                                        (uint64_t)(uintptr_t)method, 0,
+                                        (uint64_t)(uintptr_t)params,
+                                        (uint64_t)(uintptr_t)&exception);
+        if (array == NULL || exception != NULL) {
+            bridge_log("fullbright: FindObjectsOfType failed");
+            return 0;
+        }
+        int32_t length = 0;
+        read_mem((uintptr_t)array + 0x18, &length, sizeof(length));
+        for (int32_t i = 0; i < length && g_fb_count < 96; ++i) {
+            const uint64_t component = read_pointer((uintptr_t)array + 0x20 + (size_t)i * 8);
+            if (component == 0 || !class_name_contains(component, "Light") ||
+                !object_alive(component)) {
+                continue;
+            }
+            const uint64_t native = read_pointer((uintptr_t)component + 0x10);
+            if (!native_alive(native)) {
+                continue;
+            }
+            g_fb_lights[g_fb_count] = native;
+            read_mem((uintptr_t)native + 0xc8, &g_fb_intensity[g_fb_count], sizeof(float));
+            read_mem((uintptr_t)native + 0xcc, &g_fb_range[g_fb_count], sizeof(float));
+            ++g_fb_count;
+        }
+        bridge_log("fullbright: %d lights", g_fb_count);
+    }
+    if (g_fb_count == 0) {
+        return 0;
+    }
+    const int fd = open("/proc/self/mem", O_RDWR);
+    if (fd < 0) {
+        return 0;
+    }
+    for (int i = 0; i < g_fb_count; ++i) {
+        float intensity = g_fb_intensity[i];
+        float range = g_fb_range[i];
+        if (enabled) {
+            // Dim the sun, otherwise everything blows out.
+            intensity = 255.0f;
+            range = 50.0f;
+        }
+        pwrite(fd, &intensity, sizeof(intensity), (off_t)(g_fb_lights[i] + 0xc8));
+        pwrite(fd, &range, sizeof(range), (off_t)(g_fb_lights[i] + 0xcc));
+    }
+    close(fd);
+    bridge_log("fullbright: %s %d lights", enabled ? "on" : "off", g_fb_count);
+    return g_fb_count;
+}
+
 static void run_jobs(void) {
+    if (g_job_fullbright >= 0) {
+        const int enabled = g_job_fullbright;
+        g_job_fullbright = -1;
+        apply_fullbright(enabled);
+    }
     if (!g_job_bones) {
         return;
     }
