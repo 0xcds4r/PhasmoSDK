@@ -4,7 +4,18 @@
 #include <stddef.h>
 #include <stdint.h>
 
+// Where the player currently is.
+enum {
+    PHASE_UNKNOWN = 0,
+    PHASE_MENU,      // no Network.instance: main menu / not connected
+    PHASE_LOBBY,     // Network up, no LevelController: lobby / waiting
+    PHASE_LOADING,   // LevelController but the ghost is not spawned yet
+    PHASE_CONTRACT,  // level + ghost present
+    PHASE_DEAD       // player.isDead inside a contract
+};
+
 typedef struct {
+    int phase;
     char player_room[48];
     char ghost[64];
     char ghost_room[48];

@@ -234,6 +234,7 @@ static char g_state_room[64] = "-";
 static char g_state_ghost[128] = "-";
 static char g_state_ghost_room[64] = "-";
 static int g_state_hunting = 0;
+static int g_state_phase = 0;
 
 // F6 panel, F7 skeleton, F9 infinite sprint.
 static void hotkeys_poll(void) {
@@ -311,6 +312,7 @@ static void *state_thread(void *argument) {
         snprintf(g_state_ghost_room, sizeof(g_state_ghost_room), "%s",
                  state.have_ghost ? state.ghost_room : "-");
         g_state_hunting = state.hunting;
+        g_state_phase = state.phase;
         pthread_mutex_unlock(&g_hud_mutex);
         pthread_mutex_lock(&g_hud_mutex);
         g_bridge_target = state.ghost_object != 0 ? state.ghost_object : state.player_object;
@@ -833,14 +835,23 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
     char ghost_name[128];
     char ghost_room[64];
     int hunting = 0;
+    int phase = 0;
     pthread_mutex_lock(&g_hud_mutex);
     snprintf(room, sizeof(room), "%s", g_state_room);
     snprintf(ghost_name, sizeof(ghost_name), "%s", g_state_ghost);
     snprintf(ghost_room, sizeof(ghost_room), "%s", g_state_ghost_room);
     hunting = g_state_hunting;
+    phase = g_state_phase;
     pthread_mutex_unlock(&g_hud_mutex);
-    hud_set_linef(0, "FPS %d | Room: %s | Ghost: %s | Ghost room: %s%s", fps > 0 ? fps : 0,
-                  room, ghost_name, ghost_room, hunting ? " HUNTING" : "");
+    static const char *kPhaseNames[] = {"unknown", "menu", "lobby", "loading", "contract",
+                                        "dead"};
+    const char *phase_name =
+        phase >= 0 && phase < (int)(sizeof(kPhaseNames) / sizeof(kPhaseNames[0]))
+            ? kPhaseNames[phase]
+            : "unknown";
+    hud_set_linef(0, "FPS %d | %s | Room: %s | Ghost: %s | Ghost room: %s%s",
+                  fps > 0 ? fps : 0, phase_name, room, ghost_name, ghost_room,
+                  hunting ? " HUNTING" : "");
     hud_set_linef(1, "[F6] info %s | [F7] skeleton %s | [F9] sprint %s | bones %d",
                   g_panel_visible ? "ON" : "OFF", g_esp ? "ON" : "OFF",
                   g_sprint ? "ON" : "OFF", g_bone_count);

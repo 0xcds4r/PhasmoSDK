@@ -407,12 +407,18 @@ void gamestate_poll(GameState *state) {
     snprintf(state->ghost, sizeof(state->ghost), "-");
     snprintf(state->ghost_room, sizeof(state->ghost_room), "-");
 
+    state->phase = PHASE_UNKNOWN;
     uintptr_t player = 0;
+    uintptr_t network = 0;
     if (g_network_static != 0) {
-        const uintptr_t network = read_u64(g_network_static);
+        network = read_u64(g_network_static);
         if (network != 0) {
             player = read_u64(network + NETWORK_LOCAL_PLAYER);
+            state->phase = PHASE_LOBBY;
         }
+    }
+    if (network == 0) {
+        state->phase = PHASE_MENU;
     }
     state->player_object = (unsigned long long)player;
     const uintptr_t local_player =
@@ -473,12 +479,18 @@ void gamestate_poll(GameState *state) {
         state->have_player = 1;
     }
 
+    if (player != 0 && read_u8(player + 0x28) != 0) {
+        state->phase = PHASE_DEAD;
+    }
     if (g_level_static == 0) {
         return;
     }
     const uintptr_t level = read_u64(g_level_static);
     if (level == 0) {
         return;
+    }
+    if (state->phase != PHASE_DEAD) {
+        state->phase = PHASE_LOADING;
     }
     room_name(read_u64(level + LEVEL_CURRENT_GHOST_ROOM), state->ghost_room,
               sizeof(state->ghost_room));
@@ -511,5 +523,8 @@ void gamestate_poll(GameState *state) {
     }
     state->have_ghost = 1;
     state->ghost_object = (unsigned long long)ghost_ai;
+    if (state->phase != PHASE_DEAD) {
+        state->phase = PHASE_CONTRACT;
+    }
     state->ready = 1;
 }
