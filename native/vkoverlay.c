@@ -241,6 +241,7 @@ static int g_panel_visible = 1;
 static volatile int g_esp = 1;
 static volatile int g_sprint = 0;
 static volatile int g_bright = 0;
+static int g_light_count = 0;
 static unsigned long long g_player_camera = 0;
 static unsigned long long g_player_object = 0;
 static char g_state_room[64] = "-";
@@ -277,7 +278,11 @@ static void hotkeys_poll(void) {
     }
     if (evdevinput_take(68)) {  // KEY_F10
         g_bright = !g_bright;
-        log_line("brightness: %s", g_bright ? "on" : "off");
+        if (g_bright && g_light_count == 0) {
+            g_light_count = bridge_lights_scan();
+        }
+        bridge_lights_set(g_bright);
+        log_line("brightness: %s (%d lights)", g_bright ? "on" : "off", g_light_count);
     }
     if (g_sprint) {
         gamestate_keep_stamina(g_player_object);

@@ -239,8 +239,8 @@ vk_layer() {
         -ldl -lpthread -lm || exit 1
     cp "$ROOT/native/VK_LAYER_PHASMO_overlay.x86_64.json" "$ROOT/build-native/"
     export LD_PRELOAD="$ROOT/build-native/libphasmosdk_preload.so"
-    export VK_LAYER_PATH="$ROOT/build-native"
-    export VK_INSTANCE_LAYERS="VK_LAYER_PHASMO_overlay"
+    export VK_LAYER_PATH="${PHASMO_VK_EXTRA_LAYER_PATH:+$PHASMO_VK_EXTRA_LAYER_PATH:}$ROOT/build-native"
+    export VK_INSTANCE_LAYERS="${PHASMO_VK_EXTRA_LAYERS:+$PHASMO_VK_EXTRA_LAYERS:}VK_LAYER_PHASMO_overlay"
     export PHASMO_VK_OVERLAY=1
     export STEAM_COMPAT_CLIENT_INSTALL_PATH="$STEAM"
     export STEAM_COMPAT_DATA_PATH="$COMPAT"

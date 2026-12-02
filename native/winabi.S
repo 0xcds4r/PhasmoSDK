@@ -118,3 +118,31 @@ win_thread_target:
     .quad 0
 
     .section .note.GNU-stack,"",@progbits
+
+// float win_call1_f(void *fn, uint64_t obj)
+// Instance getter with no arguments: this in rcx, float result in xmm0 (same in
+// both ABIs).
+    .globl win_call1_f
+    .type win_call1_f, @function
+win_call1_f:
+    mov %rdi, %rax
+    mov %rsi, %rcx
+    sub $0x28, %rsp
+    call *%rax
+    add $0x28, %rsp
+    ret
+    .size win_call1_f, .-win_call1_f
+
+// void win_call2_f(void *fn, uint64_t obj, float value)
+// Instance setter: this in rcx, the float goes to xmm1 under the MS ABI.
+    .globl win_call2_f
+    .type win_call2_f, @function
+win_call2_f:
+    mov %rdi, %rax
+    mov %rsi, %rcx
+    movss %xmm0, %xmm1
+    sub $0x28, %rsp
+    call *%rax
+    add $0x28, %rsp
+    ret
+    .size win_call2_f, .-win_call2_f

@@ -417,6 +417,8 @@ typedef struct {
     void *input_mouse_down;
     void *input_key;
     void *input_mouse;
+    void *light_get_intensity;
+    void *light_set_intensity;
     void *input_mouse_position;
 } Methods;
 
@@ -463,6 +465,7 @@ static void *g_camera_class = NULL;
 static int g_attached = 0;
 static void *g_win_create_thread;
 static void *g_color_adjustments_class;
+static void *g_light_class;
 static int g_camera_picked = 0;
 static volatile int g_have_screen = 0;
 static float g_screen[3] = {0.0f, 0.0f, 0.0f};
@@ -615,6 +618,18 @@ static int resolve_il2cpp(void) {
                g_methods.cursor_set_lock, g_methods.cursor_set_visible,
                g_methods.input_key_down, g_methods.input_mouse_down,
                g_methods.input_mouse_position);
+    // Light components, for the brightness cheat: their intensity lives in the
+    // native object, but the managed getter/setter are thin icall wrappers.
+    void *light_class = (void *)win_call3(g_exports.class_from_name,
+                                          (uint64_t)(uintptr_t)core_image,
+                                          (uint64_t)(uintptr_t)"UnityEngine",
+                                          (uint64_t)(uintptr_t)"Light");
+    g_methods.light_get_intensity = method_pointer(light_class, "get_intensity", 0);
+    g_methods.light_set_intensity = method_pointer(light_class, "set_intensity", 1);
+    g_light_class = light_class;
+    bridge_log("bridge: Light class %p get %p set %p", light_class,
+               g_methods.light_get_intensity, g_methods.light_set_intensity);
+
     g_methods.get_pixel_width = method_pointer(camera, "get_pixelWidth_Injected", 1);
     g_methods.get_pixel_height = method_pointer(camera, "get_pixelHeight_Injected", 1);
     bridge_log("bridge: pixel getters %p %p", g_methods.get_pixel_width,
@@ -1699,6 +1714,59 @@ static void add_brightness_target(uint64_t parameter, float enabled_value) {
     bridge_log("brightness: %p param %p off 0x%x original %.2f -> %.2f",
                (void *)parameter, (void *)parameter, value_offset,
                target->original_value, enabled_value);
+}
+
+// --- light boost (F10) ------------------------------------------------------
+
+typedef struct {
+    uint64_t object;
+    float original;
+} LightTarget;
+
+static LightTarget g_lights[64];
+static int g_light_count = 0;
+
+int bridge_lights_scan(void) {
+    g_light_count = 0;
+    if (!g_resolved || g_light_class == NULL || g_mem < 0 ||
+        g_methods.light_get_intensity == NULL || g_methods.light_set_intensity == NULL) {
+        return 0;
+    }
+    if (g_region_count == 0) {
+        load_regions();
+    }
+    uintptr_t candidates[64];
+    const int found = find_instances_of(g_light_class, candidates, 64);
+    for (int i = 0; i < found && g_light_count < 64; ++i) {
+        if (!class_name_contains(candidates[i], "Light") || !object_alive(candidates[i])) {
+            continue;
+        }
+        const float intensity = win_call1_f(g_methods.light_get_intensity, candidates[i]);
+        if (!(intensity == intensity) || intensity < 0.0f || intensity > 1000.0f) {
+            continue;
+        }
+        g_lights[g_light_count].object = candidates[i];
+        g_lights[g_light_count].original = intensity;
+        ++g_light_count;
+    }
+    bridge_log("lights: %d of %d candidates", g_light_count, found);
+    return g_light_count;
+}
+
+void bridge_lights_set(int enabled) {
+    if (g_light_count == 0 || g_methods.light_set_intensity == NULL) {
+        return;
+    }
+    int applied = 0;
+    for (int i = 0; i < g_light_count; ++i) {
+        if (!object_alive(g_lights[i].object)) {
+            continue;
+        }
+        const float value = enabled ? 8.0f : g_lights[i].original;
+        win_call2_f(g_methods.light_set_intensity, g_lights[i].object, value);
+        ++applied;
+    }
+    bridge_log("lights: %s %d", enabled ? "boosted" : "restored", applied);
 }
 
 int bridge_brightness_scan(void) {
