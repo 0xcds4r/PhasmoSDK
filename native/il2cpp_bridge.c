@@ -966,7 +966,7 @@ int bridge_collect_bones(float *out_world, int max_pairs) {
 // that is what keeps the skeleton glued to the camera instead of lagging behind.
 int bridge_project_bones(const float *world, int pairs, float *out, int max_segments,
                          float screen_width, float screen_height) {
-    if (!g_resolved || world == NULL || pairs <= 0) {
+    if (!g_resolved || world == NULL || pairs <= 0 || !object_alive(g_player)) {
         return 0;
     }
     // The player's own transform only carries the body yaw; the pitch lives on
