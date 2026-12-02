@@ -1622,7 +1622,9 @@ static uint32_t MS_ABI_ATTR menu_thread_entry(void *argument) {
 
 static void start_menu_thread(void) {
     static int started = 0;
-    if (started || g_win_create_thread == NULL) {
+    // Off by default: Unity's input getters are main-thread only and the worker
+    // crashes the game on the first poll, attached or not.
+    if (started || g_win_create_thread == NULL || getenv("PHASMO_MENU_THREAD") == NULL) {
         return;
     }
     started = 1;
