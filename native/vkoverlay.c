@@ -788,12 +788,25 @@ static int prepare_skeleton_points(int *xs, int *ys, int *sizes, int max_points,
         const float y0f = segments[i][1];
         const float x1f = segments[i][2];
         const float y1f = segments[i][3];
+        // Bridges can hand over anything after a bad frame; never feed a NaN or
+        // an absurd coordinate into the tile loop or the int casts.
+        if (!(x0f == x0f) || !(y0f == y0f) || !(x1f == x1f) || !(y1f == y1f) ||
+            x0f < -10000.0f || x0f > 10000.0f || y0f < -10000.0f || y0f > 10000.0f ||
+            x1f < -10000.0f || x1f > 10000.0f || y1f < -10000.0f || y1f > 10000.0f) {
+            continue;
+        }
         const float dx = x1f - x0f;
         const float dy = y1f - y0f;
         const float length = sqrtf(dx * dx + dy * dy);
+        if (!(length == length) || length > 5000.0f) {
+            continue;
+        }
         int steps = (int)(length / (float)BONE_STEP);
         if (steps < 1) {
             steps = 1;
+        }
+        if (steps > 2000) {
+            steps = 2000;
         }
         for (int step = 1; step < steps; ++step) {
             const float t = (float)step / (float)steps;

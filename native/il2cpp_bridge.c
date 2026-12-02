@@ -1021,8 +1021,15 @@ static int object_alive(uint64_t object) {
     return read_pointer((uintptr_t)object + 0x10) != 0;
 }
 
+static int finite3(const float *value) {
+    return isfinite(value[0]) && isfinite(value[1]) && isfinite(value[2]);
+}
+
 int bridge_collect_bones(float *out_world, int max_pairs) {
     if (!g_resolved || g_target == 0 || g_methods.get_bone_transform == NULL) {
+        return 0;
+    }
+    if (out_world == NULL || max_pairs <= 0) {
         return 0;
     }
     if (!object_alive(g_target) || !object_alive(g_player)) {
@@ -1037,6 +1044,18 @@ int bridge_collect_bones(float *out_world, int max_pairs) {
     }
     const uint64_t animator = read_pointer((uintptr_t)model + 0x50);
     if (!object_alive(animator)) {
+        return 0;
+    }
+    // The ghost's own transform is the reference point: a bone that is not within a
+    // few metres of it is a stale or wrong bone and must not be drawn.
+    const uint64_t ghost_transform = win_call1(g_methods.get_transform, g_target);
+    if (ghost_transform == 0) {
+        return 0;
+    }
+    float ghost_position[3] = {0.0f, 0.0f, 0.0f};
+    win_call2(g_methods.get_position, read_pointer((uintptr_t)ghost_transform + 0x10),
+              (uint64_t)(uintptr_t)ghost_position);
+    if (!finite3(ghost_position)) {
         return 0;
     }
     const size_t pair_count = sizeof(kBonePairs) / sizeof(kBonePairs[0]);
@@ -1058,6 +1077,18 @@ int bridge_collect_bones(float *out_world, int max_pairs) {
             }
             win_call2(g_methods.get_position, bone_native,
                       (uint64_t)(uintptr_t)&world[endpoint * 3]);
+            const float *point = &world[endpoint * 3];
+            if (!finite3(point)) {
+                valid = 0;
+                break;
+            }
+            const float dx = point[0] - ghost_position[0];
+            const float dy = point[1] - ghost_position[1];
+            const float dz = point[2] - ghost_position[2];
+            if (dx * dx + dy * dy + dz * dz > 64.0f) {
+                valid = 0;  // more than 8 m from the ghost: not this skeleton
+                break;
+            }
         }
         if (!valid) {
             continue;
@@ -1323,6 +1354,9 @@ int bridge_project_bones(const float *world, int pairs, float *out, int max_segm
     int written = 0;
     for (int i = 0; i < pairs && written < max_segments; ++i) {
         const float *pair = world + i * 6;
+        if (!finite3(pair) || !finite3(pair + 3)) {
+            continue;
+        }
         float screen[4] = {0.0f, 0.0f, 0.0f, 0.0f};
         int valid = 1;
         for (int endpoint = 0; endpoint < 2; ++endpoint) {
@@ -1342,6 +1376,12 @@ int bridge_project_bones(const float *world, int pairs, float *out, int max_segm
             } else if (!project_view(eye, right, up, forward, tan_half, aspect, screen_width,
                                      screen_height, pair + endpoint * 3, &projected_x,
                                      &projected_y)) {
+                valid = 0;
+                break;
+            }
+            if (!isfinite(projected_x) || !isfinite(projected_y) ||
+                projected_x < -10000.0f || projected_x > 10000.0f ||
+                projected_y < -10000.0f || projected_y > 10000.0f) {
                 valid = 0;
                 break;
             }
