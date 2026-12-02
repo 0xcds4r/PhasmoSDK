@@ -683,7 +683,8 @@ void bridge_poll(void) {
     }
     static double last_hook_log = 0.0;
     const double now_hook = now_seconds();
-    if (camera_hook_value != 0 && now_hook - last_hook_log > 3.0) {
+    if (camera_hook_value != 0 && object_alive(camera_hook_value) &&
+        now_hook - last_hook_log > 3.0) {
         last_hook_log = now_hook;
         float camera_position[3] = {0.0f, 0.0f, 0.0f};
         const uint64_t transform =
@@ -1084,7 +1085,8 @@ int bridge_project_bones(const float *world, int pairs, float *out, int max_segm
     static double last_camera_check = 0.0;
     static int camera_is_player = 1;
     const double now_camera = now_seconds();
-    if (camera_hook_value != 0 && now_camera - last_camera_check > 0.5) {
+    if (camera_hook_value != 0 && object_alive(camera_hook_value) &&
+        now_camera - last_camera_check > 0.5) {
         last_camera_check = now_camera;
         float camera_position[3] = {0.0f, 0.0f, 0.0f};
         const uint64_t camera_transform =
