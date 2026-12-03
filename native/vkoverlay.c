@@ -1243,6 +1243,27 @@ static void loading_text(int *xs, int *ys, int *sizes, int *count, int x, int y,
 }
 
 
+// Fake load time of the boot screen; the bar fills over it and stays full.
+#define LOADING_SECONDS 26.0
+
+static float loading_progress(int phase) {
+    static int tracked_phase = -1;
+    static double since = 0.0;
+    const double now = now_seconds();
+    if (phase != tracked_phase) {
+        tracked_phase = phase;
+        since = now;
+    }
+    float progress = (float)((now - since) / LOADING_SECONDS);
+    if (progress < 0.0f) {
+        progress = 0.0f;
+    }
+    if (progress > 1.0f) {
+        progress = 1.0f;
+    }
+    return progress;
+}
+
 static int rasterize_loading(uint32_t screen_width, uint32_t screen_height, int phase, int *xs,
                              int *ys, int *sizes, int *out_count) {
     if (phase != 0 && phase != 3) {
@@ -1267,6 +1288,20 @@ static int rasterize_loading(uint32_t screen_width, uint32_t screen_height, int 
                  screen_width, screen_height);
     loading_text(xs, ys, sizes, &count, x + 2, y + 44, "by 0xcds4r", dim[0], dim[1], dim[2], 1, 0,
                  1, screen_width, screen_height);
+
+    // 21-cell load bar, filling over ~26 seconds.
+    static const uint8_t on[3] = {127, 240, 224};
+    static const uint8_t empty_cell[3] = {30, 36, 42};
+    const float progress = loading_progress(phase);
+    const int filled = (int)(progress * 21.0f + 0.5f);
+    const int bar_width = 21 * 10;
+    const int bar_x = (int)screen_width / 2 - bar_width / 2;
+    const int bar_y = y + 70;
+    for (int i = 0; i < 21; ++i) {
+        const uint8_t *color = i < filled ? on : empty_cell;
+        marker_tile(xs, ys, sizes, &count, LOADING_MAX_TILES, bar_x + i * 10 + 3, bar_y + 3, 5,
+                    color[0], color[1], color[2], screen_width, screen_height);
+    }
     *out_count = count;
     return count;
 }
