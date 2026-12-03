@@ -53,6 +53,7 @@ static int g_mem = -1;
 static uintptr_t g_network_static = 0;
 static uintptr_t g_level_static = 0;
 static uintptr_t g_evidence_static = 0;
+static uintptr_t g_cursed_static = 0;
 static int g_initialised = 0;
 
 // --- raw memory -------------------------------------------------------------
@@ -441,6 +442,9 @@ void gamestate_tick(void) {
     if (g_evidence_static == 0) {
         g_evidence_static = resolve_class_static("EvidenceController");
     }
+    if (g_cursed_static == 0) {
+        g_cursed_static = resolve_class_static("CursedItemsController");
+    }
 }
 
 void gamestate_poll(GameState *state) {
@@ -586,7 +590,12 @@ void gamestate_poll(GameState *state) {
     }
 
     // Cursed possessions: CursedItemsController holds one pointer per item kind.
-    const uintptr_t cursed_controller = read_u64(level + LEVEL_CURSED_CONTROLLER);
+    // CursedItemsController.instance is the reliable handle; LevelController's
+    // private field is often still null in this build.
+    uintptr_t cursed_controller = g_cursed_static != 0 ? read_u64(g_cursed_static) : 0;
+    if (cursed_controller == 0) {
+        cursed_controller = read_u64(level + LEVEL_CURSED_CONTROLLER);
+    }
     if (cursed_controller != 0 && read_u64(cursed_controller) != 0 &&
         read_u64(cursed_controller + 0x10) != 0) {
         for (int i = 0; i < CURSED_ITEMS; ++i) {
