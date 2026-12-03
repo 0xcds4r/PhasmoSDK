@@ -737,11 +737,14 @@ static void canvas_line(int x0, int y0, int x1, int y1, uint8_t r, uint8_t g, ui
 // the joints as 5x5 dots, which keeps the ghost readable instead of a green blob.
 #define BONE_LINE 3
 #define BONE_JOINT 5
+#define BONE_HALO 7
 #define BONE_STEP 2
-#define SKELETON_MAX_TILES 768
+#define BONE_HALO_STEP 3
+#define SKELETON_MAX_TILES 2000
 
 static void add_bone_tile(int *xs, int *ys, int *sizes, int *points, int max_points, int x, int y,
-                          int size, uint32_t swapchain_width, uint32_t swapchain_height) {
+                          int size, uint8_t r, uint8_t g, uint8_t b, uint32_t swapchain_width,
+                          uint32_t swapchain_height) {
     if (*points >= max_points) {
         return;
     }
@@ -753,17 +756,13 @@ static void add_bone_tile(int *xs, int *ys, int *sizes, int *points, int max_poi
     for (int k = 0; k < *points; ++k) {
         const int dx = xs[k] - x;
         const int dy = ys[k] - y;
-        if (dx * dx + dy * dy <= 1 && sizes[k] >= size) {
+        if (dx * dx + dy * dy <= 1 && sizes[k] == size) {
             return;  // already painted, the copy would be redundant
         }
     }
     for (int dy = -half; dy <= half; ++dy) {
         for (int dx = -half; dx <= half; ++dx) {
-            if (g_state_hunting) {
-                canvas_plot(x + dx, y + dy, 255, 60, 60);
-            } else {
-                canvas_plot(x + dx, y + dy, 60, 255, 90);
-            }
+            canvas_plot(x + dx, y + dy, r, g, b);
         }
     }
     xs[*points] = x;
@@ -784,41 +783,66 @@ static int prepare_skeleton_points(int *xs, int *ys, int *sizes, int max_points,
         return 0;
     }
 
+    const float pulse =
+        0.5f + 0.5f * sinf((float)now_seconds() * 6.0f);
+    uint8_t halo_r = 0, halo_g = 60, halo_b = 35;
+    uint8_t core_r = (uint8_t)(60 + 90 * pulse), core_g = 255;
+    uint8_t core_b = (uint8_t)(120 + 40 * pulse);
+    if (g_state_hunting) {
+        halo_r = 70;
+        halo_g = 0;
+        halo_b = 0;
+        core_r = (uint8_t)(180 + 75 * pulse);
+        core_g = 60;
+        core_b = 60;
+    }
     int points = 0;
-    for (int i = 0; i < count; ++i) {
-        const float x0f = segments[i][0];
-        const float y0f = segments[i][1];
-        const float x1f = segments[i][2];
-        const float y1f = segments[i][3];
-        // Bridges can hand over anything after a bad frame; never feed a NaN or
-        // an absurd coordinate into the tile loop or the int casts.
-        if (!(x0f == x0f) || !(y0f == y0f) || !(x1f == x1f) || !(y1f == y1f) ||
-            x0f < -10000.0f || x0f > 10000.0f || y0f < -10000.0f || y0f > 10000.0f ||
-            x1f < -10000.0f || x1f > 10000.0f || y1f < -10000.0f || y1f > 10000.0f) {
-            continue;
+    // Two passes: a soft, wide halo first, the bright core on top. The canvas is
+    // painted in this order, so the core always covers the halo centre.
+    for (int pass = 0; pass < 2; ++pass) {
+        const int size = pass == 0 ? BONE_HALO : BONE_LINE;
+        const int step_px = pass == 0 ? BONE_HALO_STEP : BONE_STEP;
+        const uint8_t r = pass == 0 ? halo_r : core_r;
+        const uint8_t g = pass == 0 ? halo_g : core_g;
+        const uint8_t b = pass == 0 ? halo_b : core_b;
+        for (int i = 0; i < count && points < max_points; ++i) {
+            const float x0f = segments[i][0];
+            const float y0f = segments[i][1];
+            const float x1f = segments[i][2];
+            const float y1f = segments[i][3];
+            if (!(x0f == x0f) || !(y0f == y0f) || !(x1f == x1f) || !(y1f == y1f) ||
+                x0f < -10000.0f || x0f > 10000.0f || y0f < -10000.0f || y0f > 10000.0f ||
+                x1f < -10000.0f || x1f > 10000.0f || y1f < -10000.0f || y1f > 10000.0f) {
+                continue;
+            }
+            const float dx = x1f - x0f;
+            const float dy = y1f - y0f;
+            const float length = sqrtf(dx * dx + dy * dy);
+            if (!(length == length) || length > 5000.0f) {
+                continue;
+            }
+            int steps = (int)(length / (float)step_px);
+            if (steps < 1) {
+                steps = 1;
+            }
+            if (steps > 2000) {
+                steps = 2000;
+            }
+            for (int step = 1; step < steps; ++step) {
+                const float t = (float)step / (float)steps;
+                add_bone_tile(xs, ys, sizes, &points, max_points, (int)(x0f + dx * t),
+                              (int)(y0f + dy * t), size, r, g, b, swapchain_width,
+                              swapchain_height);
+            }
+            if (pass == 1) {
+                add_bone_tile(xs, ys, sizes, &points, max_points, (int)x0f, (int)y0f,
+                              BONE_JOINT, core_r, core_g, core_b, swapchain_width,
+                              swapchain_height);
+                add_bone_tile(xs, ys, sizes, &points, max_points, (int)x1f, (int)y1f,
+                              BONE_JOINT, core_r, core_g, core_b, swapchain_width,
+                              swapchain_height);
+            }
         }
-        const float dx = x1f - x0f;
-        const float dy = y1f - y0f;
-        const float length = sqrtf(dx * dx + dy * dy);
-        if (!(length == length) || length > 5000.0f) {
-            continue;
-        }
-        int steps = (int)(length / (float)BONE_STEP);
-        if (steps < 1) {
-            steps = 1;
-        }
-        if (steps > 2000) {
-            steps = 2000;
-        }
-        for (int step = 1; step < steps; ++step) {
-            const float t = (float)step / (float)steps;
-            add_bone_tile(xs, ys, sizes, &points, max_points, (int)(x0f + dx * t),
-                          (int)(y0f + dy * t), BONE_LINE, swapchain_width, swapchain_height);
-        }
-        add_bone_tile(xs, ys, sizes, &points, max_points, (int)x0f, (int)y0f, BONE_JOINT,
-                      swapchain_width, swapchain_height);
-        add_bone_tile(xs, ys, sizes, &points, max_points, (int)x1f, (int)y1f, BONE_JOINT,
-                      swapchain_width, swapchain_height);
     }
 
     // Nothing landed on screen: the ghost is outside the frustum. Mark the
@@ -963,18 +987,55 @@ static int rasterize_emf(uint32_t screen_width, uint32_t screen_height, int *rec
         if (width <= 0 || height <= 0 || x < 0 || y < 0) {
             continue;
         }
+        // Strength palette: green -> yellow -> orange -> red.
+        const float strength = entry[4];
+        uint8_t accent_r = 90, accent_g = 255, accent_b = 120;
+        if (strength >= 4.5f) {
+            accent_r = 255;
+            accent_g = 70;
+            accent_b = 70;
+        } else if (strength >= 3.5f) {
+            accent_r = 255;
+            accent_g = 150;
+            accent_b = 60;
+        } else if (strength >= 2.5f) {
+            accent_r = 255;
+            accent_g = 220;
+            accent_b = 80;
+        } else if (strength >= 1.5f) {
+            accent_r = 180;
+            accent_g = 255;
+            accent_b = 110;
+        }
         for (int dy = 0; dy < height; ++dy) {
             for (int dx = 0; dx < width; ++dx) {
                 const int border = (dx == 0 || dy == 0 || dx == width - 1 || dy == height - 1);
-                canvas_plot(x + dx, y + dy, border ? 255 : 16, border ? 200 : 20,
-                            border ? 60 : 28);
+                if (border) {
+                    canvas_plot(x + dx, y + dy, accent_r, accent_g, accent_b);
+                } else {
+                    canvas_plot(x + dx, y + dy, 12, 14, 20);
+                }
+            }
+        }
+        // Countdown bar: the real EMF timer is 5 s, so this shrinks with it.
+        float ratio = entry[6] / 5.0f;
+        if (ratio < 0.0f) {
+            ratio = 0.0f;
+        }
+        if (ratio > 1.0f) {
+            ratio = 1.0f;
+        }
+        const int bar_width = (int)((float)(width - 2) * ratio);
+        for (int dx = 0; dx < bar_width; ++dx) {
+            for (int dy = height - 4; dy < height - 1; ++dy) {
+                canvas_plot(x + 1 + dx, y + dy, accent_r, accent_g, accent_b);
             }
         }
         for (int k = -4; k <= 4; ++k) {
-            canvas_plot((int)segment[0] + k, (int)segment[1], 255, 220, 80);
-            canvas_plot((int)segment[0], (int)segment[1] + k, 255, 220, 80);
+            canvas_plot((int)segment[0] + k, (int)segment[1], accent_r, accent_g, accent_b);
+            canvas_plot((int)segment[0], (int)segment[1] + k, accent_r, accent_g, accent_b);
         }
-        canvas_text_scaled(x + padding, y + padding, text, scale, 255, 225, 120);
+        canvas_text_scaled(x + padding, y + padding, text, scale, 235, 240, 245);
         rects[drawn * 4 + 0] = x;
         rects[drawn * 4 + 1] = y;
         rects[drawn * 4 + 2] = width;
