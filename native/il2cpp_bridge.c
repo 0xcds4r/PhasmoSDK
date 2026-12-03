@@ -44,6 +44,9 @@ static int object_alive(uint64_t object);
 static int native_alive(uint64_t native);
 static int class_name_contains(uint64_t object, const char *needle);
 static void install_update_hook(void *klass);
+static void *swap_method_pointer(void *klass, const char *name, void *detour);
+static void MS_ABI_ATTR emf_update_detour(void *self);
+static int finite3(const float *value);
 static int find_instances_of(void *klass, uintptr_t *out, int capacity);
 
 static void bridge_log(const char *format, ...) {
@@ -487,6 +490,8 @@ static int g_attached = 0;
 static void *g_win_create_thread;
 static void *g_color_adjustments_class;
 static void *g_light_class;
+typedef void(MS_ABI_ATTR *UpdateThunk)(void *self);
+static void *g_original_emf_update;
 static void *g_clip_class;
 static void *g_game_object_class;
 static void *g_object_class;
@@ -742,6 +747,23 @@ static int resolve_il2cpp(void) {
             install_update_hook(klass);
         } else {
             bridge_log("unityhook: LocalPCPlayer class not found");
+        }
+        if (klass != NULL) {
+            void *emf = (void *)win_call3(g_exports.class_from_name,
+                                          (uint64_t)(uintptr_t)image,
+                                          (uint64_t)(uintptr_t)"",
+                                          (uint64_t)(uintptr_t)"EMF");
+            if (emf != NULL) {
+                void *original = swap_method_pointer(emf, "Update", (void *)&emf_update_detour);
+                if (original != NULL) {
+                    g_original_emf_update = original;
+                    bridge_log("unityhook: EMF.Update hooked (original %p)", original);
+                } else {
+                    bridge_log("unityhook: EMF.Update hook failed");
+                }
+            } else {
+                bridge_log("unityhook: EMF class not found");
+            }
         }
     }
     g_resolved = 1;
@@ -1067,6 +1089,127 @@ static int g_bone_cache_count = 0;
 static unsigned g_bone_generation = 0;
 static pthread_mutex_t g_bone_mutex = PTHREAD_MUTEX_INITIALIZER;
 static void *g_original_update = NULL;
+
+// --- EMF interaction markers -------------------------------------------------
+// The game spawns an EMF component at a ghost interaction; hooking its Update
+// gives the instance and its world position while the interaction is visible.
+
+typedef struct {
+    uint64_t instance;
+    double timestamp;
+    double position_time;
+    float position[3];
+    int strength;
+} EmfRecord;
+
+static EmfRecord g_emf_records[32];
+static int g_emf_record_count = 0;
+static pthread_mutex_t g_emf_mutex = PTHREAD_MUTEX_INITIALIZER;
+
+static void record_emf(uint64_t instance, double now) {
+    if (instance == 0) {
+        return;
+    }
+    pthread_mutex_lock(&g_emf_mutex);
+    int slot = -1;
+    for (int i = 0; i < g_emf_record_count; ++i) {
+        if (g_emf_records[i].instance == instance) {
+            slot = i;
+            break;
+        }
+    }
+    if (slot < 0) {
+        if (g_emf_record_count >= 32) {
+            pthread_mutex_unlock(&g_emf_mutex);
+            return;
+        }
+        slot = g_emf_record_count++;
+        memset(&g_emf_records[slot], 0, sizeof(EmfRecord));
+        g_emf_records[slot].instance = instance;
+    }
+    EmfRecord *record = &g_emf_records[slot];
+    record->timestamp = now;
+    const int need_position = record->position_time == 0.0 ||
+                              now - record->position_time > 0.25;
+    pthread_mutex_unlock(&g_emf_mutex);
+    if (!need_position) {
+        return;
+    }
+    const uint64_t transform = win_call1(g_methods.get_transform, instance);
+    if (transform == 0) {
+        return;
+    }
+    const uint64_t native = read_pointer((uintptr_t)transform + 0x10);
+    if (!native_alive(native)) {
+        return;
+    }
+    float position[3] = {0.0f, 0.0f, 0.0f};
+    win_call2(g_methods.get_position, native, (uint64_t)(uintptr_t)position);
+    if (!finite3(position)) {
+        return;
+    }
+    int strength = 0;
+    read_mem((uintptr_t)instance + 0x28, &strength, sizeof(strength));
+    pthread_mutex_lock(&g_emf_mutex);
+    record = &g_emf_records[slot];
+    memcpy(record->position, position, sizeof(position));
+    record->position_time = now;
+    record->strength = strength;
+    pthread_mutex_unlock(&g_emf_mutex);
+}
+
+static void MS_ABI_ATTR emf_update_detour(void *self) {
+    record_emf((uint64_t)self, now_seconds());
+    ((UpdateThunk)g_original_emf_update)(self);
+}
+
+// Snapshot for the renderer: 5 floats per entry (x, y, z, remaining, strength).
+int bridge_emf_snapshot(float *out, int max_entries) {
+    if (out == NULL || max_entries <= 0) {
+        return 0;
+    }
+    const double now = now_seconds();
+    int count = 0;
+    pthread_mutex_lock(&g_emf_mutex);
+    for (int i = 0; i < g_emf_record_count && count < max_entries; ++i) {
+        const double age = now - g_emf_records[i].timestamp;
+        if (age < 0.0 || age > 20.0 || g_emf_records[i].position_time == 0.0) {
+            continue;
+        }
+        float *entry = out + count * 5;
+        entry[0] = g_emf_records[i].position[0];
+        entry[1] = g_emf_records[i].position[1];
+        entry[2] = g_emf_records[i].position[2];
+        entry[3] = (float)(20.0 - age);
+        entry[4] = (float)g_emf_records[i].strength;
+        ++count;
+    }
+    pthread_mutex_unlock(&g_emf_mutex);
+    return count;
+}
+
+// Returns the original pointer of a hooked method, or NULL.
+static void *swap_method_pointer(void *klass, const char *name, void *detour) {
+    if (klass == NULL || detour == NULL) {
+        return NULL;
+    }
+    void *method = (void *)win_call3(g_exports.class_get_method_from_name,
+                                     (uint64_t)(uintptr_t)klass, (uint64_t)(uintptr_t)name, 0);
+    if (method == NULL) {
+        return NULL;
+    }
+    void *original = NULL;
+    if (!read_mem((uintptr_t)method, &original, sizeof(original)) || original == NULL) {
+        return NULL;
+    }
+    const int fd = open("/proc/self/mem", O_RDWR);
+    if (fd < 0) {
+        return NULL;
+    }
+    const ssize_t written = pwrite(fd, &detour, sizeof(detour), (off_t)(uintptr_t)method);
+    close(fd);
+    return written == (ssize_t)sizeof(detour) ? original : NULL;
+}
 
 void bridge_request_bones(void) { g_job_bones = 1; }
 

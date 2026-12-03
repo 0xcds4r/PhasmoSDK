@@ -921,90 +921,67 @@ static int rasterize_notice(uint32_t screen_width, int *out_x, int *out_y, int *
     return 1;
 }
 
-static float g_interaction_last[3];
-static int g_interaction_valid = 0;
-static double g_interaction_until = 0.0;
-static double g_photo_window = -1.0;
-
-// Ghost interaction marker: GhostAI.lastInteractionPoint projected on screen with
-// the remaining photo window above it.
-static int rasterize_interaction(uint32_t screen_width, uint32_t screen_height, int *out_x,
-                                 int *out_y, int *out_w, int *out_h) {
-    if (g_photo_window < 0) {
-        const char *value = getenv("PHASMO_PHOTO_WINDOW");
-        g_photo_window = value != NULL ? atof(value) : 10.0;
-        if (g_photo_window < 1.0 || g_photo_window > 120.0) {
-            g_photo_window = 10.0;
+// EMF interaction markers: one label per active ghost interaction, projected with
+// the camera matrices and drawn with the remaining photo window.
+static int rasterize_emf(uint32_t screen_width, uint32_t screen_height, int *rects,
+                         int max_rects) {
+    static float entries[32 * 5];
+    const int count = bridge_emf_snapshot(entries, 32);
+    int drawn = 0;
+    for (int i = 0; i < count && drawn < max_rects; ++i) {
+        const float *entry = entries + i * 5;
+        const float pair[6] = {entry[0], entry[1], entry[2], entry[0], entry[1], entry[2]};
+        float segment[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+        if (bridge_project_bones(pair, 1, segment, 1, (float)screen_width,
+                                 (float)screen_height) != 1) {
+            continue;
         }
-    }
-    if (g_state_have_interaction) {
-        const float dx = g_state_interaction[0] - g_interaction_last[0];
-        const float dy = g_state_interaction[1] - g_interaction_last[1];
-        const float dz = g_state_interaction[2] - g_interaction_last[2];
-        if (!g_interaction_valid) {
-            g_interaction_valid = 1;
-            memcpy(g_interaction_last, g_state_interaction, sizeof(g_interaction_last));
-        } else if (dx * dx + dy * dy + dz * dz > 0.04f) {
-            memcpy(g_interaction_last, g_state_interaction, sizeof(g_interaction_last));
-            g_interaction_until = now_seconds() + g_photo_window;
+        if (!(segment[0] == segment[0]) || !(segment[1] == segment[1])) {
+            continue;
         }
-    }
-    const double now = now_seconds();
-    if (!g_interaction_valid || now >= g_interaction_until) {
-        return 0;
-    }
-    const float pair[6] = {g_interaction_last[0], g_interaction_last[1], g_interaction_last[2],
-                           g_interaction_last[0], g_interaction_last[1], g_interaction_last[2]};
-    float segment[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-    if (bridge_project_bones(pair, 1, segment, 1, (float)screen_width,
-                             (float)screen_height) != 1) {
-        return 0;
-    }
-    if (!(segment[0] == segment[0]) || !(segment[1] == segment[1])) {
-        return 0;
-    }
-    char text[24];
-    snprintf(text, sizeof(text), "%.1fs", g_interaction_until - now);
-    const int scale = 2;
-    const int padding = 6;
-    const int text_width = (int)strlen(text) * GLYPH_PX * scale;
-    const int width = text_width + padding * 2;
-    const int height = GLYPH_PX * scale + padding * 2;
-    int x = (int)segment[0] - width / 2;
-    int y = (int)segment[1] - height - 10;
-    if (x < 2) {
-        x = 2;
-    }
-    if (y < 2) {
-        y = 2;
-    }
-    if (x + width > (int)screen_width - 2) {
-        x = (int)screen_width - width - 2;
-    }
-    if (y + height > (int)screen_height - 2) {
-        y = (int)screen_height - height - 2;
-    }
-    if (width <= 0 || height <= 0 || x < 0 || y < 0) {
-        return 0;
-    }
-    for (int dy = 0; dy < height; ++dy) {
-        for (int dx = 0; dx < width; ++dx) {
-            const int border = (dx == 0 || dy == 0 || dx == width - 1 || dy == height - 1);
-            canvas_plot(x + dx, y + dy, border ? 140 : 14, border ? 230 : 18,
-                        border ? 255 : 26);
+        char text[40];
+        snprintf(text, sizeof(text), "EMF %.0f (%.1fs)", entry[4], entry[3]);
+        const int scale = 2;
+        const int padding = 6;
+        const int text_width = (int)strlen(text) * GLYPH_PX * scale;
+        const int width = text_width + padding * 2;
+        const int height = GLYPH_PX * scale + padding * 2;
+        int x = (int)segment[0] - width / 2;
+        int y = (int)segment[1] - height - 10;
+        if (x < 2) {
+            x = 2;
         }
+        if (y < 2) {
+            y = 2;
+        }
+        if (x + width > (int)screen_width - 2) {
+            x = (int)screen_width - width - 2;
+        }
+        if (y + height > (int)screen_height - 2) {
+            y = (int)screen_height - height - 2;
+        }
+        if (width <= 0 || height <= 0 || x < 0 || y < 0) {
+            continue;
+        }
+        for (int dy = 0; dy < height; ++dy) {
+            for (int dx = 0; dx < width; ++dx) {
+                const int border = (dx == 0 || dy == 0 || dx == width - 1 || dy == height - 1);
+                canvas_plot(x + dx, y + dy, border ? 255 : 16, border ? 200 : 20,
+                            border ? 60 : 28);
+            }
+        }
+        for (int k = -4; k <= 4; ++k) {
+            canvas_plot((int)segment[0] + k, (int)segment[1], 255, 220, 80);
+            canvas_plot((int)segment[0], (int)segment[1] + k, 255, 220, 80);
+        }
+        canvas_text_scaled(x + padding, y + padding, text, scale, 255, 225, 120);
+        rects[drawn * 4 + 0] = x;
+        rects[drawn * 4 + 1] = y;
+        rects[drawn * 4 + 2] = width;
+        rects[drawn * 4 + 3] = height;
+        ++drawn;
     }
-    // A small cross on the interaction point itself.
-    for (int i = -4; i <= 4; ++i) {
-        canvas_plot((int)segment[0] + i, (int)segment[1], 255, 255, 255);
-        canvas_plot((int)segment[0], (int)segment[1] + i, 255, 255, 255);
-    }
-    canvas_text_scaled(x + padding, y + padding, text, scale, 160, 240, 255);
-    *out_x = x;
-    *out_y = y;
-    *out_w = width;
-    *out_h = height;
-    return 1;
+    return drawn;
 }
 
 static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int fps) {
@@ -1288,12 +1265,10 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         }
     }
 
-    int interaction_x = 0;
-    int interaction_y = 0;
-    int interaction_w = 0;
-    int interaction_h = 0;
-    if (rasterize_interaction(chain->extent.width, chain->extent.height, &interaction_x,
-                              &interaction_y, &interaction_w, &interaction_h)) {
+    int emf_rects[32 * 4];
+    const int emf_count = rasterize_emf(chain->extent.width, chain->extent.height, emf_rects,
+                                        32);
+    if (emf_count > 0) {
         if (g_device.FlushMappedMemoryRanges != NULL) {
             VkMappedMemoryRange canvas_range = {
                 .sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,
@@ -1303,21 +1278,25 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
             };
             g_device.FlushMappedMemoryRanges(g_device.device, 1, &canvas_range);
         }
-        if (interaction_w > 0 && interaction_h > 0 &&
-            interaction_x + interaction_w <= (int)chain->extent.width &&
-            interaction_y + interaction_h <= (int)chain->extent.height) {
-            VkBufferImageCopy interaction_region = {
-                .bufferOffset =
-                    (VkDeviceSize)((interaction_y * CANVAS_WIDTH + interaction_x) * 4),
+        for (int i = 0; i < emf_count; ++i) {
+            const int x = emf_rects[i * 4 + 0];
+            const int y = emf_rects[i * 4 + 1];
+            const int w = emf_rects[i * 4 + 2];
+            const int h = emf_rects[i * 4 + 3];
+            if (w <= 0 || h <= 0 || x + w > (int)chain->extent.width ||
+                y + h > (int)chain->extent.height) {
+                continue;
+            }
+            VkBufferImageCopy region = {
+                .bufferOffset = (VkDeviceSize)((y * CANVAS_WIDTH + x) * 4),
                 .bufferRowLength = CANVAS_WIDTH,
                 .bufferImageHeight = 0,
                 .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
-                .imageOffset = {interaction_x, interaction_y, 0},
-                .imageExtent = {(uint32_t)interaction_w, (uint32_t)interaction_h, 1},
+                .imageOffset = {x, y, 0},
+                .imageExtent = {(uint32_t)w, (uint32_t)h, 1},
             };
             g_device.CmdCopyBufferToImage(g_device.command, g_device.canvas, image,
-                                          VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1,
-                                          &interaction_region);
+                                          VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
         }
     }
 

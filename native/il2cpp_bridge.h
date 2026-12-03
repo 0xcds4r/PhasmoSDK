@@ -50,6 +50,9 @@ void bridge_request_bones(void);
 void bridge_prepare(void);
 void bridge_request_fullbright(int enabled);
 int bridge_cached_bones(float *out, int max_pairs, unsigned *generation);
+
+// Active EMF interactions: 5 floats per entry (x, y, z, remaining, strength).
+int bridge_emf_snapshot(float *out, int max_entries);
 int bridge_project_bones(const float *world, int pairs, float *out, int max_segments,
                          float screen_width, float screen_height);
 int bridge_visible(void);
