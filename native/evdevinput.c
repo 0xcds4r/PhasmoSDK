@@ -15,7 +15,7 @@
 
 static int g_fds[MAX_DEVICES];
 static int g_count;
-#define WATCHED_KEYS 8
+#define WATCHED_KEYS 16
 static int g_watched[WATCHED_KEYS];
 static volatile int g_watched_pending[WATCHED_KEYS];
 static int g_watched_count;

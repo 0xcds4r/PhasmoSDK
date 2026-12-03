@@ -179,7 +179,7 @@ static VkLayerDeviceCreateInfo *device_chain_info(const VkDeviceCreateInfo *info
 #define CANVAS_WIDTH 1920
 #define CANVAS_HEIGHT 1200
 #define PANEL_MAX_WIDTH 1400
-#define PANEL_MAX_HEIGHT 200
+#define PANEL_MAX_HEIGHT 720
 
 static void put_pixel(int x, int y, uint8_t r, uint8_t g, uint8_t b) {
     if (x < 0 || y < 0 || x >= PANEL_MAX_WIDTH || y >= PANEL_MAX_HEIGHT) {
@@ -247,7 +247,25 @@ static int g_hotkey_ready = 0;
 static int g_panel_visible = 1;
 static volatile int g_esp = 1;
 static volatile int g_emf_visible = 1;
+static volatile int g_marker_visible = 1;
+static volatile int g_banner_visible = 1;
+static volatile int g_skeleton_glow = 1;
+static volatile int g_menu_open = 0;
+static int g_menu_selected = 0;
 static volatile int g_sprint = 0;
+
+#define MENU_ITEMS 7
+
+static const char *kMenuNames[MENU_ITEMS] = {"Status panel", "Ghost skeleton", "EMF markers",
+                                             "Infinite sprint", "Off-screen arrow",
+                                             "Hunt banner", "Skeleton glow"};
+static const char *kMenuHints[MENU_ITEMS] = {"Info overlay (F6)", "Bone ESP (F7)",
+                                             "Interaction markers (F8)", "Stamina lock (F9)",
+                                             "Direction + metres", "STARTED / ENDED notice",
+                                             "Soft halo pass"};
+static volatile int *kMenuTargets[MENU_ITEMS] = {&g_panel_visible, &g_esp, &g_emf_visible,
+                                                 &g_sprint, &g_marker_visible,
+                                                 &g_banner_visible, &g_skeleton_glow};
 
 static unsigned long long g_player_camera = 0;
 static unsigned long long g_player_object = 0;
@@ -278,6 +296,11 @@ static void hotkeys_poll(void) {
             evdevinput_watch(65);  // KEY_F7
             evdevinput_watch(67);  // KEY_F9
             evdevinput_watch(66);  // KEY_F8
+            evdevinput_watch(95);   // KEY_F11
+            evdevinput_watch(103);  // KEY_UP
+            evdevinput_watch(108);  // KEY_DOWN
+            evdevinput_watch(28);   // KEY_ENTER
+            evdevinput_watch(1);    // KEY_ESC
 
         }
     }
@@ -295,6 +318,23 @@ static void hotkeys_poll(void) {
     }
     if (evdevinput_take(66)) {
         g_emf_visible = !g_emf_visible;
+    }
+    if (evdevinput_take(95)) {
+        g_menu_open = !g_menu_open;
+    }
+    if (g_menu_open) {
+        if (evdevinput_take(103)) {
+            g_menu_selected = (g_menu_selected + MENU_ITEMS - 1) % MENU_ITEMS;
+        }
+        if (evdevinput_take(108)) {
+            g_menu_selected = (g_menu_selected + 1) % MENU_ITEMS;
+        }
+        if (evdevinput_take(28)) {
+            *kMenuTargets[g_menu_selected] = !*kMenuTargets[g_menu_selected];
+        }
+        if (evdevinput_take(1)) {
+            g_menu_open = 0;
+        }
     }
     if (g_sprint) {
         gamestate_keep_stamina(g_player_object);
@@ -721,6 +761,140 @@ static void rasterize_panel(int *width, int *height, int fps, int phase, const c
     *height = panel_height;
 }
 
+// --- F11 control menu -------------------------------------------------------
+//
+// Staged in the lower half of the panel buffer (the panel uses the first rows,
+// the meter chip row 160) and copied out in strips so its clipped corner is real.
+
+#define MENU_ROW 300
+#define MENU_WIDTH 560
+#define MENU_HEIGHT 344
+
+static void menu_text_scaled(int x, int y, const char *text, int scale, uint8_t r, uint8_t g,
+                             uint8_t b) {
+    int cursor = x;
+    for (const char *c = text; *c != 0; ++c) {
+        const unsigned char character = (unsigned char)*c;
+        const char *glyph = font8x8_basic[character < 128 ? character : '?'];
+        for (int row = 0; row < GLYPH_PX; ++row) {
+            for (int column = 0; column < GLYPH_PX; ++column) {
+                if ((glyph[row] & (1 << column)) == 0) {
+                    continue;
+                }
+                for (int dy = 0; dy < scale; ++dy) {
+                    for (int dx = 0; dx < scale; ++dx) {
+                        put_pixel(cursor + column * scale + dx, y + row * scale + dy, r, g, b);
+                    }
+                }
+            }
+        }
+        cursor += GLYPH_PX * scale + scale;
+    }
+}
+
+static int menu_text_width_scaled(const char *text, int scale) {
+    const int length = (int)strlen(text);
+    return length > 0 ? length * GLYPH_PX * scale + (length - 1) * scale : 0;
+}
+
+static void rasterize_menu(int *out_x, int *out_y, int *out_w, int *out_h, uint32_t screen_width,
+                           uint32_t screen_height) {
+    static const uint8_t theme[3] = {127, 240, 224};
+    static const uint8_t ink[3] = {217, 232, 236};
+    static const uint8_t dim[3] = {126, 147, 159};
+    static const uint8_t line[3] = {27, 38, 48};
+    static const uint8_t body[3] = {5, 9, 13};
+    static const uint8_t selected_bg[3] = {13, 27, 31};
+    static const uint8_t switch_off[3] = {83, 99, 107};
+    static const uint8_t knob_off[3] = {102, 115, 124};
+
+    // Body with the 16 px clipped corner and the themed hairline.
+    for (int row = 0; row < MENU_HEIGHT; ++row) {
+        const int max_x = row < 16 ? MENU_WIDTH - 16 + row : MENU_WIDTH - 1;
+        for (int column = 0; column <= max_x; ++column) {
+            uint8_t r = body[0];
+            uint8_t g = body[1];
+            uint8_t b = body[2];
+            if (column == 0 || row == 0 || column == max_x || row == MENU_HEIGHT - 1) {
+                const int lit = (column == 0 || row == 0 || (row < 16 && column == max_x));
+                r = lit ? theme[0] : (uint8_t)(theme[0] / 2);
+                g = lit ? theme[1] : (uint8_t)(theme[1] / 2);
+                b = lit ? theme[2] : (uint8_t)(theme[2] / 2);
+            } else if ((row % 3) == 2) {
+                r = 8;
+                g = 11;
+                b = 15;
+            }
+            put_pixel(column, MENU_ROW + row, r, g, b);
+        }
+    }
+    // 3 px accent on the left.
+    panel_rect(1, MENU_ROW + 2, 3, MENU_HEIGHT - 4, theme);
+
+    menu_text_scaled(16, MENU_ROW + 14, "S0BEIT", 3, theme[0], theme[1], theme[2]);
+    draw_text(18, MENU_ROW + 48, "CONTROL PANEL // BUILD 0.4", dim[0], dim[1], dim[2]);
+    const char *status = "STATUS: ACTIVE";
+    const char *profile = "PROFILE: DEFAULT";
+    draw_text(MENU_WIDTH - 14 - text_width(status), MENU_ROW + 16, status, theme[0], theme[1],
+              theme[2]);
+    draw_text(MENU_WIDTH - 14 - text_width(profile), MENU_ROW + 28, profile, dim[0], dim[1],
+              dim[2]);
+    panel_rect(10, MENU_ROW + 64, MENU_WIDTH - 20, 1, line);
+
+    for (int i = 0; i < MENU_ITEMS; ++i) {
+        const int item_y = MENU_ROW + 72 + i * 34;
+        if (i == g_menu_selected) {
+            panel_rect(8, item_y, MENU_WIDTH - 16, 32, selected_bg);
+            panel_rect(8, item_y, 2, 32, theme);
+        }
+        draw_text(18, item_y + 6, kMenuNames[i], ink[0], ink[1], ink[2]);
+        draw_text(18, item_y + 18, kMenuHints[i], dim[0], dim[1], dim[2]);
+
+        const int on = *kMenuTargets[i] != 0;
+        const int sx = MENU_WIDTH - 48;
+        const int sy = item_y + 9;
+        for (int row = 0; row < 14; ++row) {
+            for (int column = 0; column < 28; ++column) {
+                const int border = (row == 0 || row == 13 || column == 0 || column == 27);
+                if (border) {
+                    const uint8_t *color = on ? theme : switch_off;
+                    put_pixel(sx + column, MENU_ROW + sy + row, color[0], color[1], color[2]);
+                } else if (on) {
+                    put_pixel(sx + column, MENU_ROW + sy + row, 24, 60, 56);
+                } else {
+                    put_pixel(sx + column, MENU_ROW + sy + row, body[0], body[1], body[2]);
+                }
+            }
+        }
+        const uint8_t *knob = on ? theme : knob_off;
+        panel_rect(sx + (on ? 16 : 3), MENU_ROW + sy + 3, 8, 8, knob);
+    }
+
+    const int footer_y = MENU_ROW + MENU_HEIGHT - 32;
+    panel_rect(10, footer_y, MENU_WIDTH - 20, 1, line);
+    draw_text(16, footer_y + 9, "UP/DOWN  NAVIGATE    ENTER  TOGGLE    F11/ESC  CLOSE",
+              dim[0], dim[1], dim[2]);
+
+    int x = ((int)screen_width - MENU_WIDTH) / 2;
+    int y = ((int)screen_height - MENU_HEIGHT) / 2;
+    if (x < 4) {
+        x = 4;
+    }
+    if (y < 4) {
+        y = 4;
+    }
+    if (x + MENU_WIDTH > (int)screen_width - 4) {
+        x = (int)screen_width - MENU_WIDTH - 4;
+    }
+    if (y + MENU_HEIGHT > (int)screen_height - 4) {
+        y = (int)screen_height - MENU_HEIGHT - 4;
+    }
+    *out_x = x;
+    *out_y = y;
+    *out_w = MENU_WIDTH;
+    *out_h = MENU_HEIGHT;
+}
+
 static void destroy_resources(void) {
     if (g_device.pool != NULL && g_device.DestroyCommandPool != NULL) {
         g_device.DestroyCommandPool(g_device.device, g_device.pool, NULL);
@@ -1106,7 +1280,7 @@ static int prepare_skeleton_points(int *xs, int *ys, int *sizes, int max_points,
     int points = 0;
     // Two passes: a soft, wide halo first, the bright core on top. The canvas is
     // painted in this order, so the core always covers the halo centre.
-    for (int pass = 0; pass < 2; ++pass) {
+    for (int pass = g_skeleton_glow ? 0 : 1; pass < 2; ++pass) {
         const int size = pass == 0 ? BONE_HALO : BONE_LINE;
         const int step_px = pass == 0 ? BONE_HALO_STEP : BONE_STEP;
         const uint8_t r = pass == 0 ? halo_r : core_r;
@@ -1216,6 +1390,9 @@ static void notice_glyphs(int *xs, int *ys, int *sizes, int *count, int max_tile
 // Fills the tile list for the current notification. Returns the tile count.
 static int rasterize_notice(uint32_t screen_width, uint32_t screen_height, int *xs, int *ys,
                             int *sizes, int *out_count) {
+    if (!g_banner_visible) {
+        return 0;
+    }
     if (g_notice_text[0] == 0 || now_seconds() > g_notice_until) {
         return 0;
     }
@@ -1525,7 +1702,7 @@ static int rasterize_ghost_marker(uint32_t screen_width, uint32_t screen_height,
                                   int *ys, int *sizes, int *out_count, int *chip_x, int *chip_y,
                                   int *chip_w, int *chip_h) {
     // F6 off hides the whole world overlay (skeleton, EMF, arrow/distance).
-    if (!g_panel_visible) {
+    if (!g_panel_visible || !g_marker_visible) {
         return 0;
     }
     // Only inside a contract: the ghost object outlives the contract and a stale
@@ -1775,6 +1952,14 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
                         phase == 4 ? bridge_ghost_distance() : -1.0f, ghost_room, hunting,
                         g_esp, g_sprint, g_emf_visible, ghost_current);
     }
+    int menu_x = 0;
+    int menu_y = 0;
+    int menu_w = 0;
+    int menu_h = 0;
+    if (g_menu_open) {
+        rasterize_menu(&menu_x, &menu_y, &menu_w, &menu_h, chain->extent.width,
+                       chain->extent.height);
+    }
     if (g_device.FlushMappedMemoryRanges != NULL) {
         VkMappedMemoryRange mapped = {
             .sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,
@@ -1891,6 +2076,31 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
             g_device.CmdCopyBufferToImage(command, g_device.buffer, image,
                                           VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &strip);
             row += strip_height;
+        }
+    }
+
+    if (menu_w > 0 && menu_h > 0) {
+        int menu_row = 0;
+        while (menu_row < menu_h) {
+            int strip_height = 1;
+            int strip_width = menu_w;
+            if (menu_row < 16) {
+                strip_width = menu_w - 15 + menu_row;
+            } else {
+                strip_height = menu_h - menu_row;
+            }
+            VkBufferImageCopy strip = {
+                .bufferOffset =
+                    (VkDeviceSize)((size_t)(MENU_ROW + menu_row) * PANEL_MAX_WIDTH * 4),
+                .bufferRowLength = PANEL_MAX_WIDTH,
+                .bufferImageHeight = 0,
+                .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
+                .imageOffset = {menu_x, menu_y + menu_row, 0},
+                .imageExtent = {(uint32_t)strip_width, (uint32_t)strip_height, 1},
+            };
+            g_device.CmdCopyBufferToImage(command, g_device.buffer, image,
+                                          VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &strip);
+            menu_row += strip_height;
         }
     }
 
