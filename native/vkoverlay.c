@@ -1618,7 +1618,8 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         }
     }
     hotkeys_poll();
-    if (!g_panel_visible) {
+    if (!g_panel_visible || phase == 0 || phase == 3) {
+        // The boot screen is up: no status panel on top of it.
         panel_width = 0;
         panel_height = 0;
     } else {
