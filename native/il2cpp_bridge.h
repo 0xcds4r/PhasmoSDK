@@ -53,6 +53,11 @@ int bridge_cached_bones(float *out, int max_pairs, unsigned *generation);
 
 // Active EMF interactions: 5 floats per entry (x, y, z, remaining, strength).
 int bridge_emf_snapshot(float *out, int max_entries);
+
+// Off-screen marker for the tracked ghost: screen position, distance and whether
+// the point is inside the frame.
+int bridge_ghost_screen(int screen_width, int screen_height, float *screen_x,
+                        float *screen_y, float *distance, int *visible);
 int bridge_project_bones(const float *world, int pairs, float *out, int max_segments,
                          float screen_width, float screen_height);
 int bridge_visible(void);

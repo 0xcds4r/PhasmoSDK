@@ -508,6 +508,7 @@ static int g_camera_picked = 0;
 static volatile int g_have_screen = 0;
 static float g_screen[3] = {0.0f, 0.0f, 0.0f};
 static float g_world[3] = {0.0f, 0.0f, 0.0f};
+static volatile float g_target_distance = 0.0f;
 
 static int resolve_il2cpp_locked(void) {
     g_mem = open("/proc/self/mem", O_RDONLY);
@@ -836,6 +837,24 @@ void bridge_poll(void) {
     g_world[1] = position[1];
     g_world[2] = position[2];
     g_have_screen = 1;
+    // Distance to the local player, computed here because this is the main thread.
+    if (g_player != 0 && object_alive(g_player)) {
+        const uint64_t player_transform = win_call1(g_methods.get_transform, g_player);
+        if (player_transform != 0) {
+            const uint64_t player_native = read_pointer((uintptr_t)player_transform + 0x10);
+            if (native_alive(player_native)) {
+                float player_position[3] = {0.0f, 0.0f, 0.0f};
+                win_call2(g_methods.get_position, player_native,
+                          (uint64_t)(uintptr_t)player_position);
+                const float dx = position[0] - player_position[0];
+                const float dy = position[1] - player_position[1];
+                const float dz = position[2] - player_position[2];
+                if (isfinite(dx) && isfinite(dy) && isfinite(dz)) {
+                    g_target_distance = sqrtf(dx * dx + dy * dy + dz * dz);
+                }
+            }
+        }
+    }
 
     static int probes = 0;
     if (probes++ < 5) {
@@ -2609,6 +2628,122 @@ void bridge_brightness_set(int enabled, float unused) {
         pwrite(fd, &value, sizeof(value), (off_t)(target->parameter + target->value_offset));
     }
     close(fd);
+}
+
+// Projects the tracked ghost for the off-screen marker. Returns 1 when a marker
+// should be drawn: `visible` tells whether the point is inside the frame, the
+// coordinates are in screen pixels either way, and `distance` is in metres.
+int bridge_ghost_screen(int screen_width, int screen_height, float *screen_x,
+                        float *screen_y, float *distance, int *visible) {
+    if (!g_resolved || g_target == 0 || screen_x == NULL || screen_y == NULL ||
+        !g_have_screen) {
+        return 0;
+    }
+    uint64_t camera_object = g_camera_override;
+    if (camera_object == 0 || !object_alive(camera_object)) {
+        return 0;
+    }
+    const uint64_t camera_native = read_pointer((uintptr_t)camera_object + 0x10);
+    if (!native_alive(camera_native)) {
+        return 0;
+    }
+    static uint64_t cached_camera = 0;
+    static size_t view_offset = 0;
+    static size_t projection_offset = 0;
+    static int have_matrices = 0;
+    static float pixel_width = 0.0f;
+    static float pixel_height = 0.0f;
+    if (camera_native != cached_camera) {
+        float camera_position[3] = {0.0f, 0.0f, 0.0f};
+        const uint64_t camera_transform = win_call1(g_methods.get_transform, camera_object);
+        if (camera_transform == 0) {
+            return 0;
+        }
+        const uint64_t transform_native = read_pointer((uintptr_t)camera_transform + 0x10);
+        if (!native_alive(transform_native)) {
+            return 0;
+        }
+        win_call2(g_methods.get_position, transform_native,
+                  (uint64_t)(uintptr_t)camera_position);
+        have_matrices = camera_matrix_offsets(camera_native, &view_offset, &projection_offset,
+                                              camera_position);
+        cached_camera = camera_native;
+        if (have_matrices && g_methods.get_pixel_width != NULL) {
+            pixel_width = (float)(int32_t)win_call1(g_methods.get_pixel_width, camera_native);
+            pixel_height = (float)(int32_t)win_call1(g_methods.get_pixel_height, camera_native);
+        }
+    }
+    if (!have_matrices || pixel_width < 1.0f || pixel_height < 1.0f) {
+        return 0;
+    }
+    float view[16];
+    float projection[16];
+    if (!read_mem((uintptr_t)camera_native + view_offset, view, sizeof(view)) ||
+        !read_mem((uintptr_t)camera_native + projection_offset, projection,
+                  sizeof(projection))) {
+        return 0;
+    }
+    const float vx = view[0] * g_world[0] + view[4] * g_world[1] + view[8] * g_world[2] +
+                     view[12];
+    const float vy = view[1] * g_world[0] + view[5] * g_world[1] + view[9] * g_world[2] +
+                     view[13];
+    const float vz = view[2] * g_world[0] + view[6] * g_world[1] + view[10] * g_world[2] +
+                     view[14];
+    if (!isfinite(vx) || !isfinite(vy) || !isfinite(vz)) {
+        return 0;
+    }
+    if (distance != NULL) {
+        *distance = g_target_distance;
+    }
+    const float half_w = screen_width * 0.5f;
+    const float half_h = screen_height * 0.5f;
+    int is_visible = 0;
+    float pixel_x = 0.0f;
+    float pixel_y = 0.0f;
+    if (vz < -0.05f) {
+        const float clip_x = projection[0] * vx + projection[4] * vy + projection[8] * vz +
+                             projection[12];
+        const float clip_y = projection[1] * vx + projection[5] * vy + projection[9] * vz +
+                             projection[13];
+        const float clip_w = projection[3] * vx + projection[7] * vy + projection[11] * vz +
+                             projection[15];
+        if (clip_w > 0.0001f) {
+            const float ndc_x = clip_x / clip_w;
+            const float ndc_y = clip_y / clip_w;
+            if (ndc_x >= -1.0f && ndc_x <= 1.0f && ndc_y >= -1.0f && ndc_y <= 1.0f) {
+                is_visible = 1;
+                pixel_x = (ndc_x * 0.5f + 0.5f) * pixel_width;
+                pixel_y = (1.0f - (ndc_y * 0.5f + 0.5f)) * pixel_height;
+                pixel_x *= screen_width / pixel_width;
+                pixel_y *= screen_height / pixel_height;
+            }
+        }
+    }
+    if (!is_visible) {
+        // Off screen or behind: point at the edge in the target's direction.
+        float dx = vx;
+        float dy = vy;
+        if (vz > 0.0f) {
+            dx = -dx;
+            dy = -dy;
+        }
+        const float length = sqrtf(dx * dx + dy * dy);
+        if (!(length > 0.001f)) {
+            dx = 0.0f;
+            dy = -1.0f;
+        } else {
+            dx /= length;
+            dy /= length;
+        }
+        pixel_x = half_w + dx * (half_w - 80.0f);
+        pixel_y = half_h - dy * (half_h - 110.0f);
+    }
+    if (visible != NULL) {
+        *visible = is_visible;
+    }
+    *screen_x = pixel_x;
+    *screen_y = pixel_y;
+    return 1;
 }
 
 void bridge_set_target(unsigned long long object) { g_target = object; }

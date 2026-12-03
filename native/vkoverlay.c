@@ -845,46 +845,8 @@ static int prepare_skeleton_points(int *xs, int *ys, int *sizes, int max_points,
         }
     }
 
-    // Nothing landed on screen: the ghost is outside the frustum. Mark the
-    // screen edge in its direction so there is always visible feedback.
-    if (points == 0) {
-        float sum_x = 0.0f;
-        float sum_y = 0.0f;
-        int samples = 0;
-        for (int i = 0; i < count; ++i) {
-            const float x = segments[i][0];
-            const float y = segments[i][1];
-            if (!(x == x) || !(y == y) || x < -10000.0f || x > 10000.0f ||
-                y < -10000.0f || y > 10000.0f) {
-                continue;
-            }
-            sum_x += x;
-            sum_y += y;
-            ++samples;
-        }
-        if (samples > 0) {
-            int x = (int)(sum_x / (float)samples);
-            int y = (int)(sum_y / (float)samples);
-            if (x < 12) x = 12;
-            if (y < 12) y = 12;
-            if (x > (int)swapchain_width - 12) x = (int)swapchain_width - 12;
-            if (y > (int)swapchain_height - 12) y = (int)swapchain_height - 12;
-            for (int dy = -5; dy <= 5; ++dy) {
-                for (int dx = -5; dx <= 5; ++dx) {
-                    if (dx * dx + dy * dy > 25) {
-                        continue;
-                    }
-                    canvas_plot(x + dx, y + dy, 255, 200, 60);
-                }
-            }
-            xs[0] = x;
-            ys[0] = y;
-            sizes[0] = 11;
-            points = 1;
-            return points | 0x4000;  // marker, not a joint
-        }
-    }
     return points;
+
 }
 
 static void canvas_text_scaled(int origin_x, int origin_y, const char *value, int scale,
@@ -1043,6 +1005,81 @@ static int rasterize_emf(uint32_t screen_width, uint32_t screen_height, int *rec
         ++drawn;
     }
     return drawn;
+}
+
+// Off-camera ghost marker: an arrow at the screen edge pointing at the ghost plus
+// the distance in metres.
+static int rasterize_ghost_marker(uint32_t screen_width, uint32_t screen_height, int *out_x,
+                                  int *out_y, int *out_w, int *out_h) {
+    float screen_x = 0.0f;
+    float screen_y = 0.0f;
+    float distance = 0.0f;
+    int visible = 0;
+    if (!bridge_ghost_screen((int)screen_width, (int)screen_height, &screen_x, &screen_y,
+                             &distance, &visible)) {
+        return 0;
+    }
+    if (visible) {
+        return 0;
+    }
+    const int center_x = (int)screen_width / 2;
+    const int center_y = (int)screen_height / 2;
+    float dx = screen_x - (float)center_x;
+    float dy = screen_y - (float)center_y;
+    const float length = sqrtf(dx * dx + dy * dy);
+    if (!(length > 0.001f)) {
+        return 0;
+    }
+    dx /= length;
+    dy /= length;
+    const float perpendicular_x = -dy;
+    const float perpendicular_y = dx;
+    const int point_x = (int)screen_x;
+    const int point_y = (int)screen_y;
+    const int tip_x = point_x + (int)(dx * 13.0f);
+    const int tip_y = point_y + (int)(dy * 13.0f);
+    const int base1_x = point_x - (int)(dx * 6.0f) + (int)(perpendicular_x * 8.0f);
+    const int base1_y = point_y - (int)(dy * 6.0f) + (int)(perpendicular_y * 8.0f);
+    const int base2_x = point_x - (int)(dx * 6.0f) - (int)(perpendicular_x * 8.0f);
+    const int base2_y = point_y - (int)(dy * 6.0f) - (int)(perpendicular_y * 8.0f);
+
+    const int width = 84;
+    const int height = 56;
+    int x = point_x - width / 2;
+    int y = point_y - height / 2;
+    if (x < 2) {
+        x = 2;
+    }
+    if (y < 2) {
+        y = 2;
+    }
+    if (x + width > (int)screen_width - 2) {
+        x = (int)screen_width - width - 2;
+    }
+    if (y + height > (int)screen_height - 2) {
+        y = (int)screen_height - height - 2;
+    }
+    if (width <= 0 || height <= 0 || x < 0 || y < 0) {
+        return 0;
+    }
+    for (int dy2 = 0; dy2 < height; ++dy2) {
+        for (int dx2 = 0; dx2 < width; ++dx2) {
+            const int border = (dx2 == 0 || dy2 == 0 || dx2 == width - 1 || dy2 == height - 1);
+            canvas_plot(x + dx2, y + dy2, border ? 235 : 12, border ? 190 : 14,
+                        border ? 60 : 20);
+        }
+    }
+    canvas_line(tip_x, tip_y, base1_x, base1_y, 255, 220, 80);
+    canvas_line(tip_x, tip_y, base2_x, base2_y, 255, 220, 80);
+    canvas_line(base1_x, base1_y, base2_x, base2_y, 255, 220, 80);
+    char text[24];
+    snprintf(text, sizeof(text), "%.0f m", distance);
+    canvas_text_scaled(point_x - 18, y + height - 22, text, 2, 255, 240, 150);
+    *out_x = x;
+    *out_y = y;
+    *out_w = width;
+    *out_h = height;
+    return 1;
 }
 
 static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int fps) {
@@ -1355,6 +1392,36 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
                 .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
                 .imageOffset = {x, y, 0},
                 .imageExtent = {(uint32_t)w, (uint32_t)h, 1},
+            };
+            g_device.CmdCopyBufferToImage(g_device.command, g_device.canvas, image,
+                                          VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
+        }
+    }
+
+    int ghost_x = 0;
+    int ghost_y = 0;
+    int ghost_w = 0;
+    int ghost_h = 0;
+    if (rasterize_ghost_marker(chain->extent.width, chain->extent.height, &ghost_x, &ghost_y,
+                               &ghost_w, &ghost_h)) {
+        if (g_device.FlushMappedMemoryRanges != NULL) {
+            VkMappedMemoryRange canvas_range = {
+                .sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,
+                .memory = g_device.canvas_memory,
+                .offset = 0,
+                .size = VK_WHOLE_SIZE,
+            };
+            g_device.FlushMappedMemoryRanges(g_device.device, 1, &canvas_range);
+        }
+        if (ghost_w > 0 && ghost_h > 0 && ghost_x + ghost_w <= (int)chain->extent.width &&
+            ghost_y + ghost_h <= (int)chain->extent.height) {
+            VkBufferImageCopy region = {
+                .bufferOffset = (VkDeviceSize)((ghost_y * CANVAS_WIDTH + ghost_x) * 4),
+                .bufferRowLength = CANVAS_WIDTH,
+                .bufferImageHeight = 0,
+                .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
+                .imageOffset = {ghost_x, ghost_y, 0},
+                .imageExtent = {(uint32_t)ghost_w, (uint32_t)ghost_h, 1},
             };
             g_device.CmdCopyBufferToImage(g_device.command, g_device.canvas, image,
                                           VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
