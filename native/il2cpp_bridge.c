@@ -1515,6 +1515,24 @@ static int finite3(const float *value) {
     return isfinite(value[0]) && isfinite(value[1]) && isfinite(value[2]);
 }
 
+static void log_object(const char *label, uint64_t object) {
+    char name[80];
+    memset(name, 0, sizeof(name));
+    uint64_t cached = 0;
+    if (object != 0) {
+        const uint64_t klass = read_pointer((uintptr_t)object);
+        if (klass != 0) {
+            const uint64_t klass_name = read_pointer((uintptr_t)klass + 0x10);
+            if (klass_name != 0) {
+                read_mem((uintptr_t)klass_name, name, sizeof(name) - 1);
+            }
+        }
+        cached = read_pointer((uintptr_t)object + 0x10);
+    }
+    bridge_log("bones:   %s %p (%s) cached %p", label, (void *)object, name,
+               (void *)cached);
+}
+
 static void bone_fail(const char *reason) {
     static double last = 0.0;
     const double now = now_seconds();
@@ -1550,6 +1568,18 @@ int bridge_collect_bones(float *out_world, int max_pairs) {
         model = read_pointer((uintptr_t)g_target + 0x78);
     }
     if (!object_alive(model)) {
+        static double last_dump = 0.0;
+        const double dump_now = now_seconds();
+        if (dump_now - last_dump > 5.0) {
+            last_dump = dump_now;
+            log_object("ghost", g_target);
+            log_object("ghost+0x38", read_pointer((uintptr_t)g_target + 0x38));
+            log_object("ghost+0x50", read_pointer((uintptr_t)g_target + 0x50));
+            log_object("ghost+0x58", read_pointer((uintptr_t)g_target + 0x58));
+            log_object("ghost+0x60", read_pointer((uintptr_t)g_target + 0x60));
+            log_object("ghost+0x70", read_pointer((uintptr_t)g_target + 0x70));
+            log_object("ghost+0x78", read_pointer((uintptr_t)g_target + 0x78));
+        }
         bone_fail("no live ghost model");
         return 0;
     }
