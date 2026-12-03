@@ -509,7 +509,7 @@ static volatile int g_have_screen = 0;
 static float g_screen[3] = {0.0f, 0.0f, 0.0f};
 static float g_world[3] = {0.0f, 0.0f, 0.0f};
 
-static int resolve_il2cpp(void) {
+static int resolve_il2cpp_locked(void) {
     g_mem = open("/proc/self/mem", O_RDONLY);
     g_module = find_module_base("GameAssembly.dll");
     if (g_mem < 0 || g_module == 0) {
@@ -773,6 +773,22 @@ static int resolve_il2cpp(void) {
     }
     g_resolved = 1;
     return 1;
+}
+
+static pthread_mutex_t g_resolve_mutex = PTHREAD_MUTEX_INITIALIZER;
+
+// Serialised: resolve_il2cpp must run exactly once. A detour fired while the hooks
+// are being installed used to enter it again, swap the pointers twice and call
+// itself forever (the hang).
+static int resolve_il2cpp(void) {
+    pthread_mutex_lock(&g_resolve_mutex);
+    if (g_resolved) {
+        pthread_mutex_unlock(&g_resolve_mutex);
+        return 1;
+    }
+    const int result = resolve_il2cpp_locked();
+    pthread_mutex_unlock(&g_resolve_mutex);
+    return result;
 }
 
 // Everything below runs on the presenting thread, exactly like the hooks in
