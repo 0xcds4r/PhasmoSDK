@@ -2740,6 +2740,22 @@ int bridge_ghost_screen(int screen_width, int screen_height, float *screen_x,
         direction_y = direction_y * (1.0f - blend) + 1.0f * blend;
     }
 
+    if (!is_visible) {
+        // Off screen or behind: place the marker at the edge in that direction.
+        float dx = direction_x;
+        float dy = direction_y;
+        const float length = sqrtf(dx * dx + dy * dy);
+        if (!(length > 0.001f)) {
+            dx = 0.0f;
+            dy = -1.0f;
+        } else {
+            dx /= length;
+            dy /= length;
+        }
+        pixel_x = half_w + dx * (half_w - 80.0f);
+        pixel_y = half_h + dy * (half_h - 110.0f);
+    }
+
     if (visible != NULL) {
         *visible = is_visible;
     }
