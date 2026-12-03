@@ -1475,35 +1475,59 @@ static int finite3(const float *value) {
     return isfinite(value[0]) && isfinite(value[1]) && isfinite(value[2]);
 }
 
+static void bone_fail(const char *reason) {
+    static double last = 0.0;
+    const double now = now_seconds();
+    if (now - last < 2.0) {
+        return;
+    }
+    last = now;
+    bridge_log("bones: %s", reason);
+}
+
 int bridge_collect_bones(float *out_world, int max_pairs) {
     if (!g_resolved || g_target == 0 || g_methods.get_bone_transform == NULL) {
+        bone_fail("bridge not resolved or no target");
         return 0;
     }
     if (out_world == NULL || max_pairs <= 0) {
         return 0;
     }
     if (!object_alive(g_target) || !object_alive(g_player)) {
+        bone_fail("target or player is a dead object");
         return 0;
     }
     if (!class_name_contains(g_target, "Ghost")) {
+        bone_fail("target is not a ghost");
         return 0;  // the cached target is the player, not a ghost
     }
-    const uint64_t model = read_pointer((uintptr_t)g_target + 0x60);
+    // The ghost model can live in field_60 or in the male/female model slots.
+    uint64_t model = read_pointer((uintptr_t)g_target + 0x60);
     if (!object_alive(model)) {
+        model = read_pointer((uintptr_t)g_target + 0x70);
+    }
+    if (!object_alive(model)) {
+        model = read_pointer((uintptr_t)g_target + 0x78);
+    }
+    if (!object_alive(model)) {
+        bone_fail("no live ghost model");
         return 0;
     }
     const uint64_t animator = read_pointer((uintptr_t)model + 0x50);
     if (!object_alive(animator)) {
+        bone_fail("ghost model has no live animator");
         return 0;
     }
     // The ghost's own transform is the reference point: a bone that is not within a
     // few metres of it is a stale or wrong bone and must not be drawn.
     const uint64_t ghost_transform = win_call1(g_methods.get_transform, g_target);
     if (ghost_transform == 0) {
+        bone_fail("ghost has no transform");
         return 0;
     }
     const uint64_t ghost_native = read_pointer((uintptr_t)ghost_transform + 0x10);
     if (!native_alive(ghost_native)) {
+        bone_fail("ghost transform is not native");
         return 0;
     }
     float ghost_position[3] = {0.0f, 0.0f, 0.0f};
@@ -1548,6 +1572,9 @@ int bridge_collect_bones(float *out_world, int max_pairs) {
         }
         memcpy(out_world + pairs * 6, world, sizeof(world));
         ++pairs;
+    }
+    if (pairs == 0) {
+        bone_fail("no valid bone pairs");
     }
     return pairs;
 }
