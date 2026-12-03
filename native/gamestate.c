@@ -31,6 +31,7 @@
 #define LEVEL_CURRENT_GHOST 0x40
 #define LEVEL_CURRENT_GHOST_ROOM 0x38
 #define GHOST_AI_INFO 0x38
+#define GHOST_INFO_FAVOURITE_ROOM 0x70
 #define GHOST_IDENTITY 0x28
 #define GHOST_NAME 0x20
 #define GHOST_AI_HUNTING 0xF3
@@ -470,9 +471,6 @@ void gamestate_poll(GameState *state) {
     if (state->phase != PHASE_DEAD) {
         state->phase = PHASE_LOADING;
     }
-    room_name(read_u64(level + LEVEL_CURRENT_GHOST_ROOM), state->ghost_room,
-              sizeof(state->ghost_room));
-
     const uintptr_t ghost_ai = read_u64(level + LEVEL_CURRENT_GHOST);
     if (ghost_ai == 0 || read_u64(ghost_ai + 0x10) == 0) {
         // Destroyed shell from the previous contract, or not spawned yet.
@@ -487,6 +485,10 @@ void gamestate_poll(GameState *state) {
     if (info == 0) {
         return;
     }
+    // The panel's "Fav room" is GhostInfo.favouriteRoom, not the room the ghost
+    // currently wanders through (LevelController.currentGhostRoom at level+0x38).
+    room_name(read_u64(info + GHOST_INFO_FAVOURITE_ROOM), state->ghost_room,
+              sizeof(state->ghost_room));
     const uintptr_t identity = info + GHOST_IDENTITY;
     const uint32_t primary = read_u32(identity);
     const uint32_t secondary = read_u32(identity + 4);
