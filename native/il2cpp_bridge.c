@@ -1127,35 +1127,59 @@ static void record_emf(uint64_t instance, double now) {
         memset(&g_emf_records[slot], 0, sizeof(EmfRecord));
         g_emf_records[slot].instance = instance;
     }
-    EmfRecord *record = &g_emf_records[slot];
-    record->timestamp = now;
-    const int need_position = record->position_time == 0.0 ||
-                              now - record->position_time > 0.25;
+    // Only bookkeeping here: this runs inside EMF.Update, and calling back into
+    // Unity from there deadlocked. The position is resolved later from our own
+    // Update hook.
+    g_emf_records[slot].timestamp = now;
     pthread_mutex_unlock(&g_emf_mutex);
-    if (!need_position) {
-        return;
-    }
-    const uint64_t transform = win_call1(g_methods.get_transform, instance);
-    if (transform == 0) {
-        return;
-    }
-    const uint64_t native = read_pointer((uintptr_t)transform + 0x10);
-    if (!native_alive(native)) {
-        return;
-    }
-    float position[3] = {0.0f, 0.0f, 0.0f};
-    win_call2(g_methods.get_position, native, (uint64_t)(uintptr_t)position);
-    if (!finite3(position)) {
-        return;
-    }
-    int strength = 0;
-    read_mem((uintptr_t)instance + 0x28, &strength, sizeof(strength));
+}
+
+// Resolves the positions of active EMF records. Runs from LocalPCPlayer.Update,
+// not from inside EMF.Update.
+static void update_emf_positions(void) {
+    uint64_t pending[32];
+    int pending_count = 0;
+    const double now = now_seconds();
     pthread_mutex_lock(&g_emf_mutex);
-    record = &g_emf_records[slot];
-    memcpy(record->position, position, sizeof(position));
-    record->position_time = now;
-    record->strength = strength;
+    for (int i = 0; i < g_emf_record_count && pending_count < 32; ++i) {
+        EmfRecord *record = &g_emf_records[i];
+        if (now - record->timestamp > 20.0) {
+            continue;
+        }
+        if (record->position_time != 0.0 && now - record->position_time <= 0.25) {
+            continue;
+        }
+        record->position_time = now;
+        pending[pending_count++] = record->instance;
+    }
     pthread_mutex_unlock(&g_emf_mutex);
+    for (int i = 0; i < pending_count; ++i) {
+        const uint64_t instance = pending[i];
+        const uint64_t transform = win_call1(g_methods.get_transform, instance);
+        if (transform == 0) {
+            continue;
+        }
+        const uint64_t native = read_pointer((uintptr_t)transform + 0x10);
+        if (!native_alive(native)) {
+            continue;
+        }
+        float position[3] = {0.0f, 0.0f, 0.0f};
+        win_call2(g_methods.get_position, native, (uint64_t)(uintptr_t)position);
+        if (!finite3(position)) {
+            continue;
+        }
+        int strength = 0;
+        read_mem((uintptr_t)instance + 0x28, &strength, sizeof(strength));
+        pthread_mutex_lock(&g_emf_mutex);
+        for (int k = 0; k < g_emf_record_count; ++k) {
+            if (g_emf_records[k].instance == instance) {
+                memcpy(g_emf_records[k].position, position, sizeof(position));
+                g_emf_records[k].strength = strength;
+                break;
+            }
+        }
+        pthread_mutex_unlock(&g_emf_mutex);
+    }
 }
 
 static void MS_ABI_ATTR emf_update_detour(void *self) {
@@ -1349,6 +1373,7 @@ static void run_jobs(void) {
     }
     g_job_bones = 0;
     bridge_poll();
+    update_emf_positions();
     float world[21 * 6];
     const int pairs = bridge_collect_bones(world, 21);
     pthread_mutex_lock(&g_bone_mutex);
