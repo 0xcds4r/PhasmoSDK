@@ -596,5 +596,40 @@ void gamestate_poll(GameState *state) {
             }
             state->cursed[state->cursed_count++] = (unsigned long long)item;
         }
+        // Throttled diagnostic: which slots are populated / alive.
+        static double last_cursed_log = 0.0;
+        struct timespec cursed_ts;
+        clock_gettime(CLOCK_MONOTONIC, &cursed_ts);
+        const double cursed_now = (double)cursed_ts.tv_sec + cursed_ts.tv_nsec / 1e9;
+        if (state->cursed_count == 0 && cursed_now - last_cursed_log > 3.0) {
+            last_cursed_log = cursed_now;
+            char dump[256];
+            int used = snprintf(dump, sizeof(dump), "cursed: controller %p",
+                                (void *)cursed_controller);
+            for (int i = 0; i < CURSED_ITEMS && used > 0 && used < (int)sizeof(dump) - 32; ++i) {
+                const uintptr_t item = read_u64(cursed_controller + 0x20 + (uintptr_t)i * 8);
+                used += snprintf(dump + used, sizeof(dump) - (size_t)used, " %d:%p/%d", i,
+                                 (void *)item, item != 0 ? (int)(read_u64(item + 0x10) != 0) : 0);
+            }
+            FILE *file = fopen("/tmp/phasmosdk-vk.log", "a");
+            if (file != NULL) {
+                fprintf(file, "%s\n", dump);
+                fclose(file);
+            }
+        }
+    } else {
+        static double last_null_log = 0.0;
+        struct timespec null_ts;
+        clock_gettime(CLOCK_MONOTONIC, &null_ts);
+        const double null_now = (double)null_ts.tv_sec + null_ts.tv_nsec / 1e9;
+        if (null_now - last_null_log > 3.0) {
+            last_null_log = null_now;
+            FILE *file = fopen("/tmp/phasmosdk-vk.log", "a");
+            if (file != NULL) {
+                fprintf(file, "cursed: controller null (%p) level %p\n",
+                        (void *)cursed_controller, (void *)level);
+                fclose(file);
+            }
+        }
     }
 }
