@@ -564,9 +564,21 @@ void gamestate_poll(GameState *state) {
         if (evidence != 0 && read_u64(evidence) != 0 && read_u64(evidence + 0x10) != 0) {
             const uintptr_t bone = read_u64(evidence + 0x38);
             // m_CachedPtr at +0x10 becomes 0 once the object is destroyed; the
-            // field itself stays as a stale pointer after the pickup.
+            // field itself stays as a stale pointer (or a disabled object) after
+            // the pickup, so the Collectable's hasFound flag is checked too.
             if (bone != 0 && read_u64(bone) != 0 && read_u64(bone + 0x10) != 0) {
-                state->bone_object = (unsigned long long)bone;
+                const uintptr_t collectable = read_u64(bone + 0x60);
+                int collected = 0;
+                if (collectable != 0 && read_u64(collectable) != 0 &&
+                    read_u64(collectable + 0x10) != 0) {
+                    unsigned char found = 0;
+                    if (read_mem(collectable + 0x9c, &found, 1)) {
+                        collected = found != 0;
+                    }
+                }
+                if (!collected) {
+                    state->bone_object = (unsigned long long)bone;
+                }
             }
         }
     }

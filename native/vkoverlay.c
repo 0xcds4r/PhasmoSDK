@@ -410,9 +410,7 @@ static void *state_thread(void *argument) {
     for (;;) {
         GameState state;
         gamestate_poll(&state);
-        if (state.bone_object != 0) {
-            bridge_set_bone_object(state.bone_object);
-        }
+        bridge_set_bone_object(state.bone_object);
         if (dumps < 2 && state.have_player) {
             gamestate_dump_player();
             ++dumps;

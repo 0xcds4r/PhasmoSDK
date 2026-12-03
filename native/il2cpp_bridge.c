@@ -1365,7 +1365,16 @@ void bridge_set_bone_highlight(int enabled) { g_bone_enabled = enabled; }
 // Fallback source: the bone object read from EvidenceController.instance (+0x38).
 // Called from the background state thread, so it only stores the pointer.
 void bridge_set_bone_object(unsigned long long object) {
-    if (object != 0 && (uint64_t)object != g_bone_instance) {
+    // Zero means "there is no bone right now"; a stale pointer must not keep the
+    // marker alive after the pickup.
+    if (object == 0) {
+        if (g_bone_instance != 0) {
+            g_bone_instance = 0;
+            g_bone_have = 0;
+        }
+        return;
+    }
+    if ((uint64_t)object != g_bone_instance) {
         g_bone_instance = (uint64_t)object;
         g_bone_have = 0;
     }
