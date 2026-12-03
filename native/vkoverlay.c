@@ -250,6 +250,7 @@ static volatile int g_emf_visible = 1;
 static volatile int g_marker_visible = 1;
 static volatile int g_banner_visible = 1;
 static volatile int g_skeleton_glow = 1;
+static volatile int g_bone_highlight = 0;
 static volatile int g_menu_open = 0;
 static int g_menu_selected = 0;
 static int g_menu_scroll = 0;
@@ -257,22 +258,24 @@ static volatile int g_sprint = 0;
 static volatile int g_speed_enabled = 0;
 static float g_speed_value = 1.6f;
 
-#define MENU_ITEMS 8
+#define MENU_ITEMS 9
 #define MENU_VISIBLE 7
 #define MENU_KIND_TOGGLE 0
 #define MENU_KIND_VALUE 1
 
 static const char *kMenuNames[MENU_ITEMS] = {"Status panel", "Ghost skeleton", "EMF markers",
                                              "Infinite sprint", "Off-screen arrow",
-                                             "Hunt banner", "Skeleton glow", "Player speed"};
+                                             "Hunt banner", "Skeleton glow", "Player speed",
+                                             "Bone ESP"};
 static const char *kMenuHints[MENU_ITEMS] = {"Info overlay (F6)", "Bone ESP (F7)",
                                              "Interaction markers (F8)", "Stamina lock (F9)",
                                              "Direction + metres", "STARTED / ENDED notice",
-                                             "Soft halo pass", "Walk speed, arrows adjust"};
+                                             "Soft halo pass", "Walk speed, arrows adjust",
+                                             "Highlight the DNA bone"};
 static volatile int *kMenuTargets[MENU_ITEMS] = {&g_panel_visible, &g_esp, &g_emf_visible,
                                                  &g_sprint, &g_marker_visible,
                                                  &g_banner_visible, &g_skeleton_glow,
-                                                 &g_speed_enabled};
+                                                 &g_speed_enabled, &g_bone_highlight};
 static const int kMenuKinds[MENU_ITEMS] = {MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE,
                                            MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE,
                                            MENU_KIND_TOGGLE, MENU_KIND_VALUE};
@@ -385,6 +388,7 @@ static void hotkeys_poll(void) {
     if (g_speed_enabled) {
         gamestate_keep_speed(g_speed_value);
     }
+    bridge_set_bone_highlight(g_bone_highlight);
     if (g_hierarchy_env) {
         static double last_hier = 0.0;
         const double hier_now = now_seconds();
@@ -1933,6 +1937,54 @@ static int rasterize_ghost_marker(uint32_t screen_width, uint32_t screen_height,
     return count > 0 ? 1 : 0;
 }
 
+// Bone evidence marker: a pulsing diamond over the spawned DNA evidence plus a
+// label. The position is resolved by the main-thread bridge, never here.
+static int rasterize_bone_marker(uint32_t screen_width, uint32_t screen_height, int *xs, int *ys,
+                                 int *sizes, int *out_count) {
+    if (!g_panel_visible || !g_bone_highlight) {
+        return 0;
+    }
+    if (g_state_phase != 4 && g_state_phase != 5) {
+        return 0;
+    }
+    float world[3] = {0.0f, 0.0f, 0.0f};
+    if (!bridge_bone_snapshot(world)) {
+        return 0;
+    }
+    const float pair[6] = {world[0], world[1], world[2], world[0], world[1], world[2]};
+    float segment[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    if (bridge_project_bones(pair, 1, segment, 1, (float)screen_width, (float)screen_height) != 1) {
+        return 0;
+    }
+    if (!(segment[0] == segment[0]) || !(segment[1] == segment[1])) {
+        return 0;
+    }
+    const int point_x = (int)segment[0];
+    const int point_y = (int)segment[1];
+    if (point_x < 4 || point_y < 4 || point_x > (int)screen_width - 4 ||
+        point_y > (int)screen_height - 4) {
+        return 0;
+    }
+    const float pulse = 0.5f + 0.5f * sinf((float)now_seconds() * 4.0f);
+    const int radius = 7 + (int)(3.0f * pulse);
+    const uint8_t r = 255;
+    const uint8_t g = (uint8_t)(170 + 50 * pulse);
+    const uint8_t b = 70;
+    int count = 0;
+    marker_line(xs, ys, sizes, &count, MARKER_MAX_TILES, point_x, point_y - radius, point_x + radius,
+                point_y, r, g, b, screen_width, screen_height);
+    marker_line(xs, ys, sizes, &count, MARKER_MAX_TILES, point_x + radius, point_y, point_x,
+                point_y + radius, r, g, b, screen_width, screen_height);
+    marker_line(xs, ys, sizes, &count, MARKER_MAX_TILES, point_x, point_y + radius,
+                point_x - radius, point_y, r, g, b, screen_width, screen_height);
+    marker_line(xs, ys, sizes, &count, MARKER_MAX_TILES, point_x - radius, point_y, point_x,
+                point_y - radius, r, g, b, screen_width, screen_height);
+    marker_text(xs, ys, sizes, &count, MARKER_MAX_TILES, point_x - 16, point_y + radius + 5,
+                "BONE", 255, 210, 120, screen_width, screen_height);
+    *out_count = count;
+    return count;
+}
+
 static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int fps) {
     start_state_thread();
     perf_apply_thread();
@@ -2467,6 +2519,44 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
                 g_device.CmdCopyBufferToImage(command, g_device.buffer, image,
                                               VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &chip);
                 chip_row += strip_height;
+            }
+        }
+    }
+
+    {
+        int bone_xs[MARKER_MAX_TILES];
+        int bone_ys[MARKER_MAX_TILES];
+        int bone_sizes[MARKER_MAX_TILES];
+        int bone_count = 0;
+        if (rasterize_bone_marker(chain->extent.width, chain->extent.height, bone_xs, bone_ys,
+                                  bone_sizes, &bone_count)) {
+            if (g_device.FlushMappedMemoryRanges != NULL) {
+                VkMappedMemoryRange canvas_range = {
+                    .sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,
+                    .memory = g_device.canvas_memory,
+                    .offset = 0,
+                    .size = VK_WHOLE_SIZE,
+                };
+                g_device.FlushMappedMemoryRanges(g_device.device, 1, &canvas_range);
+            }
+            for (int i = 0; i < bone_count; ++i) {
+                const int half = bone_sizes[i] / 2;
+                const int x = bone_xs[i] - half;
+                const int y = bone_ys[i] - half;
+                if (x < 0 || y < 0 || x + bone_sizes[i] > (int)chain->extent.width ||
+                    y + bone_sizes[i] > (int)chain->extent.height) {
+                    continue;
+                }
+                VkBufferImageCopy region = {
+                    .bufferOffset = (VkDeviceSize)((y * CANVAS_WIDTH + x) * 4),
+                    .bufferRowLength = CANVAS_WIDTH,
+                    .bufferImageHeight = 0,
+                    .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
+                    .imageOffset = {x, y, 0},
+                    .imageExtent = {(uint32_t)bone_sizes[i], (uint32_t)bone_sizes[i], 1},
+                };
+                g_device.CmdCopyBufferToImage(command, g_device.canvas, image,
+                                              VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
             }
         }
     }

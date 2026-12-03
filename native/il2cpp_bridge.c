@@ -46,7 +46,10 @@ static int class_name_contains(uint64_t object, const char *needle);
 static void install_update_hook(void *klass);
 static void *swap_method_pointer(void *klass, const char *name, void *detour,
                                  void **original_out);
+static void *swap_method_pointer_argc(void *klass, const char *name, int argc, void *detour,
+                                      void **original_out);
 static void MS_ABI_ATTR emf_update_detour(void *self);
+static void MS_ABI_ATTR dna_spawn_detour(void *self, int32_t arg);
 static int finite3(const float *value);
 static int find_instances_of(void *klass, uintptr_t *out, int capacity);
 
@@ -510,7 +513,15 @@ static void *g_win_create_thread;
 static void *g_color_adjustments_class;
 static void *g_light_class;
 typedef void(MS_ABI_ATTR *UpdateThunk)(void *self);
+typedef void(MS_ABI_ATTR *SpawnThunk)(void *self, int32_t arg);
 static void *g_original_emf_update;
+static void *g_original_dna_spawn;
+// Bone evidence: DNAEvidence.Spawn is hooked, the position is resolved on our
+// own main-thread tick.
+static volatile uint64_t g_bone_instance = 0;
+static volatile int g_bone_enabled = 0;
+static volatile int g_bone_have = 0;
+static float g_bone_world[3] = {0.0f, 0.0f, 0.0f};
 static void *g_clip_class;
 static void *g_game_object_class;
 static void *g_object_class;
@@ -791,6 +802,29 @@ static int resolve_il2cpp_locked(void) {
             }
         }
     }
+    // Bone evidence: remember the DNAEvidence instance when the game spawns it.
+    {
+        void *assembly = (void *)win_call2(g_exports.domain_assembly_open, 0,
+                                           (uint64_t)(uintptr_t)"Assembly-CSharp.dll");
+        void *image = assembly != NULL
+                          ? (void *)win_call1(g_exports.assembly_get_image,
+                                              (uint64_t)(uintptr_t)assembly)
+                          : NULL;
+        if (image != NULL) {
+            void *dna = (void *)win_call3(g_exports.class_from_name, (uint64_t)(uintptr_t)image,
+                                          (uint64_t)(uintptr_t)"",
+                                          (uint64_t)(uintptr_t)"DNAEvidence");
+            if (dna != NULL) {
+                void *original = swap_method_pointer_argc(dna, "Spawn", 1,
+                                                          (void *)&dna_spawn_detour,
+                                                          &g_original_dna_spawn);
+                bridge_log("unityhook: DNAEvidence.Spawn %s", original != NULL ? "hooked"
+                                                                              : "hook failed");
+            } else {
+                bridge_log("unityhook: DNAEvidence class not found");
+            }
+        }
+    }
     g_resolved = 1;
     return 1;
 }
@@ -876,6 +910,31 @@ void bridge_poll(void) {
                     g_target_distance = sqrtf(dx * dx + dy * dy + dz * dz);
                 }
             }
+        }
+    }
+
+    // Bone evidence position, resolved here because managed calls are only safe
+    // on the game's own thread.
+    if (g_bone_enabled && g_bone_instance != 0) {
+        const uint64_t bone = g_bone_instance;
+        if (object_alive(bone) && class_name_contains(bone, "DNAEvidence")) {
+            const uint64_t bone_transform = win_call1(g_methods.get_transform, bone);
+            if (bone_transform != 0) {
+                const uint64_t bone_native = read_pointer((uintptr_t)bone_transform + 0x10);
+                if (native_alive(bone_native)) {
+                    float bone_position[3] = {0.0f, 0.0f, 0.0f};
+                    win_call2(g_methods.get_position, bone_native,
+                              (uint64_t)(uintptr_t)bone_position);
+                    if (finite3(bone_position)) {
+                        g_bone_world[0] = bone_position[0];
+                        g_bone_world[1] = bone_position[1];
+                        g_bone_world[2] = bone_position[2];
+                        g_bone_have = 1;
+                    }
+                }
+            }
+        } else {
+            g_bone_have = 0;
         }
     }
 
@@ -1263,6 +1322,27 @@ static void MS_ABI_ATTR emf_update_detour(void *self) {
     ((UpdateThunk)g_original_emf_update)(self);
 }
 
+static void MS_ABI_ATTR dna_spawn_detour(void *self, int32_t arg) {
+    // Called on the main thread when a bone is spawned; only store the instance.
+    if (self != NULL) {
+        g_bone_instance = (uint64_t)self;
+        g_bone_have = 0;
+    }
+    if (g_original_dna_spawn != NULL) {
+        ((SpawnThunk)g_original_dna_spawn)(self, arg);
+    }
+}
+
+void bridge_set_bone_highlight(int enabled) { g_bone_enabled = enabled; }
+
+int bridge_bone_snapshot(float *out) {
+    if (out == NULL || !g_bone_enabled || !g_bone_have) {
+        return 0;
+    }
+    memcpy(out, g_bone_world, sizeof(g_bone_world));
+    return 1;
+}
+
 // Snapshot for the renderer: 7 floats per entry
 // (x, y, z, remaining, strength, timer_cc, timer_d0).
 int bridge_emf_snapshot(float *out, int max_entries) {
@@ -1315,13 +1395,14 @@ int bridge_emf_snapshot(float *out, int max_entries) {
 }
 
 // Returns the original pointer of a hooked method, or NULL.
-static void *swap_method_pointer(void *klass, const char *name, void *detour,
-                                 void **original_out) {
+static void *swap_method_pointer_argc(void *klass, const char *name, int argc, void *detour,
+                                      void **original_out) {
     if (klass == NULL || detour == NULL || original_out == NULL || *original_out != NULL) {
         return NULL;
     }
     void *method = (void *)win_call3(g_exports.class_get_method_from_name,
-                                     (uint64_t)(uintptr_t)klass, (uint64_t)(uintptr_t)name, 0);
+                                     (uint64_t)(uintptr_t)klass, (uint64_t)(uintptr_t)name,
+                                     (uint64_t)argc);
     if (method == NULL) {
         return NULL;
     }
@@ -1339,6 +1420,11 @@ static void *swap_method_pointer(void *klass, const char *name, void *detour,
     const ssize_t written = pwrite(fd, &detour, sizeof(detour), (off_t)(uintptr_t)method);
     close(fd);
     return written == (ssize_t)sizeof(detour) ? original : NULL;
+}
+
+static void *swap_method_pointer(void *klass, const char *name, void *detour,
+                                 void **original_out) {
+    return swap_method_pointer_argc(klass, name, 0, detour, original_out);
 }
 
 void bridge_request_bones(void) {

@@ -48,6 +48,8 @@ int bridge_collect_bones(float *out_world, int max_pairs);
 // presenting thread never calls managed code.
 void bridge_request_bones(void);
 void bridge_request_poll(void);
+void bridge_set_bone_highlight(int enabled);
+int bridge_bone_snapshot(float *out);
 void bridge_prepare(void);
 void bridge_request_fullbright(int enabled);
 int bridge_cached_bones(float *out, int max_pairs, unsigned *generation);
