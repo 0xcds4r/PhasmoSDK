@@ -1070,6 +1070,11 @@ static void marker_text(int *xs, int *ys, int *sizes, int *count, int max_tiles,
 
 static int rasterize_ghost_marker(uint32_t screen_width, uint32_t screen_height, int *xs,
                                   int *ys, int *sizes, int *out_count) {
+    // Only inside a contract: the ghost object outlives the contract and a stale
+    // marker used to stay on screen in the lobby.
+    if (g_state_phase != 4 && g_state_phase != 5) {
+        return 0;
+    }
     float screen_x = 0.0f;
     float screen_y = 0.0f;
     float distance = 0.0f;

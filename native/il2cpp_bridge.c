@@ -509,6 +509,7 @@ static volatile int g_have_screen = 0;
 static float g_screen[3] = {0.0f, 0.0f, 0.0f};
 static float g_world[3] = {0.0f, 0.0f, 0.0f};
 static volatile float g_target_distance = 0.0f;
+static volatile double g_world_time = 0.0;
 
 static int resolve_il2cpp_locked(void) {
     g_mem = open("/proc/self/mem", O_RDONLY);
@@ -816,6 +817,9 @@ void bridge_poll(void) {
 
     const unsigned long long target = g_target;
     if (target == 0 || !object_alive(target)) {
+        // Left the contract, or the ghost object is gone: nothing to point at.
+        g_have_screen = 0;
+        g_target_distance = 0.0f;
         return;
     }
 
@@ -837,6 +841,7 @@ void bridge_poll(void) {
     g_world[1] = position[1];
     g_world[2] = position[2];
     g_have_screen = 1;
+    g_world_time = now;
     // Distance to the local player, computed here because this is the main thread.
     if (g_player != 0 && object_alive(g_player)) {
         const uint64_t player_transform = win_call1(g_methods.get_transform, g_player);
@@ -2637,6 +2642,12 @@ int bridge_ghost_screen(int screen_width, int screen_height, float *screen_x,
                         float *screen_y, float *distance, int *visible) {
     if (!g_resolved || g_target == 0 || screen_x == NULL || screen_y == NULL ||
         !g_have_screen) {
+        return 0;
+    }
+    // The cached target survives a return to the lobby; without these guards the
+    // arrow stayed on screen using stale coordinates.
+    if (now_seconds() - g_world_time > 1.0 || !object_alive(g_target) ||
+        !class_name_contains(g_target, "Ghost")) {
         return 0;
     }
     uint64_t camera_object = g_camera_override;
