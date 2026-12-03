@@ -92,6 +92,7 @@ typedef struct {
     PFN_vkWaitForFences WaitForFences;
     PFN_vkResetFences ResetFences;
     PFN_vkGetFenceStatus GetFenceStatus;
+    PFN_vkCmdClearColorImage CmdClearColorImage;
     PFN_vkCreateImageView CreateImageView;
     PFN_vkDestroyImageView DestroyImageView;
 
@@ -1241,30 +1242,6 @@ static void loading_text(int *xs, int *ys, int *sizes, int *count, int x, int y,
                   tile, screen_width, screen_height);
 }
 
-static float loading_progress(int phase) {
-    static int tracked_phase = -1;
-    static double since = 0.0;
-    const double now = now_seconds();
-    if (phase != tracked_phase) {
-        tracked_phase = phase;
-        since = now;
-    }
-    if (phase != 3) {
-        if (phase != 0) {
-            return 0.0f;
-        }
-        // Unknown phase: show the screen idling near the start.
-        return 0.15f;
-    }
-    float progress = (float)((now - since) / 6.0);
-    if (progress < 0.0f) {
-        progress = 0.0f;
-    }
-    if (progress > 1.0f) {
-        progress = 1.0f;
-    }
-    return progress;
-}
 
 static int rasterize_loading(uint32_t screen_width, uint32_t screen_height, int phase, int *xs,
                              int *ys, int *sizes, int *out_count) {
@@ -1273,52 +1250,23 @@ static int rasterize_loading(uint32_t screen_width, uint32_t screen_height, int 
     }
     static const uint8_t ink[3] = {217, 232, 236};
     static const uint8_t dim[3] = {126, 147, 159};
-    static const uint8_t on[3] = {127, 240, 224};
-    static const uint8_t amber[3] = {255, 194, 74};
-    static const uint8_t idle[3] = {60, 74, 84};
-    static const uint8_t empty_cell[3] = {30, 36, 42};
-    static const char *steps[] = {"Connecting to game", "Loading offsets", "Building skeleton",
-                                  "Preparing overlay", "Checking panel"};
 
-    const float progress = loading_progress(phase);
-    const int block_width = 21 * 10 + 6;
-    int x = (int)screen_width / 2 - block_width / 2;
+    const int title_width = 9 * GLYPH_PX * 4 + 8 * 3;
+    int x = (int)screen_width / 2 - title_width / 2;
     if (x < 12) {
         x = 12;
     }
-    int y = (int)screen_height / 2 - 120;
+    int y = (int)screen_height / 2 - 30;
     if (y < 40) {
         y = 40;
     }
     int count = 0;
-
-    // Title with a teal echo behind it.
-    loading_text(xs, ys, sizes, &count, x + 2, y + 2, "PhasmoSDK", 20, 70, 64, 4, 3, 5,
+    loading_text(xs, ys, sizes, &count, x + 3, y + 3, "PhasmoSDK", 20, 70, 64, 4, 3, 5,
                  screen_width, screen_height);
     loading_text(xs, ys, sizes, &count, x, y, "PhasmoSDK", ink[0], ink[1], ink[2], 4, 3, 5,
                  screen_width, screen_height);
-    loading_text(xs, ys, sizes, &count, x, y + 40, "by 0xcds4r", dim[0], dim[1], dim[2], 1, 0, 1,
-                 screen_width, screen_height);
-
-    // 21-cell progress bar.
-    const int filled = (int)(progress * 21.0f + 0.5f);
-    for (int i = 0; i < 21; ++i) {
-        const uint8_t *color = i < filled ? on : empty_cell;
-        marker_tile(xs, ys, sizes, &count, LOADING_MAX_TILES, x + i * 10 + 3, y + 62, 5, color[0],
-                    color[1], color[2], screen_width, screen_height);
-    }
-
-    // Boot steps: done, current, pending.
-    const int current = filled * 5 / 21;
-    for (int i = 0; i < 5; ++i) {
-        const int row_y = y + 86 + i * 14;
-        const uint8_t *marker = i < current ? on : (i == current ? amber : idle);
-        const uint8_t *text_color = i < current ? dim : (i == current ? ink : idle);
-        marker_tile(xs, ys, sizes, &count, LOADING_MAX_TILES, x + 3, row_y + 3, 5, marker[0],
-                    marker[1], marker[2], screen_width, screen_height);
-        loading_text(xs, ys, sizes, &count, x + 16, row_y, steps[i], text_color[0],
-                     text_color[1], text_color[2], 1, 0, 1, screen_width, screen_height);
-    }
+    loading_text(xs, ys, sizes, &count, x + 2, y + 44, "by 0xcds4r", dim[0], dim[1], dim[2], 1, 0,
+                 1, screen_width, screen_height);
     *out_count = count;
     return count;
 }
@@ -1701,6 +1649,19 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
     g_device.CmdPipelineBarrier(command, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT,
                                 VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0, NULL, 0, NULL, 1,
                                 &to_transfer);
+    // Boot screen: the game is black here, so clear the whole frame and only draw
+    // the title on top of it.
+    if ((g_state_phase == 0 || g_state_phase == 3) && g_device.CmdClearColorImage != NULL) {
+        VkClearColorValue black;
+        memset(&black, 0, sizeof(black));
+        black.float32[0] = 0.0235f;  // #06080b
+        black.float32[1] = 0.0314f;
+        black.float32[2] = 0.0431f;
+        black.float32[3] = 1.0f;
+        const VkImageSubresourceRange clear_range = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1};
+        g_device.CmdClearColorImage(command, image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, &black,
+                                    1, &clear_range);
+    }
 
     // The panel can be wider than the current swapchain (the window starts small
     // and is resized), and an imageOffset/extent outside the image is invalid.
@@ -2250,6 +2211,7 @@ static VKAPI_ATTR VkResult VKAPI_CALL overlay_CreateDevice(VkPhysicalDevice phys
     RESOLVE(WaitForFences, WaitForFences);
     RESOLVE(ResetFences, ResetFences);
     RESOLVE(GetFenceStatus, GetFenceStatus);
+    RESOLVE(CmdClearColorImage, CmdClearColorImage);
     RESOLVE(CreateImageView, CreateImageView);
     RESOLVE(DestroyImageView, DestroyImageView);
 #undef RESOLVE
