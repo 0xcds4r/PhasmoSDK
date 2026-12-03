@@ -2746,6 +2746,8 @@ int bridge_ghost_screen(int screen_width, int screen_height, float *screen_x,
     return 1;
 }
 
+float bridge_ghost_distance(void) { return g_target_distance; }
+
 void bridge_set_target(unsigned long long object) { g_target = object; }
 
 // Menu input via Unity's API. Returns 1 when F8 was pressed this frame; fills the

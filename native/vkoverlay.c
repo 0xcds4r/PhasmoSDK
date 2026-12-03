@@ -1152,8 +1152,15 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         phase >= 0 && phase < (int)(sizeof(kPhaseNames) / sizeof(kPhaseNames[0]))
             ? kPhaseNames[phase]
             : "unknown";
+    char ghost_field[160];
+    if (phase == 4 && ghost_name[0] != '-') {
+        snprintf(ghost_field, sizeof(ghost_field), "%s (%.0f m)", ghost_name,
+                 bridge_ghost_distance());
+    } else {
+        snprintf(ghost_field, sizeof(ghost_field), "%s", ghost_name);
+    }
     hud_set_linef(0, "FPS %d | %s | Room: %s | Ghost: %s | Fav room: %s%s",
-                  fps > 0 ? fps : 0, phase_name, room, ghost_name, ghost_room,
+                  fps > 0 ? fps : 0, phase_name, room, ghost_field, ghost_room,
                   hunting ? " HUNTING" : "");
     if (g_bone_count > 0) {
         hud_set_linef(1, "[F6] info %s | [F7] skeleton %s | [F9] sprint %s | bones %d",
