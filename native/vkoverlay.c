@@ -638,7 +638,7 @@ static void rasterize_panel(int *width, int *height, int fps, int phase, const c
                             int esp, int sprint, int bone_count) {
     uint8_t theme[3];
     panel_theme(phase, hunting, theme);
-    const int show_room = phase != 1 && phase != 3;
+    const int show_room = phase == 4 || phase == 5;
     const int show_ghost = phase == 4 || phase == 5;
 
     PanelCursor measure = {0, 0, 0};
@@ -1226,6 +1226,103 @@ static int rasterize_notice(uint32_t screen_width, uint32_t screen_height, int *
     return count;
 }
 
+// --- loading screen ---------------------------------------------------------
+//
+// While the level is loading (or the phase is still unknown) the game shows a
+// black screen, so the overlay draws the boot screen from the mock-up: the title,
+// a 21-cell progress bar and the boot steps. Fake progress drives the bar; the
+// steps follow it.
+#define LOADING_MAX_TILES 4096
+
+static void loading_text(int *xs, int *ys, int *sizes, int *count, int x, int y, const char *text,
+                         uint8_t r, uint8_t g, uint8_t b, int scale, int spacing, int tile,
+                         uint32_t screen_width, uint32_t screen_height) {
+    notice_glyphs(xs, ys, sizes, count, LOADING_MAX_TILES, x, y, text, r, g, b, scale, spacing,
+                  tile, screen_width, screen_height);
+}
+
+static float loading_progress(int phase) {
+    static int tracked_phase = -1;
+    static double since = 0.0;
+    const double now = now_seconds();
+    if (phase != tracked_phase) {
+        tracked_phase = phase;
+        since = now;
+    }
+    if (phase != 3) {
+        if (phase != 0) {
+            return 0.0f;
+        }
+        // Unknown phase: show the screen idling near the start.
+        return 0.15f;
+    }
+    float progress = (float)((now - since) / 6.0);
+    if (progress < 0.0f) {
+        progress = 0.0f;
+    }
+    if (progress > 1.0f) {
+        progress = 1.0f;
+    }
+    return progress;
+}
+
+static int rasterize_loading(uint32_t screen_width, uint32_t screen_height, int phase, int *xs,
+                             int *ys, int *sizes, int *out_count) {
+    if (phase != 0 && phase != 3) {
+        return 0;
+    }
+    static const uint8_t ink[3] = {217, 232, 236};
+    static const uint8_t dim[3] = {126, 147, 159};
+    static const uint8_t on[3] = {127, 240, 224};
+    static const uint8_t amber[3] = {255, 194, 74};
+    static const uint8_t idle[3] = {60, 74, 84};
+    static const uint8_t empty_cell[3] = {30, 36, 42};
+    static const char *steps[] = {"Connecting to game", "Loading offsets", "Building skeleton",
+                                  "Preparing overlay", "Checking panel"};
+
+    const float progress = loading_progress(phase);
+    const int block_width = 21 * 10 + 6;
+    int x = (int)screen_width / 2 - block_width / 2;
+    if (x < 12) {
+        x = 12;
+    }
+    int y = (int)screen_height / 2 - 120;
+    if (y < 40) {
+        y = 40;
+    }
+    int count = 0;
+
+    // Title with a teal echo behind it.
+    loading_text(xs, ys, sizes, &count, x + 2, y + 2, "PhasmoSDK", 20, 70, 64, 4, 3, 5,
+                 screen_width, screen_height);
+    loading_text(xs, ys, sizes, &count, x, y, "PhasmoSDK", ink[0], ink[1], ink[2], 4, 3, 5,
+                 screen_width, screen_height);
+    loading_text(xs, ys, sizes, &count, x, y + 40, "by 0xcds4r", dim[0], dim[1], dim[2], 1, 0, 1,
+                 screen_width, screen_height);
+
+    // 21-cell progress bar.
+    const int filled = (int)(progress * 21.0f + 0.5f);
+    for (int i = 0; i < 21; ++i) {
+        const uint8_t *color = i < filled ? on : empty_cell;
+        marker_tile(xs, ys, sizes, &count, LOADING_MAX_TILES, x + i * 10 + 3, y + 62, 5, color[0],
+                    color[1], color[2], screen_width, screen_height);
+    }
+
+    // Boot steps: done, current, pending.
+    const int current = filled * 5 / 21;
+    for (int i = 0; i < 5; ++i) {
+        const int row_y = y + 86 + i * 14;
+        const uint8_t *marker = i < current ? on : (i == current ? amber : idle);
+        const uint8_t *text_color = i < current ? dim : (i == current ? ink : idle);
+        marker_tile(xs, ys, sizes, &count, LOADING_MAX_TILES, x + 3, row_y + 3, 5, marker[0],
+                    marker[1], marker[2], screen_width, screen_height);
+        loading_text(xs, ys, sizes, &count, x + 16, row_y, steps[i], text_color[0],
+                     text_color[1], text_color[2], 1, 0, 1, screen_width, screen_height);
+    }
+    *out_count = count;
+    return count;
+}
+
 // EMF interaction markers: one label per active ghost interaction, projected with
 // the camera matrices and drawn with the remaining photo window.
 static int rasterize_emf(uint32_t screen_width, uint32_t screen_height, int *rects,
@@ -1773,6 +1870,42 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
             g_device.CmdCopyBufferToImage(command, g_device.canvas, image,
                                           VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1,
                                           &notice_region);
+        }
+    }
+
+    static int load_xs[LOADING_MAX_TILES];
+    static int load_ys[LOADING_MAX_TILES];
+    static int load_sizes[LOADING_MAX_TILES];
+    int load_count = 0;
+    if (rasterize_loading(chain->extent.width, chain->extent.height, phase, load_xs, load_ys,
+                          load_sizes, &load_count) > 0) {
+        if (g_device.FlushMappedMemoryRanges != NULL) {
+            VkMappedMemoryRange canvas_range = {
+                .sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,
+                .memory = g_device.canvas_memory,
+                .offset = 0,
+                .size = VK_WHOLE_SIZE,
+            };
+            g_device.FlushMappedMemoryRanges(g_device.device, 1, &canvas_range);
+        }
+        for (int i = 0; i < load_count; ++i) {
+            const int half = load_sizes[i] / 2;
+            const int x = load_xs[i] - half;
+            const int y = load_ys[i] - half;
+            if (x < 0 || y < 0 || x + load_sizes[i] > (int)chain->extent.width ||
+                y + load_sizes[i] > (int)chain->extent.height) {
+                continue;
+            }
+            VkBufferImageCopy load_region = {
+                .bufferOffset = (VkDeviceSize)((y * CANVAS_WIDTH + x) * 4),
+                .bufferRowLength = CANVAS_WIDTH,
+                .bufferImageHeight = 0,
+                .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
+                .imageOffset = {x, y, 0},
+                .imageExtent = {(uint32_t)load_sizes[i], (uint32_t)load_sizes[i], 1},
+            };
+            g_device.CmdCopyBufferToImage(command, g_device.canvas, image,
+                                          VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &load_region);
         }
     }
 
