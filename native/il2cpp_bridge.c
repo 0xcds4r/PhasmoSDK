@@ -915,9 +915,27 @@ void bridge_poll(void) {
 
     // Bone evidence position, resolved here because managed calls are only safe
     // on the game's own thread.
-    if (g_bone_enabled && g_bone_instance != 0) {
+    if (g_bone_enabled) {
+        static double last_bone_log = 0.0;
+        const int log_now = now_seconds() - last_bone_log > 2.0;
+        if (g_bone_instance == 0) {
+            if (log_now) {
+                last_bone_log = now_seconds();
+                bridge_log("bone: highlight on, no Spawn recorded yet");
+            }
+        } else if (!object_alive(g_bone_instance)) {
+            if (log_now) {
+                last_bone_log = now_seconds();
+                bridge_log("bone: instance %p is not alive", (void *)g_bone_instance);
+            }
+        } else if (!class_name_contains(g_bone_instance, "DNAEvidence")) {
+            if (log_now) {
+                last_bone_log = now_seconds();
+                bridge_log("bone: instance %p is not DNAEvidence", (void *)g_bone_instance);
+            }
+        } else {
         const uint64_t bone = g_bone_instance;
-        if (object_alive(bone) && class_name_contains(bone, "DNAEvidence")) {
+        {
             const uint64_t bone_transform = win_call1(g_methods.get_transform, bone);
             if (bone_transform != 0) {
                 const uint64_t bone_native = read_pointer((uintptr_t)bone_transform + 0x10);
@@ -930,11 +948,15 @@ void bridge_poll(void) {
                         g_bone_world[1] = bone_position[1];
                         g_bone_world[2] = bone_position[2];
                         g_bone_have = 1;
+                        if (log_now) {
+                            last_bone_log = now_seconds();
+                            bridge_log("bone: world %.2f %.2f %.2f", (double)bone_position[0],
+                                       (double)bone_position[1], (double)bone_position[2]);
+                        }
                     }
                 }
             }
-        } else {
-            g_bone_have = 0;
+        }
         }
     }
 
@@ -1327,6 +1349,7 @@ static void MS_ABI_ATTR dna_spawn_detour(void *self, int32_t arg) {
     if (self != NULL) {
         g_bone_instance = (uint64_t)self;
         g_bone_have = 0;
+        bridge_log("bone: DNAEvidence.Spawn instance %p", self);
     }
     if (g_original_dna_spawn != NULL) {
         ((SpawnThunk)g_original_dna_spawn)(self, arg);
