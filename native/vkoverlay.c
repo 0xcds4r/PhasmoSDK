@@ -1058,16 +1058,11 @@ static void marker_text(int *xs, int *ys, int *sizes, int *count, int max_tiles,
                 if ((glyph[row] & (1 << column)) == 0) {
                     continue;
                 }
-                for (int dy = 0; dy < 2; ++dy) {
-                    for (int dx = 0; dx < 2; ++dx) {
-                        marker_tile(xs, ys, sizes, count, max_tiles,
-                                    cursor + column * 2 + dx, y + row * 2 + dy, 2, r, g, b,
-                                    screen_width, screen_height);
-                    }
-                }
+                marker_tile(xs, ys, sizes, count, max_tiles, cursor + column, y + row, 2, r, g,
+                            b, screen_width, screen_height);
             }
         }
-        cursor += GLYPH_PX * 2;
+        cursor += GLYPH_PX;
     }
 }
 
@@ -1116,20 +1111,21 @@ static int rasterize_ghost_marker(uint32_t screen_width, uint32_t screen_height,
                 255, 220, 80, screen_width, screen_height);
     char text[24];
     snprintf(text, sizeof(text), "%.0fm", distance);
-    // Place the metres next to the arrow, opposite the screen centre.
-    int text_x = tip_x + (int)(dx * 8.0f) - (dx < 0.0f ? (int)strlen(text) * 16 : 0);
-    int text_y = tip_y + (int)(dy * 8.0f) - 8;
+    // Behind the arrow (towards the screen centre), not on the pointing end.
+    const int text_width = (int)strlen(text) * GLYPH_PX;
+    int text_x = point_x - (int)(dx * 20.0f) - text_width / 2;
+    int text_y = point_y - (int)(dy * 20.0f) - 4;
     if (text_x < 2) {
         text_x = 2;
     }
     if (text_y < 2) {
         text_y = 2;
     }
-    if (text_x + (int)strlen(text) * 16 > (int)screen_width - 2) {
-        text_x = (int)screen_width - (int)strlen(text) * 16 - 2;
+    if (text_x + text_width > (int)screen_width - 2) {
+        text_x = (int)screen_width - text_width - 2;
     }
-    if (text_y + 16 > (int)screen_height - 2) {
-        text_y = (int)screen_height - 18;
+    if (text_y + GLYPH_PX > (int)screen_height - 2) {
+        text_y = (int)screen_height - GLYPH_PX - 2;
     }
     marker_text(xs, ys, sizes, &count, MARKER_MAX_TILES, text_x, text_y, text, 255, 240, 150,
                 screen_width, screen_height);
