@@ -57,6 +57,8 @@ static double now_seconds(void) {
 
 // --- device state -----------------------------------------------------------
 
+#define OVERLAY_FRAMES 3
+
 typedef struct {
     VkDevice device;
     PFN_vkGetDeviceProcAddr gdpa;
@@ -89,6 +91,7 @@ typedef struct {
     PFN_vkCreateFence CreateFence;
     PFN_vkWaitForFences WaitForFences;
     PFN_vkResetFences ResetFences;
+    PFN_vkGetFenceStatus GetFenceStatus;
     PFN_vkCreateImageView CreateImageView;
     PFN_vkDestroyImageView DestroyImageView;
 
@@ -99,8 +102,9 @@ typedef struct {
     VkDeviceMemory canvas_memory;
     uint8_t *canvas_pixels;
     VkCommandPool pool;
-    VkCommandBuffer command;
-    VkFence fence;
+    VkCommandBuffer commands[OVERLAY_FRAMES];
+    VkFence fences[OVERLAY_FRAMES];
+    uint32_t frame_index;
 } DeviceState;
 
 static DeviceState g_device;
@@ -454,8 +458,9 @@ static void destroy_resources(void) {
     g_device.memory = NULL;
     g_device.pixels = NULL;
     g_device.pool = NULL;
-    g_device.command = NULL;
-    g_device.fence = NULL;
+    memset(g_device.commands, 0, sizeof(g_device.commands));
+    memset(g_device.fences, 0, sizeof(g_device.fences));
+    g_device.frame_index = 0;
 }
 
 static bool create_resources(void) {
@@ -566,16 +571,25 @@ static bool create_resources(void) {
         .sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO,
         .commandPool = g_device.pool,
         .level = VK_COMMAND_BUFFER_LEVEL_PRIMARY,
-        .commandBufferCount = 1,
+        .commandBufferCount = OVERLAY_FRAMES,
     };
-    if (g_device.AllocateCommandBuffers(g_device.device, &command_info, &g_device.command) !=
+    if (g_device.AllocateCommandBuffers(g_device.device, &command_info, g_device.commands) !=
         VK_SUCCESS) {
         return false;
     }
-    VkFenceCreateInfo fence_info = {.sType = VK_STRUCTURE_TYPE_FENCE_CREATE_INFO};
-    if (g_device.CreateFence(g_device.device, &fence_info, NULL, &g_device.fence) != VK_SUCCESS) {
-        return false;
+    // One fence per command buffer, all signalled so the first frames can be
+    // recorded without waiting.
+    VkFenceCreateInfo fence_info = {
+        .sType = VK_STRUCTURE_TYPE_FENCE_CREATE_INFO,
+        .flags = VK_FENCE_CREATE_SIGNALED_BIT,
+    };
+    for (int i = 0; i < OVERLAY_FRAMES; ++i) {
+        if (g_device.CreateFence(g_device.device, &fence_info, NULL, &g_device.fences[i]) !=
+            VK_SUCCESS) {
+            return false;
+        }
     }
+    g_device.frame_index = 0;
     log_line("overlay: resources ready (%dx%d buffer, family %u, mem type %u)",
              PANEL_MAX_WIDTH, PANEL_MAX_HEIGHT, g_device.queue_family, type_index);
     return true;
@@ -1169,7 +1183,9 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         if (g_device.DestroyCommandPool != NULL && g_device.pool != NULL) {
             g_device.DestroyCommandPool(g_device.device, g_device.pool, NULL);
             g_device.pool = NULL;
-            g_device.command = NULL;
+            memset(g_device.commands, 0, sizeof(g_device.commands));
+            memset(g_device.fences, 0, sizeof(g_device.fences));
+            g_device.frame_index = 0;
             create_resources();
         }
     }
@@ -1244,11 +1260,32 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         g_device.FlushMappedMemoryRanges(g_device.device, 1, &mapped);
     }
 
+    // A command buffer may only be re-recorded once the GPU has finished with it.
+    // Submitting one buffer every frame without ever checking the fence reused an
+    // in-flight buffer, which corrupts the command stream (the driver then reports
+    // an invalid push buffer and the display hangs). Three slots, and a busy slot
+    // is skipped for this frame instead of waiting - waiting in Present deadlocks.
+    static int device_lost = 0;
+    if (device_lost) {
+        return;
+    }
+    uint32_t slot = g_device.frame_index % OVERLAY_FRAMES;
+    if (g_device.GetFenceStatus != NULL && g_device.ResetFences != NULL &&
+        g_device.GetFenceStatus(g_device.device, g_device.fences[slot]) != VK_SUCCESS) {
+        return;
+    }
+    if (g_device.ResetFences == NULL ||
+        g_device.ResetFences(g_device.device, 1, &g_device.fences[slot]) != VK_SUCCESS) {
+        return;
+    }
+    ++g_device.frame_index;
+    const VkCommandBuffer command = g_device.commands[slot];
+
     VkCommandBufferBeginInfo begin_info = {
         .sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO,
         .flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT,
     };
-    if (g_device.BeginCommandBuffer(g_device.command, &begin_info) != VK_SUCCESS) {
+    if (g_device.BeginCommandBuffer(command, &begin_info) != VK_SUCCESS) {
         if (trace) {
             log_line("draw: begin failed");
         }
@@ -1267,7 +1304,7 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         .image = image,
         .subresourceRange = range,
     };
-    g_device.CmdPipelineBarrier(g_device.command, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT,
+    g_device.CmdPipelineBarrier(command, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT,
                                 VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0, NULL, 0, NULL, 1,
                                 &to_transfer);
 
@@ -1291,7 +1328,7 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
             .imageOffset = {8, (int)chain->extent.height - panel_height - 8, 0},
             .imageExtent = {(uint32_t)panel_width, (uint32_t)panel_height, 1},
         };
-        g_device.CmdCopyBufferToImage(g_device.command, g_device.buffer, image,
+        g_device.CmdCopyBufferToImage(command, g_device.buffer, image,
                                       VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
     }
 
@@ -1300,7 +1337,7 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
     to_present.dstAccessMask = 0;
     to_present.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
     to_present.newLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
-    g_device.CmdPipelineBarrier(g_device.command, VK_PIPELINE_STAGE_TRANSFER_BIT,
+    g_device.CmdPipelineBarrier(command, VK_PIPELINE_STAGE_TRANSFER_BIT,
                                 VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, 0, 0, NULL, 0, NULL, 1,
                                 &to_present);
 
@@ -1392,7 +1429,7 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
             .imageOffset = {bone_x[i] - half, bone_y[i] - half, 0},
             .imageExtent = {(uint32_t)bone_size[i], (uint32_t)bone_size[i], 1},
         };
-        g_device.CmdCopyBufferToImage(g_device.command, g_device.canvas, image,
+        g_device.CmdCopyBufferToImage(command, g_device.canvas, image,
                                       VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &bone_region);
     }
 
@@ -1420,7 +1457,7 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
                 .imageOffset = {notice_x, notice_y, 0},
                 .imageExtent = {(uint32_t)notice_w, (uint32_t)notice_h, 1},
             };
-            g_device.CmdCopyBufferToImage(g_device.command, g_device.canvas, image,
+            g_device.CmdCopyBufferToImage(command, g_device.canvas, image,
                                           VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1,
                                           &notice_region);
         }
@@ -1456,7 +1493,7 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
                 .imageOffset = {x, y, 0},
                 .imageExtent = {(uint32_t)w, (uint32_t)h, 1},
             };
-            g_device.CmdCopyBufferToImage(g_device.command, g_device.canvas, image,
+            g_device.CmdCopyBufferToImage(command, g_device.canvas, image,
                                           VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
         }
     }
@@ -1492,12 +1529,12 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
                 .imageOffset = {x, y, 0},
                 .imageExtent = {(uint32_t)ghost_sizes[i], (uint32_t)ghost_sizes[i], 1},
             };
-            g_device.CmdCopyBufferToImage(g_device.command, g_device.canvas, image,
+            g_device.CmdCopyBufferToImage(command, g_device.canvas, image,
                                           VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
         }
     }
 
-    if (g_device.EndCommandBuffer(g_device.command) != VK_SUCCESS) {
+    if (g_device.EndCommandBuffer(command) != VK_SUCCESS) {
         return;
     }
     if (trace) {
@@ -1507,14 +1544,19 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
     VkSubmitInfo submit_info = {
         .sType = VK_STRUCTURE_TYPE_SUBMIT_INFO,
         .commandBufferCount = 1,
-        .pCommandBuffers = &g_device.command,
+        .pCommandBuffers = &command,
     };
     if (trace) {
-        log_line("draw: submitting to queue %p cb %p", (void *)queue, (void *)g_device.command);
+        log_line("draw: submitting to queue %p cb %p", (void *)queue, (void *)command);
     }
-    VkResult submit_result = g_device.QueueSubmit(queue, 1, &submit_info, g_device.fence);
+    VkResult submit_result = g_device.QueueSubmit(queue, 1, &submit_info, g_device.fences[slot]);
     if (trace) {
         log_line("draw: submit returned %d", (int)submit_result);
+    }
+    if (submit_result == VK_ERROR_DEVICE_LOST) {
+        device_lost = 1;
+        log_line("overlay: device lost, overlay disabled");
+        return;
     }
     if (submit_result != VK_SUCCESS) {
         return;
@@ -1761,6 +1803,7 @@ static VKAPI_ATTR VkResult VKAPI_CALL overlay_CreateDevice(VkPhysicalDevice phys
     RESOLVE(CreateFence, CreateFence);
     RESOLVE(WaitForFences, WaitForFences);
     RESOLVE(ResetFences, ResetFences);
+    RESOLVE(GetFenceStatus, GetFenceStatus);
     RESOLVE(CreateImageView, CreateImageView);
     RESOLVE(DestroyImageView, DestroyImageView);
 #undef RESOLVE
