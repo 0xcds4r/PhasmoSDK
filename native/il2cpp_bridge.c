@@ -2700,8 +2700,16 @@ int bridge_ghost_screen(int screen_width, int screen_height, float *screen_x,
     int is_visible = 0;
     float pixel_x = 0.0f;
     float pixel_y = 0.0f;
-    float direction_x = vx;
-    float direction_y = vy;
+
+    // Yaw/pitch of the target in view space. The normalised perspective
+    // direction saturates as soon as the point leaves the frame, which made the
+    // arrow stand still while the player was still turning. The angles keep
+    // changing all the way to the sides and behind.
+    const float horizontal = sqrtf(vx * vx + vz * vz);
+    const float yaw_side = horizontal > 0.0001f ? vx / horizontal : 0.0f;
+    const float yaw_forward = horizontal > 0.0001f ? -vz / horizontal : -1.0f;
+    const float pitch = atan2f(vy, horizontal);
+
     if (vz < -0.05f) {
         const float clip_x = projection[0] * vx + projection[4] * vy + projection[8] * vz +
                              projection[12];
@@ -2712,9 +2720,6 @@ int bridge_ghost_screen(int screen_width, int screen_height, float *screen_x,
         if (clip_w > 0.0001f) {
             const float ndc_x = clip_x / clip_w;
             const float ndc_y = clip_y / clip_w;
-            // The NDC direction is the exact screen direction even off screen.
-            direction_x = ndc_x;
-            direction_y = -ndc_y;
             if (ndc_x >= -1.0f && ndc_x <= 1.0f && ndc_y >= -1.0f && ndc_y <= 1.0f) {
                 is_visible = 1;
                 pixel_x = (ndc_x * 0.5f + 0.5f) * pixel_width;
@@ -2723,38 +2728,18 @@ int bridge_ghost_screen(int screen_width, int screen_height, float *screen_x,
                 pixel_y *= screen_height / pixel_height;
             }
         }
-    } else {
-        // Behind the player. A fixed "down" froze the marker the moment the ghost
-        // went directly behind, so the arrow now slides along the bottom edge:
-        // sin(yaw) gives the horizontal share, and the rest of the unit vector is
-        // spent downwards. At the sides it is horizontal (matching the in-front
-        // branch), directly behind it is straight down.
-        const float horizontal = sqrtf(vx * vx + vz * vz);
-        float side = horizontal > 0.0001f ? vx / horizontal : 0.0f;
-        if (side > 1.0f) {
-            side = 1.0f;
-        }
-        if (side < -1.0f) {
-            side = -1.0f;
-        }
-        direction_x = side;
-        direction_y = 1.0f - fabsf(side);
     }
-    if (!is_visible) {
-        // Off screen or behind: point at the edge in the target's exact direction.
-        float dx = direction_x;
-        float dy = direction_y;
-        const float length = sqrtf(dx * dx + dy * dy);
-        if (!(length > 0.001f)) {
-            dx = 0.0f;
-            dy = -1.0f;
-        } else {
-            dx /= length;
-            dy /= length;
-        }
-        pixel_x = half_w + dx * (half_w - 80.0f);
-        pixel_y = half_h + dy * (half_h - 110.0f);
+
+    float direction_x = yaw_side;
+    float direction_y = -sinf(pitch);
+    if (yaw_forward < 0.0f) {
+        // Behind the player: blend the vertical towards "down" as the target goes
+        // to the back, so the marker slides along the bottom edge instead of
+        // flipping.
+        const float blend = -yaw_forward;
+        direction_y = direction_y * (1.0f - blend) + 1.0f * blend;
     }
+
     if (visible != NULL) {
         *visible = is_visible;
     }
