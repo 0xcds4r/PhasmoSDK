@@ -1738,7 +1738,9 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
             int strip_height = 1;
             int strip_width = panel_width;
             if (row < 7) {
-                strip_width = panel_width - 7 + row;
+                // +1: the diagonal outline pixel sits exactly at max_x for the
+                // row and must be part of the copied strip.
+                strip_width = panel_width - 6 + row;
                 if (strip_width < 1) {
                     strip_width = 1;
                 }
