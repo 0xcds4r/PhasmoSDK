@@ -964,9 +964,9 @@ static int rasterize_emf(uint32_t screen_width, uint32_t screen_height, int *rec
             continue;
         }
         char text[40];
-        snprintf(text, sizeof(text), "EMF %.0f (%.1fs)", entry[4], entry[6]);
-        const int scale = 2;
-        const int padding = 6;
+        snprintf(text, sizeof(text), "EMF %.0f  %.1fs", entry[4], entry[6]);
+        const int scale = 1;
+        const int padding = 4;
         const int text_width = (int)strlen(text) * GLYPH_PX * scale;
         const int width = text_width + padding * 2;
         const int height = GLYPH_PX * scale + padding * 2;
@@ -1027,7 +1027,7 @@ static int rasterize_emf(uint32_t screen_width, uint32_t screen_height, int *rec
         }
         const int bar_width = (int)((float)(width - 2) * ratio);
         for (int dx = 0; dx < bar_width; ++dx) {
-            for (int dy = height - 4; dy < height - 1; ++dy) {
+            for (int dy = height - 3; dy < height - 1; ++dy) {
                 canvas_plot(x + 1 + dx, y + dy, accent_r, accent_g, accent_b);
             }
         }

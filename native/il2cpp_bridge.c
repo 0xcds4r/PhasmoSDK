@@ -1208,7 +1208,10 @@ int bridge_emf_snapshot(float *out, int max_entries) {
     pthread_mutex_lock(&g_emf_mutex);
     for (int i = 0; i < g_emf_record_count && count < max_entries; ++i) {
         const double age = now - g_emf_records[i].timestamp;
-        if (age < 0.0 || age > 20.0 || g_emf_records[i].position_time == 0.0) {
+        // The EMF.Update hook refreshes the timestamp every frame while the
+        // component is alive; a stale record is a destroyed/pooled instance and
+        // must not keep a marker on screen.
+        if (age < 0.0 || age > 1.0 || g_emf_records[i].position_time == 0.0) {
             continue;
         }
         float *entry = out + count * 7;
