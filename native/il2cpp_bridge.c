@@ -2724,8 +2724,15 @@ int bridge_ghost_screen(int screen_width, int screen_height, float *screen_x,
             }
         }
     } else {
-        direction_x = -vx;
-        direction_y = -vy;
+        // Behind the player: the left/right side is still meaningful, but the
+        // vertical one is not - pointing "up" was the wrong hint. Aim at the side
+        // that needs the shortest turn, straight down when directly behind.
+        direction_x = vx;
+        direction_y = 0.0f;
+        if (fabsf(vx) < 0.15f) {
+            direction_x = 0.0f;
+            direction_y = 1.0f;
+        }
     }
     if (!is_visible) {
         // Off screen or behind: point at the edge in the target's exact direction.

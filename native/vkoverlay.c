@@ -1113,8 +1113,8 @@ static int rasterize_ghost_marker(uint32_t screen_width, uint32_t screen_height,
     snprintf(text, sizeof(text), "%.0fm", distance);
     // Behind the arrow (towards the screen centre), not on the pointing end.
     const int text_width = (int)strlen(text) * GLYPH_PX;
-    int text_x = point_x - (int)(dx * 20.0f) - text_width / 2;
-    int text_y = point_y - (int)(dy * 20.0f) - 4;
+    int text_x = point_x - (int)(dx * 30.0f) - text_width / 2;
+    int text_y = point_y - (int)(dy * 30.0f) - 4;
     if (text_x < 2) {
         text_x = 2;
     }
