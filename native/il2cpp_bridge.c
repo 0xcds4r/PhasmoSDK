@@ -1154,11 +1154,15 @@ static void update_emf_positions(void) {
         if (now - record->timestamp > 20.0) {
             continue;
         }
-        if (record->position_time != 0.0 && now - record->position_time <= 0.25) {
+        // The interaction point does not move: resolve it once per interaction.
+        if (record->position_time != 0.0) {
             continue;
         }
         record->position_time = now;
         pending[pending_count++] = record->instance;
+        if (pending_count >= 4) {
+            break;
+        }
     }
     pthread_mutex_unlock(&g_emf_mutex);
     for (int i = 0; i < pending_count; ++i) {
@@ -1230,6 +1234,7 @@ int bridge_emf_snapshot(float *out, int max_entries) {
         // A jump back to 5.00 means a new interaction on a reused component.
         if (timer_d0 > g_emf_records[i].last_d0 + 1.0f) {
             g_emf_records[i].first_seen = now;
+            g_emf_records[i].position_time = 0.0;
         }
         g_emf_records[i].last_d0 = timer_d0;
         // +0xD0 is the game's own countdown (5 s). Our own age is used as a
