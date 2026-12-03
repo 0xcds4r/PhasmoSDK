@@ -2126,16 +2126,30 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
                 };
                 g_device.FlushMappedMemoryRanges(g_device.device, 1, &chip_range);
             }
-            VkBufferImageCopy chip = {
-                .bufferOffset = (VkDeviceSize)(GHOST_CHIP_ROW * PANEL_MAX_WIDTH * 4),
-                .bufferRowLength = PANEL_MAX_WIDTH,
-                .bufferImageHeight = 0,
-                .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
-                .imageOffset = {chip_x, chip_y, 0},
-                .imageExtent = {(uint32_t)chip_w, (uint32_t)chip_h, 1},
-            };
-            g_device.CmdCopyBufferToImage(command, g_device.buffer, image,
-                                          VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &chip);
+            // Same trick as the panel: the first rows are one pixel shorter each
+            // so the clipped corner is a real cut and not stale buffer pixels.
+            int chip_row = 0;
+            while (chip_row < chip_h) {
+                int strip_height = 1;
+                int strip_width = chip_w;
+                if (chip_row < 6) {
+                    strip_width = chip_w - 5 + chip_row;
+                } else {
+                    strip_height = chip_h - chip_row;
+                }
+                VkBufferImageCopy chip = {
+                    .bufferOffset =
+                        (VkDeviceSize)((size_t)(GHOST_CHIP_ROW + chip_row) * PANEL_MAX_WIDTH * 4),
+                    .bufferRowLength = PANEL_MAX_WIDTH,
+                    .bufferImageHeight = 0,
+                    .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
+                    .imageOffset = {chip_x, chip_y + chip_row, 0},
+                    .imageExtent = {(uint32_t)strip_width, (uint32_t)strip_height, 1},
+                };
+                g_device.CmdCopyBufferToImage(command, g_device.buffer, image,
+                                              VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &chip);
+                chip_row += strip_height;
+            }
         }
     }
 
