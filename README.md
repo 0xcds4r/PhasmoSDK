@@ -156,6 +156,7 @@ Hotkeys (`/dev/input/event*`, evdev - work regardless of pointer lock):
 | `F7` | ghost skeleton on/off |
 | `F8` | EMF interaction markers on/off |
 | `F9` | infinite sprint on/off |
+| `F11` | control menu (also `ESC` to close) |
 
 The panel is two lines:
 
@@ -163,6 +164,10 @@ The panel is two lines:
 FPS 74 | contract | Room: Outside | Ghost: Phantom (12 m) | Fav room: Kitchen
 [F6] info ON | [F7] skeleton ON | [F8] emf ON | [F9] sprint ON | ghost room: Basement
 ```
+
+The F11 menu lists every toggle and the player speed multiplier: `UP/DOWN` picks
+a row (the list scrolls), `ENTER` flips it, `LEFT/RIGHT` adjust the speed value,
+`F11`/`ESC` closes.
 
 The phase is derived from memory alone: no `Network.instance` is the menu, no
 `LevelController` the lobby, a level without a spawned ghost is loading, a level

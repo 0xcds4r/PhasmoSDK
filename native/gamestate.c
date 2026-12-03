@@ -26,6 +26,7 @@
 #define NETWORK_LOCAL_PLAYER_CONTROLLER 0x30
 #define LOCAL_PLAYER_CAMERA 0x30
 #define PLAYER_CURRENT_ROOM 0x48
+#define LOCAL_PLAYER_FIRST_PERSON 0x120
 #define ROOM_NAME 0x80
 
 #define LEVEL_CURRENT_GHOST 0x40
@@ -385,6 +386,42 @@ void gamestate_keep_stamina(unsigned long long player) {
             pwrite(fd, &maximum, sizeof(maximum), (off_t)(stamina + 0x40));
             close(fd);
         }
+    }
+}
+
+// Writes FirstPersonController.currentSpeed every frame: the game recomputes it
+// in its own update, so it has to be pushed continuously while enabled.
+void gamestate_keep_speed(float speed) {
+    if (g_local_player == 0 || read_u64(g_local_player) == 0 ||
+        read_u64(g_local_player + 0x10) == 0) {
+        return;
+    }
+    const uintptr_t controller = read_u64(g_local_player + LOCAL_PLAYER_FIRST_PERSON);
+    if (controller == 0 || read_u64(controller) == 0 || read_u64(controller + 0x10) == 0) {
+        return;
+    }
+    const char *name = class_name_of(controller);
+    if (name == NULL || strstr(name, "FirstPersonController") == NULL) {
+        return;
+    }
+    unsigned char sprinting = 0;
+    if (!read_mem(controller + 0x22, &sprinting, 1)) {
+        return;
+    }
+    // Same formula as the public reference: the sprint bonus is added on top.
+    const float target = sprinting != 0 ? (1.40f + speed) : speed;
+    static double last_write = 0.0;
+    struct timespec now_ts;
+    clock_gettime(CLOCK_MONOTONIC, &now_ts);
+    const double now = (double)now_ts.tv_sec + now_ts.tv_nsec / 1e9;
+    if (now - last_write < 0.02) {
+        return;
+    }
+    last_write = now;
+    const int fd = open("/proc/self/mem", O_RDWR);
+    if (fd >= 0) {
+        pwrite(fd, &target, sizeof(target), (off_t)(controller + 0x94));
+        close(fd);
     }
 }
 

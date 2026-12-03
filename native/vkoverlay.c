@@ -252,20 +252,30 @@ static volatile int g_banner_visible = 1;
 static volatile int g_skeleton_glow = 1;
 static volatile int g_menu_open = 0;
 static int g_menu_selected = 0;
+static int g_menu_scroll = 0;
 static volatile int g_sprint = 0;
+static volatile int g_speed_enabled = 0;
+static float g_speed_value = 1.6f;
 
-#define MENU_ITEMS 7
+#define MENU_ITEMS 8
+#define MENU_VISIBLE 7
+#define MENU_KIND_TOGGLE 0
+#define MENU_KIND_VALUE 1
 
 static const char *kMenuNames[MENU_ITEMS] = {"Status panel", "Ghost skeleton", "EMF markers",
                                              "Infinite sprint", "Off-screen arrow",
-                                             "Hunt banner", "Skeleton glow"};
+                                             "Hunt banner", "Skeleton glow", "Player speed"};
 static const char *kMenuHints[MENU_ITEMS] = {"Info overlay (F6)", "Bone ESP (F7)",
                                              "Interaction markers (F8)", "Stamina lock (F9)",
                                              "Direction + metres", "STARTED / ENDED notice",
-                                             "Soft halo pass"};
+                                             "Soft halo pass", "Walk speed, arrows adjust"};
 static volatile int *kMenuTargets[MENU_ITEMS] = {&g_panel_visible, &g_esp, &g_emf_visible,
                                                  &g_sprint, &g_marker_visible,
-                                                 &g_banner_visible, &g_skeleton_glow};
+                                                 &g_banner_visible, &g_skeleton_glow,
+                                                 &g_speed_enabled};
+static const int kMenuKinds[MENU_ITEMS] = {MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE,
+                                           MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE,
+                                           MENU_KIND_TOGGLE, MENU_KIND_VALUE};
 
 static unsigned long long g_player_camera = 0;
 static unsigned long long g_player_object = 0;
@@ -301,6 +311,8 @@ static void hotkeys_poll(void) {
             evdevinput_watch(108);  // KEY_DOWN
             evdevinput_watch(28);   // KEY_ENTER
             evdevinput_watch(1);    // KEY_ESC
+            evdevinput_watch(105);  // KEY_LEFT
+            evdevinput_watch(106);  // KEY_RIGHT
 
         }
     }
@@ -329,15 +341,49 @@ static void hotkeys_poll(void) {
         if (evdevinput_take(108)) {
             g_menu_selected = (g_menu_selected + 1) % MENU_ITEMS;
         }
+        if (kMenuKinds[g_menu_selected] == MENU_KIND_VALUE) {
+            if (evdevinput_take(105)) {
+                g_speed_value -= 0.1f;
+                if (g_speed_value < 0.5f) {
+                    g_speed_value = 0.5f;
+                }
+            }
+            if (evdevinput_take(106)) {
+                g_speed_value += 0.1f;
+                if (g_speed_value > 5.0f) {
+                    g_speed_value = 5.0f;
+                }
+            }
+        } else {
+            // Keep the arrows from queuing adjustments for the value row.
+            evdevinput_take(105);
+            evdevinput_take(106);
+        }
         if (evdevinput_take(28)) {
             *kMenuTargets[g_menu_selected] = !*kMenuTargets[g_menu_selected];
         }
         if (evdevinput_take(1)) {
             g_menu_open = 0;
         }
+        // Keep the selected row inside the visible window.
+        if (g_menu_selected < g_menu_scroll) {
+            g_menu_scroll = g_menu_selected;
+        }
+        if (g_menu_selected >= g_menu_scroll + MENU_VISIBLE) {
+            g_menu_scroll = g_menu_selected - MENU_VISIBLE + 1;
+        }
+        if (g_menu_scroll > MENU_ITEMS - MENU_VISIBLE) {
+            g_menu_scroll = MENU_ITEMS - MENU_VISIBLE;
+        }
+        if (g_menu_scroll < 0) {
+            g_menu_scroll = 0;
+        }
     }
     if (g_sprint) {
         gamestate_keep_stamina(g_player_object);
+    }
+    if (g_speed_enabled) {
+        gamestate_keep_speed(g_speed_value);
     }
     if (g_hierarchy_env) {
         static double last_hier = 0.0;
@@ -841,8 +887,12 @@ static void rasterize_menu(int *out_x, int *out_y, int *out_w, int *out_h, uint3
               dim[2]);
     panel_rect(10, MENU_ROW + 64, MENU_WIDTH - 20, 1, line);
 
-    for (int i = 0; i < MENU_ITEMS; ++i) {
-        const int item_y = MENU_ROW + 72 + i * 34;
+    for (int visible = 0; visible < MENU_VISIBLE; ++visible) {
+        const int i = g_menu_scroll + visible;
+        if (i >= MENU_ITEMS) {
+            break;
+        }
+        const int item_y = MENU_ROW + 72 + visible * 34;
         if (i == g_menu_selected) {
             panel_rect(8, item_y, MENU_WIDTH - 16, 32, selected_bg);
             panel_rect(8, item_y, 2, 32, theme);
@@ -869,11 +919,29 @@ static void rasterize_menu(int *out_x, int *out_y, int *out_w, int *out_h, uint3
         const uint8_t *knob = on ? theme : knob_off;
         panel_rect(sx + (on ? 16 : 3), MENU_ROW + sy + 3, 8, 8, knob);
         // Current value, right-aligned just before the switch.
-        const char *state_text = on ? "ON" : "OFF";
-        const int state_x = sx - 10 - text_width(state_text);
+        char value_text[16];
+        if (kMenuKinds[i] == MENU_KIND_VALUE) {
+            snprintf(value_text, sizeof(value_text), "%.1fx", (double)g_speed_value);
+        } else {
+            snprintf(value_text, sizeof(value_text), "%s", on ? "ON" : "OFF");
+        }
+        const int state_x = sx - 10 - text_width(value_text);
         const uint8_t *state_color = on ? theme : knob_off;
-        draw_text(state_x, item_y + 13, state_text, state_color[0], state_color[1],
+        draw_text(state_x, item_y + 13, value_text, state_color[0], state_color[1],
                   state_color[2]);
+    }
+    // Scrollbar: only when the list does not fit.
+    if (MENU_ITEMS > MENU_VISIBLE) {
+        const int track_y = MENU_ROW + 72;
+        const int track_h = MENU_VISIBLE * 34 - 4;
+        panel_rect(MENU_WIDTH - 8, track_y, 2, track_h, line);
+        int thumb_h = track_h * MENU_VISIBLE / MENU_ITEMS;
+        if (thumb_h < 12) {
+            thumb_h = 12;
+        }
+        const int max_scroll = MENU_ITEMS - MENU_VISIBLE;
+        const int thumb_y = track_y + (track_h - thumb_h) * g_menu_scroll / (max_scroll > 0 ? max_scroll : 1);
+        panel_rect(MENU_WIDTH - 8, thumb_y, 2, thumb_h, theme);
     }
 
     const int footer_y = MENU_ROW + MENU_HEIGHT - 32;
