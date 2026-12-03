@@ -44,7 +44,8 @@ static int object_alive(uint64_t object);
 static int native_alive(uint64_t native);
 static int class_name_contains(uint64_t object, const char *needle);
 static void install_update_hook(void *klass);
-static void *swap_method_pointer(void *klass, const char *name, void *detour);
+static void *swap_method_pointer(void *klass, const char *name, void *detour,
+                                 void **original_out);
 static void MS_ABI_ATTR emf_update_detour(void *self);
 static int finite3(const float *value);
 static int find_instances_of(void *klass, uintptr_t *out, int capacity);
@@ -728,6 +729,10 @@ static int resolve_il2cpp(void) {
     if (g_region_count == 0) {
         load_regions();
     }
+    // Resolved from here on: a detour fired during the hook installation must not
+    // re-enter resolve_il2cpp and swap the pointers twice.
+    g_resolved = 1;
+
     // Hook the main-thread update so managed calls can be queued from the render
     // thread.
     {
@@ -754,9 +759,9 @@ static int resolve_il2cpp(void) {
                                           (uint64_t)(uintptr_t)"",
                                           (uint64_t)(uintptr_t)"EMF");
             if (emf != NULL) {
-                void *original = swap_method_pointer(emf, "Update", (void *)&emf_update_detour);
+                void *original = swap_method_pointer(emf, "Update", (void *)&emf_update_detour,
+                                                     &g_original_emf_update);
                 if (original != NULL) {
-                    g_original_emf_update = original;
                     bridge_log("unityhook: EMF.Update hooked (original %p)", original);
                 } else {
                     bridge_log("unityhook: EMF.Update hook failed");
@@ -1213,8 +1218,9 @@ int bridge_emf_snapshot(float *out, int max_entries) {
 }
 
 // Returns the original pointer of a hooked method, or NULL.
-static void *swap_method_pointer(void *klass, const char *name, void *detour) {
-    if (klass == NULL || detour == NULL) {
+static void *swap_method_pointer(void *klass, const char *name, void *detour,
+                                 void **original_out) {
+    if (klass == NULL || detour == NULL || original_out == NULL || *original_out != NULL) {
         return NULL;
     }
     void *method = (void *)win_call3(g_exports.class_get_method_from_name,
@@ -1226,6 +1232,9 @@ static void *swap_method_pointer(void *klass, const char *name, void *detour) {
     if (!read_mem((uintptr_t)method, &original, sizeof(original)) || original == NULL) {
         return NULL;
     }
+    // Publish the original before the detour can run: otherwise the very first
+    // call would jump to a NULL pointer.
+    *original_out = original;
     const int fd = open("/proc/self/mem", O_RDWR);
     if (fd < 0) {
         return NULL;
