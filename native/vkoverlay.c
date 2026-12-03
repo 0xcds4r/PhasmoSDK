@@ -320,8 +320,8 @@ static void *state_thread(void *argument) {
         if (test_notice && state.have_player) {
             snprintf(g_notice_text, sizeof(g_notice_text), "%s", "HUNT STARTED");
             g_notice_r = 255;
-            g_notice_g = 70;
-            g_notice_b = 70;
+            g_notice_g = 90;
+            g_notice_b = 90;
             g_notice_until = now_seconds() + 10.0;
         }
         if (!state.ready && retry_in-- <= 0) {
@@ -342,9 +342,9 @@ static void *state_thread(void *argument) {
             previous_hunting = state.hunting;
             snprintf(g_notice_text, sizeof(g_notice_text), "%s",
                      state.hunting ? "HUNT STARTED" : "HUNT ENDED");
-            g_notice_r = state.hunting ? 255 : 80;
-            g_notice_g = state.hunting ? 70 : 255;
-            g_notice_b = 70;
+            g_notice_r = state.hunting ? 255 : 127;
+            g_notice_g = state.hunting ? 90 : 240;
+            g_notice_b = state.hunting ? 90 : 224;
             g_notice_until = now_seconds() + 2.5;
             log_line("notice: %s", state.hunting ? "HUNT STARTED" : "HUNT ENDED");
         }
@@ -1147,39 +1147,83 @@ static void canvas_text_scaled(int origin_x, int origin_y, const char *value, in
     }
 }
 
-// Returns 1 when a notification rect was drawn into the canvas.
-static int rasterize_notice(uint32_t screen_width, int *out_x, int *out_y, int *out_w,
-                            int *out_h) {
+static void marker_tile(int *xs, int *ys, int *sizes, int *count, int max_tiles, int x, int y,
+                        int size, uint8_t r, uint8_t g, uint8_t b, uint32_t screen_width,
+                        uint32_t screen_height);
+static void marker_line(int *xs, int *ys, int *sizes, int *count, int max_tiles, int x0, int y0,
+                        int x1, int y1, uint8_t r, uint8_t g, uint8_t b, uint32_t screen_width,
+                        uint32_t screen_height);
+
+// Hunt banner: bright letter-spaced text flanked by two rules, as in the mock-up.
+// Drawn as tiles so it has no background plate.
+#define NOTICE_MAX_TILES 6000
+
+static void notice_glyphs(int *xs, int *ys, int *sizes, int *count, int max_tiles, int origin_x,
+                          int origin_y, const char *text, uint8_t r, uint8_t g, uint8_t b,
+                          int scale, int spacing, int tile, uint32_t screen_width,
+                          uint32_t screen_height) {
+    int x = origin_x;
+    for (const char *cursor = text; *cursor != 0; ++cursor) {
+        const unsigned char character = (unsigned char)*cursor;
+        const char *glyph = font8x8_basic[character < 128 ? character : '?'];
+        for (int row = 0; row < GLYPH_PX; ++row) {
+            for (int column = 0; column < GLYPH_PX; ++column) {
+                if ((glyph[row] & (1 << column)) == 0) {
+                    continue;
+                }
+                marker_tile(xs, ys, sizes, count, max_tiles,
+                            x + column * scale + scale / 2,
+                            origin_y + row * scale + scale / 2, tile, r, g, b, screen_width,
+                            screen_height);
+            }
+        }
+        x += GLYPH_PX * scale + spacing;
+    }
+}
+
+// Fills the tile list for the current notification. Returns the tile count.
+static int rasterize_notice(uint32_t screen_width, uint32_t screen_height, int *xs, int *ys,
+                            int *sizes, int *out_count) {
     if (g_notice_text[0] == 0 || now_seconds() > g_notice_until) {
         return 0;
     }
     const int scale = 2;
-    const int text_pixels = (int)strlen(g_notice_text) * GLYPH_PX * scale;
-    const int padding = 10;
-    const int width = text_pixels + padding * 2;
-    const int height = GLYPH_PX * scale + padding * 2;
-    int x = ((int)screen_width - width) / 2;
-    int y = 60;
+    const int spacing = 3;
+    const int length = (int)strlen(g_notice_text);
+    if (length <= 0) {
+        return 0;
+    }
+    const int text_width = length * GLYPH_PX * scale + (length - 1) * spacing;
+    const int line_length = 60;
+    const int gap = 14;
+    const int total = text_width + 2 * (gap + line_length);
+    int x = ((int)screen_width - total) / 2;
     if (x < 8) {
         x = 8;
     }
-    if (y + height > 300) {
-        return 0;
+    int y = (int)screen_height * 7 / 100;
+    if (y < 24) {
+        y = 24;
     }
-    for (int dy = 0; dy < height; ++dy) {
-        for (int dx = 0; dx < width; ++dx) {
-            const int border = (dx == 0 || dy == 0 || dx == width - 1 || dy == height - 1);
-            canvas_plot(x + dx, y + dy, border ? 120 : 14, border ? 40 : 16,
-                        border ? 40 : 22);
-        }
-    }
-    canvas_text_scaled(x + padding, y + padding, g_notice_text, scale, g_notice_r,
-                       g_notice_g, g_notice_b);
-    *out_x = x;
-    *out_y = y;
-    *out_w = width;
-    *out_h = height;
-    return 1;
+    int count = 0;
+    const uint8_t r = g_notice_r;
+    const uint8_t g = g_notice_g;
+    const uint8_t b = g_notice_b;
+    const int text_x = x + line_length + gap;
+    // Dim, wider pass first: the brighter tiles are copied on top of it and the
+    // leftovers read as a glow.
+    notice_glyphs(xs, ys, sizes, &count, NOTICE_MAX_TILES, text_x, y, g_notice_text,
+                  (uint8_t)(r / 3), (uint8_t)(g / 3), (uint8_t)(b / 3), scale, spacing, 5,
+                  screen_width, screen_height);
+    notice_glyphs(xs, ys, sizes, &count, NOTICE_MAX_TILES, text_x, y, g_notice_text, r, g, b,
+                  scale, spacing, 3, screen_width, screen_height);
+    const int line_y = y + GLYPH_PX * scale / 2;
+    marker_line(xs, ys, sizes, &count, NOTICE_MAX_TILES, x, line_y, x + line_length, line_y, r, g,
+                b, screen_width, screen_height);
+    marker_line(xs, ys, sizes, &count, NOTICE_MAX_TILES, x + total - line_length, line_y, x + total,
+                line_y, r, g, b, screen_width, screen_height);
+    *out_count = count;
+    return count;
 }
 
 // EMF interaction markers: one label per active ghost interaction, projected with
@@ -1695,11 +1739,12 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
                                       VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &bone_region);
     }
 
-    int notice_x = 0;
-    int notice_y = 0;
-    int notice_w = 0;
-    int notice_h = 0;
-    if (rasterize_notice(chain->extent.width, &notice_x, &notice_y, &notice_w, &notice_h)) {
+    static int notice_xs[NOTICE_MAX_TILES];
+    static int notice_ys[NOTICE_MAX_TILES];
+    static int notice_sizes[NOTICE_MAX_TILES];
+    int notice_count = 0;
+    if (rasterize_notice(chain->extent.width, chain->extent.height, notice_xs, notice_ys,
+                         notice_sizes, &notice_count) > 0) {
         if (g_device.FlushMappedMemoryRanges != NULL) {
             VkMappedMemoryRange canvas_range = {
                 .sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,
@@ -1709,15 +1754,21 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
             };
             g_device.FlushMappedMemoryRanges(g_device.device, 1, &canvas_range);
         }
-        if (notice_w > 0 && notice_h > 0 && notice_x + notice_w <= (int)chain->extent.width &&
-            notice_y + notice_h <= (int)chain->extent.height) {
+        for (int i = 0; i < notice_count; ++i) {
+            const int half = notice_sizes[i] / 2;
+            const int x = notice_xs[i] - half;
+            const int y = notice_ys[i] - half;
+            if (x < 0 || y < 0 || x + notice_sizes[i] > (int)chain->extent.width ||
+                y + notice_sizes[i] > (int)chain->extent.height) {
+                continue;
+            }
             VkBufferImageCopy notice_region = {
-                .bufferOffset = (VkDeviceSize)((notice_y * CANVAS_WIDTH + notice_x) * 4),
+                .bufferOffset = (VkDeviceSize)((y * CANVAS_WIDTH + x) * 4),
                 .bufferRowLength = CANVAS_WIDTH,
                 .bufferImageHeight = 0,
                 .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
-                .imageOffset = {notice_x, notice_y, 0},
-                .imageExtent = {(uint32_t)notice_w, (uint32_t)notice_h, 1},
+                .imageOffset = {x, y, 0},
+                .imageExtent = {(uint32_t)notice_sizes[i], (uint32_t)notice_sizes[i], 1},
             };
             g_device.CmdCopyBufferToImage(command, g_device.canvas, image,
                                           VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1,
