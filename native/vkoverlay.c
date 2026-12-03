@@ -969,7 +969,9 @@ static void update_bridge(uint32_t screen_width, uint32_t screen_height) {
     static double last_skeleton = 0.0;
     static double last_poll = 0.0;
     const double skeleton_now = now_seconds();
-    if (!settled) {
+    if (!settled || !g_panel_visible) {
+        // F6 off disables the whole world overlay; the F7/F8/F9 states are kept
+        // and nothing needs to be fetched while hidden.
         pthread_mutex_lock(&g_hud_mutex);
         g_segment_count = 0;
         pthread_mutex_unlock(&g_hud_mutex);
@@ -1339,7 +1341,7 @@ static int rasterize_loading(uint32_t screen_width, uint32_t screen_height, int 
 // the camera matrices and drawn with the remaining photo window.
 static int rasterize_emf(uint32_t screen_width, uint32_t screen_height, int *rects,
                          int max_rects) {
-    if (!g_emf_visible) {
+    if (!g_emf_visible || !g_panel_visible) {
         return 0;
     }
     // No interaction markers while the ghost itself is off camera: they would be
@@ -1522,6 +1524,10 @@ static void marker_text(int *xs, int *ys, int *sizes, int *count, int max_tiles,
 static int rasterize_ghost_marker(uint32_t screen_width, uint32_t screen_height, int *xs,
                                   int *ys, int *sizes, int *out_count, int *chip_x, int *chip_y,
                                   int *chip_w, int *chip_h) {
+    // F6 off hides the whole world overlay (skeleton, EMF, arrow/distance).
+    if (!g_panel_visible) {
+        return 0;
+    }
     // Only inside a contract: the ghost object outlives the contract and a stale
     // marker used to stay on screen in the lobby.
     if (g_state_phase != 4 && g_state_phase != 5) {
@@ -1898,9 +1904,9 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
                                 &to_present);
 
     // Skeleton: one small copy per joint.
-    if (!g_esp) {
-        // F7 off: clear the cached skeleton, otherwise the last projected bones
-        // keep being copied every frame and the ghost never disappears.
+    if (!g_esp || !g_panel_visible) {
+        // F7 off (or the whole overlay hidden with F6): clear the cached bones,
+        // otherwise the last projected skeleton keeps being copied every frame.
         pthread_mutex_lock(&g_hud_mutex);
         g_segment_count = 0;
         g_bone_count = 0;
