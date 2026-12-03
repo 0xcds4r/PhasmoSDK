@@ -1036,15 +1036,15 @@ static int rasterize_ghost_marker(uint32_t screen_width, uint32_t screen_height,
     const float perpendicular_y = dx;
     const int point_x = (int)screen_x;
     const int point_y = (int)screen_y;
-    const int tip_x = point_x + (int)(dx * 13.0f);
-    const int tip_y = point_y + (int)(dy * 13.0f);
-    const int base1_x = point_x - (int)(dx * 6.0f) + (int)(perpendicular_x * 8.0f);
-    const int base1_y = point_y - (int)(dy * 6.0f) + (int)(perpendicular_y * 8.0f);
-    const int base2_x = point_x - (int)(dx * 6.0f) - (int)(perpendicular_x * 8.0f);
-    const int base2_y = point_y - (int)(dy * 6.0f) - (int)(perpendicular_y * 8.0f);
+    const int tip_x = point_x + (int)(dx * 10.0f);
+    const int tip_y = point_y + (int)(dy * 10.0f);
+    const int base1_x = point_x - (int)(dx * 5.0f) + (int)(perpendicular_x * 6.0f);
+    const int base1_y = point_y - (int)(dy * 5.0f) + (int)(perpendicular_y * 6.0f);
+    const int base2_x = point_x - (int)(dx * 5.0f) - (int)(perpendicular_x * 6.0f);
+    const int base2_y = point_y - (int)(dy * 5.0f) - (int)(perpendicular_y * 6.0f);
 
-    const int width = 84;
-    const int height = 56;
+    const int width = 58;
+    const int height = 30;
     int x = point_x - width / 2;
     int y = point_y - height / 2;
     if (x < 2) {
@@ -1073,8 +1073,9 @@ static int rasterize_ghost_marker(uint32_t screen_width, uint32_t screen_height,
     canvas_line(tip_x, tip_y, base2_x, base2_y, 255, 220, 80);
     canvas_line(base1_x, base1_y, base2_x, base2_y, 255, 220, 80);
     char text[24];
-    snprintf(text, sizeof(text), "%.0f m", distance);
-    canvas_text_scaled(point_x - 18, y + height - 22, text, 2, 255, 240, 150);
+    snprintf(text, sizeof(text), "%.0fm", distance);
+    const int text_width = (int)strlen(text) * 8;
+    canvas_text_scaled(point_x - text_width / 2, y + height - 12, text, 1, 255, 240, 150);
     *out_x = x;
     *out_y = y;
     *out_w = width;
