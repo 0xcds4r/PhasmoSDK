@@ -522,6 +522,14 @@ static volatile uint64_t g_bone_instance = 0;
 static volatile int g_bone_enabled = 0;
 static volatile int g_bone_have = 0;
 static float g_bone_world[3] = {0.0f, 0.0f, 0.0f};
+// Cursed possessions: object pointers from the state reader, positions resolved
+// here on the main thread.
+#define CURSED_MAX 7
+static volatile uint64_t g_cursed_objects[CURSED_MAX];
+static volatile int g_cursed_count = 0;
+static float g_cursed_world[CURSED_MAX][3];
+static int g_cursed_have[CURSED_MAX];
+static volatile int g_cursed_enabled = 0;
 static void *g_clip_class;
 static void *g_game_object_class;
 static void *g_object_class;
@@ -964,6 +972,37 @@ void bridge_poll(void) {
         }
     }
 
+    // Cursed possessions: resolve each world position on the main thread.
+    if (g_cursed_enabled) {
+        for (int i = 0; i < g_cursed_count; ++i) {
+            const uint64_t item = g_cursed_objects[i];
+            if (item == 0 || !object_alive(item)) {
+                g_cursed_have[i] = 0;
+                continue;
+            }
+            const uint64_t item_transform = win_call1(g_methods.get_transform, item);
+            if (item_transform == 0) {
+                g_cursed_have[i] = 0;
+                continue;
+            }
+            const uint64_t item_native = read_pointer((uintptr_t)item_transform + 0x10);
+            if (!native_alive(item_native)) {
+                g_cursed_have[i] = 0;
+                continue;
+            }
+            float item_position[3] = {0.0f, 0.0f, 0.0f};
+            win_call2(g_methods.get_position, item_native, (uint64_t)(uintptr_t)item_position);
+            if (!finite3(item_position)) {
+                g_cursed_have[i] = 0;
+                continue;
+            }
+            g_cursed_world[i][0] = item_position[0];
+            g_cursed_world[i][1] = item_position[1];
+            g_cursed_world[i][2] = item_position[2];
+            g_cursed_have[i] = 1;
+        }
+    }
+
     static int probes = 0;
     if (probes++ < 5) {
         bridge_log("bridge: world %.2f %.2f %.2f", position[0], position[1], position[2]);
@@ -1361,6 +1400,47 @@ static void MS_ABI_ATTR dna_spawn_detour(void *self, int32_t arg) {
 }
 
 void bridge_set_bone_highlight(int enabled) { g_bone_enabled = enabled; }
+
+void bridge_set_cursed_highlight(int enabled) { g_cursed_enabled = enabled; }
+
+void bridge_set_cursed(const unsigned long long *objects, int count) {
+    if (count < 0) {
+        count = 0;
+    }
+    if (count > CURSED_MAX) {
+        count = CURSED_MAX;
+    }
+    for (int i = 0; i < count; ++i) {
+        if (objects[i] == 0) {
+            count = i;
+            break;
+        }
+        g_cursed_objects[i] = objects[i];
+    }
+    if (count != g_cursed_count) {
+        memset((void *)g_cursed_have, 0, sizeof(g_cursed_have));
+        g_cursed_count = count;
+    }
+}
+
+int bridge_cursed_snapshot(float *out, int max_entries) {
+    if (out == NULL || !g_cursed_enabled || max_entries <= 0) {
+        return 0;
+    }
+    int count = 0;
+    for (int i = 0; i < g_cursed_count && count < max_entries; ++i) {
+        if (!g_cursed_have[i]) {
+            continue;
+        }
+        float *entry = out + count * 4;
+        entry[0] = g_cursed_world[i][0];
+        entry[1] = g_cursed_world[i][1];
+        entry[2] = g_cursed_world[i][2];
+        entry[3] = (float)i;
+        ++count;
+    }
+    return count;
+}
 
 // Fallback source: the bone object read from EvidenceController.instance (+0x38).
 // Called from the background state thread, so it only stores the pointer.

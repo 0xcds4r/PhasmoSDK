@@ -29,6 +29,8 @@ typedef struct {
     int ready;
     unsigned long long ghost_object;
     unsigned long long bone_object;
+    unsigned long long cursed[7];
+    int cursed_count;
     unsigned long long player_object;
     unsigned long long camera;
 } GameState;

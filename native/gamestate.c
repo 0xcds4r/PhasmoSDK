@@ -27,6 +27,8 @@
 #define LOCAL_PLAYER_CAMERA 0x30
 #define PLAYER_CURRENT_ROOM 0x48
 #define LOCAL_PLAYER_FIRST_PERSON 0x120
+#define LEVEL_CURSED_CONTROLLER 0xa0
+#define CURSED_ITEMS 7
 #define ROOM_NAME 0x80
 
 #define LEVEL_CURRENT_GHOST 0x40
@@ -580,6 +582,19 @@ void gamestate_poll(GameState *state) {
                     state->bone_object = (unsigned long long)bone;
                 }
             }
+        }
+    }
+
+    // Cursed possessions: CursedItemsController holds one pointer per item kind.
+    const uintptr_t cursed_controller = read_u64(level + LEVEL_CURSED_CONTROLLER);
+    if (cursed_controller != 0 && read_u64(cursed_controller) != 0 &&
+        read_u64(cursed_controller + 0x10) != 0) {
+        for (int i = 0; i < CURSED_ITEMS; ++i) {
+            const uintptr_t item = read_u64(cursed_controller + 0x20 + (uintptr_t)i * 8);
+            if (item == 0 || read_u64(item) == 0 || read_u64(item + 0x10) == 0) {
+                continue;
+            }
+            state->cursed[state->cursed_count++] = (unsigned long long)item;
         }
     }
 }

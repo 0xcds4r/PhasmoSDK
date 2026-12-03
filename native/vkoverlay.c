@@ -251,6 +251,7 @@ static volatile int g_marker_visible = 1;
 static volatile int g_banner_visible = 1;
 static volatile int g_skeleton_glow = 1;
 static volatile int g_bone_highlight = 0;
+static volatile int g_cursed_highlight = 0;
 static volatile int g_menu_open = 0;
 static int g_menu_selected = 0;
 static int g_menu_scroll = 0;
@@ -258,7 +259,7 @@ static volatile int g_sprint = 0;
 static volatile int g_speed_enabled = 0;
 static float g_speed_value = 1.6f;
 
-#define MENU_ITEMS 9
+#define MENU_ITEMS 10
 #define MENU_VISIBLE 7
 #define MENU_KIND_TOGGLE 0
 #define MENU_KIND_VALUE 1
@@ -266,16 +267,18 @@ static float g_speed_value = 1.6f;
 static const char *kMenuNames[MENU_ITEMS] = {"Status panel", "Ghost skeleton", "EMF markers",
                                              "Infinite sprint", "Off-screen arrow",
                                              "Hunt banner", "Skeleton glow", "Player speed",
-                                             "Bone ESP"};
+                                             "Bone ESP", "Cursed ESP"};
 static const char *kMenuHints[MENU_ITEMS] = {"Info overlay (F6)", "Bone ESP (F7)",
                                              "Interaction markers (F8)", "Stamina lock (F9)",
                                              "Direction + metres", "STARTED / ENDED notice",
                                              "Soft halo pass", "Walk speed, arrows adjust",
-                                             "Highlight the DNA bone"};
+                                             "Highlight the DNA bone",
+                                             "Cursed possessions"};
 static volatile int *kMenuTargets[MENU_ITEMS] = {&g_panel_visible, &g_esp, &g_emf_visible,
                                                  &g_sprint, &g_marker_visible,
                                                  &g_banner_visible, &g_skeleton_glow,
-                                                 &g_speed_enabled, &g_bone_highlight};
+                                                 &g_speed_enabled, &g_bone_highlight,
+                                                 &g_cursed_highlight};
 static const int kMenuKinds[MENU_ITEMS] = {MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE,
                                            MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE,
                                            MENU_KIND_TOGGLE, MENU_KIND_VALUE};
@@ -389,6 +392,7 @@ static void hotkeys_poll(void) {
         gamestate_keep_speed(g_speed_value);
     }
     bridge_set_bone_highlight(g_bone_highlight);
+    bridge_set_cursed_highlight(g_cursed_highlight);
     if (g_hierarchy_env) {
         static double last_hier = 0.0;
         const double hier_now = now_seconds();
@@ -411,6 +415,7 @@ static void *state_thread(void *argument) {
         GameState state;
         gamestate_poll(&state);
         bridge_set_bone_object(state.bone_object);
+        bridge_set_cursed(state.cursed, state.cursed_count);
         if (dumps < 2 && state.have_player) {
             gamestate_dump_player();
             ++dumps;
@@ -1768,7 +1773,7 @@ static void marker_text(int *xs, int *ys, int *sizes, int *count, int max_tiles,
     }
 }
 
-#define MARKER_MAX_TILES 400
+#define MARKER_MAX_TILES 1400
 
 // The chip is staged in the panel buffer below the panel itself (the panel is at
 // most 36 rows tall, the buffer is 200).
@@ -1984,6 +1989,61 @@ static int rasterize_bone_marker(uint32_t screen_width, uint32_t screen_height, 
                 "BONE", 255, 210, 120, screen_width, screen_height);
     *out_count = count;
     return count;
+}
+
+// Cursed possessions: a violet diamond per item with its name underneath.
+static const char *kCursedNames[7] = {"OUIJA", "MUSIC", "TAROT", "CIRCLE", "MIRROR", "DOLL",
+                                      "PAW"};
+
+static int rasterize_cursed(uint32_t screen_width, uint32_t screen_height, int *xs, int *ys,
+                            int *sizes, int *out_count) {
+    if (!g_panel_visible || !g_cursed_highlight) {
+        return 0;
+    }
+    if (g_state_phase != 4 && g_state_phase != 5) {
+        return 0;
+    }
+    float entries[7 * 4];
+    const int count = bridge_cursed_snapshot(entries, 7);
+    int tiles = 0;
+    const float pulse = 0.5f + 0.5f * sinf((float)now_seconds() * 4.0f);
+    const int radius = 6 + (int)(2.0f * pulse);
+    for (int i = 0; i < count; ++i) {
+        const float *entry = entries + i * 4;
+        const float pair[6] = {entry[0], entry[1], entry[2], entry[0], entry[1], entry[2]};
+        float segment[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+        if (bridge_project_bones(pair, 1, segment, 1, (float)screen_width,
+                                 (float)screen_height) != 1) {
+            continue;
+        }
+        if (!(segment[0] == segment[0]) || !(segment[1] == segment[1])) {
+            continue;
+        }
+        const int px = (int)segment[0];
+        const int py = (int)segment[1];
+        if (px < 6 || py < 6 || px > (int)screen_width - 6 || py > (int)screen_height - 6) {
+            continue;
+        }
+        const int index = (int)entry[3];
+        const char *label =
+            index >= 0 && index < 7 ? kCursedNames[index] : "CURSED";
+        const uint8_t r = 196;
+        const uint8_t g = (uint8_t)(120 + 40 * pulse);
+        const uint8_t b = 255;
+        marker_line(xs, ys, sizes, &tiles, MARKER_MAX_TILES, px, py - radius, px + radius, py, r, g,
+                    b, screen_width, screen_height);
+        marker_line(xs, ys, sizes, &tiles, MARKER_MAX_TILES, px + radius, py, px, py + radius, r, g,
+                    b, screen_width, screen_height);
+        marker_line(xs, ys, sizes, &tiles, MARKER_MAX_TILES, px, py + radius, px - radius, py, r, g,
+                    b, screen_width, screen_height);
+        marker_line(xs, ys, sizes, &tiles, MARKER_MAX_TILES, px - radius, py, px, py - radius, r, g,
+                    b, screen_width, screen_height);
+        const int label_x = px - (int)strlen(label) * GLYPH_PX / 2;
+        marker_text(xs, ys, sizes, &tiles, MARKER_MAX_TILES, label_x, py + radius + 5, label, 220,
+                    180, 255, screen_width, screen_height);
+    }
+    *out_count = tiles;
+    return tiles;
 }
 
 static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int fps) {
@@ -2555,6 +2615,44 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
                     .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
                     .imageOffset = {x, y, 0},
                     .imageExtent = {(uint32_t)bone_sizes[i], (uint32_t)bone_sizes[i], 1},
+                };
+                g_device.CmdCopyBufferToImage(command, g_device.canvas, image,
+                                              VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
+            }
+        }
+    }
+
+    {
+        int cursed_xs[MARKER_MAX_TILES];
+        int cursed_ys[MARKER_MAX_TILES];
+        int cursed_sizes[MARKER_MAX_TILES];
+        int cursed_count = 0;
+        if (rasterize_cursed(chain->extent.width, chain->extent.height, cursed_xs, cursed_ys,
+                             cursed_sizes, &cursed_count)) {
+            if (g_device.FlushMappedMemoryRanges != NULL) {
+                VkMappedMemoryRange canvas_range = {
+                    .sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,
+                    .memory = g_device.canvas_memory,
+                    .offset = 0,
+                    .size = VK_WHOLE_SIZE,
+                };
+                g_device.FlushMappedMemoryRanges(g_device.device, 1, &canvas_range);
+            }
+            for (int i = 0; i < cursed_count; ++i) {
+                const int half = cursed_sizes[i] / 2;
+                const int x = cursed_xs[i] - half;
+                const int y = cursed_ys[i] - half;
+                if (x < 0 || y < 0 || x + cursed_sizes[i] > (int)chain->extent.width ||
+                    y + cursed_sizes[i] > (int)chain->extent.height) {
+                    continue;
+                }
+                VkBufferImageCopy region = {
+                    .bufferOffset = (VkDeviceSize)((y * CANVAS_WIDTH + x) * 4),
+                    .bufferRowLength = CANVAS_WIDTH,
+                    .bufferImageHeight = 0,
+                    .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
+                    .imageOffset = {x, y, 0},
+                    .imageExtent = {(uint32_t)cursed_sizes[i], (uint32_t)cursed_sizes[i], 1},
                 };
                 g_device.CmdCopyBufferToImage(command, g_device.canvas, image,
                                               VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
