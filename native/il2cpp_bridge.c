@@ -1358,6 +1358,15 @@ static void MS_ABI_ATTR dna_spawn_detour(void *self, int32_t arg) {
 
 void bridge_set_bone_highlight(int enabled) { g_bone_enabled = enabled; }
 
+// Fallback source: the bone object read from EvidenceController.instance (+0x38).
+// Called from the background state thread, so it only stores the pointer.
+void bridge_set_bone_object(unsigned long long object) {
+    if (object != 0 && (uint64_t)object != g_bone_instance) {
+        g_bone_instance = (uint64_t)object;
+        g_bone_have = 0;
+    }
+}
+
 int bridge_bone_snapshot(float *out) {
     if (out == NULL || !g_bone_enabled || !g_bone_have) {
         return 0;

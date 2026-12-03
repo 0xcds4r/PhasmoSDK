@@ -49,6 +49,7 @@ int bridge_collect_bones(float *out_world, int max_pairs);
 void bridge_request_bones(void);
 void bridge_request_poll(void);
 void bridge_set_bone_highlight(int enabled);
+void bridge_set_bone_object(unsigned long long object);
 int bridge_bone_snapshot(float *out);
 void bridge_prepare(void);
 void bridge_request_fullbright(int enabled);

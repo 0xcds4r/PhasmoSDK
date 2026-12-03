@@ -50,6 +50,7 @@ static const char *kGhostNames[] = {
 static int g_mem = -1;
 static uintptr_t g_network_static = 0;
 static uintptr_t g_level_static = 0;
+static uintptr_t g_evidence_static = 0;
 static int g_initialised = 0;
 
 // --- raw memory -------------------------------------------------------------
@@ -435,6 +436,9 @@ void gamestate_tick(void) {
     if (g_level_static == 0) {
         g_level_static = resolve_class_static("LevelController");
     }
+    if (g_evidence_static == 0) {
+        g_evidence_static = resolve_class_static("EvidenceController");
+    }
 }
 
 void gamestate_poll(GameState *state) {
@@ -552,4 +556,16 @@ void gamestate_poll(GameState *state) {
         state->phase = PHASE_CONTRACT;
     }
     state->ready = 1;
+
+    // EvidenceController.instance -> bone (DNAEvidence* at +0x38). Kept in the
+    // state so the bridge can resolve its world position on the main thread.
+    if (g_evidence_static != 0) {
+        const uintptr_t evidence = read_u64(g_evidence_static);
+        if (evidence != 0 && read_u64(evidence) != 0 && read_u64(evidence + 0x10) != 0) {
+            const uintptr_t bone = read_u64(evidence + 0x38);
+            if (bone != 0 && read_u64(bone) != 0) {
+                state->bone_object = (unsigned long long)bone;
+            }
+        }
+    }
 }
