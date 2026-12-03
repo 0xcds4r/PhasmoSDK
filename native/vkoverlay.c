@@ -1595,7 +1595,16 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
                                 &to_present);
 
     // Skeleton: one small copy per joint.
-    {
+    if (!g_esp) {
+        // F7 off: clear the cached skeleton, otherwise the last projected bones
+        // keep being copied every frame and the ghost never disappears.
+        pthread_mutex_lock(&g_hud_mutex);
+        g_segment_count = 0;
+        g_bone_count = 0;
+        g_bone_world_count = 0;
+        g_bone_world_prev_count = 0;
+        pthread_mutex_unlock(&g_hud_mutex);
+    } else {
         // Re-project the cached bone pairs with this frame's camera so the
         // skeleton tracks the view at full frame rate.
         float fresh[21 * 6] = {};
