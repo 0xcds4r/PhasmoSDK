@@ -2706,9 +2706,14 @@ int bridge_ghost_screen(int screen_width, int screen_height, float *screen_x,
     // arrow stand still while the player was still turning. The angles keep
     // changing all the way to the sides and behind.
     const float horizontal = sqrtf(vx * vx + vz * vz);
-    const float yaw_side = horizontal > 0.0001f ? vx / horizontal : 0.0f;
-    const float yaw_forward = horizontal > 0.0001f ? -vz / horizontal : -1.0f;
-    const float pitch = atan2f(vy, horizontal);
+    // When the target is almost straight above or below, the horizontal yaw is
+    // degenerate. Treating that as "behind" used to point the arrow down while
+    // the ghost was up: keep it in the front hemisphere so the pitch decides.
+    const int degenerate = horizontal <= 0.0001f;
+    const float yaw_side = degenerate ? 0.0f : vx / horizontal;
+    const float yaw_forward = degenerate ? 1.0f : -vz / horizontal;
+    const float pitch = degenerate ? (vy >= 0.0f ? 1.5707964f : -1.5707964f)
+                                   : atan2f(vy, horizontal);
 
     if (vz < -0.05f) {
         const float clip_x = projection[0] * vx + projection[4] * vy + projection[8] * vz +
@@ -2735,13 +2740,15 @@ int bridge_ghost_screen(int screen_width, int screen_height, float *screen_x,
     if (yaw_forward < 0.0f) {
         // Behind the player: blend the vertical towards "down" as the target goes
         // to the back, so the marker slides along the bottom edge instead of
-        // flipping.
-        const float blend = -yaw_forward;
+        // flipping. The blend fades out when the target is steeply above or below:
+        // a ghost on the upper floor must still point up.
+        const float blend = (-yaw_forward) * fabsf(cosf(pitch));
         direction_y = direction_y * (1.0f - blend) + 1.0f * blend;
     }
 
     if (!is_visible) {
-        // Off screen or behind: place the marker at the edge in that direction.
+        // Off screen or behind: place the marker where the ray towards the target
+        // crosses the screen border, so the arrow and its position agree.
         float dx = direction_x;
         float dy = direction_y;
         const float length = sqrtf(dx * dx + dy * dy);
@@ -2752,8 +2759,26 @@ int bridge_ghost_screen(int screen_width, int screen_height, float *screen_x,
             dx /= length;
             dy /= length;
         }
-        pixel_x = half_w + dx * (half_w - 80.0f);
-        pixel_y = half_h + dy * (half_h - 110.0f);
+        const float limit_x = half_w - 90.0f;
+        const float limit_y = half_h - 120.0f;
+        float scale = 1.0e9f;
+        if (fabsf(dx) > 0.0001f) {
+            const float candidate = limit_x / fabsf(dx);
+            if (candidate < scale) {
+                scale = candidate;
+            }
+        }
+        if (fabsf(dy) > 0.0001f) {
+            const float candidate = limit_y / fabsf(dy);
+            if (candidate < scale) {
+                scale = candidate;
+            }
+        }
+        if (!(scale < 1.0e8f)) {
+            scale = 0.0f;
+        }
+        pixel_x = half_w + dx * scale;
+        pixel_y = half_h + dy * scale;
     }
 
     if (visible != NULL) {
