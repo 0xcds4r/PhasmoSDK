@@ -246,6 +246,7 @@ static unsigned long long g_bridge_ghost = 0;
 static int g_hotkey_ready = 0;
 static int g_panel_visible = 1;
 static volatile int g_esp = 1;
+static volatile int g_emf_visible = 1;
 static volatile int g_sprint = 0;
 
 static unsigned long long g_player_camera = 0;
@@ -276,6 +277,7 @@ static void hotkeys_poll(void) {
             evdevinput_watch(64);  // KEY_F6
             evdevinput_watch(65);  // KEY_F7
             evdevinput_watch(67);  // KEY_F9
+            evdevinput_watch(66);  // KEY_F8
 
         }
     }
@@ -290,6 +292,9 @@ static void hotkeys_poll(void) {
     }
     if (evdevinput_take(67)) {
         g_sprint = !g_sprint;
+    }
+    if (evdevinput_take(66)) {
+        g_emf_visible = !g_emf_visible;
     }
     if (g_sprint) {
         gamestate_keep_stamina(g_player_object);
@@ -592,8 +597,8 @@ static void panel_row_state(PanelCursor *cursor, int fps, int phase, const char 
     }
 }
 
-static void panel_row_hotkeys(PanelCursor *cursor, int esp, int sprint, const char *ghost_room,
-                              const uint8_t theme[3]) {
+static void panel_row_hotkeys(PanelCursor *cursor, int esp, int sprint, int emf,
+                              const char *ghost_room, const uint8_t theme[3]) {
     panel_keycap(cursor, "F6");
     cursor->x += 4;
     panel_text(cursor, "info", PANEL_DIM);
@@ -606,6 +611,13 @@ static void panel_row_hotkeys(PanelCursor *cursor, int esp, int sprint, const ch
     panel_text(cursor, "skeleton", PANEL_DIM);
     cursor->x += 4;
     panel_state(cursor, esp, theme);
+
+    panel_divider(cursor, 12, 0);
+    panel_keycap(cursor, "F8");
+    cursor->x += 4;
+    panel_text(cursor, "emf", PANEL_DIM);
+    cursor->x += 4;
+    panel_state(cursor, emf, theme);
 
     panel_divider(cursor, 12, 0);
     panel_keycap(cursor, "F9");
@@ -637,7 +649,7 @@ static int panel_inside(int width, int height, int x, int y) {
 // Fills the panel for the current state and returns its size.
 static void rasterize_panel(int *width, int *height, int fps, int phase, const char *room,
                             const char *ghost, float distance, const char *favourite, int hunting,
-                            int esp, int sprint, const char *ghost_room) {
+                            int esp, int sprint, int emf, const char *ghost_room) {
     uint8_t theme[3];
     panel_theme(phase, hunting, theme);
     const int show_room = phase == 4 || phase == 5;
@@ -648,7 +660,7 @@ static void rasterize_panel(int *width, int *height, int fps, int phase, const c
                     show_ghost, theme);
     const int state_width = measure.x;
     PanelCursor measure_keys = {0, 0, 0};
-    panel_row_hotkeys(&measure_keys, esp, sprint, ghost_room, theme);
+    panel_row_hotkeys(&measure_keys, esp, sprint, emf, ghost_room, theme);
     const int key_width = measure_keys.x;
 
     int content_width = state_width > key_width ? state_width : key_width;
@@ -703,7 +715,7 @@ static void rasterize_panel(int *width, int *height, int fps, int phase, const c
     panel_row_state(&state, fps, phase, room, ghost, distance, favourite, hunting, show_room,
                     show_ghost, theme);
     PanelCursor keys = {6, 18, 1};
-    panel_row_hotkeys(&keys, esp, sprint, ghost_room, theme);
+    panel_row_hotkeys(&keys, esp, sprint, emf, ghost_room, theme);
 
     *width = panel_width;
     *height = panel_height;
@@ -1327,6 +1339,22 @@ static int rasterize_loading(uint32_t screen_width, uint32_t screen_height, int 
 // the camera matrices and drawn with the remaining photo window.
 static int rasterize_emf(uint32_t screen_width, uint32_t screen_height, int *rects,
                          int max_rects) {
+    if (!g_emf_visible) {
+        return 0;
+    }
+    // No interaction markers while the ghost itself is off camera: they would be
+    // drawn while the off-screen arrow is up, which reads as clutter.
+    {
+        float ghost_x = 0.0f;
+        float ghost_y = 0.0f;
+        float ghost_distance = 0.0f;
+        int ghost_visible = 0;
+        if (bridge_ghost_screen((int)screen_width, (int)screen_height, &ghost_x, &ghost_y,
+                                &ghost_distance, &ghost_visible) &&
+            !ghost_visible) {
+            return 0;
+        }
+    }
     static float entries[32 * 7];
     const int count = bridge_emf_snapshot(entries, 32);
     int drawn = 0;
@@ -1739,7 +1767,7 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         rasterize_panel(&panel_width, &panel_height, fps > 0 ? fps : 0, phase, room,
                         ghost_name[0] == '-' ? "-" : ghost_name,
                         phase == 4 ? bridge_ghost_distance() : -1.0f, ghost_room, hunting,
-                        g_esp, g_sprint, ghost_current);
+                        g_esp, g_sprint, g_emf_visible, ghost_current);
     }
     if (g_device.FlushMappedMemoryRanges != NULL) {
         VkMappedMemoryRange mapped = {

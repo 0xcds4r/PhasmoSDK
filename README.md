@@ -154,13 +154,14 @@ Hotkeys (`/dev/input/event*`, evdev - work regardless of pointer lock):
 | --- | --- |
 | `F6` | hide/show the status panel |
 | `F7` | ghost skeleton on/off |
+| `F8` | EMF interaction markers on/off |
 | `F9` | infinite sprint on/off |
 
 The panel is two lines:
 
 ```
-FPS 74 | contract | Room: Outside | Ghost: Phantom (Robert Douglas) | Ghost room: Basement
-[F6] info ON | [F7] skeleton ON | [F9] sprint ON | bones 21
+FPS 74 | contract | Room: Outside | Ghost: Phantom (12 m) | Fav room: Kitchen
+[F6] info ON | [F7] skeleton ON | [F8] emf ON | [F9] sprint ON | ghost room: Basement
 ```
 
 The phase is derived from memory alone: no `Network.instance` is the menu, no
