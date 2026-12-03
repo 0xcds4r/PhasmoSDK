@@ -1106,6 +1106,7 @@ typedef struct {
     double position_time;
     float position[3];
     int strength;
+    float last_d0;
 } EmfRecord;
 
 static EmfRecord g_emf_records[32];
@@ -1226,6 +1227,11 @@ int bridge_emf_snapshot(float *out, int max_entries) {
         float timer_d0 = 0.0f;
         read_mem((uintptr_t)g_emf_records[i].instance + 0xcc, &timer_cc, sizeof(timer_cc));
         read_mem((uintptr_t)g_emf_records[i].instance + 0xd0, &timer_d0, sizeof(timer_d0));
+        // A jump back to 5.00 means a new interaction on a reused component.
+        if (timer_d0 > g_emf_records[i].last_d0 + 1.0f) {
+            g_emf_records[i].first_seen = now;
+        }
+        g_emf_records[i].last_d0 = timer_d0;
         // +0xD0 is the game's own countdown (5 s). Our own age is used as a
         // fallback: if the game value stalls, the marker must still expire.
         float remaining = timer_d0;
