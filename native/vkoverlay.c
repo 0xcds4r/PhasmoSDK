@@ -868,6 +868,12 @@ static void rasterize_menu(int *out_x, int *out_y, int *out_w, int *out_h, uint3
         }
         const uint8_t *knob = on ? theme : knob_off;
         panel_rect(sx + (on ? 16 : 3), MENU_ROW + sy + 3, 8, 8, knob);
+        // Current value, right-aligned just before the switch.
+        const char *state_text = on ? "ON" : "OFF";
+        const int state_x = sx - 10 - text_width(state_text);
+        const uint8_t *state_color = on ? theme : knob_off;
+        draw_text(state_x, item_y + 13, state_text, state_color[0], state_color[1],
+                  state_color[2]);
     }
 
     const int footer_y = MENU_ROW + MENU_HEIGHT - 32;
