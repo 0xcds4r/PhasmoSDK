@@ -940,9 +940,7 @@ static int rasterize_emf(uint32_t screen_width, uint32_t screen_height, int *rec
             continue;
         }
         char text[40];
-        // Prefer the game's own timer when it looks like a countdown.
-        const float game_timer = entry[6] > 0.0f && entry[6] < 60.0f ? entry[6] : entry[3];
-        snprintf(text, sizeof(text), "EMF %.0f (%.1fs)", entry[4], game_timer);
+        snprintf(text, sizeof(text), "EMF %.0f (%.1fs)", entry[4], entry[6]);
         const int scale = 2;
         const int padding = 6;
         const int text_width = (int)strlen(text) * GLYPH_PX * scale;

@@ -1221,6 +1221,11 @@ int bridge_emf_snapshot(float *out, int max_entries) {
         float timer_d0 = 0.0f;
         read_mem((uintptr_t)g_emf_records[i].instance + 0xcc, &timer_cc, sizeof(timer_cc));
         read_mem((uintptr_t)g_emf_records[i].instance + 0xd0, &timer_d0, sizeof(timer_d0));
+        // +0xD0 is the game's own countdown: it starts at 5.00 on an interaction
+        // and reaches 0 when the photo window closes. +0xCC stays at 20.00.
+        if (timer_d0 <= 0.0f) {
+            continue;
+        }
         entry[5] = timer_cc;
         entry[6] = timer_d0;
         ++count;
