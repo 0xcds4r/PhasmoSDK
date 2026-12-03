@@ -1007,10 +1007,74 @@ static int rasterize_emf(uint32_t screen_width, uint32_t screen_height, int *rec
     return drawn;
 }
 
-// Off-camera ghost marker: an arrow at the screen edge pointing at the ghost plus
-// the distance in metres.
-static int rasterize_ghost_marker(uint32_t screen_width, uint32_t screen_height, int *out_x,
-                                  int *out_y, int *out_w, int *out_h) {
+// Off-camera ghost marker: an arrow at the screen edge pointing at the ghost with
+// the distance next to it. Drawn as small opaque tiles (a rectangle copy cannot
+// blend, so a background plate would be visible otherwise).
+static void marker_tile(int *xs, int *ys, int *sizes, int *count, int max_tiles, int x, int y,
+                        int size, uint8_t r, uint8_t g, uint8_t b, uint32_t screen_width,
+                        uint32_t screen_height) {
+    if (*count >= max_tiles) {
+        return;
+    }
+    const int half = size / 2;
+    if (x < half || y < half || x >= (int)screen_width - half ||
+        y >= (int)screen_height - half) {
+        return;
+    }
+    for (int dy = -half; dy <= half; ++dy) {
+        for (int dx = -half; dx <= half; ++dx) {
+            canvas_plot(x + dx, y + dy, r, g, b);
+        }
+    }
+    xs[*count] = x;
+    ys[*count] = y;
+    sizes[*count] = size;
+    ++*count;
+}
+
+static void marker_line(int *xs, int *ys, int *sizes, int *count, int max_tiles, int x0, int y0,
+                        int x1, int y1, uint8_t r, uint8_t g, uint8_t b,
+                        uint32_t screen_width, uint32_t screen_height) {
+    const int dx = x1 - x0;
+    const int dy = y1 - y0;
+    const int steps = (dx < 0 ? -dx : dx) > (dy < 0 ? -dy : dy) ? (dx < 0 ? -dx : dx)
+                                                                : (dy < 0 ? -dy : dy);
+    for (int i = 0; i <= steps; ++i) {
+        const float t = steps > 0 ? (float)i / (float)steps : 0.0f;
+        marker_tile(xs, ys, sizes, count, max_tiles, x0 + (int)(dx * t), y0 + (int)(dy * t), 3,
+                    r, g, b, screen_width, screen_height);
+    }
+}
+
+static void marker_text(int *xs, int *ys, int *sizes, int *count, int max_tiles, int x, int y,
+                        const char *value, uint8_t r, uint8_t g, uint8_t b,
+                        uint32_t screen_width, uint32_t screen_height) {
+    int cursor = x;
+    for (const char *c = value; *c != 0; ++c) {
+        const unsigned char character = (unsigned char)*c;
+        const char *glyph = font8x8_basic[character < 128 ? character : '?'];
+        for (int row = 0; row < GLYPH_PX; ++row) {
+            for (int column = 0; column < GLYPH_PX; ++column) {
+                if ((glyph[row] & (1 << column)) == 0) {
+                    continue;
+                }
+                for (int dy = 0; dy < 2; ++dy) {
+                    for (int dx = 0; dx < 2; ++dx) {
+                        marker_tile(xs, ys, sizes, count, max_tiles,
+                                    cursor + column * 2 + dx, y + row * 2 + dy, 2, r, g, b,
+                                    screen_width, screen_height);
+                    }
+                }
+            }
+        }
+        cursor += GLYPH_PX * 2;
+    }
+}
+
+#define MARKER_MAX_TILES 400
+
+static int rasterize_ghost_marker(uint32_t screen_width, uint32_t screen_height, int *xs,
+                                  int *ys, int *sizes, int *out_count) {
     float screen_x = 0.0f;
     float screen_y = 0.0f;
     float distance = 0.0f;
@@ -1036,50 +1100,41 @@ static int rasterize_ghost_marker(uint32_t screen_width, uint32_t screen_height,
     const float perpendicular_y = dx;
     const int point_x = (int)screen_x;
     const int point_y = (int)screen_y;
-    const int tip_x = point_x + (int)(dx * 10.0f);
-    const int tip_y = point_y + (int)(dy * 10.0f);
-    const int base1_x = point_x - (int)(dx * 5.0f) + (int)(perpendicular_x * 6.0f);
-    const int base1_y = point_y - (int)(dy * 5.0f) + (int)(perpendicular_y * 6.0f);
-    const int base2_x = point_x - (int)(dx * 5.0f) - (int)(perpendicular_x * 6.0f);
-    const int base2_y = point_y - (int)(dy * 5.0f) - (int)(perpendicular_y * 6.0f);
+    const int tip_x = point_x + (int)(dx * 11.0f);
+    const int tip_y = point_y + (int)(dy * 11.0f);
+    const int base1_x = point_x - (int)(dx * 5.0f) + (int)(perpendicular_x * 7.0f);
+    const int base1_y = point_y - (int)(dy * 5.0f) + (int)(perpendicular_y * 7.0f);
+    const int base2_x = point_x - (int)(dx * 5.0f) - (int)(perpendicular_x * 7.0f);
+    const int base2_y = point_y - (int)(dy * 5.0f) - (int)(perpendicular_y * 7.0f);
 
-    // Just the arrow: the distance lives in the status panel, and a tiny icon
-    // reads better than a wide badge at the screen edge.
-    const int width = 34;
-    const int height = 34;
-    int x = point_x - width / 2;
-    int y = point_y - height / 2;
-    if (x < 2) {
-        x = 2;
+    int count = 0;
+    marker_line(xs, ys, sizes, &count, MARKER_MAX_TILES, tip_x, tip_y, base1_x, base1_y, 255,
+                220, 80, screen_width, screen_height);
+    marker_line(xs, ys, sizes, &count, MARKER_MAX_TILES, tip_x, tip_y, base2_x, base2_y, 255,
+                220, 80, screen_width, screen_height);
+    marker_line(xs, ys, sizes, &count, MARKER_MAX_TILES, base1_x, base1_y, base2_x, base2_y,
+                255, 220, 80, screen_width, screen_height);
+    char text[24];
+    snprintf(text, sizeof(text), "%.0fm", distance);
+    // Place the metres next to the arrow, opposite the screen centre.
+    int text_x = tip_x + (int)(dx * 8.0f) - (dx < 0.0f ? (int)strlen(text) * 16 : 0);
+    int text_y = tip_y + (int)(dy * 8.0f) - 8;
+    if (text_x < 2) {
+        text_x = 2;
     }
-    if (y < 2) {
-        y = 2;
+    if (text_y < 2) {
+        text_y = 2;
     }
-    if (x + width > (int)screen_width - 2) {
-        x = (int)screen_width - width - 2;
+    if (text_x + (int)strlen(text) * 16 > (int)screen_width - 2) {
+        text_x = (int)screen_width - (int)strlen(text) * 16 - 2;
     }
-    if (y + height > (int)screen_height - 2) {
-        y = (int)screen_height - height - 2;
+    if (text_y + 16 > (int)screen_height - 2) {
+        text_y = (int)screen_height - 18;
     }
-    if (width <= 0 || height <= 0 || x < 0 || y < 0) {
-        return 0;
-    }
-    for (int dy2 = 0; dy2 < height; ++dy2) {
-        for (int dx2 = 0; dx2 < width; ++dx2) {
-            const int border = (dx2 == 0 || dy2 == 0 || dx2 == width - 1 || dy2 == height - 1);
-            canvas_plot(x + dx2, y + dy2, border ? 235 : 12, border ? 190 : 14,
-                        border ? 60 : 20);
-        }
-    }
-    canvas_line(tip_x, tip_y, base1_x, base1_y, 255, 220, 80);
-    canvas_line(tip_x, tip_y, base2_x, base2_y, 255, 220, 80);
-    canvas_line(base1_x, base1_y, base2_x, base2_y, 255, 220, 80);
-    (void)distance;
-    *out_x = x;
-    *out_y = y;
-    *out_w = width;
-    *out_h = height;
-    return 1;
+    marker_text(xs, ys, sizes, &count, MARKER_MAX_TILES, text_x, text_y, text, 255, 240, 150,
+                screen_width, screen_height);
+    *out_count = count;
+    return count > 0;
 }
 
 static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int fps) {
@@ -1405,12 +1460,12 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         }
     }
 
-    int ghost_x = 0;
-    int ghost_y = 0;
-    int ghost_w = 0;
-    int ghost_h = 0;
-    if (rasterize_ghost_marker(chain->extent.width, chain->extent.height, &ghost_x, &ghost_y,
-                               &ghost_w, &ghost_h)) {
+    int ghost_xs[MARKER_MAX_TILES];
+    int ghost_ys[MARKER_MAX_TILES];
+    int ghost_sizes[MARKER_MAX_TILES];
+    int ghost_count = 0;
+    if (rasterize_ghost_marker(chain->extent.width, chain->extent.height, ghost_xs, ghost_ys,
+                               ghost_sizes, &ghost_count)) {
         if (g_device.FlushMappedMemoryRanges != NULL) {
             VkMappedMemoryRange canvas_range = {
                 .sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,
@@ -1420,15 +1475,21 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
             };
             g_device.FlushMappedMemoryRanges(g_device.device, 1, &canvas_range);
         }
-        if (ghost_w > 0 && ghost_h > 0 && ghost_x + ghost_w <= (int)chain->extent.width &&
-            ghost_y + ghost_h <= (int)chain->extent.height) {
+        for (int i = 0; i < ghost_count; ++i) {
+            const int half = ghost_sizes[i] / 2;
+            const int x = ghost_xs[i] - half;
+            const int y = ghost_ys[i] - half;
+            if (x < 0 || y < 0 || x + ghost_sizes[i] > (int)chain->extent.width ||
+                y + ghost_sizes[i] > (int)chain->extent.height) {
+                continue;
+            }
             VkBufferImageCopy region = {
-                .bufferOffset = (VkDeviceSize)((ghost_y * CANVAS_WIDTH + ghost_x) * 4),
+                .bufferOffset = (VkDeviceSize)((y * CANVAS_WIDTH + x) * 4),
                 .bufferRowLength = CANVAS_WIDTH,
                 .bufferImageHeight = 0,
                 .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
-                .imageOffset = {ghost_x, ghost_y, 0},
-                .imageExtent = {(uint32_t)ghost_w, (uint32_t)ghost_h, 1},
+                .imageOffset = {x, y, 0},
+                .imageExtent = {(uint32_t)ghost_sizes[i], (uint32_t)ghost_sizes[i], 1},
             };
             g_device.CmdCopyBufferToImage(g_device.command, g_device.canvas, image,
                                           VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
