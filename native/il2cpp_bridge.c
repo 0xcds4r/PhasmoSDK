@@ -121,7 +121,7 @@ typedef struct {
     int writable;
 } BridgeRegion;
 
-#define MAX_BRIDGE_REGIONS 4096
+#define MAX_BRIDGE_REGIONS 65536
 static BridgeRegion g_regions[MAX_BRIDGE_REGIONS];
 static int g_region_count = 0;
 
@@ -148,6 +148,9 @@ static void load_regions(void) {
     fclose(maps);
 }
 
+// The region snapshot is taken once at resolve time. A managed object can live in
+// a mapping created later (or past the old entry cap), and then object_alive lied
+// about a perfectly good object. Reload the maps on a miss, at most once a second.
 static int in_region(uintptr_t address, int want_executable, int want_writable) {
     for (int i = 0; i < g_region_count; ++i) {
         if (address < g_regions[i].start || address >= g_regions[i].end) {
@@ -163,6 +166,21 @@ static int in_region(uintptr_t address, int want_executable, int want_writable) 
     }
     return 0;
 }
+
+static int in_region_refresh(uintptr_t address, int want_executable, int want_writable) {
+    if (in_region(address, want_executable, want_writable)) {
+        return 1;
+    }
+    static double last = 0.0;
+    const double now = now_seconds();
+    if (now - last < 1.0) {
+        return 0;
+    }
+    last = now;
+    load_regions();
+    return in_region(address, want_executable, want_writable);
+}
+
 
 static int readable(uintptr_t address, size_t size) {
     uint8_t probe[8];
@@ -1112,11 +1130,11 @@ static int project_with_matrices(const float view[16], const float projection[16
 // contract ends the ghost objects stay in memory as destroyed shells, and a
 // native call on one of those kills the game.
 static int object_alive(uint64_t object) {
-    if (object == 0 || !in_region((uintptr_t)object, 0, 0)) {
+    if (object == 0 || !in_region_refresh((uintptr_t)object, 0, 0)) {
         return 0;
     }
     const uint64_t klass = read_pointer((uintptr_t)object);
-    if (klass == 0 || !in_region((uintptr_t)klass, 0, 0)) {
+    if (klass == 0 || !in_region_refresh((uintptr_t)klass, 0, 0)) {
         return 0;
     }
     return read_pointer((uintptr_t)object + 0x10) != 0;
@@ -1559,14 +1577,9 @@ int bridge_collect_bones(float *out_world, int max_pairs) {
         bone_fail("target is not a ghost");
         return 0;  // the cached target is the player, not a ghost
     }
-    // The ghost model can live in field_60 or in the male/female model slots.
-    uint64_t model = read_pointer((uintptr_t)g_target + 0x60);
-    if (!object_alive(model)) {
-        model = read_pointer((uintptr_t)g_target + 0x70);
-    }
-    if (!object_alive(model)) {
-        model = read_pointer((uintptr_t)g_target + 0x78);
-    }
+    // +0x60 is the assigned GhostModel. +0x70/+0x78 are GhostModel[] arrays (the
+    // male/female pools), not models: using them here only produced garbage.
+    const uint64_t model = read_pointer((uintptr_t)g_target + 0x60);
     if (!object_alive(model)) {
         static double last_dump = 0.0;
         const double dump_now = now_seconds();
@@ -1827,7 +1840,8 @@ static const char *object_class_name(uint64_t object) {
 
 // Native side of a managed component: usable only while the pointer is mapped.
 static int native_alive(uint64_t native) {
-    return native != 0 && in_region((uintptr_t)native, 0, 0) && readable((uintptr_t)native, 8);
+    return native != 0 && in_region_refresh((uintptr_t)native, 0, 0) &&
+           readable((uintptr_t)native, 8);
 }
 
 int bridge_skeleton(float *out, int max_segments, float screen_width, float screen_height) {
