@@ -919,16 +919,20 @@ void bridge_poll(void) {
         static double last_bone_log = 0.0;
         const int log_now = now_seconds() - last_bone_log > 2.0;
         if (g_bone_instance == 0) {
+            g_bone_have = 0;
             if (log_now) {
                 last_bone_log = now_seconds();
-                bridge_log("bone: highlight on, no Spawn recorded yet");
+                bridge_log("bone: highlight on, no bone known yet");
             }
         } else if (!object_alive(g_bone_instance)) {
+            // Picked up or destroyed: forget the marker in the same tick.
+            g_bone_have = 0;
             if (log_now) {
                 last_bone_log = now_seconds();
-                bridge_log("bone: instance %p is not alive", (void *)g_bone_instance);
+                bridge_log("bone: instance %p is gone", (void *)g_bone_instance);
             }
         } else if (!class_name_contains(g_bone_instance, "DNAEvidence")) {
+            g_bone_have = 0;
             if (log_now) {
                 last_bone_log = now_seconds();
                 bridge_log("bone: instance %p is not DNAEvidence", (void *)g_bone_instance);

@@ -563,7 +563,9 @@ void gamestate_poll(GameState *state) {
         const uintptr_t evidence = read_u64(g_evidence_static);
         if (evidence != 0 && read_u64(evidence) != 0 && read_u64(evidence + 0x10) != 0) {
             const uintptr_t bone = read_u64(evidence + 0x38);
-            if (bone != 0 && read_u64(bone) != 0) {
+            // m_CachedPtr at +0x10 becomes 0 once the object is destroyed; the
+            // field itself stays as a stale pointer after the pickup.
+            if (bone != 0 && read_u64(bone) != 0 && read_u64(bone + 0x10) != 0) {
                 state->bone_object = (unsigned long long)bone;
             }
         }
