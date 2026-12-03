@@ -408,6 +408,7 @@ void gamestate_poll(GameState *state) {
     snprintf(state->player_room, sizeof(state->player_room), "-");
     snprintf(state->ghost, sizeof(state->ghost), "-");
     snprintf(state->ghost_room, sizeof(state->ghost_room), "-");
+    snprintf(state->ghost_current_room, sizeof(state->ghost_current_room), "-");
 
     state->phase = PHASE_UNKNOWN;
     uintptr_t player = 0;
@@ -471,6 +472,9 @@ void gamestate_poll(GameState *state) {
     if (state->phase != PHASE_DEAD) {
         state->phase = PHASE_LOADING;
     }
+    room_name(read_u64(level + LEVEL_CURRENT_GHOST_ROOM), state->ghost_current_room,
+              sizeof(state->ghost_current_room));
+
     const uintptr_t ghost_ai = read_u64(level + LEVEL_CURRENT_GHOST);
     if (ghost_ai == 0 || read_u64(ghost_ai + 0x10) == 0) {
         // Destroyed shell from the previous contract, or not spawned yet.

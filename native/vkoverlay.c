@@ -253,6 +253,7 @@ static unsigned long long g_player_object = 0;
 static char g_state_room[64] = "-";
 static char g_state_ghost[128] = "-";
 static char g_state_ghost_room[64] = "-";
+static char g_state_ghost_current[64] = "-";
 static int g_state_hunting = 0;
 static int g_state_phase = 0;
 static float g_state_interaction[3];
@@ -338,6 +339,8 @@ static void *state_thread(void *argument) {
                  state.have_ghost ? state.ghost : "-");
         snprintf(g_state_ghost_room, sizeof(g_state_ghost_room), "%s",
                  state.have_ghost ? state.ghost_room : "-");
+        snprintf(g_state_ghost_current, sizeof(g_state_ghost_current), "%s",
+                 state.have_ghost ? state.ghost_current_room : "-");
         static int previous_hunting = 0;
         if (state.hunting != previous_hunting) {
             previous_hunting = state.hunting;
@@ -589,9 +592,8 @@ static void panel_row_state(PanelCursor *cursor, int fps, int phase, const char 
     }
 }
 
-static void panel_row_hotkeys(PanelCursor *cursor, int esp, int sprint, int bone_count,
+static void panel_row_hotkeys(PanelCursor *cursor, int esp, int sprint, const char *ghost_room,
                               const uint8_t theme[3]) {
-    char buffer[16];
     panel_keycap(cursor, "F6");
     cursor->x += 4;
     panel_text(cursor, "info", PANEL_DIM);
@@ -612,12 +614,11 @@ static void panel_row_hotkeys(PanelCursor *cursor, int esp, int sprint, int bone
     cursor->x += 4;
     panel_state(cursor, sprint, theme);
 
-    if (bone_count > 0) {
+    if (ghost_room != NULL && ghost_room[0] != '-' && ghost_room[0] != 0) {
         panel_divider(cursor, 12, 0);
-        panel_text(cursor, "bones", PANEL_DIM);
+        panel_text(cursor, "ghost room:", PANEL_DIM);
         cursor->x += 4;
-        snprintf(buffer, sizeof(buffer), "%d", bone_count);
-        panel_text(cursor, buffer, PANEL_AMBER);
+        panel_text(cursor, ghost_room, PANEL_AMBER);
     }
 }
 
@@ -636,7 +637,7 @@ static int panel_inside(int width, int height, int x, int y) {
 // Fills the panel for the current state and returns its size.
 static void rasterize_panel(int *width, int *height, int fps, int phase, const char *room,
                             const char *ghost, float distance, const char *favourite, int hunting,
-                            int esp, int sprint, int bone_count) {
+                            int esp, int sprint, const char *ghost_room) {
     uint8_t theme[3];
     panel_theme(phase, hunting, theme);
     const int show_room = phase == 4 || phase == 5;
@@ -647,7 +648,7 @@ static void rasterize_panel(int *width, int *height, int fps, int phase, const c
                     show_ghost, theme);
     const int state_width = measure.x;
     PanelCursor measure_keys = {0, 0, 0};
-    panel_row_hotkeys(&measure_keys, esp, sprint, bone_count, theme);
+    panel_row_hotkeys(&measure_keys, esp, sprint, ghost_room, theme);
     const int key_width = measure_keys.x;
 
     int content_width = state_width > key_width ? state_width : key_width;
@@ -700,7 +701,7 @@ static void rasterize_panel(int *width, int *height, int fps, int phase, const c
     panel_row_state(&state, fps, phase, room, ghost, distance, favourite, hunting, show_room,
                     show_ghost, theme);
     PanelCursor keys = {6, 18, 1};
-    panel_row_hotkeys(&keys, esp, sprint, bone_count, theme);
+    panel_row_hotkeys(&keys, esp, sprint, ghost_room, theme);
 
     *width = panel_width;
     *height = panel_height;
@@ -1608,12 +1609,14 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
     char room[64];
     char ghost_name[128];
     char ghost_room[64];
+    char ghost_current[64];
     int hunting = 0;
     int phase = 0;
     pthread_mutex_lock(&g_hud_mutex);
     snprintf(room, sizeof(room), "%s", g_state_room);
     snprintf(ghost_name, sizeof(ghost_name), "%s", g_state_ghost);
     snprintf(ghost_room, sizeof(ghost_room), "%s", g_state_ghost_room);
+    snprintf(ghost_current, sizeof(ghost_current), "%s", g_state_ghost_current);
     hunting = g_state_hunting;
     phase = g_state_phase;
     pthread_mutex_unlock(&g_hud_mutex);
@@ -1640,7 +1643,7 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         rasterize_panel(&panel_width, &panel_height, fps > 0 ? fps : 0, phase, room,
                         ghost_name[0] == '-' ? "-" : ghost_name,
                         phase == 4 ? bridge_ghost_distance() : -1.0f, ghost_room, hunting,
-                        g_esp, g_sprint, g_bone_count);
+                        g_esp, g_sprint, ghost_current);
     }
     if (g_device.FlushMappedMemoryRanges != NULL) {
         VkMappedMemoryRange mapped = {
