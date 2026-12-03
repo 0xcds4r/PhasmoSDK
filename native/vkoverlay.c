@@ -673,8 +673,8 @@ static void rasterize_panel(int *width, int *height, int fps, int phase, const c
         }
     }
     // Hairline outline: the lit edges take the theme colour, the far ones fade out.
-    uint8_t edge_dark[3] = {(uint8_t)(theme[0] / 4), (uint8_t)(theme[1] / 4),
-                            (uint8_t)(theme[2] / 4)};
+    uint8_t edge_dark[3] = {(uint8_t)(theme[0] / 2), (uint8_t)(theme[1] / 2),
+                            (uint8_t)(theme[2] / 2)};
     for (int y = 0; y < panel_height; ++y) {
         for (int x = 0; x <= panel_max_x(panel_width, y); ++x) {
             if (!panel_inside(panel_width, panel_height, x, y)) {
@@ -687,7 +687,9 @@ static void rasterize_panel(int *width, int *height, int fps, int phase, const c
             if (!left && !right && !top && !bottom) {
                 continue;
             }
-            const uint8_t *color = (left || top) ? theme : edge_dark;
+            // The clipped corner is a lit diagonal, not the dim right edge.
+            const int diagonal = right && y < 7;
+            const uint8_t *color = (left || top || diagonal) ? theme : edge_dark;
             put_pixel(x, y, color[0], color[1], color[2]);
         }
     }
