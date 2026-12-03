@@ -1725,19 +1725,41 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         panel_height = (int)chain->extent.height - 8;
     }
     if (panel_width > 0 && panel_height > 0) {
-        VkBufferImageCopy region = {
-            .bufferOffset = 0,
-            // Rows in the staging buffer are PANEL_MAX_WIDTH wide; without this
-            // the copy would read them as panel_width and smear the text.
-            .bufferRowLength = PANEL_MAX_WIDTH,
-            .bufferImageHeight = 0,
-            .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
-            // Bottom-left corner of the screen.
-            .imageOffset = {8, (int)chain->extent.height - panel_height - 8, 0},
-            .imageExtent = {(uint32_t)panel_width, (uint32_t)panel_height, 1},
-        };
-        g_device.CmdCopyBufferToImage(command, g_device.buffer, image,
-                                      VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
+        // Bottom-left corner of the screen. The copy is split per row for the
+        // clipped corner: those rows are one pixel shorter each, so the scene
+        // shows through and the diagonal edge is a real cut instead of whatever
+        // was left in the staging buffer.
+        const int panel_x = 8;
+        const int panel_y = (int)chain->extent.height - panel_height - 8;
+        int row = 0;
+        while (row < panel_height) {
+            int strip_height = 1;
+            int strip_width = panel_width;
+            if (row < 7) {
+                strip_width = panel_width - 7 + row;
+                if (strip_width < 1) {
+                    strip_width = 1;
+                }
+            } else {
+                strip_height = panel_height - row;
+            }
+            if (panel_x + strip_width > (int)chain->extent.width) {
+                strip_width = (int)chain->extent.width - panel_x;
+            }
+            VkBufferImageCopy strip = {
+                .bufferOffset = (VkDeviceSize)((size_t)row * PANEL_MAX_WIDTH * 4),
+                // Rows in the staging buffer are PANEL_MAX_WIDTH wide; without this
+                // the copy would read them as panel_width and smear the text.
+                .bufferRowLength = PANEL_MAX_WIDTH,
+                .bufferImageHeight = 0,
+                .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
+                .imageOffset = {panel_x, panel_y + row, 0},
+                .imageExtent = {(uint32_t)strip_width, (uint32_t)strip_height, 1},
+            };
+            g_device.CmdCopyBufferToImage(command, g_device.buffer, image,
+                                          VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &strip);
+            row += strip_height;
+        }
     }
 
     VkImageMemoryBarrier to_present = to_transfer;
