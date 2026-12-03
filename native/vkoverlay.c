@@ -296,7 +296,7 @@ static void hotkeys_poll(void) {
             evdevinput_watch(65);  // KEY_F7
             evdevinput_watch(67);  // KEY_F9
             evdevinput_watch(66);  // KEY_F8
-            evdevinput_watch(95);   // KEY_F11
+            evdevinput_watch(87);   // KEY_F11
             evdevinput_watch(103);  // KEY_UP
             evdevinput_watch(108);  // KEY_DOWN
             evdevinput_watch(28);   // KEY_ENTER
@@ -319,7 +319,7 @@ static void hotkeys_poll(void) {
     if (evdevinput_take(66)) {
         g_emf_visible = !g_emf_visible;
     }
-    if (evdevinput_take(95)) {
+    if (evdevinput_take(87)) {
         g_menu_open = !g_menu_open;
     }
     if (g_menu_open) {
