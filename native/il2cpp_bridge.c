@@ -1102,6 +1102,7 @@ static void *g_original_update = NULL;
 typedef struct {
     uint64_t instance;
     double timestamp;
+    double first_seen;
     double position_time;
     float position[3];
     int strength;
@@ -1131,6 +1132,7 @@ static void record_emf(uint64_t instance, double now) {
         slot = g_emf_record_count++;
         memset(&g_emf_records[slot], 0, sizeof(EmfRecord));
         g_emf_records[slot].instance = instance;
+        g_emf_records[slot].first_seen = now;
     }
     // Only bookkeeping here: this runs inside EMF.Update, and calling back into
     // Unity from there deadlocked. The position is resolved later from our own
@@ -1224,13 +1226,18 @@ int bridge_emf_snapshot(float *out, int max_entries) {
         float timer_d0 = 0.0f;
         read_mem((uintptr_t)g_emf_records[i].instance + 0xcc, &timer_cc, sizeof(timer_cc));
         read_mem((uintptr_t)g_emf_records[i].instance + 0xd0, &timer_d0, sizeof(timer_d0));
-        // +0xD0 is the game's own countdown: it starts at 5.00 on an interaction
-        // and reaches 0 when the photo window closes. +0xCC stays at 20.00.
-        if (timer_d0 <= 0.0f) {
+        // +0xD0 is the game's own countdown (5 s). Our own age is used as a
+        // fallback: if the game value stalls, the marker must still expire.
+        float remaining = timer_d0;
+        const float own = (float)(5.0 - (now - g_emf_records[i].first_seen));
+        if (own < remaining) {
+            remaining = own;
+        }
+        if (remaining <= 0.0f) {
             continue;
         }
         entry[5] = timer_cc;
-        entry[6] = timer_d0;
+        entry[6] = remaining;
         ++count;
     }
     pthread_mutex_unlock(&g_emf_mutex);
