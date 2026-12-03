@@ -47,6 +47,7 @@ int bridge_collect_bones(float *out_world, int max_pairs);
 // Post bone collection to the main-thread hook and read the last result. The
 // presenting thread never calls managed code.
 void bridge_request_bones(void);
+void bridge_request_poll(void);
 void bridge_prepare(void);
 void bridge_request_fullbright(int enabled);
 int bridge_cached_bones(float *out, int max_pairs, unsigned *generation);

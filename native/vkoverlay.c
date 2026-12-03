@@ -952,18 +952,32 @@ static void update_bridge(uint32_t screen_width, uint32_t screen_height) {
     // The skeleton is rebuilt at 25 Hz: each bone is a managed call from the
     // presenting thread, and 70 times a second occasionally wedged the game.
     static double last_skeleton = 0.0;
+    static double last_poll = 0.0;
     const double skeleton_now = now_seconds();
-    if (!settled || !g_esp) {
+    if (!settled) {
         pthread_mutex_lock(&g_hud_mutex);
         g_segment_count = 0;
         pthread_mutex_unlock(&g_hud_mutex);
-    } else if (skeleton_now - last_skeleton > (g_state_hunting ? 0.08 : 0.04)) {
-        last_skeleton = skeleton_now;
-        bridge_set_target(target);
-        // First call resolves the runtime and installs the update hook; the hook
-        // then performs the poll and the bone collection on the main thread.
-        bridge_prepare();
-        bridge_request_bones();
+    } else if (g_esp) {
+        if (skeleton_now - last_skeleton > (g_state_hunting ? 0.08 : 0.04)) {
+            last_skeleton = skeleton_now;
+            bridge_set_target(target);
+            // First call resolves the runtime and installs the update hook; the hook
+            // then performs the poll and the bone collection on the main thread.
+            bridge_prepare();
+            bridge_request_bones();
+        }
+    } else {
+        pthread_mutex_lock(&g_hud_mutex);
+        g_segment_count = 0;
+        pthread_mutex_unlock(&g_hud_mutex);
+        // F7 off: still poll the ghost every 200 ms so the panel distance lives.
+        if (skeleton_now - last_poll > 0.2) {
+            last_poll = skeleton_now;
+            bridge_set_target(target);
+            bridge_prepare();
+            bridge_request_poll();
+        }
     }
 }
 

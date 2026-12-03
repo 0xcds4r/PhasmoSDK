@@ -1146,6 +1146,7 @@ static int object_alive(uint64_t object) {
 // thread every frame.
 
 static volatile int g_job_bones = 0;
+static volatile int g_job_skeleton = 0;
 static volatile int g_job_fullbright = -1;
 static float g_bone_cache[21 * 6];
 static int g_bone_cache_count = 0;
@@ -1340,7 +1341,13 @@ static void *swap_method_pointer(void *klass, const char *name, void *detour,
     return written == (ssize_t)sizeof(detour) ? original : NULL;
 }
 
-void bridge_request_bones(void) { g_job_bones = 1; }
+void bridge_request_bones(void) {
+    g_job_skeleton = 1;
+    g_job_bones = 1;
+}
+
+// Poll only: refreshes the ghost position/distance without collecting the bones.
+void bridge_request_poll(void) { g_job_bones = 1; }
 
 // Resolves the runtime and installs the main-thread hook. Called once from the
 // presenting thread at the first skeleton request; afterwards every managed call
@@ -1479,6 +1486,10 @@ static void run_jobs(void) {
     g_job_bones = 0;
     bridge_poll();
     update_emf_positions();
+    if (!g_job_skeleton) {
+        return;
+    }
+    g_job_skeleton = 0;
     float world[21 * 6];
     const int pairs = bridge_collect_bones(world, 21);
     pthread_mutex_lock(&g_bone_mutex);
