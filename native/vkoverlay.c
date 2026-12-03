@@ -925,11 +925,11 @@ static int rasterize_notice(uint32_t screen_width, int *out_x, int *out_y, int *
 // the camera matrices and drawn with the remaining photo window.
 static int rasterize_emf(uint32_t screen_width, uint32_t screen_height, int *rects,
                          int max_rects) {
-    static float entries[32 * 5];
+    static float entries[32 * 7];
     const int count = bridge_emf_snapshot(entries, 32);
     int drawn = 0;
     for (int i = 0; i < count && drawn < max_rects; ++i) {
-        const float *entry = entries + i * 5;
+        const float *entry = entries + i * 7;
         const float pair[6] = {entry[0], entry[1], entry[2], entry[0], entry[1], entry[2]};
         float segment[4] = {0.0f, 0.0f, 0.0f, 0.0f};
         if (bridge_project_bones(pair, 1, segment, 1, (float)screen_width,
@@ -940,7 +940,9 @@ static int rasterize_emf(uint32_t screen_width, uint32_t screen_height, int *rec
             continue;
         }
         char text[40];
-        snprintf(text, sizeof(text), "EMF %.0f (%.1fs)", entry[4], entry[3]);
+        // Prefer the game's own timer when it looks like a countdown.
+        const float game_timer = entry[6] > 0.0f && entry[6] < 60.0f ? entry[6] : entry[3];
+        snprintf(text, sizeof(text), "EMF %.0f (%.1fs)", entry[4], game_timer);
         const int scale = 2;
         const int padding = 6;
         const int text_width = (int)strlen(text) * GLYPH_PX * scale;

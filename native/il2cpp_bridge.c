@@ -1175,6 +1175,11 @@ static void update_emf_positions(void) {
         }
         int strength = 0;
         read_mem((uintptr_t)instance + 0x28, &strength, sizeof(strength));
+        float timer_cc = 0.0f;
+        float timer_d0 = 0.0f;
+        read_mem((uintptr_t)instance + 0xcc, &timer_cc, sizeof(timer_cc));
+        read_mem((uintptr_t)instance + 0xd0, &timer_d0, sizeof(timer_d0));
+        bridge_log("emf: strength %d cc %.2f d0 %.2f", strength, timer_cc, timer_d0);
         pthread_mutex_lock(&g_emf_mutex);
         for (int k = 0; k < g_emf_record_count; ++k) {
             if (g_emf_records[k].instance == instance) {
@@ -1192,7 +1197,8 @@ static void MS_ABI_ATTR emf_update_detour(void *self) {
     ((UpdateThunk)g_original_emf_update)(self);
 }
 
-// Snapshot for the renderer: 5 floats per entry (x, y, z, remaining, strength).
+// Snapshot for the renderer: 7 floats per entry
+// (x, y, z, remaining, strength, timer_cc, timer_d0).
 int bridge_emf_snapshot(float *out, int max_entries) {
     if (out == NULL || max_entries <= 0) {
         return 0;
@@ -1205,12 +1211,18 @@ int bridge_emf_snapshot(float *out, int max_entries) {
         if (age < 0.0 || age > 20.0 || g_emf_records[i].position_time == 0.0) {
             continue;
         }
-        float *entry = out + count * 5;
+        float *entry = out + count * 7;
         entry[0] = g_emf_records[i].position[0];
         entry[1] = g_emf_records[i].position[1];
         entry[2] = g_emf_records[i].position[2];
         entry[3] = (float)(20.0 - age);
         entry[4] = (float)g_emf_records[i].strength;
+        float timer_cc = 0.0f;
+        float timer_d0 = 0.0f;
+        read_mem((uintptr_t)g_emf_records[i].instance + 0xcc, &timer_cc, sizeof(timer_cc));
+        read_mem((uintptr_t)g_emf_records[i].instance + 0xd0, &timer_d0, sizeof(timer_d0));
+        entry[5] = timer_cc;
+        entry[6] = timer_d0;
         ++count;
     }
     pthread_mutex_unlock(&g_emf_mutex);
