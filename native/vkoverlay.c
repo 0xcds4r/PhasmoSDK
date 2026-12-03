@@ -221,12 +221,13 @@ static void draw_text(int origin_x, int origin_y, const char *text, uint8_t r, u
 
 // --- HUD content ------------------------------------------------------------
 
-#define HUD_MAX_LINES 6
-#define HUD_LINE_LENGTH 96
-
-static char g_hud_lines[HUD_MAX_LINES][HUD_LINE_LENGTH];
-static int g_hud_line_count = 0;
 static pthread_mutex_t g_hud_mutex = PTHREAD_MUTEX_INITIALIZER;
+
+// FPS sparkline shown next to the counter: one bar per sample.
+#define PANEL_FPS_SAMPLES 24
+static int g_fps_history[PANEL_FPS_SAMPLES];
+static int g_fps_history_count = 0;
+static double g_fps_history_time = 0.0;
 
 // Object tracked by the il2cpp bridge (ghost when present, otherwise player).
 static unsigned long long g_bridge_target = 0;
@@ -299,27 +300,6 @@ static void hotkeys_poll(void) {
             bridge_hierarchy_dump();
         }
     }
-}
-
-static void hud_set_line(int index, const char *text) {
-    if (index < 0 || index >= HUD_MAX_LINES) {
-        return;
-    }
-    pthread_mutex_lock(&g_hud_mutex);
-    snprintf(g_hud_lines[index], HUD_LINE_LENGTH, "%s", text);
-    if (index + 1 > g_hud_line_count) {
-        g_hud_line_count = index + 1;
-    }
-    pthread_mutex_unlock(&g_hud_mutex);
-}
-
-static void hud_set_linef(int index, const char *format, ...) {
-    char buffer[HUD_LINE_LENGTH];
-    va_list args;
-    va_start(args, format);
-    vsnprintf(buffer, sizeof(buffer), format, args);
-    va_end(args);
-    hud_set_line(index, buffer);
 }
 
 // --- background state reader ------------------------------------------------
@@ -405,41 +385,322 @@ static void start_state_thread(void) {
 
 static uint32_t family_for_queue(VkQueue queue);
 
-// Fills the panel for the current lines and returns its size.
-static void rasterize_panel(int *width, int *height) {
-    char lines[HUD_MAX_LINES][HUD_LINE_LENGTH];
-    int count = 0;
-    pthread_mutex_lock(&g_hud_mutex);
-    count = g_hud_line_count;
-    memcpy(lines, g_hud_lines, sizeof(lines));
-    pthread_mutex_unlock(&g_hud_mutex);
+// --- status panel -----------------------------------------------------------
+//
+// Layout follows the overlay mock-up: a clipped top-right corner, a 2 px accent
+// bar on the left, a dark scanlined body and segments separated by hairlines.
+// Everything is drawn with the 8 px bitmap font, so values are laid out by hand.
 
-    int panel_width = 0;
-    for (int i = 0; i < count; ++i) {
-        const int line_width = text_width(lines[i]);
-        if (line_width > panel_width) {
-            panel_width = line_width;
+typedef struct {
+    int x;
+    int y;
+    int draw;  // 0 = measure only
+} PanelCursor;
+
+static const uint8_t PANEL_INK[3] = {217, 232, 236};
+static const uint8_t PANEL_DIM[3] = {126, 147, 159};
+static const uint8_t PANEL_OFF[3] = {102, 115, 124};
+static const uint8_t PANEL_AMBER[3] = {255, 194, 74};
+
+static const char *phase_name(int phase) {
+    static const char *names[] = {"unknown", "menu", "lobby", "loading", "contract", "dead"};
+    if (phase < 0 || phase >= (int)(sizeof(names) / sizeof(names[0]))) {
+        return "unknown";
+    }
+    return names[phase];
+}
+
+static void panel_theme(int phase, int hunting, uint8_t out[3]) {
+    if (hunting) {
+        out[0] = 255;
+        out[1] = 74;
+        out[2] = 74;
+        return;
+    }
+    switch (phase) {
+        case 1:  // menu
+            out[0] = 154;
+            out[1] = 167;
+            out[2] = 178;
+            break;
+        case 2:  // lobby
+            out[0] = 127;
+            out[1] = 182;
+            out[2] = 255;
+            break;
+        case 3:  // loading
+            out[0] = 255;
+            out[1] = 194;
+            out[2] = 74;
+            break;
+        case 5:  // dead
+            out[0] = 181;
+            out[1] = 139;
+            out[2] = 255;
+            break;
+        default:  // contract / unknown
+            out[0] = 127;
+            out[1] = 240;
+            out[2] = 224;
+            break;
+    }
+}
+
+static void panel_rect(int x, int y, int w, int h, const uint8_t color[3]) {
+    for (int dy = 0; dy < h; ++dy) {
+        for (int dx = 0; dx < w; ++dx) {
+            put_pixel(x + dx, y + dy, color[0], color[1], color[2]);
         }
     }
-    panel_width += PANEL_PADDING * 2;
-    int panel_height = count * LINE_HEIGHT + PANEL_PADDING * 2;
-    if (panel_width > PANEL_MAX_WIDTH) {
-        panel_width = PANEL_MAX_WIDTH;
-    }
-    if (panel_height > PANEL_MAX_HEIGHT) {
-        panel_height = PANEL_MAX_HEIGHT;
-    }
+}
 
+static void panel_text(PanelCursor *cursor, const char *text, const uint8_t color[3]) {
+    if (cursor->draw) {
+        draw_text(cursor->x, cursor->y, text, color[0], color[1], color[2]);
+    }
+    cursor->x += text_width(text);
+}
+
+static void panel_divider(PanelCursor *cursor, int height, int y_offset) {
+    static const uint8_t line[3] = {27, 38, 48};
+    cursor->x += 6;
+    if (cursor->draw) {
+        panel_rect(cursor->x, cursor->y + y_offset, 1, height, line);
+    }
+    cursor->x += 1 + 6;
+}
+
+static void panel_sparkline(PanelCursor *cursor, const uint8_t theme[3]) {
+    const int height = 8;
+    if (cursor->draw) {
+        for (int i = 0; i < PANEL_FPS_SAMPLES; ++i) {
+            int value = g_fps_history[i];
+            if (value < 1) {
+                value = 1;
+            }
+            if (value > 120) {
+                value = 120;
+            }
+            int bar = (value * height + 119) / 120;
+            if (bar < 1) {
+                bar = 1;
+            }
+            panel_rect(cursor->x + i, cursor->y + height - bar, 1, bar, theme);
+        }
+    }
+    cursor->x += PANEL_FPS_SAMPLES;
+}
+
+static void panel_proximity(PanelCursor *cursor, float distance, const uint8_t theme[3]) {
+    static const uint8_t track[3] = {35, 45, 52};
+    const int width = 22;
+    const int height = 3;
+    const int y = cursor->y + (8 - height) / 2;
+    if (cursor->draw) {
+        panel_rect(cursor->x, y, width, height, track);
+        float ratio = 1.0f - distance / 40.0f;
+        if (ratio < 0.18f) {
+            ratio = 0.18f;  // never an empty bar
+        }
+        if (ratio > 1.0f) {
+            ratio = 1.0f;
+        }
+        panel_rect(cursor->x, y, (int)((float)width * ratio), height, theme);
+    }
+    cursor->x += width;
+}
+
+static void panel_keycap(PanelCursor *cursor, const char *text) {
+    static const uint8_t border[3] = {74, 86, 94};
+    static const uint8_t bottom[3] = {96, 110, 118};
+    const int width = text_width(text) + 6;
+    const int height = 12;
+    if (cursor->draw) {
+        panel_rect(cursor->x, cursor->y, width, 1, border);
+        panel_rect(cursor->x, cursor->y + 1, 1, height - 1, border);
+        panel_rect(cursor->x + width - 1, cursor->y + 1, 1, height - 1, border);
+        panel_rect(cursor->x, cursor->y + height - 2, width, 2, bottom);
+        draw_text(cursor->x + 3, cursor->y + 2, text, PANEL_INK[0], PANEL_INK[1], PANEL_INK[2]);
+    }
+    cursor->x += width;
+}
+
+static void panel_state(PanelCursor *cursor, int enabled, const uint8_t theme[3]) {
+    panel_text(cursor, enabled ? "ON" : "OFF", enabled ? theme : PANEL_OFF);
+}
+
+static void panel_hunt_tag(PanelCursor *cursor, const uint8_t red[3]) {
+    static const uint8_t ink[3] = {22, 9, 10};
+    const char *text = "HUNTING";
+    const int width = text_width(text) + 8;
+    const int height = 10;
+    if (cursor->draw) {
+        panel_rect(cursor->x, cursor->y - 1, width, height, red);
+        draw_text(cursor->x + 4, cursor->y, text, ink[0], ink[1], ink[2]);
+    }
+    cursor->x += width;
+}
+
+static void panel_row_state(PanelCursor *cursor, int fps, int phase, const char *room,
+                            const char *ghost, float distance, const char *favourite,
+                            int hunting, int show_room, int show_ghost, const uint8_t theme[3]) {
+    char buffer[64];
+    panel_text(cursor, "FPS", PANEL_DIM);
+    cursor->x += 4;
+    snprintf(buffer, sizeof(buffer), "%d", fps);
+    panel_text(cursor, buffer, PANEL_INK);
+    cursor->x += 4;
+    panel_sparkline(cursor, theme);
+
+    panel_divider(cursor, 8, 0);
+    if (cursor->draw) {
+        panel_rect(cursor->x, cursor->y + 2, 4, 4, theme);
+    }
+    cursor->x += 4 + 4;
+    panel_text(cursor, phase_name(phase), theme);
+
+    if (show_room) {
+        panel_divider(cursor, 8, 0);
+        panel_text(cursor, "Room:", PANEL_DIM);
+        cursor->x += 4;
+        panel_text(cursor, room, PANEL_INK);
+    }
+    if (show_ghost) {
+        panel_divider(cursor, 8, 0);
+        panel_text(cursor, "Ghost:", PANEL_DIM);
+        cursor->x += 4;
+        panel_text(cursor, ghost, PANEL_INK);
+        if (distance >= 0.0f) {
+            cursor->x += 4;
+            snprintf(buffer, sizeof(buffer), "(%d m)", (int)(distance + 0.5f));
+            panel_text(cursor, buffer, theme);
+            cursor->x += 6;
+            panel_proximity(cursor, distance, theme);
+        }
+        panel_divider(cursor, 8, 0);
+        panel_text(cursor, "Fav room:", PANEL_DIM);
+        cursor->x += 4;
+        panel_text(cursor, favourite, PANEL_INK);
+    }
+    if (hunting) {
+        cursor->x += 8;
+        panel_hunt_tag(cursor, theme);
+    }
+}
+
+static void panel_row_hotkeys(PanelCursor *cursor, int esp, int sprint, int bone_count,
+                              const uint8_t theme[3]) {
+    char buffer[16];
+    panel_keycap(cursor, "F6");
+    cursor->x += 4;
+    panel_text(cursor, "info", PANEL_DIM);
+    cursor->x += 4;
+    panel_state(cursor, 1, theme);  // the panel is visible, otherwise this is not drawn
+
+    panel_divider(cursor, 12, 0);
+    panel_keycap(cursor, "F7");
+    cursor->x += 4;
+    panel_text(cursor, "skeleton", PANEL_DIM);
+    cursor->x += 4;
+    panel_state(cursor, esp, theme);
+
+    panel_divider(cursor, 12, 0);
+    panel_keycap(cursor, "F9");
+    cursor->x += 4;
+    panel_text(cursor, "sprint", PANEL_DIM);
+    cursor->x += 4;
+    panel_state(cursor, sprint, theme);
+
+    if (bone_count > 0) {
+        panel_divider(cursor, 12, 0);
+        panel_text(cursor, "bones", PANEL_DIM);
+        cursor->x += 4;
+        snprintf(buffer, sizeof(buffer), "%d", bone_count);
+        panel_text(cursor, buffer, PANEL_AMBER);
+    }
+}
+
+// The outline is a rectangle with the top-right corner cut at 45 degrees.
+static int panel_max_x(int width, int y) {
+    if (y < 7) {
+        return width - 7 + y;
+    }
+    return width - 1;
+}
+
+static int panel_inside(int width, int height, int x, int y) {
+    return x >= 0 && y >= 0 && y < height && x <= panel_max_x(width, y);
+}
+
+// Fills the panel for the current state and returns its size.
+static void rasterize_panel(int *width, int *height, int fps, int phase, const char *room,
+                            const char *ghost, float distance, const char *favourite, int hunting,
+                            int esp, int sprint, int bone_count) {
+    uint8_t theme[3];
+    panel_theme(phase, hunting, theme);
+    const int show_room = phase != 1 && phase != 3;
+    const int show_ghost = phase == 4 || phase == 5;
+
+    PanelCursor measure = {0, 0, 0};
+    panel_row_state(&measure, fps, phase, room, ghost, distance, favourite, hunting, show_room,
+                    show_ghost, theme);
+    const int state_width = measure.x;
+    PanelCursor measure_keys = {0, 0, 0};
+    panel_row_hotkeys(&measure_keys, esp, sprint, bone_count, theme);
+    const int key_width = measure_keys.x;
+
+    int content_width = state_width > key_width ? state_width : key_width;
+    if (content_width > PANEL_MAX_WIDTH - 16) {
+        content_width = PANEL_MAX_WIDTH - 16;
+    }
+    const int panel_width = content_width + 6 + 7 + 1;
+    const int panel_height = 36;
+
+    // Body: near-black with a faint scanline every third row.
+    static const uint8_t body[3] = {5, 9, 13};
+    static const uint8_t scanline[3] = {8, 11, 15};
     for (int y = 0; y < panel_height; ++y) {
-        for (int x = 0; x < panel_width; ++x) {
-            const int border = (x == 0 || y == 0 || x == panel_width - 1 ||
-                                y == panel_height - 1);
-            put_pixel(x, y, border ? 90 : 10, border ? 90 : 12, border ? 90 : 16);
+        const int max_x = panel_max_x(panel_width, y);
+        for (int x = 0; x <= max_x; ++x) {
+            put_pixel(x, y, body[0], body[1], body[2]);
+        }
+        if (y % 3 == 2) {
+            for (int x = 0; x <= max_x; ++x) {
+                put_pixel(x, y, scanline[0], scanline[1], scanline[2]);
+            }
         }
     }
-    for (int i = 0; i < count; ++i) {
-        draw_text(PANEL_PADDING, PANEL_PADDING + i * LINE_HEIGHT, lines[i], 120, 255, 140);
+    // Hairline outline: the lit edges take the theme colour, the far ones fade out.
+    uint8_t edge_dark[3] = {(uint8_t)(theme[0] / 4), (uint8_t)(theme[1] / 4),
+                            (uint8_t)(theme[2] / 4)};
+    for (int y = 0; y < panel_height; ++y) {
+        for (int x = 0; x <= panel_max_x(panel_width, y); ++x) {
+            if (!panel_inside(panel_width, panel_height, x, y)) {
+                continue;
+            }
+            const int left = !panel_inside(panel_width, panel_height, x - 1, y);
+            const int right = !panel_inside(panel_width, panel_height, x + 1, y);
+            const int top = !panel_inside(panel_width, panel_height, x, y - 1);
+            const int bottom = !panel_inside(panel_width, panel_height, x, y + 1);
+            if (!left && !right && !top && !bottom) {
+                continue;
+            }
+            const uint8_t *color = (left || top) ? theme : edge_dark;
+            put_pixel(x, y, color[0], color[1], color[2]);
+        }
     }
+    // 2 px accent bar on the left, inset from the outline.
+    for (int y = 2; y < panel_height - 2; ++y) {
+        put_pixel(1, y, theme[0], theme[1], theme[2]);
+        put_pixel(2, y, theme[0], theme[1], theme[2]);
+    }
+
+    PanelCursor state = {6, 6, 1};
+    panel_row_state(&state, fps, phase, room, ghost, distance, favourite, hunting, show_room,
+                    show_ghost, theme);
+    PanelCursor keys = {6, 18, 1};
+    panel_row_hotkeys(&keys, esp, sprint, bone_count, theme);
+
     *width = panel_width;
     *height = panel_height;
 }
@@ -1218,37 +1479,29 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
     hunting = g_state_hunting;
     phase = g_state_phase;
     pthread_mutex_unlock(&g_hud_mutex);
-    static const char *kPhaseNames[] = {"unknown", "menu", "lobby", "loading", "contract",
-                                        "dead"};
-    const char *phase_name =
-        phase >= 0 && phase < (int)(sizeof(kPhaseNames) / sizeof(kPhaseNames[0]))
-            ? kPhaseNames[phase]
-            : "unknown";
-    char ghost_field[160];
-    if (phase == 4 && ghost_name[0] != '-') {
-        snprintf(ghost_field, sizeof(ghost_field), "%s (%.0f m)", ghost_name,
-                 bridge_ghost_distance());
-    } else {
-        snprintf(ghost_field, sizeof(ghost_field), "%s", ghost_name);
-    }
-    hud_set_linef(0, "FPS %d | %s | Room: %s | Ghost: %s | Fav room: %s%s",
-                  fps > 0 ? fps : 0, phase_name, room, ghost_field, ghost_room,
-                  hunting ? " HUNTING" : "");
-    if (g_bone_count > 0) {
-        hud_set_linef(1, "[F6] info %s | [F7] skeleton %s | [F9] sprint %s | bones %d",
-                      g_panel_visible ? "ON" : "OFF", g_esp ? "ON" : "OFF",
-                      g_sprint ? "ON" : "OFF", g_bone_count);
-    } else {
-        hud_set_linef(1, "[F6] info %s | [F7] skeleton %s | [F9] sprint %s",
-                      g_panel_visible ? "ON" : "OFF", g_esp ? "ON" : "OFF",
-                      g_sprint ? "ON" : "OFF");
+    // One sparkline sample every ~450 ms, like a rolling FPS graph.
+    {
+        const double now = now_seconds();
+        if (fps > 0 && now - g_fps_history_time > 0.45) {
+            g_fps_history_time = now;
+            if (g_fps_history_count < PANEL_FPS_SAMPLES) {
+                g_fps_history[g_fps_history_count++] = fps;
+            } else {
+                memmove(g_fps_history, g_fps_history + 1,
+                        (PANEL_FPS_SAMPLES - 1) * sizeof(g_fps_history[0]));
+                g_fps_history[PANEL_FPS_SAMPLES - 1] = fps;
+            }
+        }
     }
     hotkeys_poll();
     if (!g_panel_visible) {
         panel_width = 0;
         panel_height = 0;
     } else {
-        rasterize_panel(&panel_width, &panel_height);
+        rasterize_panel(&panel_width, &panel_height, fps > 0 ? fps : 0, phase, room,
+                        ghost_name[0] == '-' ? "-" : ghost_name,
+                        phase == 4 ? bridge_ghost_distance() : -1.0f, ghost_room, hunting,
+                        g_esp, g_sprint, g_bone_count);
     }
     if (g_device.FlushMappedMemoryRanges != NULL) {
         VkMappedMemoryRange mapped = {
