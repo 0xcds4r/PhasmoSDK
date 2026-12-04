@@ -849,7 +849,7 @@ static void panel_row_info(PanelCursor *cursor, const char *ghost, float distanc
     }
     if (ghost_room != NULL && ghost_room[0] != '-' && ghost_room[0] != 0) {
         panel_divider(cursor, 12, 0);
-        panel_text(cursor, "ghost room:", PANEL_DIM);
+        panel_text(cursor, "Room:", PANEL_DIM);
         cursor->x += 4;
         panel_text(cursor, ghost_room, PANEL_AMBER);
     }

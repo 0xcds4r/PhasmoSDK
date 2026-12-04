@@ -162,7 +162,7 @@ The panel is two lines:
 
 ```
 FPS 74 | contract | Room: Outside | Sanity 82% | Stam 2.4
-Ghost: Phantom (12 m) | Fav room: Kitchen | ghost room: Basement | Spd 1.7
+Ghost: Phantom (12 m) | Fav room: Kitchen | Room: Basement | Spd 1.7
 ```
 
 The first line is the player, the second the ghost. The hotkey states live in the
