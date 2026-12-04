@@ -2266,6 +2266,39 @@ static void name_emit(void *context, int x, int y) {
 // Bottom-right toggle HUD: the hotkey states, drawn without a panel background.
 #define TOGGLE_TILE_MAX 4000
 
+// One hotkey in the mock-up format:  [F6]  Info:  # ON
+static int toggle_segment(int *xs, int *ys, int *sizes, int *count, int x, int y,
+                          const char *text, const uint8_t color[3], uint32_t screen_width,
+                          uint32_t screen_height) {
+    if (text == NULL || text[0] == 0) {
+        return 0;
+    }
+    NameTiles sink = {xs, ys, sizes, count, TOGGLE_TILE_MAX, 6, 9, 13, screen_width,
+                      screen_height};
+    font_emit_text(x + 1, y + 1, text, name_emit, &sink);
+    sink.r = color[0];
+    sink.g = color[1];
+    sink.b = color[2];
+    font_emit_text(x, y, text, name_emit, &sink);
+    return font_width(text);
+}
+
+// The little LED: filled when on, an empty frame when off.
+static void toggle_led(int *xs, int *ys, int *sizes, int *count, int x, int y,
+                       const uint8_t color[3], int on, uint32_t screen_width,
+                       uint32_t screen_height) {
+    for (int row = 0; row < 6; ++row) {
+        for (int column = 0; column < 6; ++column) {
+            const int border = row == 0 || column == 0 || row == 5 || column == 5;
+            if (!on && !border) {
+                continue;
+            }
+            marker_tile(xs, ys, sizes, count, TOGGLE_TILE_MAX, x + column, y + row, 1, color[0],
+                        color[1], color[2], screen_width, screen_height);
+        }
+    }
+}
+
 static int rasterize_toggles(uint32_t screen_width, uint32_t screen_height, int *xs, int *ys,
                              int *sizes, int *out_count) {
     if (!g_panel_visible) {
@@ -2274,42 +2307,53 @@ static int rasterize_toggles(uint32_t screen_width, uint32_t screen_height, int 
     if (g_state_phase == 0 || g_state_phase == 3) {
         return 0;  // boot screen owns the frame
     }
-    static const char *keys[4] = {"F6", "F7", "F8", "F9"};
-    static const char *names[4] = {"info", "skeleton", "emf", "sprint"};
+    static const char *keys[4] = {"[F6]", "[F7]", "[F8]", "[F9]"};
+    static const char *names[4] = {"Info:", "Skeleton:", "Emf:", "Sprint:"};
     const int states[4] = {g_panel_visible, g_esp, g_emf_visible, g_sprint};
+    static const uint8_t ink[3] = {217, 232, 236};
+    static const uint8_t dim_light[3] = {126, 147, 159};
+    static const uint8_t dim_dark[3] = {86, 102, 112};
+    static const uint8_t off_color[3] = {102, 115, 124};
     uint8_t theme[3];
     panel_theme(g_state_phase, g_state_hunting, theme);
-    static const uint8_t off_color[3] = {96, 108, 116};
 
-    char segments[4][40];
-    int widths[4];
+    const int gap = 7;
+    const int item_gap = 20;
+    int item_width[4];
     int total = 0;
-    const int gap = 18;
     for (int i = 0; i < 4; ++i) {
-        snprintf(segments[i], sizeof(segments[i]), "%s %s %s", keys[i], names[i],
-                 states[i] ? "ON" : "OFF");
-        widths[i] = font_width(segments[i]);
-        if (widths[i] <= 0) {
-            return 0;  // no FreeType font: keep the corner clean
+        const int key_width = font_width(keys[i]);
+        const int name_width = font_width(names[i]);
+        const char *state_text = states[i] ? "ON" : "OFF";
+        const int state_width = font_width(state_text);
+        if (key_width <= 0 || name_width <= 0 || state_width <= 0) {
+            return 0;  // no font: keep the corner clean
         }
-        total += widths[i] + (i > 0 ? gap : 0);
+        item_width[i] = key_width + gap + name_width + gap + 6 + gap + state_width;
+        total += item_width[i] + (i > 0 ? item_gap : 0);
     }
-    const int y = (int)screen_height - 10 - font_height();
+    const int line_height = font_height();
+    const int y = (int)screen_height - 10 - line_height;
     int cursor = (int)screen_width - 10 - total;
     if (cursor < 4 || y < 4) {
         return 0;
     }
     int tiles = 0;
     for (int i = 0; i < 4; ++i) {
-        NameTiles sink = {xs, ys, sizes, &tiles, TOGGLE_TILE_MAX, 6, 9, 13, screen_width,
-                          screen_height};
-        font_emit_text(cursor + 1, y + 1, segments[i], name_emit, &sink);
-        const uint8_t *color = states[i] ? theme : off_color;
-        sink.r = color[0];
-        sink.g = color[1];
-        sink.b = color[2];
-        font_emit_text(cursor, y, segments[i], name_emit, &sink);
-        cursor += widths[i] + gap;
+        const int on = states[i] != 0;
+        const uint8_t *state_color = on ? theme : off_color;
+        cursor += toggle_segment(xs, ys, sizes, &tiles, cursor, y, keys[i],
+                                 on ? ink : off_color, screen_width, screen_height);
+        cursor += gap;
+        cursor += toggle_segment(xs, ys, sizes, &tiles, cursor, y, names[i],
+                                 on ? dim_light : dim_dark, screen_width, screen_height);
+        cursor += gap;
+        toggle_led(xs, ys, sizes, &tiles, cursor, y + line_height / 2 - 3, state_color, on,
+                   screen_width, screen_height);
+        cursor += 6 + gap;
+        cursor += toggle_segment(xs, ys, sizes, &tiles, cursor, y, on ? "ON" : "OFF", state_color,
+                                 screen_width, screen_height);
+        cursor += item_gap;
     }
     *out_count = tiles;
     return tiles;
