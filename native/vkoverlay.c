@@ -661,7 +661,6 @@ typedef struct {
 
 static const uint8_t PANEL_INK[3] = {217, 232, 236};
 static const uint8_t PANEL_DIM[3] = {126, 147, 159};
-static const uint8_t PANEL_OFF[3] = {102, 115, 124};
 static const uint8_t PANEL_AMBER[3] = {255, 194, 74};
 
 static const char *phase_name(int phase) {
@@ -772,24 +771,6 @@ static void panel_proximity(PanelCursor *cursor, float distance, const uint8_t t
     cursor->x += width;
 }
 
-static void panel_keycap(PanelCursor *cursor, const char *text) {
-    static const uint8_t border[3] = {74, 86, 94};
-    static const uint8_t bottom[3] = {96, 110, 118};
-    const int width = text_width(text) + 6;
-    const int height = 12;
-    if (cursor->draw) {
-        panel_rect(cursor->x, cursor->y, width, 1, border);
-        panel_rect(cursor->x, cursor->y + 1, 1, height - 1, border);
-        panel_rect(cursor->x + width - 1, cursor->y + 1, 1, height - 1, border);
-        panel_rect(cursor->x, cursor->y + height - 2, width, 2, bottom);
-        draw_text(cursor->x + 3, cursor->y + 2, text, PANEL_INK[0], PANEL_INK[1], PANEL_INK[2]);
-    }
-    cursor->x += width;
-}
-
-static void panel_state(PanelCursor *cursor, int enabled, const uint8_t theme[3]) {
-    panel_text(cursor, enabled ? "ON" : "OFF", enabled ? theme : PANEL_OFF);
-}
 
 static void panel_hunt_tag(PanelCursor *cursor, const uint8_t red[3]) {
     static const uint8_t ink[3] = {22, 9, 10};
@@ -850,37 +831,9 @@ static void panel_row_state(PanelCursor *cursor, int fps, int phase, const char 
     }
 }
 
-static void panel_row_hotkeys(PanelCursor *cursor, int esp, int sprint, int emf,
-                              const char *ghost_room, float sanity, int have_sanity,
-                              float stamina, int have_stamina, float ghost_speed,
-                              int have_speed, const uint8_t theme[3]) {
-    panel_keycap(cursor, "F6");
-    cursor->x += 4;
-    panel_text(cursor, "info", PANEL_DIM);
-    cursor->x += 4;
-    panel_state(cursor, 1, theme);  // the panel is visible, otherwise this is not drawn
-
-    panel_divider(cursor, 12, 0);
-    panel_keycap(cursor, "F7");
-    cursor->x += 4;
-    panel_text(cursor, "skeleton", PANEL_DIM);
-    cursor->x += 4;
-    panel_state(cursor, esp, theme);
-
-    panel_divider(cursor, 12, 0);
-    panel_keycap(cursor, "F8");
-    cursor->x += 4;
-    panel_text(cursor, "emf", PANEL_DIM);
-    cursor->x += 4;
-    panel_state(cursor, emf, theme);
-
-    panel_divider(cursor, 12, 0);
-    panel_keycap(cursor, "F9");
-    cursor->x += 4;
-    panel_text(cursor, "sprint", PANEL_DIM);
-    cursor->x += 4;
-    panel_state(cursor, sprint, theme);
-
+static void panel_row_info(PanelCursor *cursor, const char *ghost_room, float sanity,
+                           int have_sanity, float stamina, int have_stamina, float ghost_speed,
+                           int have_speed) {
     if (ghost_room != NULL && ghost_room[0] != '-' && ghost_room[0] != 0) {
         panel_divider(cursor, 12, 0);
         panel_text(cursor, "ghost room:", PANEL_DIM);
@@ -926,8 +879,8 @@ static int panel_inside(int width, int height, int x, int y) {
 // Fills the panel for the current state and returns its size.
 static void rasterize_panel(int *width, int *height, int fps, int phase, const char *room,
                             const char *ghost, float distance, const char *favourite, int hunting,
-                            int esp, int sprint, int emf, const char *ghost_room, float sanity,
-                            int have_sanity, float stamina, int have_stamina, float ghost_speed,
+                            const char *ghost_room, float sanity, int have_sanity,
+                            float stamina, int have_stamina, float ghost_speed,
                             int have_speed) {
     uint8_t theme[3];
     panel_theme(phase, hunting, theme);
@@ -939,8 +892,8 @@ static void rasterize_panel(int *width, int *height, int fps, int phase, const c
                     show_ghost, theme);
     const int state_width = measure.x;
     PanelCursor measure_keys = {0, 0, 0};
-    panel_row_hotkeys(&measure_keys, esp, sprint, emf, ghost_room, sanity, have_sanity, stamina,
-                      have_stamina, ghost_speed, have_speed, theme);
+    panel_row_info(&measure_keys, ghost_room, sanity, have_sanity, stamina, have_stamina,
+                   ghost_speed, have_speed);
     const int key_width = measure_keys.x;
 
     int content_width = state_width > key_width ? state_width : key_width;
@@ -995,8 +948,8 @@ static void rasterize_panel(int *width, int *height, int fps, int phase, const c
     panel_row_state(&state, fps, phase, room, ghost, distance, favourite, hunting, show_room,
                     show_ghost, theme);
     PanelCursor keys = {6, 18, 1};
-    panel_row_hotkeys(&keys, esp, sprint, emf, ghost_room, sanity, have_sanity, stamina,
-                      have_stamina, ghost_speed, have_speed, theme);
+    panel_row_info(&keys, ghost_room, sanity, have_sanity, stamina, have_stamina, ghost_speed,
+                   have_speed);
 
     *width = panel_width;
     *height = panel_height;
@@ -2291,6 +2244,44 @@ static int rasterize_cursed(uint32_t screen_width, uint32_t screen_height, int *
     return tiles;
 }
 
+// Bottom-right toggle HUD: the hotkey states, drawn without a panel background.
+#define TOGGLE_TILE_MAX 4000
+
+static int rasterize_toggles(uint32_t screen_width, uint32_t screen_height, int *xs, int *ys,
+                             int *sizes, int *out_count) {
+    if (!g_panel_visible) {
+        return 0;
+    }
+    if (g_state_phase == 0 || g_state_phase == 3) {
+        return 0;  // boot screen owns the frame
+    }
+    static const char *keys[4] = {"F6", "F7", "F8", "F9"};
+    static const char *names[4] = {"info", "skeleton", "emf", "sprint"};
+    const int states[4] = {g_panel_visible, g_esp, g_emf_visible, g_sprint};
+    uint8_t theme[3];
+    panel_theme(g_state_phase, g_state_hunting, theme);
+    static const uint8_t off_color[3] = {96, 108, 116};
+    const int line_height = 18;
+    int tiles = 0;
+    for (int i = 0; i < 4; ++i) {
+        char line[40];
+        snprintf(line, sizeof(line), "%s %s %s", keys[i], names[i], states[i] ? "ON" : "OFF");
+        const int width = (int)strlen(line) * GLYPH_PX * 2;
+        const int x = (int)screen_width - 10 - width;
+        const int y = (int)screen_height - 10 - (4 - i) * line_height;
+        if (x < 0 || y < 0 || x + width > (int)screen_width || y + 16 > (int)screen_height) {
+            continue;
+        }
+        marker_text(xs, ys, sizes, &tiles, TOGGLE_TILE_MAX, x + 1, y + 1, line, 6, 9, 13,
+                    screen_width, screen_height);
+        const uint8_t *color = states[i] ? theme : off_color;
+        marker_text(xs, ys, sizes, &tiles, TOGGLE_TILE_MAX, x, y, line, color[0], color[1],
+                    color[2], screen_width, screen_height);
+    }
+    *out_count = tiles;
+    return tiles;
+}
+
 // Fuse box marker.
 static int rasterize_fuse(uint32_t screen_width, uint32_t screen_height, int *xs, int *ys,
                           int *sizes, int *out_count) {
@@ -2596,7 +2587,7 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         rasterize_panel(&panel_width, &panel_height, fps > 0 ? fps : 0, phase, room,
                         ghost_name[0] == '-' ? "-" : ghost_name,
                         phase == 4 ? bridge_ghost_distance() : -1.0f, ghost_room, hunting,
-                        g_esp, g_sprint, g_emf_visible, ghost_current, g_state_sanity,
+                        ghost_current, g_state_sanity,
                         in_contract ? g_state_have_sanity : 0, g_state_stamina,
                         in_contract ? g_state_have_stamina : 0, g_state_ghost_speed,
                         in_contract ? g_state_have_speed : 0);
@@ -2729,6 +2720,45 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
             g_device.CmdCopyBufferToImage(command, g_device.buffer, image,
                                           VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &strip);
             row += strip_height;
+        }
+    }
+
+    crash_set_phase("toggles");
+    {
+        static int toggle_xs[TOGGLE_TILE_MAX];
+        static int toggle_ys[TOGGLE_TILE_MAX];
+        static int toggle_sizes[TOGGLE_TILE_MAX];
+        int toggle_count = 0;
+        if (rasterize_toggles(chain->extent.width, chain->extent.height, toggle_xs, toggle_ys,
+                              toggle_sizes, &toggle_count)) {
+            if (g_device.FlushMappedMemoryRanges != NULL) {
+                VkMappedMemoryRange canvas_range = {
+                    .sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,
+                    .memory = g_device.canvas_memory,
+                    .offset = 0,
+                    .size = VK_WHOLE_SIZE,
+                };
+                g_device.FlushMappedMemoryRanges(g_device.device, 1, &canvas_range);
+            }
+            for (int i = 0; i < toggle_count; ++i) {
+                const int half = toggle_sizes[i] / 2;
+                const int x = toggle_xs[i] - half;
+                const int y = toggle_ys[i] - half;
+                if (x < 0 || y < 0 || x + toggle_sizes[i] > (int)chain->extent.width ||
+                    y + toggle_sizes[i] > (int)chain->extent.height) {
+                    continue;
+                }
+                VkBufferImageCopy region = {
+                    .bufferOffset = (VkDeviceSize)((y * CANVAS_WIDTH + x) * 4),
+                    .bufferRowLength = CANVAS_WIDTH,
+                    .bufferImageHeight = 0,
+                    .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
+                    .imageOffset = {x, y, 0},
+                    .imageExtent = {(uint32_t)toggle_sizes[i], (uint32_t)toggle_sizes[i], 1},
+                };
+                g_device.CmdCopyBufferToImage(command, g_device.canvas, image,
+                                              VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
+            }
         }
     }
 
