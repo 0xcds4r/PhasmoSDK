@@ -31,7 +31,7 @@ typedef struct {
     unsigned long long bone_object;
     unsigned long long fuse_object;
     unsigned long long players[4];
-    char player_names[4][40];
+    char player_names[4][64];
     int player_count;
     unsigned long long cursed[7];
     int cursed_count;

@@ -307,7 +307,7 @@ static int g_state_have_sanity = 0;
 static float g_state_stamina = 0.0f;
 static int g_state_have_stamina = 0;
 static float g_state_ghost_speed = 0.0f;
-static char g_player_names[4][40];
+static char g_player_names[4][64];
 static int g_state_have_speed = 0;
 static int g_state_hunting = 0;
 static int g_state_phase = 0;
@@ -2417,7 +2417,7 @@ static int rasterize_player_names(uint32_t screen_width, uint32_t screen_height,
     if (count <= 0) {
         return 0;
     }
-    char names[4][40];
+    char names[4][64];
     pthread_mutex_lock(&g_hud_mutex);
     memcpy(names, g_player_names, sizeof(names));
     pthread_mutex_unlock(&g_hud_mutex);

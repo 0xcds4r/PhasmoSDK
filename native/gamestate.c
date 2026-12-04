@@ -222,25 +222,46 @@ static uintptr_t resolve_class_static(const char *name) {
 
 static void read_string(uintptr_t pointer, char *out, size_t capacity) {
     out[0] = '\0';
-    if (pointer == 0) {
+    if (pointer == 0 || capacity < 2) {
         return;
     }
     const uint32_t length = read_u32(pointer + STRING_LENGTH);
     if (length == 0 || length > 256) {
         return;
     }
-    const size_t bytes = length * 2;
-    if (bytes + 1 > capacity * 2) {
-        return;
-    }
     uint16_t characters[257];
-    if (!read_mem(pointer + STRING_CHARS, characters, bytes)) {
+    if (!read_mem(pointer + STRING_CHARS, characters, length * 2)) {
         return;
     }
+    // Il2Cpp strings are UTF-16: convert to UTF-8, surrogate pairs included, so
+    // Cyrillic, CJK and Hangul nicknames survive instead of becoming '?'.
     size_t written = 0;
-    for (uint32_t i = 0; i < length && written + 1 < capacity; ++i) {
-        const uint16_t c = characters[i];
-        out[written++] = (c >= 32 && c < 127) ? (char)c : '?';
+    for (uint32_t i = 0; i < length && written + 4 < capacity; ++i) {
+        uint32_t codepoint = characters[i];
+        if (codepoint >= 0xD800 && codepoint <= 0xDBFF && i + 1 < length &&
+            characters[i + 1] >= 0xDC00 && characters[i + 1] <= 0xDFFF) {
+            codepoint = 0x10000 + ((codepoint - 0xD800) << 10) + (characters[i + 1] - 0xDC00);
+            ++i;
+        }
+        if (codepoint < 0x20) {
+            out[written++] = ' ';
+            continue;
+        }
+        if (codepoint < 0x80) {
+            out[written++] = (char)codepoint;
+        } else if (codepoint < 0x800) {
+            out[written++] = (char)(0xC0 | (codepoint >> 6));
+            out[written++] = (char)(0x80 | (codepoint & 0x3F));
+        } else if (codepoint < 0x10000) {
+            out[written++] = (char)(0xE0 | (codepoint >> 12));
+            out[written++] = (char)(0x80 | ((codepoint >> 6) & 0x3F));
+            out[written++] = (char)(0x80 | (codepoint & 0x3F));
+        } else {
+            out[written++] = (char)(0xF0 | (codepoint >> 18));
+            out[written++] = (char)(0x80 | ((codepoint >> 12) & 0x3F));
+            out[written++] = (char)(0x80 | ((codepoint >> 6) & 0x3F));
+            out[written++] = (char)(0x80 | (codepoint & 0x3F));
+        }
     }
     out[written] = '\0';
 }
@@ -525,7 +546,7 @@ void gamestate_poll(GameState *state) {
                         read_u64(other + 0x10) == 0) {
                         continue;
                     }
-                    char nickname[40];
+                    char nickname[64];
                     nickname[0] = '\0';
                     read_string(read_u64(spot + PLAYER_SPOT_NAME), nickname, sizeof(nickname));
                     if (nickname[0] == '\0') {
