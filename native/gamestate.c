@@ -28,6 +28,7 @@
 #define PLAYER_CURRENT_ROOM 0x48
 #define LOCAL_PLAYER_FIRST_PERSON 0x120
 #define LEVEL_CURSED_CONTROLLER 0xa0
+#define LEVEL_FUSE_BOX 0x80
 #define CURSED_ITEMS 7
 #define ROOM_NAME 0x80
 
@@ -621,6 +622,15 @@ void gamestate_poll(GameState *state) {
                     state->bone_object = (unsigned long long)bone;
                 }
             }
+        }
+    }
+
+    // Fuse box: LevelController.fuseBox at +0x80.
+    const uintptr_t fuse = read_u64(level + LEVEL_FUSE_BOX);
+    if (fuse != 0 && read_u64(fuse) != 0 && read_u64(fuse + 0x10) != 0) {
+        const char *fuse_name = class_name_of(fuse);
+        if (fuse_name == NULL || strstr(fuse_name, "FuseBox") != NULL) {
+            state->fuse_object = (unsigned long long)fuse;
         }
     }
 

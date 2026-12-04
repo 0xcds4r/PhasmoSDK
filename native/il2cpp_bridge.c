@@ -535,6 +535,11 @@ static volatile int g_cursed_enabled = 0;
 static unsigned char g_cursed_flags[CURSED_MAX];
 // Teleport: 0 = truck anchor, 1 = ghost.
 static volatile int g_job_teleport = -1;
+// Fuse box: pointer from the state reader, position resolved here.
+static volatile uint64_t g_fuse_object = 0;
+static float g_fuse_world[3] = {0.0f, 0.0f, 0.0f};
+static volatile int g_fuse_have = 0;
+static volatile int g_fuse_enabled = 0;
 static volatile int g_phase_hint = 0;
 static float g_player_world[3] = {0.0f, 0.0f, 0.0f};
 static int g_player_world_valid = 0;
@@ -1037,6 +1042,28 @@ void bridge_poll(void) {
         g_truck_anchor_valid = 0;
     }
 
+    // Fuse box position.
+    if (g_fuse_enabled && g_fuse_object != 0) {
+        const uint64_t fuse = g_fuse_object;
+        if (object_alive(fuse) && class_name_contains(fuse, "FuseBox")) {
+            const uint64_t fuse_transform = win_call1(g_methods.get_transform, fuse);
+            if (fuse_transform != 0) {
+                const uint64_t fuse_native = read_pointer((uintptr_t)fuse_transform + 0x10);
+                if (native_alive(fuse_native)) {
+                    float fuse_position[3] = {0.0f, 0.0f, 0.0f};
+                    win_call2(g_methods.get_position, fuse_native,
+                              (uint64_t)(uintptr_t)fuse_position);
+                    if (finite3(fuse_position)) {
+                        memcpy(g_fuse_world, fuse_position, sizeof(g_fuse_world));
+                        g_fuse_have = 1;
+                    }
+                }
+            }
+        } else {
+            g_fuse_have = 0;
+        }
+    }
+
     static int probes = 0;
     if (probes++ < 5) {
         bridge_log("bridge: world %.2f %.2f %.2f", position[0], position[1], position[2]);
@@ -1438,7 +1465,42 @@ void bridge_set_bone_highlight(int enabled) { g_bone_enabled = enabled; }
 
 void bridge_set_cursed_highlight(int enabled) { g_cursed_enabled = enabled; }
 
-void bridge_set_phase(int phase) { g_phase_hint = phase; }
+void bridge_set_phase(int phase) {
+    const int previous = g_phase_hint;
+    g_phase_hint = phase;
+    if (phase != 4 && previous == 4) {
+        // Left the contract: forget everything that belonged to it.
+        g_have_screen = 0;
+        g_target_distance = 0.0f;
+        g_bone_have = 0;
+        g_fuse_have = 0;
+        g_truck_anchor_valid = 0;
+        memset((void *)g_cursed_have, 0, sizeof(g_cursed_have));
+        g_cursed_count = 0;
+    }
+}
+
+void bridge_set_fuse_enabled(int enabled) { g_fuse_enabled = enabled; }
+
+void bridge_set_fuse_object(unsigned long long object) {
+    if (object == 0) {
+        g_fuse_object = 0;
+        g_fuse_have = 0;
+        return;
+    }
+    if ((uint64_t)object != g_fuse_object) {
+        g_fuse_object = (uint64_t)object;
+        g_fuse_have = 0;
+    }
+}
+
+int bridge_fuse_snapshot(float *out) {
+    if (out == NULL || !g_fuse_enabled || !g_fuse_have) {
+        return 0;
+    }
+    memcpy(out, g_fuse_world, sizeof(g_fuse_world));
+    return 1;
+}
 
 void bridge_request_teleport(int destination) { g_job_teleport = destination; }
 
@@ -1449,14 +1511,19 @@ void bridge_set_cursed(const unsigned long long *objects, int count) {
     if (count > CURSED_MAX) {
         count = CURSED_MAX;
     }
+    int changed = count != g_cursed_count;
     for (int i = 0; i < count; ++i) {
         if (objects[i] == 0) {
             count = i;
+            changed = 1;
             break;
+        }
+        if (g_cursed_objects[i] != objects[i]) {
+            changed = 1;
         }
         g_cursed_objects[i] = objects[i];
     }
-    if (count != g_cursed_count) {
+    if (changed) {
         memset((void *)g_cursed_have, 0, sizeof(g_cursed_have));
         g_cursed_count = count;
     }

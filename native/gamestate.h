@@ -29,6 +29,7 @@ typedef struct {
     int ready;
     unsigned long long ghost_object;
     unsigned long long bone_object;
+    unsigned long long fuse_object;
     unsigned long long cursed[7];
     int cursed_count;
     unsigned char cursed_flags[7];  // bit0 in use, bit1 broken

@@ -254,6 +254,7 @@ static volatile int g_banner_visible = 1;
 static volatile int g_skeleton_glow = 1;
 static volatile int g_bone_highlight = 0;
 static volatile int g_cursed_highlight = 0;
+static volatile int g_fuse_highlight = 0;
 static volatile int g_menu_open = 0;
 static int g_menu_selected = 0;
 static int g_menu_scroll = 0;
@@ -261,7 +262,7 @@ static volatile int g_sprint = 0;
 static volatile int g_speed_enabled = 0;
 static float g_speed_value = 1.6f;
 
-#define MENU_ITEMS 12
+#define MENU_ITEMS 13
 #define MENU_VISIBLE 7
 #define MENU_KIND_TOGGLE 0
 #define MENU_KIND_VALUE 1
@@ -279,12 +280,13 @@ static const char *kMenuHints[MENU_ITEMS] = {"Info overlay (F6)", "Bone ESP (F7)
                                              "Soft halo pass", "Walk speed, arrows adjust",
                                              "Highlight the DNA bone",
                                              "Cursed possessions", "Back to the spawn",
-                                             "Go to the ghost"};
+                                             "Go to the ghost", "Highlight the fusebox"};
 static volatile int *kMenuTargets[MENU_ITEMS] = {&g_panel_visible, &g_esp, &g_emf_visible,
                                                  &g_sprint, &g_marker_visible,
                                                  &g_banner_visible, &g_skeleton_glow,
                                                  &g_speed_enabled, &g_bone_highlight,
-                                                 &g_cursed_highlight, NULL, NULL};
+                                                 &g_cursed_highlight, NULL, NULL,
+                                                 &g_fuse_highlight};
 static const int kMenuKinds[MENU_ITEMS] = {MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE,
                                            MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE,
                                            MENU_KIND_TOGGLE, MENU_KIND_VALUE};
@@ -526,6 +528,7 @@ static void hotkeys_poll(void) {
     }
     bridge_set_bone_highlight(g_bone_highlight);
     bridge_set_cursed_highlight(g_cursed_highlight);
+    bridge_set_fuse_enabled(g_fuse_highlight);
     if (g_hierarchy_env) {
         static double last_hier = 0.0;
         const double hier_now = now_seconds();
@@ -551,6 +554,7 @@ static void *state_thread(void *argument) {
         bridge_set_bone_object(state.bone_object);
         bridge_set_cursed(state.cursed, state.cursed_count);
         bridge_cursed_flags(state.cursed_flags, state.cursed_count);
+        bridge_set_fuse_object(state.fuse_object);
         if (dumps < 2 && state.have_player) {
             gamestate_dump_player();
             ++dumps;
@@ -1782,6 +1786,9 @@ static int rasterize_emf(uint32_t screen_width, uint32_t screen_height, int *rec
     if (!g_emf_visible || !g_panel_visible) {
         return 0;
     }
+    if (g_state_phase != 4 && g_state_phase != 5) {
+        return 0;
+    }
     // No interaction markers while the ghost itself is off camera: they would be
     // drawn while the off-screen arrow is up, which reads as clutter.
     {
@@ -2239,6 +2246,53 @@ static int rasterize_cursed(uint32_t screen_width, uint32_t screen_height, int *
     return tiles;
 }
 
+// Fuse box marker.
+static int rasterize_fuse(uint32_t screen_width, uint32_t screen_height, int *xs, int *ys,
+                          int *sizes, int *out_count) {
+    if (!g_panel_visible || !g_fuse_highlight) {
+        return 0;
+    }
+    if (g_state_phase != 4 && g_state_phase != 5) {
+        return 0;
+    }
+    float world[3] = {0.0f, 0.0f, 0.0f};
+    if (!bridge_fuse_snapshot(world)) {
+        return 0;
+    }
+    const float pair[6] = {world[0], world[1], world[2], world[0], world[1], world[2]};
+    float segment[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    if (bridge_project_bones(pair, 1, segment, 1, (float)screen_width, (float)screen_height) != 1) {
+        return 0;
+    }
+    if (!(segment[0] == segment[0]) || !(segment[1] == segment[1])) {
+        return 0;
+    }
+    const int px = (int)segment[0];
+    const int py = (int)segment[1];
+    if (px < 6 || py < 6 || px > (int)screen_width - 6 || py > (int)screen_height - 6) {
+        return 0;
+    }
+    const float pulse = 0.5f + 0.5f * sinf((float)now_seconds() * 4.0f);
+    const int half = 6 + (int)(2.0f * pulse);
+    const uint8_t r = 120;
+    const uint8_t g = (uint8_t)(220 + 35 * pulse);
+    const uint8_t b = 90;
+    int tiles = 0;
+    // Square outline.
+    marker_line(xs, ys, sizes, &tiles, MARKER_MAX_TILES, px - half, py - half, px + half, py - half,
+                r, g, b, screen_width, screen_height);
+    marker_line(xs, ys, sizes, &tiles, MARKER_MAX_TILES, px + half, py - half, px + half, py + half,
+                r, g, b, screen_width, screen_height);
+    marker_line(xs, ys, sizes, &tiles, MARKER_MAX_TILES, px + half, py + half, px - half, py + half,
+                r, g, b, screen_width, screen_height);
+    marker_line(xs, ys, sizes, &tiles, MARKER_MAX_TILES, px - half, py + half, px - half, py - half,
+                r, g, b, screen_width, screen_height);
+    marker_text(xs, ys, sizes, &tiles, MARKER_MAX_TILES, px - 16, py + half + 5, "FUSE", r, g, b,
+                screen_width, screen_height);
+    *out_count = tiles;
+    return tiles;
+}
+
 static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int fps) {
     crash_set_phase("present");
     start_state_thread();
@@ -2502,7 +2556,7 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
 
     crash_set_phase("skeleton");
     // Skeleton: one small copy per joint.
-    if (!g_esp || !g_panel_visible) {
+    if (!g_esp || !g_panel_visible || (g_state_phase != 4 && g_state_phase != 5)) {
         // F7 off (or the whole overlay hidden with F6): clear the cached bones,
         // otherwise the last projected skeleton keeps being copied every frame.
         pthread_mutex_lock(&g_hud_mutex);
@@ -2860,6 +2914,44 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
                     .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
                     .imageOffset = {x, y, 0},
                     .imageExtent = {(uint32_t)cursed_sizes[i], (uint32_t)cursed_sizes[i], 1},
+                };
+                g_device.CmdCopyBufferToImage(command, g_device.canvas, image,
+                                              VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
+            }
+        }
+    }
+
+    {
+        int fuse_xs[MARKER_MAX_TILES];
+        int fuse_ys[MARKER_MAX_TILES];
+        int fuse_sizes[MARKER_MAX_TILES];
+        int fuse_count = 0;
+        if (rasterize_fuse(chain->extent.width, chain->extent.height, fuse_xs, fuse_ys,
+                           fuse_sizes, &fuse_count)) {
+            if (g_device.FlushMappedMemoryRanges != NULL) {
+                VkMappedMemoryRange canvas_range = {
+                    .sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,
+                    .memory = g_device.canvas_memory,
+                    .offset = 0,
+                    .size = VK_WHOLE_SIZE,
+                };
+                g_device.FlushMappedMemoryRanges(g_device.device, 1, &canvas_range);
+            }
+            for (int i = 0; i < fuse_count; ++i) {
+                const int half = fuse_sizes[i] / 2;
+                const int x = fuse_xs[i] - half;
+                const int y = fuse_ys[i] - half;
+                if (x < 0 || y < 0 || x + fuse_sizes[i] > (int)chain->extent.width ||
+                    y + fuse_sizes[i] > (int)chain->extent.height) {
+                    continue;
+                }
+                VkBufferImageCopy region = {
+                    .bufferOffset = (VkDeviceSize)((y * CANVAS_WIDTH + x) * 4),
+                    .bufferRowLength = CANVAS_WIDTH,
+                    .bufferImageHeight = 0,
+                    .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
+                    .imageOffset = {x, y, 0},
+                    .imageExtent = {(uint32_t)fuse_sizes[i], (uint32_t)fuse_sizes[i], 1},
                 };
                 g_device.CmdCopyBufferToImage(command, g_device.canvas, image,
                                               VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
