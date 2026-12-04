@@ -265,35 +265,31 @@ static volatile int g_sprint = 0;
 static volatile int g_speed_enabled = 0;
 static float g_speed_value = 1.6f;
 
-#define MENU_ITEMS 13
+#define MENU_ITEMS 11
 #define MENU_VISIBLE 7
 #define MENU_KIND_TOGGLE 0
 #define MENU_KIND_VALUE 1
 #define MENU_KIND_ACTION 2
-#define MENU_FIRST_ACTION 10
 
 static const char *kMenuNames[MENU_ITEMS] = {"Status panel", "Ghost skeleton", "EMF markers",
                                              "Infinite sprint", "Off-screen arrow",
                                              "Hunt banner", "Skeleton glow", "Player speed",
-                                             "Bone ESP", "Cursed ESP", "Teleport: truck",
-                                             "Teleport: ghost", "Fuse box ESP"};
+                                             "Bone ESP", "Cursed ESP", "Fuse box ESP"};
 static const char *kMenuHints[MENU_ITEMS] = {"Info overlay (F6)", "Bone ESP (F7)",
                                              "Interaction markers (F8)", "Stamina lock (F9)",
                                              "Direction + metres", "STARTED / ENDED notice",
                                              "Soft halo pass", "Walk speed, arrows adjust",
                                              "Highlight the DNA bone",
-                                             "Cursed possessions", "Back to the spawn",
-                                             "Go to the ghost", "Highlight the fusebox"};
+                                             "Cursed possessions", "Highlight the fusebox"};
 static volatile int *kMenuTargets[MENU_ITEMS] = {&g_panel_visible, &g_esp, &g_emf_visible,
                                                  &g_sprint, &g_marker_visible,
                                                  &g_banner_visible, &g_skeleton_glow,
                                                  &g_speed_enabled, &g_bone_highlight,
-                                                 &g_cursed_highlight, NULL, NULL,
-                                                 &g_fuse_highlight};
+                                                 &g_cursed_highlight, &g_fuse_highlight};
 static const int kMenuKinds[MENU_ITEMS] = {
     MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE,
     MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_VALUE,  MENU_KIND_TOGGLE, MENU_KIND_TOGGLE,
-    MENU_KIND_ACTION, MENU_KIND_ACTION, MENU_KIND_TOGGLE};
+    MENU_KIND_TOGGLE};
 
 static unsigned long long g_player_camera = 0;
 static unsigned long long g_player_object = 0;
@@ -500,9 +496,7 @@ static void hotkeys_poll(void) {
             evdevinput_take(106);
         }
         if (evdevinput_take(28)) {
-            if (kMenuKinds[g_menu_selected] == MENU_KIND_ACTION) {
-                bridge_request_teleport(g_menu_selected - MENU_FIRST_ACTION);
-            } else if (kMenuTargets[g_menu_selected] != NULL) {
+            if (kMenuTargets[g_menu_selected] != NULL) {
                 *kMenuTargets[g_menu_selected] = !*kMenuTargets[g_menu_selected];
             }
             g_settings_dirty = 1;
@@ -1091,14 +1085,6 @@ static void rasterize_menu(int *out_x, int *out_y, int *out_w, int *out_h, uint3
         draw_text(18, item_y + 18, kMenuHints[i], dim[0], dim[1], dim[2]);
 
         const int on = kMenuTargets[i] != NULL ? *kMenuTargets[i] != 0 : 0;
-        if (kMenuKinds[i] == MENU_KIND_ACTION) {
-            draw_text(18, item_y + 6, kMenuNames[i], ink[0], ink[1], ink[2]);
-            draw_text(18, item_y + 18, kMenuHints[i], dim[0], dim[1], dim[2]);
-            const char *go = "RUN";
-            draw_text(MENU_WIDTH - 14 - text_width(go), item_y + 13, go, theme[0], theme[1],
-                      theme[2]);
-            continue;
-        }
         const int sx = MENU_WIDTH - 48;
         const int sy = item_y + 9;
         for (int row = 0; row < 14; ++row) {

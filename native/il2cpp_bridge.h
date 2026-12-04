@@ -53,7 +53,6 @@ void bridge_set_bone_object(unsigned long long object);
 void bridge_set_cursed_highlight(int enabled);
 void bridge_cursed_flags(const unsigned char *flags, int count);
 void bridge_set_phase(int phase);
-void bridge_request_teleport(int destination);
 void bridge_set_fuse_enabled(int enabled);
 void bridge_set_fuse_object(unsigned long long object);
 int bridge_fuse_snapshot(float *out);

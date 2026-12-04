@@ -10,21 +10,6 @@
 
     .text
 
-// uint64_t win_call_v3(void *fn, uint64_t object, const float *value)
-// Calls a member taking a Vector3 by value (MS ABI: first eightbyte in xmm0,
-// second in xmm1).
-    .globl win_call_v3
-    .type win_call_v3, @function
-win_call_v3:
-    mov %rdi, %rax
-    mov %rsi, %rcx
-    movq (%rdx), %xmm0
-    movss 8(%rdx), %xmm1
-    sub $0x28, %rsp
-    call *%rax
-    add $0x28, %rsp
-    ret
-    .size win_call_v3, .-win_call_v3
 
 // uint64_t win_call0(void *fn)
     .globl win_call0

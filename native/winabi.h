@@ -13,7 +13,6 @@ uint64_t win_call6(void *fn, uint64_t a, uint64_t b, uint64_t c, uint64_t d, uin
 
 // Instance getter returning float / instance setter taking float (Light.intensity
 // and friends).
-uint64_t win_call_v3(void *fn, uint64_t object, const float *value);
 float win_call1_f(void *fn, uint64_t object);
 void win_call2_f(void *fn, uint64_t object, float value);
 

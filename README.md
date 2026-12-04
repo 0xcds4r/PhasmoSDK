@@ -166,8 +166,8 @@ FPS 74 | contract | Room: Outside | Ghost: Phantom (12 m) | Fav room: Kitchen
 ```
 
 The F11 menu lists every toggle, the player speed multiplier, Bone/Cursed ESP and
-two teleport actions (truck spawn, ghost): `UP/DOWN` picks a row (the list
-scrolls), `ENTER` flips or runs it, `LEFT/RIGHT` adjust the speed value,
+`UP/DOWN` picks a row (the list scrolls), `ENTER` flips it, `LEFT/RIGHT` adjust
+the speed value,
 `F11`/`ESC` closes. Settings persist in `$XDG_CONFIG_HOME/phasmosdk/overlay.conf`
 (falling back to `~/.config/phasmosdk/overlay.conf`).
 

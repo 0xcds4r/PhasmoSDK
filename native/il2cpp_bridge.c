@@ -441,7 +441,6 @@ static int instruction_length(const uint8_t *code) {
 typedef struct {
     void *get_transform;
     void *get_position;
-    void *set_position;
     void *get_main;
     void *world_to_screen;
     void *get_bone_transform;
@@ -533,18 +532,12 @@ static float g_cursed_world[CURSED_MAX][3];
 static int g_cursed_have[CURSED_MAX];
 static volatile int g_cursed_enabled = 0;
 static unsigned char g_cursed_flags[CURSED_MAX];
-// Teleport: 0 = truck anchor, 1 = ghost.
-static volatile int g_job_teleport = -1;
 // Fuse box: pointer from the state reader, position resolved here.
 static volatile uint64_t g_fuse_object = 0;
 static float g_fuse_world[3] = {0.0f, 0.0f, 0.0f};
 static volatile int g_fuse_have = 0;
 static volatile int g_fuse_enabled = 0;
 static volatile int g_phase_hint = 0;
-static float g_player_world[3] = {0.0f, 0.0f, 0.0f};
-static int g_player_world_valid = 0;
-static float g_truck_anchor[3] = {0.0f, 0.0f, 0.0f};
-static int g_truck_anchor_valid = 0;
 static void *g_clip_class;
 static void *g_game_object_class;
 static void *g_object_class;
@@ -632,12 +625,6 @@ static int resolve_il2cpp_locked(void) {
 
     g_methods.get_transform = method_pointer(component, "get_transform", 0);
     g_methods.get_position = method_pointer(transform, "get_position_Injected", 2);
-    // The setter has a single by-ref parameter; the argument count that finds the
-    // getter (2) is tried first, then the plain 1 in case the build differs.
-    g_methods.set_position = method_pointer(transform, "set_position_Injected", 2);
-    if (g_methods.set_position == NULL) {
-        g_methods.set_position = method_pointer(transform, "set_position_Injected", 1);
-    }
     g_methods.get_main = method_pointer(camera, "get_main", 0);
     g_methods.get_main_managed = g_methods.get_main;
     // get_main_Injected is the icall behind Camera.main and returns the native
@@ -939,10 +926,6 @@ void bridge_poll(void) {
                 if (isfinite(dx) && isfinite(dy) && isfinite(dz)) {
                     g_target_distance = sqrtf(dx * dx + dy * dy + dz * dz);
                 }
-                if (finite3(player_position)) {
-                    memcpy(g_player_world, player_position, sizeof(g_player_world));
-                    g_player_world_valid = 1;
-                }
             }
         }
     }
@@ -1027,19 +1010,6 @@ void bridge_poll(void) {
             g_cursed_world[i][2] = item_position[2];
             g_cursed_have[i] = 1;
         }
-    }
-
-    // Truck anchor: the first player position seen in a contract is where the
-    // team spawned, i.e. the truck.
-    if (g_phase_hint == 4) {
-        if (!g_truck_anchor_valid && g_player_world_valid) {
-            memcpy(g_truck_anchor, g_player_world, sizeof(g_truck_anchor));
-            g_truck_anchor_valid = 1;
-            bridge_log("teleport: truck anchor %.2f %.2f %.2f", (double)g_truck_anchor[0],
-                       (double)g_truck_anchor[1], (double)g_truck_anchor[2]);
-        }
-    } else {
-        g_truck_anchor_valid = 0;
     }
 
     // Fuse box position.
@@ -1486,7 +1456,6 @@ void bridge_set_phase(int phase) {
         g_target_distance = 0.0f;
         g_bone_have = 0;
         g_fuse_have = 0;
-        g_truck_anchor_valid = 0;
         memset((void *)g_cursed_have, 0, sizeof(g_cursed_have));
         g_cursed_count = 0;
     }
@@ -1513,8 +1482,6 @@ int bridge_fuse_snapshot(float *out) {
     memcpy(out, g_fuse_world, sizeof(g_fuse_world));
     return 1;
 }
-
-void bridge_request_teleport(int destination) { g_job_teleport = destination; }
 
 void bridge_set_cursed(const unsigned long long *objects, int count) {
     if (count < 0) {
@@ -1821,35 +1788,6 @@ static void run_jobs(void) {
         g_job_fullbright = -1;
         apply_fullbright(enabled);
     }
-    crash_set_phase("job-teleport");
-    if (g_job_teleport >= 0) {
-        const int destination = g_job_teleport;
-        g_job_teleport = -1;
-        if (g_methods.set_position != NULL && g_methods.get_transform != NULL && g_player != 0 &&
-            object_alive(g_player)) {
-            const uint64_t player_transform = win_call1(g_methods.get_transform, g_player);
-            if (player_transform != 0 && object_alive(player_transform)) {
-                float target[3] = {0.0f, 0.0f, 0.0f};
-                int ok = 0;
-                if (destination == 0 && g_truck_anchor_valid) {
-                    memcpy(target, g_truck_anchor, sizeof(target));
-                    ok = 1;
-                } else if (destination == 1 && g_have_screen) {
-                    memcpy(target, g_world, sizeof(target));
-                    ok = 1;
-                }
-                if (ok) {
-                    win_call_v3(g_methods.set_position, player_transform, target);
-                    bridge_log("teleport: to %s %.2f %.2f %.2f",
-                               destination == 0 ? "truck" : "ghost", (double)target[0],
-                               (double)target[1], (double)target[2]);
-                } else {
-                    bridge_log("teleport: no destination (%d)", destination);
-                }
-            }
-        }
-    }
-
     if (!g_job_bones) {
         return;
     }
