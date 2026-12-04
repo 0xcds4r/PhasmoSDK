@@ -178,6 +178,12 @@ The phase is derived from memory alone: no `Network.instance` is the menu, no
 `LevelController` the lobby, a level without a spawned ghost is loading, a level
 with a ghost is a contract, and `Player.isDead` marks a dead player.
 
+Crash diagnostics: the layer installs signal handlers for SIGSEGV/SIGBUS/SIGILL/
+SIGFPE/SIGABRT/SIGTRAP and appends the signal, fault address, thread id, register
+state, a backtrace and the last "phase" (present / panel / skeleton / emf / menu /
+job-bones / hook-emf ...) to `/tmp/phasmosdk-crash.log`, then chains to Wine's own
+handler.
+
 Ghost skeleton: `GhostAI -> GhostModel -> Animator`, bone world positions are
 collected at 25 Hz (5 Hz during a hunt) and projected **every frame** with the
 camera's own `worldToCameraMatrix` / `projectionMatrix`, which are located inside

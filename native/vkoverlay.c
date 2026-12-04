@@ -23,6 +23,7 @@
 #include <sys/stat.h>
 #include <time.h>
 
+#include "crash.h"
 #include "gamestate.h"
 #include "il2cpp_bridge.h"
 
@@ -544,6 +545,7 @@ static void *state_thread(void *argument) {
     int dumps = 0;
     int test_notice = getenv("PHASMO_NOTICE_TEST") != NULL ? 1 : 0;
     for (;;) {
+        crash_set_phase("state");
         GameState state;
         gamestate_poll(&state);
         bridge_set_bone_object(state.bone_object);
@@ -2238,6 +2240,7 @@ static int rasterize_cursed(uint32_t screen_width, uint32_t screen_height, int *
 }
 
 static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int fps) {
+    crash_set_phase("present");
     start_state_thread();
     perf_apply_thread();
     if (chain != NULL) {
@@ -2327,6 +2330,7 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         panel_width = 0;
         panel_height = 0;
     } else {
+        crash_set_phase("panel");
         rasterize_panel(&panel_width, &panel_height, fps > 0 ? fps : 0, phase, room,
                         ghost_name[0] == '-' ? "-" : ghost_name,
                         phase == 4 ? bridge_ghost_distance() : -1.0f, ghost_room, hunting,
@@ -2461,6 +2465,7 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         }
     }
 
+    crash_set_phase("menu-copy");
     if (menu_w > 0 && menu_h > 0) {
         int menu_row = 0;
         while (menu_row < menu_h) {
@@ -2495,6 +2500,7 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
                                 VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, 0, 0, NULL, 0, NULL, 1,
                                 &to_present);
 
+    crash_set_phase("skeleton");
     // Skeleton: one small copy per joint.
     if (!g_esp || !g_panel_visible) {
         // F7 off (or the whole overlay hidden with F6): clear the cached bones,
@@ -2596,6 +2602,7 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
                                       VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &bone_region);
     }
 
+    crash_set_phase("notice");
     static int notice_xs[NOTICE_MAX_TILES];
     static int notice_ys[NOTICE_MAX_TILES];
     static int notice_sizes[NOTICE_MAX_TILES];
@@ -2633,6 +2640,7 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         }
     }
 
+    crash_set_phase("loading");
     static int load_xs[LOADING_MAX_TILES];
     static int load_ys[LOADING_MAX_TILES];
     static int load_sizes[LOADING_MAX_TILES];
@@ -2669,6 +2677,7 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         }
     }
 
+    crash_set_phase("emf");
     int emf_rects[32 * 4];
     const int emf_count = rasterize_emf(chain->extent.width, chain->extent.height, emf_rects,
                                         32);
@@ -2704,6 +2713,7 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         }
     }
 
+    crash_set_phase("ghost-marker");
     int ghost_xs[MARKER_MAX_TILES];
     int ghost_ys[MARKER_MAX_TILES];
     int ghost_sizes[MARKER_MAX_TILES];
@@ -2779,6 +2789,7 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         }
     }
 
+    crash_set_phase("bone");
     {
         int bone_xs[MARKER_MAX_TILES];
         int bone_ys[MARKER_MAX_TILES];
@@ -2817,6 +2828,7 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         }
     }
 
+    crash_set_phase("cursed");
     {
         int cursed_xs[MARKER_MAX_TILES];
         int cursed_ys[MARKER_MAX_TILES];
@@ -2862,6 +2874,7 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         log_line("draw: recorded");
     }
 
+    crash_set_phase("submit");
     VkSubmitInfo submit_info = {
         .sType = VK_STRUCTURE_TYPE_SUBMIT_INFO,
         .commandBufferCount = 1,

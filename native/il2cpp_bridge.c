@@ -15,6 +15,7 @@
 // attach aborts. The next step is to run these calls on a thread made with
 // kernel32 CreateThread (through the same shims) or on the presenting thread.
 
+#include "crash.h"
 #include "il2cpp_bridge.h"
 
 #include <fcntl.h>
@@ -558,6 +559,7 @@ static volatile float g_target_distance = 0.0f;
 static volatile double g_world_time = 0.0;
 
 static int resolve_il2cpp_locked(void) {
+    crash_set_phase("resolve");
     g_mem = open("/proc/self/mem", O_RDONLY);
     g_module = find_module_base("GameAssembly.dll");
     if (g_mem < 0 || g_module == 0) {
@@ -1415,6 +1417,7 @@ static void update_emf_positions(void) {
 }
 
 static void MS_ABI_ATTR emf_update_detour(void *self) {
+    crash_set_phase("hook-emf");
     record_emf((uint64_t)self, now_seconds());
     ((UpdateThunk)g_original_emf_update)(self);
 }
@@ -1733,11 +1736,13 @@ static int apply_fullbright(int enabled) {
 }
 
 static void run_jobs(void) {
+    crash_set_phase("job-run");
     if (g_job_fullbright >= 0) {
         const int enabled = g_job_fullbright;
         g_job_fullbright = -1;
         apply_fullbright(enabled);
     }
+    crash_set_phase("job-teleport");
     if (g_job_teleport >= 0) {
         const int destination = g_job_teleport;
         g_job_teleport = -1;
@@ -1770,12 +1775,14 @@ static void run_jobs(void) {
         return;
     }
     g_job_bones = 0;
+    crash_set_phase("job-poll");
     bridge_poll();
     update_emf_positions();
     if (!g_job_skeleton) {
         return;
     }
     g_job_skeleton = 0;
+    crash_set_phase("job-bones");
     float world[21 * 6];
     const int pairs = bridge_collect_bones(world, 21);
     pthread_mutex_lock(&g_bone_mutex);
@@ -1788,6 +1795,7 @@ static void run_jobs(void) {
 typedef void(MS_ABI_ATTR *UpdateThunk)(void *self);
 
 static void MS_ABI_ATTR unity_update_detour(void *self) {
+    crash_set_phase("hook-update");
     run_jobs();
     ((UpdateThunk)g_original_update)(self);
 }
