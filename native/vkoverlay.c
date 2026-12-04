@@ -306,6 +306,7 @@ static int g_state_have_sanity = 0;
 static float g_state_stamina = 0.0f;
 static int g_state_have_stamina = 0;
 static float g_state_ghost_speed = 0.0f;
+static char g_player_names[4][40];
 static int g_state_have_speed = 0;
 static int g_state_hunting = 0;
 static int g_state_phase = 0;
@@ -558,6 +559,12 @@ static void *state_thread(void *argument) {
         bridge_cursed_flags(state.cursed_flags, state.cursed_count);
         bridge_set_fuse_object(state.fuse_object);
         bridge_set_players(state.players, state.player_count);
+        pthread_mutex_lock(&g_hud_mutex);
+        for (int i = 0; i < 4; ++i) {
+            snprintf(g_player_names[i], sizeof(g_player_names[i]), "%s",
+                     i < state.player_count ? state.player_names[i] : "");
+        }
+        pthread_mutex_unlock(&g_hud_mutex);
         if (dumps < 2 && state.have_player) {
             gamestate_dump_player();
             ++dumps;
@@ -1402,7 +1409,21 @@ static void update_bridge(uint32_t screen_width, uint32_t screen_height) {
     }
     const int settled = ghost != 0 && ghost_seen != 0.0 && now_seconds() - ghost_seen > 4.0;
     static double last_players = 0.0;
-    if (settled && g_players_esp && g_panel_visible && now_seconds() - last_players > 0.1) {
+    static int last_players_phase = -1;
+    static double players_phase_since = 0.0;
+    const int players_phase_now = g_state_phase;
+    if (players_phase_now != last_players_phase) {
+        last_players_phase = players_phase_now;
+        players_phase_since = now_seconds();
+    }
+    // The lobby needs a few seconds after load before il2cpp can be touched: doing
+    // it during "Initializing..." used to wedge the game.
+    const int lobby_ready =
+        players_phase_now == 2 && now_seconds() - players_phase_since > 6.0;
+    const int players_phase =
+        players_phase_now == 4 || players_phase_now == 5 || lobby_ready;
+    if (players_phase && g_players_esp && g_panel_visible &&
+        now_seconds() - last_players > 0.1) {
         last_players = now_seconds();
         bridge_prepare();
         bridge_request_player_bones();
@@ -2307,7 +2328,7 @@ static int rasterize_player_skeleton(uint32_t screen_width, uint32_t screen_heig
     if (!g_panel_visible || !g_players_esp) {
         return 0;
     }
-    if (g_state_phase != 4 && g_state_phase != 5) {
+    if (g_state_phase != 2 && g_state_phase != 4 && g_state_phase != 5) {
         return 0;
     }
     static float world[PLAYER_BONE_MAX * 6];
@@ -2355,6 +2376,59 @@ static int rasterize_player_skeleton(uint32_t screen_width, uint32_t screen_heig
                       b, screen_width, screen_height);
         add_bone_tile(xs, ys, sizes, &tiles, PLAYER_TILE_MAX, (int)x1f, (int)y1f, BONE_JOINT, r, g,
                       b, screen_width, screen_height);
+    }
+    *out_count = tiles;
+    return tiles;
+}
+
+// Nicknames above remote players' heads.
+#define PLAYER_NAME_TILES 1800
+
+static int rasterize_player_names(uint32_t screen_width, uint32_t screen_height, int *xs, int *ys,
+                                  int *sizes, int *out_count) {
+    if (!g_panel_visible || !g_players_esp) {
+        return 0;
+    }
+    if (g_state_phase != 2 && g_state_phase != 4 && g_state_phase != 5) {
+        return 0;
+    }
+    float entries[4 * 5];
+    const int count = bridge_player_snapshot(entries, 4);
+    if (count <= 0) {
+        return 0;
+    }
+    char names[4][40];
+    pthread_mutex_lock(&g_hud_mutex);
+    memcpy(names, g_player_names, sizeof(names));
+    pthread_mutex_unlock(&g_hud_mutex);
+    int tiles = 0;
+    for (int i = 0; i < count; ++i) {
+        const float *entry = entries + i * 5;
+        const int index = (int)entry[3];
+        if (index < 0 || index >= 4 || names[index][0] == 0) {
+            continue;
+        }
+        const float pair[6] = {entry[0], entry[1], entry[2], entry[0], entry[1], entry[2]};
+        float segment[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+        if (bridge_project_bones(pair, 1, segment, 1, (float)screen_width,
+                                 (float)screen_height) != 1) {
+            continue;
+        }
+        if (!(segment[0] == segment[0]) || !(segment[1] == segment[1])) {
+            continue;
+        }
+        const int px = (int)segment[0];
+        const int py = (int)segment[1] - 8;
+        if (px < 0 || py < 8 || px > (int)screen_width || py > (int)screen_height) {
+            continue;
+        }
+        const int text_width = (int)strlen(names[index]) * GLYPH_PX;
+        const int text_x = px - text_width / 2;
+        // Dark drop shadow first, then the bright text on top.
+        marker_text(xs, ys, sizes, &tiles, PLAYER_NAME_TILES, text_x + 1, py + 1, names[index], 6,
+                    9, 13, screen_width, screen_height);
+        marker_text(xs, ys, sizes, &tiles, PLAYER_NAME_TILES, text_x, py, names[index], 200, 225,
+                    255, screen_width, screen_height);
     }
     *out_count = tiles;
     return tiles;
@@ -2755,6 +2829,45 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
                     .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
                     .imageOffset = {x, y, 0},
                     .imageExtent = {(uint32_t)player_sizes[i], (uint32_t)player_sizes[i], 1},
+                };
+                g_device.CmdCopyBufferToImage(command, g_device.canvas, image,
+                                              VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
+            }
+        }
+    }
+
+    crash_set_phase("player-names");
+    {
+        static int name_xs[PLAYER_NAME_TILES];
+        static int name_ys[PLAYER_NAME_TILES];
+        static int name_sizes[PLAYER_NAME_TILES];
+        int name_count = 0;
+        if (rasterize_player_names(chain->extent.width, chain->extent.height, name_xs, name_ys,
+                                   name_sizes, &name_count)) {
+            if (g_device.FlushMappedMemoryRanges != NULL) {
+                VkMappedMemoryRange canvas_range = {
+                    .sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,
+                    .memory = g_device.canvas_memory,
+                    .offset = 0,
+                    .size = VK_WHOLE_SIZE,
+                };
+                g_device.FlushMappedMemoryRanges(g_device.device, 1, &canvas_range);
+            }
+            for (int i = 0; i < name_count; ++i) {
+                const int half = name_sizes[i] / 2;
+                const int x = name_xs[i] - half;
+                const int y = name_ys[i] - half;
+                if (x < 0 || y < 0 || x + name_sizes[i] > (int)chain->extent.width ||
+                    y + name_sizes[i] > (int)chain->extent.height) {
+                    continue;
+                }
+                VkBufferImageCopy region = {
+                    .bufferOffset = (VkDeviceSize)((y * CANVAS_WIDTH + x) * 4),
+                    .bufferRowLength = CANVAS_WIDTH,
+                    .bufferImageHeight = 0,
+                    .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
+                    .imageOffset = {x, y, 0},
+                    .imageExtent = {(uint32_t)name_sizes[i], (uint32_t)name_sizes[i], 1},
                 };
                 g_device.CmdCopyBufferToImage(command, g_device.canvas, image,
                                               VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);

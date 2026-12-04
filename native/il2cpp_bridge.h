@@ -56,6 +56,7 @@ void bridge_set_phase(int phase);
 void bridge_set_players(const unsigned long long *objects, int count);
 void bridge_request_player_bones(void);
 int bridge_cached_player_bones(float *out, int max_pairs, unsigned *generation);
+int bridge_player_snapshot(float *out, int max_entries);
 void bridge_set_fuse_enabled(int enabled);
 void bridge_set_fuse_object(unsigned long long object);
 int bridge_fuse_snapshot(float *out);

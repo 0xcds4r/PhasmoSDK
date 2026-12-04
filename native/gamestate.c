@@ -31,6 +31,7 @@
 #define LEVEL_FUSE_BOX 0x80
 #define NETWORK_PLAYERS 0x38
 #define PLAYER_SPOT_PLAYER 0x38
+#define PLAYER_SPOT_NAME 0x48
 #define LIST_ITEMS 0x10
 #define LIST_SIZE 0x18
 #define ARRAY_DATA 0x20
@@ -524,6 +525,14 @@ void gamestate_poll(GameState *state) {
                         read_u64(other + 0x10) == 0) {
                         continue;
                     }
+                    char nickname[40];
+                    nickname[0] = '\0';
+                    read_string(read_u64(spot + PLAYER_SPOT_NAME), nickname, sizeof(nickname));
+                    if (nickname[0] == '\0') {
+                        snprintf(nickname, sizeof(nickname), "player %u", (unsigned)(i + 1));
+                    }
+                    snprintf(state->player_names[state->player_count],
+                             sizeof(state->player_names[0]), "%s", nickname);
                     state->players[state->player_count++] = (unsigned long long)other;
                 }
             }

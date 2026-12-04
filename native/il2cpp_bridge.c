@@ -49,6 +49,8 @@ static void *swap_method_pointer(void *klass, const char *name, void *detour,
                                  void **original_out);
 static void *swap_method_pointer_argc(void *klass, const char *name, int argc, void *detour,
                                       void **original_out);
+#define PLAYER_MAX_OBJECTS 4
+static void reset_player_bones(void);
 static void MS_ABI_ATTR emf_update_detour(void *self);
 static void MS_ABI_ATTR dna_spawn_detour(void *self, int32_t arg);
 static int finite3(const float *value);
@@ -1478,6 +1480,7 @@ void bridge_set_phase(int phase) {
         g_fuse_have = 0;
         memset((void *)g_cursed_have, 0, sizeof(g_cursed_have));
         g_cursed_count = 0;
+        reset_player_bones();
     }
 }
 
@@ -1687,15 +1690,27 @@ void bridge_prepare(void) {
 
 // --- player skeletons -------------------------------------------------------
 
-#define PLAYER_MAX_OBJECTS 4
-
 static volatile uint64_t g_player_objects[PLAYER_MAX_OBJECTS];
 static volatile int g_player_object_count = 0;
 static volatile int g_job_players = 0;
 static pthread_mutex_t g_player_bone_mutex = PTHREAD_MUTEX_INITIALIZER;
 static float g_player_bone_cache[84 * 6];
+static int g_player_valid[PLAYER_MAX_OBJECTS];
+static float g_player_head[PLAYER_MAX_OBJECTS][3];
+static float g_player_body[PLAYER_MAX_OBJECTS][3];
+
 static int g_player_bone_count = 0;
 static unsigned g_player_bone_generation = 0;
+
+static void reset_player_bones(void) {
+    pthread_mutex_lock(&g_player_bone_mutex);
+    g_player_bone_count = 0;
+    for (int i = 0; i < PLAYER_MAX_OBJECTS; ++i) {
+        g_player_valid[i] = 0;
+    }
+    ++g_player_bone_generation;
+    pthread_mutex_unlock(&g_player_bone_mutex);
+}
 
 void bridge_set_players(const unsigned long long *objects, int count) {
     if (count < 0) {
@@ -1728,6 +1743,28 @@ int bridge_cached_player_bones(float *out, int max_pairs, unsigned *generation) 
     return count;
 }
 
+int bridge_player_snapshot(float *out, int max_entries) {
+    if (out == NULL || max_entries <= 0) {
+        return 0;
+    }
+    pthread_mutex_lock(&g_player_bone_mutex);
+    int count = 0;
+    for (int i = 0; i < g_player_object_count && count < max_entries; ++i) {
+        if (!g_player_valid[i]) {
+            continue;
+        }
+        float *entry = out + count * 5;
+        entry[0] = g_player_head[i][0];
+        entry[1] = g_player_head[i][1];
+        entry[2] = g_player_head[i][2];
+        entry[3] = (float)i;
+        entry[4] = 1.0f;
+        ++count;
+    }
+    pthread_mutex_unlock(&g_player_bone_mutex);
+    return count;
+}
+
 // Same pairs as the ghost, but for remote players: the animator comes from
 // PlayerCharacterAnimations.get_Animator and the player transform is the sanity
 // reference.
@@ -1738,6 +1775,9 @@ static void collect_player_bones(void) {
     if (g_methods.get_animator == NULL || g_methods.get_bone_transform == NULL ||
         g_methods.get_position == NULL) {
         return;
+    }
+    for (int p = 0; p < PLAYER_MAX_OBJECTS; ++p) {
+        g_player_valid[p] = 0;
     }
     for (int p = 0; p < g_player_object_count && pairs < 84; ++p) {
         const uint64_t object = g_player_objects[p];
@@ -1765,6 +1805,24 @@ static void collect_player_bones(void) {
         if (!finite3(reference)) {
             continue;
         }
+        float head_position[3] = {reference[0], reference[1] + 1.6f, reference[2]};
+        {
+            const uint64_t head_bone = win_call2(g_methods.get_bone_transform, animator, 10);
+            if (head_bone != 0) {
+                const uint64_t head_native = read_pointer((uintptr_t)head_bone + 0x10);
+                if (native_alive(head_native)) {
+                    float value[3] = {0.0f, 0.0f, 0.0f};
+                    win_call2(g_methods.get_position, head_native, (uint64_t)(uintptr_t)value);
+                    if (finite3(value)) {
+                        memcpy(head_position, value, sizeof(head_position));
+                    }
+                }
+            }
+        }
+        // Collected under the lock at the end; the arrays are per player slot.
+        memcpy(g_player_head[p], head_position, sizeof(head_position));
+        memcpy(g_player_body[p], reference, sizeof(reference));
+        g_player_valid[p] = 1;
         for (size_t i = 0; i < pair_count && pairs < 84; ++i) {
             float world[6] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
             int valid = 1;
