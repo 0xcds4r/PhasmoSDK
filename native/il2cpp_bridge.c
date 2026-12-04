@@ -1370,11 +1370,23 @@ static void record_emf(uint64_t instance, double now) {
         }
     }
     if (slot < 0) {
+        // Reuse a stale slot: otherwise the table filled up after 32 distinct EMF
+        // components and no new interaction was ever recorded again.
+        for (int i = 0; i < g_emf_record_count; ++i) {
+            if (now - g_emf_records[i].timestamp > 1.0) {
+                slot = i;
+                break;
+            }
+        }
+    }
+    if (slot < 0) {
         if (g_emf_record_count >= 32) {
             pthread_mutex_unlock(&g_emf_mutex);
             return;
         }
         slot = g_emf_record_count++;
+    }
+    if (g_emf_records[slot].instance != instance) {
         memset(&g_emf_records[slot], 0, sizeof(EmfRecord));
         g_emf_records[slot].instance = instance;
         g_emf_records[slot].first_seen = now;
