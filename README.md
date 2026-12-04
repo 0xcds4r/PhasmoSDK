@@ -171,6 +171,9 @@ the speed value,
 `F11`/`ESC` closes. Settings persist in `$XDG_CONFIG_HOME/phasmosdk/overlay.conf`
 (falling back to `~/.config/phasmosdk/overlay.conf`).
 
+Player ESP (`Player skeleton`) draws remote players in blue; it needs the multiplayer
+session list and is off by default.
+
 The status panel also shows sanity, stamina and the ghost's base speed, and the
 cursed markers show `*` (in use) or `X` (broken).
 

@@ -444,6 +444,7 @@ typedef struct {
     void *get_main;
     void *world_to_screen;
     void *get_bone_transform;
+    void *get_animator;
     void *get_main_managed;
     void *get_main_native;
     void *get_rotation;
@@ -767,6 +768,25 @@ static int resolve_il2cpp_locked(void) {
                g_methods.get_pixel_height);
     bridge_log("bridge: animator %p, GetBoneTransform %p", animator,
                g_methods.get_bone_transform);
+    {
+        void *assembly = (void *)win_call2(g_exports.domain_assembly_open, 0,
+                                           (uint64_t)(uintptr_t)"Assembly-CSharp.dll");
+        void *image = assembly != NULL
+                          ? (void *)win_call1(g_exports.assembly_get_image,
+                                              (uint64_t)(uintptr_t)assembly)
+                          : NULL;
+        void *player_anim = image != NULL
+                                ? (void *)win_call3(g_exports.class_from_name,
+                                                    (uint64_t)(uintptr_t)image,
+                                                    (uint64_t)(uintptr_t)"",
+                                                    (uint64_t)(uintptr_t)"PlayerCharacterAnimations")
+                                : NULL;
+        if (player_anim != NULL) {
+            g_methods.get_animator = method_pointer(player_anim, "get_Animator", 0);
+        }
+        bridge_log("bridge: PlayerCharacterAnimations %p get_Animator %p", player_anim,
+                   g_methods.get_animator);
+    }
     bridge_log("bridge: methods transform %p position %p main %p native %p project %p",
                g_methods.get_transform, g_methods.get_position, g_methods.get_main,
                g_methods.get_main_native, g_methods.world_to_screen);
@@ -1665,6 +1685,130 @@ void bridge_prepare(void) {
     }
 }
 
+// --- player skeletons -------------------------------------------------------
+
+#define PLAYER_MAX_OBJECTS 4
+
+static volatile uint64_t g_player_objects[PLAYER_MAX_OBJECTS];
+static volatile int g_player_object_count = 0;
+static volatile int g_job_players = 0;
+static pthread_mutex_t g_player_bone_mutex = PTHREAD_MUTEX_INITIALIZER;
+static float g_player_bone_cache[84 * 6];
+static int g_player_bone_count = 0;
+static unsigned g_player_bone_generation = 0;
+
+void bridge_set_players(const unsigned long long *objects, int count) {
+    if (count < 0) {
+        count = 0;
+    }
+    if (count > PLAYER_MAX_OBJECTS) {
+        count = PLAYER_MAX_OBJECTS;
+    }
+    for (int i = 0; i < count; ++i) {
+        g_player_objects[i] = objects[i];
+    }
+    g_player_object_count = count;
+}
+
+void bridge_request_player_bones(void) { g_job_players = 1; }
+
+int bridge_cached_player_bones(float *out, int max_pairs, unsigned *generation) {
+    pthread_mutex_lock(&g_player_bone_mutex);
+    int count = g_player_bone_count;
+    if (generation != NULL) {
+        *generation = g_player_bone_generation;
+    }
+    if (count > max_pairs) {
+        count = max_pairs;
+    }
+    if (out != NULL && count > 0) {
+        memcpy(out, g_player_bone_cache, (size_t)count * 6 * sizeof(float));
+    }
+    pthread_mutex_unlock(&g_player_bone_mutex);
+    return count;
+}
+
+// Same pairs as the ghost, but for remote players: the animator comes from
+// PlayerCharacterAnimations.get_Animator and the player transform is the sanity
+// reference.
+static void collect_player_bones(void) {
+    float collected[84 * 6];
+    int pairs = 0;
+    const size_t pair_count = sizeof(kBonePairs) / sizeof(kBonePairs[0]);
+    if (g_methods.get_animator == NULL || g_methods.get_bone_transform == NULL ||
+        g_methods.get_position == NULL) {
+        return;
+    }
+    for (int p = 0; p < g_player_object_count && pairs < 84; ++p) {
+        const uint64_t object = g_player_objects[p];
+        if (object == 0 || !object_alive(object)) {
+            continue;
+        }
+        const uint64_t animations = read_pointer((uintptr_t)object + 0xf8);
+        if (!object_alive(animations)) {
+            continue;
+        }
+        const uint64_t animator = win_call1(g_methods.get_animator, animations);
+        if (!object_alive(animator)) {
+            continue;
+        }
+        const uint64_t transform = win_call1(g_methods.get_transform, object);
+        if (transform == 0) {
+            continue;
+        }
+        const uint64_t native = read_pointer((uintptr_t)transform + 0x10);
+        if (!native_alive(native)) {
+            continue;
+        }
+        float reference[3] = {0.0f, 0.0f, 0.0f};
+        win_call2(g_methods.get_position, native, (uint64_t)(uintptr_t)reference);
+        if (!finite3(reference)) {
+            continue;
+        }
+        for (size_t i = 0; i < pair_count && pairs < 84; ++i) {
+            float world[6] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+            int valid = 1;
+            for (int endpoint = 0; endpoint < 2; ++endpoint) {
+                const uint64_t bone = win_call2(g_methods.get_bone_transform, animator,
+                                                (uint64_t)kBonePairs[i][endpoint]);
+                if (bone == 0) {
+                    valid = 0;
+                    break;
+                }
+                const uint64_t bone_native = read_pointer((uintptr_t)bone + 0x10);
+                if (!native_alive(bone_native)) {
+                    valid = 0;
+                    break;
+                }
+                win_call2(g_methods.get_position, bone_native,
+                          (uint64_t)(uintptr_t)&world[endpoint * 3]);
+                const float *point = &world[endpoint * 3];
+                if (!finite3(point)) {
+                    valid = 0;
+                    break;
+                }
+                const float dx = point[0] - reference[0];
+                const float dy = point[1] - reference[1];
+                const float dz = point[2] - reference[2];
+                if (dx * dx + dy * dy + dz * dz > 64.0f) {
+                    valid = 0;
+                    break;
+                }
+            }
+            if (!valid) {
+                continue;
+            }
+            memcpy(collected + pairs * 6, world, sizeof(world));
+            ++pairs;
+        }
+    }
+    pthread_mutex_lock(&g_player_bone_mutex);
+    memcpy(g_player_bone_cache, collected, sizeof(collected));
+    g_player_bone_count = pairs;
+    ++g_player_bone_generation;
+    pthread_mutex_unlock(&g_player_bone_mutex);
+}
+
 int bridge_cached_bones(float *out, int max_pairs, unsigned *generation) {
     pthread_mutex_lock(&g_bone_mutex);
     int count = g_bone_cache_count;
@@ -1788,6 +1932,12 @@ static void run_jobs(void) {
         g_job_fullbright = -1;
         apply_fullbright(enabled);
     }
+    if (g_job_players) {
+        g_job_players = 0;
+        crash_set_phase("job-player-bones");
+        collect_player_bones();
+    }
+
     if (!g_job_bones) {
         return;
     }

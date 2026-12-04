@@ -258,6 +258,7 @@ static volatile int g_skeleton_glow = 1;
 static volatile int g_bone_highlight = 0;
 static volatile int g_cursed_highlight = 0;
 static volatile int g_fuse_highlight = 0;
+static volatile int g_players_esp = 0;
 static volatile int g_menu_open = 0;
 static int g_menu_selected = 0;
 static int g_menu_scroll = 0;
@@ -265,7 +266,7 @@ static volatile int g_sprint = 0;
 static volatile int g_speed_enabled = 0;
 static float g_speed_value = 1.6f;
 
-#define MENU_ITEMS 11
+#define MENU_ITEMS 12
 #define MENU_VISIBLE 7
 #define MENU_KIND_TOGGLE 0
 #define MENU_KIND_VALUE 1
@@ -274,22 +275,25 @@ static float g_speed_value = 1.6f;
 static const char *kMenuNames[MENU_ITEMS] = {"Status panel", "Ghost skeleton", "EMF markers",
                                              "Infinite sprint", "Off-screen arrow",
                                              "Hunt banner", "Skeleton glow", "Player speed",
-                                             "Bone ESP", "Cursed ESP", "Fuse box ESP"};
+                                             "Bone ESP", "Cursed ESP", "Fuse box ESP",
+                                             "Player skeleton"};
 static const char *kMenuHints[MENU_ITEMS] = {"Info overlay (F6)", "Bone ESP (F7)",
                                              "Interaction markers (F8)", "Stamina lock (F9)",
                                              "Direction + metres", "STARTED / ENDED notice",
                                              "Soft halo pass", "Walk speed, arrows adjust",
                                              "Highlight the DNA bone",
-                                             "Cursed possessions", "Highlight the fusebox"};
+                                             "Cursed possessions", "Highlight the fusebox",
+                                             "Remote players, blue"};
 static volatile int *kMenuTargets[MENU_ITEMS] = {&g_panel_visible, &g_esp, &g_emf_visible,
                                                  &g_sprint, &g_marker_visible,
                                                  &g_banner_visible, &g_skeleton_glow,
                                                  &g_speed_enabled, &g_bone_highlight,
-                                                 &g_cursed_highlight, &g_fuse_highlight};
+                                                 &g_cursed_highlight, &g_fuse_highlight,
+                                                 &g_players_esp};
 static const int kMenuKinds[MENU_ITEMS] = {
     MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE,
     MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_VALUE,  MENU_KIND_TOGGLE, MENU_KIND_TOGGLE,
-    MENU_KIND_TOGGLE};
+    MENU_KIND_TOGGLE, MENU_KIND_TOGGLE};
 
 static unsigned long long g_player_camera = 0;
 static unsigned long long g_player_object = 0;
@@ -553,6 +557,7 @@ static void *state_thread(void *argument) {
         bridge_set_cursed(state.cursed, state.cursed_count);
         bridge_cursed_flags(state.cursed_flags, state.cursed_count);
         bridge_set_fuse_object(state.fuse_object);
+        bridge_set_players(state.players, state.player_count);
         if (dumps < 2 && state.have_player) {
             gamestate_dump_player();
             ++dumps;
@@ -1396,6 +1401,12 @@ static void update_bridge(uint32_t screen_width, uint32_t screen_height) {
         ghost_seen = now_seconds();
     }
     const int settled = ghost != 0 && ghost_seen != 0.0 && now_seconds() - ghost_seen > 4.0;
+    static double last_players = 0.0;
+    if (settled && g_players_esp && g_panel_visible && now_seconds() - last_players > 0.1) {
+        last_players = now_seconds();
+        bridge_prepare();
+        bridge_request_player_bones();
+    }
     // The skeleton is rebuilt at 25 Hz: each bone is a managed call from the
     // presenting thread, and 70 times a second occasionally wedged the game.
     static double last_skeleton = 0.0;
@@ -2286,6 +2297,69 @@ static int rasterize_fuse(uint32_t screen_width, uint32_t screen_height, int *xs
     return tiles;
 }
 
+// Remote player skeletons, drawn blue. The bridge hands over the world pairs that
+// were collected on the main thread.
+#define PLAYER_BONE_MAX 84
+#define PLAYER_TILE_MAX 2600
+
+static int rasterize_player_skeleton(uint32_t screen_width, uint32_t screen_height, int *xs,
+                                     int *ys, int *sizes, int *out_count) {
+    if (!g_panel_visible || !g_players_esp) {
+        return 0;
+    }
+    if (g_state_phase != 4 && g_state_phase != 5) {
+        return 0;
+    }
+    static float world[PLAYER_BONE_MAX * 6];
+    unsigned generation = 0;
+    const int pairs = bridge_cached_player_bones(world, PLAYER_BONE_MAX, &generation);
+    if (pairs <= 0) {
+        return 0;
+    }
+    static float segments[PLAYER_BONE_MAX][4];
+    const int count = bridge_project_bones(world, pairs, &segments[0][0], PLAYER_BONE_MAX,
+                                           (float)screen_width, (float)screen_height);
+    const uint8_t r = 90;
+    const uint8_t g = 170;
+    const uint8_t b = 255;
+    int tiles = 0;
+    for (int i = 0; i < count && tiles < PLAYER_TILE_MAX; ++i) {
+        const float x0f = segments[i][0];
+        const float y0f = segments[i][1];
+        const float x1f = segments[i][2];
+        const float y1f = segments[i][3];
+        if (!(x0f == x0f) || !(y0f == y0f) || !(x1f == x1f) || !(y1f == y1f) ||
+            x0f < -10000.0f || x0f > 10000.0f || y0f < -10000.0f || y0f > 10000.0f ||
+            x1f < -10000.0f || x1f > 10000.0f || y1f < -10000.0f || y1f > 10000.0f) {
+            continue;
+        }
+        const float dx = x1f - x0f;
+        const float dy = y1f - y0f;
+        const float length = sqrtf(dx * dx + dy * dy);
+        if (!(length == length) || length > 5000.0f) {
+            continue;
+        }
+        int steps = (int)(length / (float)BONE_STEP);
+        if (steps < 1) {
+            steps = 1;
+        }
+        if (steps > 1200) {
+            steps = 1200;
+        }
+        for (int step = 1; step < steps; ++step) {
+            const float t = (float)step / (float)steps;
+            add_bone_tile(xs, ys, sizes, &tiles, PLAYER_TILE_MAX, (int)(x0f + dx * t),
+                          (int)(y0f + dy * t), BONE_LINE, r, g, b, screen_width, screen_height);
+        }
+        add_bone_tile(xs, ys, sizes, &tiles, PLAYER_TILE_MAX, (int)x0f, (int)y0f, BONE_JOINT, r, g,
+                      b, screen_width, screen_height);
+        add_bone_tile(xs, ys, sizes, &tiles, PLAYER_TILE_MAX, (int)x1f, (int)y1f, BONE_JOINT, r, g,
+                      b, screen_width, screen_height);
+    }
+    *out_count = tiles;
+    return tiles;
+}
+
 static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int fps) {
     crash_set_phase("present");
     start_state_thread();
@@ -2647,6 +2721,45 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         };
         g_device.CmdCopyBufferToImage(command, g_device.canvas, image,
                                       VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &bone_region);
+    }
+
+    crash_set_phase("player-skeleton");
+    {
+        static int player_xs[PLAYER_TILE_MAX];
+        static int player_ys[PLAYER_TILE_MAX];
+        static int player_sizes[PLAYER_TILE_MAX];
+        int player_count = 0;
+        if (rasterize_player_skeleton(chain->extent.width, chain->extent.height, player_xs,
+                                      player_ys, player_sizes, &player_count)) {
+            if (g_device.FlushMappedMemoryRanges != NULL) {
+                VkMappedMemoryRange canvas_range = {
+                    .sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,
+                    .memory = g_device.canvas_memory,
+                    .offset = 0,
+                    .size = VK_WHOLE_SIZE,
+                };
+                g_device.FlushMappedMemoryRanges(g_device.device, 1, &canvas_range);
+            }
+            for (int i = 0; i < player_count; ++i) {
+                const int half = player_sizes[i] / 2;
+                const int x = player_xs[i] - half;
+                const int y = player_ys[i] - half;
+                if (x < 0 || y < 0 || x + player_sizes[i] > (int)chain->extent.width ||
+                    y + player_sizes[i] > (int)chain->extent.height) {
+                    continue;
+                }
+                VkBufferImageCopy region = {
+                    .bufferOffset = (VkDeviceSize)((y * CANVAS_WIDTH + x) * 4),
+                    .bufferRowLength = CANVAS_WIDTH,
+                    .bufferImageHeight = 0,
+                    .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
+                    .imageOffset = {x, y, 0},
+                    .imageExtent = {(uint32_t)player_sizes[i], (uint32_t)player_sizes[i], 1},
+                };
+                g_device.CmdCopyBufferToImage(command, g_device.canvas, image,
+                                              VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
+            }
+        }
     }
 
     crash_set_phase("notice");

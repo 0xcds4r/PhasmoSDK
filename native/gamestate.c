@@ -29,6 +29,11 @@
 #define LOCAL_PLAYER_FIRST_PERSON 0x120
 #define LEVEL_CURSED_CONTROLLER 0xa0
 #define LEVEL_FUSE_BOX 0x80
+#define NETWORK_PLAYERS 0x38
+#define PLAYER_SPOT_PLAYER 0x38
+#define LIST_ITEMS 0x10
+#define LIST_SIZE 0x18
+#define ARRAY_DATA 0x20
 #define CURSED_ITEMS 7
 #define ROOM_NAME 0x80
 
@@ -501,6 +506,30 @@ void gamestate_poll(GameState *state) {
             state->journal_open = read_u8(journal + 0xb0) != 0;
         }
     }
+    // Remote players: Network.playersData is a List<PlayerSpot>, each with the
+    // Player object at +0x38.
+    if (network != 0) {
+        const uintptr_t list = read_u64(network + NETWORK_PLAYERS);
+        if (list != 0 && read_u64(list) != 0) {
+            const uintptr_t items = read_u64(list + LIST_ITEMS);
+            const uint32_t size = read_u32(list + LIST_SIZE);
+            if (items != 0 && size < 64) {
+                for (uint32_t i = 0; i < size && state->player_count < 4; ++i) {
+                    const uintptr_t spot = read_u64(items + ARRAY_DATA + (uintptr_t)i * 8);
+                    if (spot == 0 || read_u64(spot) == 0) {
+                        continue;
+                    }
+                    const uintptr_t other = read_u64(spot + PLAYER_SPOT_PLAYER);
+                    if (other == 0 || other == player || read_u64(other) == 0 ||
+                        read_u64(other + 0x10) == 0) {
+                        continue;
+                    }
+                    state->players[state->player_count++] = (unsigned long long)other;
+                }
+            }
+        }
+    }
+
     if (player != 0) {
         room_name(read_u64(player + PLAYER_CURRENT_ROOM), state->player_room,
                   sizeof(state->player_room));
