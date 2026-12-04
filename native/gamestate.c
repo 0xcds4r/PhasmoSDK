@@ -504,6 +504,34 @@ void gamestate_poll(GameState *state) {
         room_name(read_u64(player + PLAYER_CURRENT_ROOM), state->player_room,
                   sizeof(state->player_room));
         state->have_player = 1;
+        // PlayerSanity.insanity at +0x30: 0 is sane, 100 is insane.
+        const uintptr_t sanity = read_u64(player + 0x88);
+        if (sanity != 0 && read_u64(sanity) != 0 && read_u64(sanity + 0x10) != 0) {
+            float insanity = 0.0f;
+            if (read_mem(sanity + 0x30, &insanity, sizeof(insanity)) && insanity >= -1.0f &&
+                insanity <= 200.0f) {
+                float sane = 100.0f - insanity;
+                if (sane < 0.0f) {
+                    sane = 0.0f;
+                }
+                if (sane > 100.0f) {
+                    sane = 100.0f;
+                }
+                state->sanity = sane;
+                state->have_sanity = 1;
+            }
+        }
+    }
+    if (g_local_player != 0) {
+        const uintptr_t stamina = read_u64(g_local_player + 0x98);
+        if (stamina != 0 && read_u64(stamina) != 0 && read_u64(stamina + 0x10) != 0) {
+            float current = 0.0f;
+            if (read_mem(stamina + 0x40, &current, sizeof(current)) && current >= 0.0f &&
+                current <= 10.0f) {
+                state->stamina = current;
+                state->have_stamina = 1;
+            }
+        }
     }
 
     if (player != 0 && read_u8(player + 0x28) != 0) {
@@ -528,6 +556,13 @@ void gamestate_poll(GameState *state) {
         return;
     }
     state->hunting = read_u8(ghost_ai + GHOST_AI_HUNTING) != 0;
+    {
+        float speed = 0.0f;
+        if (read_mem(ghost_ai + 0xc8, &speed, sizeof(speed)) && speed > 0.0f && speed < 50.0f) {
+            state->ghost_speed = speed;
+            state->have_ghost_speed = 1;
+        }
+    }
     // GhostAI.lastInteractionPoint is an inline Vector3 at +0x124.
     if (read_mem(ghost_ai + 0x124, state->interaction, sizeof(state->interaction))) {
         state->have_interaction = 1;
@@ -603,6 +638,12 @@ void gamestate_poll(GameState *state) {
             if (item == 0 || read_u64(item) == 0 || read_u64(item + 0x10) == 0) {
                 continue;
             }
+            unsigned char in_use = 0;
+            unsigned char broken = 0;
+            read_mem(item + 0x3d8, &in_use, 1);
+            read_mem(item + 0x3d9, &broken, 1);
+            state->cursed_flags[state->cursed_count] =
+                (unsigned char)((in_use != 0 ? 1 : 0) | (broken != 0 ? 2 : 0));
             state->cursed[state->cursed_count++] = (unsigned long long)item;
         }
         // Throttled diagnostic: which slots are populated / alive.

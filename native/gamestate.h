@@ -31,6 +31,13 @@ typedef struct {
     unsigned long long bone_object;
     unsigned long long cursed[7];
     int cursed_count;
+    unsigned char cursed_flags[7];  // bit0 in use, bit1 broken
+    float sanity;                   // 100 = sane
+    int have_sanity;
+    float stamina;                  // 0..3
+    int have_stamina;
+    float ghost_speed;
+    int have_ghost_speed;
     unsigned long long player_object;
     unsigned long long camera;
 } GameState;

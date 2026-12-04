@@ -165,9 +165,14 @@ FPS 74 | contract | Room: Outside | Ghost: Phantom (12 m) | Fav room: Kitchen
 [F6] info ON | [F7] skeleton ON | [F8] emf ON | [F9] sprint ON | ghost room: Basement
 ```
 
-The F11 menu lists every toggle and the player speed multiplier: `UP/DOWN` picks
-a row (the list scrolls), `ENTER` flips it, `LEFT/RIGHT` adjust the speed value,
-`F11`/`ESC` closes.
+The F11 menu lists every toggle, the player speed multiplier, Bone/Cursed ESP and
+two teleport actions (truck spawn, ghost): `UP/DOWN` picks a row (the list
+scrolls), `ENTER` flips or runs it, `LEFT/RIGHT` adjust the speed value,
+`F11`/`ESC` closes. Settings persist in `$XDG_CONFIG_HOME/phasmosdk/overlay.conf`
+(falling back to `~/.config/phasmosdk/overlay.conf`).
+
+The status panel also shows sanity, stamina and the ghost's base speed, and the
+cursed markers show `*` (in use) or `X` (broken).
 
 The phase is derived from memory alone: no `Network.instance` is the menu, no
 `LevelController` the lobby, a level without a spawned ghost is loading, a level

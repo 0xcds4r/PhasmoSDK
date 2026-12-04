@@ -20,6 +20,7 @@
 #include <stdio.h>
 #include <math.h>
 #include <string.h>
+#include <sys/stat.h>
 #include <time.h>
 
 #include "gamestate.h"
@@ -259,26 +260,30 @@ static volatile int g_sprint = 0;
 static volatile int g_speed_enabled = 0;
 static float g_speed_value = 1.6f;
 
-#define MENU_ITEMS 10
+#define MENU_ITEMS 12
 #define MENU_VISIBLE 7
 #define MENU_KIND_TOGGLE 0
 #define MENU_KIND_VALUE 1
+#define MENU_KIND_ACTION 2
+#define MENU_FIRST_ACTION 10
 
 static const char *kMenuNames[MENU_ITEMS] = {"Status panel", "Ghost skeleton", "EMF markers",
                                              "Infinite sprint", "Off-screen arrow",
                                              "Hunt banner", "Skeleton glow", "Player speed",
-                                             "Bone ESP", "Cursed ESP"};
+                                             "Bone ESP", "Cursed ESP", "Teleport: truck",
+                                             "Teleport: ghost"};
 static const char *kMenuHints[MENU_ITEMS] = {"Info overlay (F6)", "Bone ESP (F7)",
                                              "Interaction markers (F8)", "Stamina lock (F9)",
                                              "Direction + metres", "STARTED / ENDED notice",
                                              "Soft halo pass", "Walk speed, arrows adjust",
                                              "Highlight the DNA bone",
-                                             "Cursed possessions"};
+                                             "Cursed possessions", "Back to the spawn",
+                                             "Go to the ghost"};
 static volatile int *kMenuTargets[MENU_ITEMS] = {&g_panel_visible, &g_esp, &g_emf_visible,
                                                  &g_sprint, &g_marker_visible,
                                                  &g_banner_visible, &g_skeleton_glow,
                                                  &g_speed_enabled, &g_bone_highlight,
-                                                 &g_cursed_highlight};
+                                                 &g_cursed_highlight, NULL, NULL};
 static const int kMenuKinds[MENU_ITEMS] = {MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE,
                                            MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE,
                                            MENU_KIND_TOGGLE, MENU_KIND_VALUE};
@@ -289,6 +294,12 @@ static char g_state_room[64] = "-";
 static char g_state_ghost[128] = "-";
 static char g_state_ghost_room[64] = "-";
 static char g_state_ghost_current[64] = "-";
+static float g_state_sanity = 0.0f;
+static int g_state_have_sanity = 0;
+static float g_state_stamina = 0.0f;
+static int g_state_have_stamina = 0;
+static float g_state_ghost_speed = 0.0f;
+static int g_state_have_speed = 0;
 static int g_state_hunting = 0;
 static int g_state_phase = 0;
 static float g_state_interaction[3];
@@ -300,6 +311,116 @@ static uint8_t g_notice_r = 255, g_notice_g = 255, g_notice_b = 255;
 // F6 panel, F7 skeleton, F9 infinite sprint.
 static int g_hierarchy_dump = 0;
 static int g_hierarchy_env = -1;
+
+// --- persistent settings ---------------------------------------------------
+
+static int g_settings_dirty = 0;
+static int g_settings_loaded = 0;
+static double g_settings_saved_at = 0.0;
+
+static void settings_path(char *out, size_t size) {
+    const char *xdg = getenv("XDG_CONFIG_HOME");
+    const char *home = getenv("HOME");
+    if (xdg != NULL && xdg[0] != 0) {
+        snprintf(out, size, "%s/phasmosdk/overlay.conf", xdg);
+    } else if (home != NULL && home[0] != 0) {
+        snprintf(out, size, "%s/.config/phasmosdk/overlay.conf", home);
+    } else {
+        snprintf(out, size, "/tmp/phasmosdk-overlay.conf");
+    }
+}
+
+static void settings_load(void) {
+    char path[512];
+    settings_path(path, sizeof(path));
+    FILE *file = fopen(path, "r");
+    if (file == NULL) {
+        return;
+    }
+    char line[128];
+    while (fgets(line, sizeof(line), file) != NULL) {
+        char key[64];
+        char value[64];
+        if (sscanf(line, "%63[^=]=%63s", key, value) != 2) {
+            continue;
+        }
+        const int on = strcmp(value, "1") == 0;
+        if (strcmp(key, "panel") == 0) {
+            g_panel_visible = on;
+        } else if (strcmp(key, "skeleton") == 0) {
+            g_esp = on;
+        } else if (strcmp(key, "emf") == 0) {
+            g_emf_visible = on;
+        } else if (strcmp(key, "sprint") == 0) {
+            g_sprint = on;
+        } else if (strcmp(key, "arrow") == 0) {
+            g_marker_visible = on;
+        } else if (strcmp(key, "banner") == 0) {
+            g_banner_visible = on;
+        } else if (strcmp(key, "glow") == 0) {
+            g_skeleton_glow = on;
+        } else if (strcmp(key, "bone") == 0) {
+            g_bone_highlight = on;
+        } else if (strcmp(key, "cursed") == 0) {
+            g_cursed_highlight = on;
+        } else if (strcmp(key, "speed_on") == 0) {
+            g_speed_enabled = on;
+        } else if (strcmp(key, "speed") == 0) {
+            const float value_speed = (float)atof(value);
+            if (value_speed >= 0.5f && value_speed <= 5.0f) {
+                g_speed_value = value_speed;
+            }
+        }
+    }
+    fclose(file);
+}
+
+static void settings_save(void) {
+    char path[512];
+    settings_path(path, sizeof(path));
+    // Create the parent directory (ignoring "already exists").
+    char directory[512];
+    snprintf(directory, sizeof(directory), "%s", path);
+    char *slash = strrchr(directory, '/');
+    if (slash != NULL) {
+        *slash = 0;
+        char partial[512];
+        snprintf(partial, sizeof(partial), "%s", directory);
+        for (char *cursor = partial + 1; *cursor != 0; ++cursor) {
+            if (*cursor != '/') {
+                continue;
+            }
+            *cursor = 0;
+            mkdir(partial, 0755);
+            *cursor = '/';
+        }
+        mkdir(partial, 0755);
+    }
+    FILE *file = fopen(path, "w");
+    if (file == NULL) {
+        return;
+    }
+    fprintf(file, "panel=%d\nskeleton=%d\nemf=%d\nsprint=%d\narrow=%d\nbanner=%d\nglow=%d\n",
+            g_panel_visible ? 1 : 0, g_esp ? 1 : 0, g_emf_visible ? 1 : 0, g_sprint ? 1 : 0,
+            g_marker_visible ? 1 : 0, g_banner_visible ? 1 : 0, g_skeleton_glow ? 1 : 0);
+    fprintf(file, "bone=%d\ncursed=%d\nspeed_on=%d\nspeed=%.2f\n", g_bone_highlight ? 1 : 0,
+            g_cursed_highlight ? 1 : 0, g_speed_enabled ? 1 : 0, (double)g_speed_value);
+    fclose(file);
+}
+
+static void settings_tick(void) {
+    if (!g_settings_loaded) {
+        g_settings_loaded = 1;
+        settings_load();
+        g_settings_dirty = 0;
+        return;
+    }
+    if (g_settings_dirty && now_seconds() - g_settings_saved_at > 0.5) {
+        g_settings_saved_at = now_seconds();
+        g_settings_dirty = 0;
+        settings_save();
+    }
+}
 
 static void hotkeys_poll(void) {
     if (g_hierarchy_env < 0) {
@@ -327,15 +448,19 @@ static void hotkeys_poll(void) {
     }
     if (evdevinput_take(64)) {
         g_panel_visible = !g_panel_visible;
+        g_settings_dirty = 1;
     }
     if (evdevinput_take(65)) {
         g_esp = !g_esp;
+        g_settings_dirty = 1;
     }
     if (evdevinput_take(67)) {
         g_sprint = !g_sprint;
+        g_settings_dirty = 1;
     }
     if (evdevinput_take(66)) {
         g_emf_visible = !g_emf_visible;
+        g_settings_dirty = 1;
     }
     if (evdevinput_take(87)) {
         g_menu_open = !g_menu_open;
@@ -349,12 +474,14 @@ static void hotkeys_poll(void) {
         }
         if (kMenuKinds[g_menu_selected] == MENU_KIND_VALUE) {
             if (evdevinput_take(105)) {
+                g_settings_dirty = 1;
                 g_speed_value -= 0.1f;
                 if (g_speed_value < 0.5f) {
                     g_speed_value = 0.5f;
                 }
             }
             if (evdevinput_take(106)) {
+                g_settings_dirty = 1;
                 g_speed_value += 0.1f;
                 if (g_speed_value > 5.0f) {
                     g_speed_value = 5.0f;
@@ -366,7 +493,12 @@ static void hotkeys_poll(void) {
             evdevinput_take(106);
         }
         if (evdevinput_take(28)) {
-            *kMenuTargets[g_menu_selected] = !*kMenuTargets[g_menu_selected];
+            if (kMenuKinds[g_menu_selected] == MENU_KIND_ACTION) {
+                bridge_request_teleport(g_menu_selected - MENU_FIRST_ACTION);
+            } else if (kMenuTargets[g_menu_selected] != NULL) {
+                *kMenuTargets[g_menu_selected] = !*kMenuTargets[g_menu_selected];
+            }
+            g_settings_dirty = 1;
         }
         if (evdevinput_take(1)) {
             g_menu_open = 0;
@@ -416,6 +548,7 @@ static void *state_thread(void *argument) {
         gamestate_poll(&state);
         bridge_set_bone_object(state.bone_object);
         bridge_set_cursed(state.cursed, state.cursed_count);
+        bridge_cursed_flags(state.cursed_flags, state.cursed_count);
         if (dumps < 2 && state.have_player) {
             gamestate_dump_player();
             ++dumps;
@@ -442,6 +575,12 @@ static void *state_thread(void *argument) {
                  state.have_ghost ? state.ghost_room : "-");
         snprintf(g_state_ghost_current, sizeof(g_state_ghost_current), "%s",
                  state.have_ghost ? state.ghost_current_room : "-");
+        g_state_sanity = state.sanity;
+        g_state_have_sanity = state.have_sanity;
+        g_state_stamina = state.stamina;
+        g_state_have_stamina = state.have_stamina;
+        g_state_ghost_speed = state.ghost_speed;
+        g_state_have_speed = state.have_ghost_speed;
         static int previous_hunting = 0;
         if (state.hunting != previous_hunting) {
             previous_hunting = state.hunting;
@@ -694,7 +833,9 @@ static void panel_row_state(PanelCursor *cursor, int fps, int phase, const char 
 }
 
 static void panel_row_hotkeys(PanelCursor *cursor, int esp, int sprint, int emf,
-                              const char *ghost_room, const uint8_t theme[3]) {
+                              const char *ghost_room, float sanity, int have_sanity,
+                              float stamina, int have_stamina, float ghost_speed,
+                              int have_speed, const uint8_t theme[3]) {
     panel_keycap(cursor, "F6");
     cursor->x += 4;
     panel_text(cursor, "info", PANEL_DIM);
@@ -728,6 +869,28 @@ static void panel_row_hotkeys(PanelCursor *cursor, int esp, int sprint, int emf,
         cursor->x += 4;
         panel_text(cursor, ghost_room, PANEL_AMBER);
     }
+    char stat[32];
+    if (have_sanity) {
+        panel_divider(cursor, 12, 0);
+        panel_text(cursor, "Sanity", PANEL_DIM);
+        cursor->x += 4;
+        snprintf(stat, sizeof(stat), "%.0f%%", (double)sanity);
+        panel_text(cursor, stat, PANEL_INK);
+    }
+    if (have_stamina) {
+        panel_divider(cursor, 12, 0);
+        panel_text(cursor, "Stam", PANEL_DIM);
+        cursor->x += 4;
+        snprintf(stat, sizeof(stat), "%.1f", (double)stamina);
+        panel_text(cursor, stat, PANEL_INK);
+    }
+    if (have_speed) {
+        panel_divider(cursor, 12, 0);
+        panel_text(cursor, "Spd", PANEL_DIM);
+        cursor->x += 4;
+        snprintf(stat, sizeof(stat), "%.1f", (double)ghost_speed);
+        panel_text(cursor, stat, PANEL_AMBER);
+    }
 }
 
 // The outline is a rectangle with the top-right corner cut at 45 degrees.
@@ -745,7 +908,9 @@ static int panel_inside(int width, int height, int x, int y) {
 // Fills the panel for the current state and returns its size.
 static void rasterize_panel(int *width, int *height, int fps, int phase, const char *room,
                             const char *ghost, float distance, const char *favourite, int hunting,
-                            int esp, int sprint, int emf, const char *ghost_room) {
+                            int esp, int sprint, int emf, const char *ghost_room, float sanity,
+                            int have_sanity, float stamina, int have_stamina, float ghost_speed,
+                            int have_speed) {
     uint8_t theme[3];
     panel_theme(phase, hunting, theme);
     const int show_room = phase == 4 || phase == 5;
@@ -756,7 +921,8 @@ static void rasterize_panel(int *width, int *height, int fps, int phase, const c
                     show_ghost, theme);
     const int state_width = measure.x;
     PanelCursor measure_keys = {0, 0, 0};
-    panel_row_hotkeys(&measure_keys, esp, sprint, emf, ghost_room, theme);
+    panel_row_hotkeys(&measure_keys, esp, sprint, emf, ghost_room, sanity, have_sanity, stamina,
+                      have_stamina, ghost_speed, have_speed, theme);
     const int key_width = measure_keys.x;
 
     int content_width = state_width > key_width ? state_width : key_width;
@@ -811,7 +977,8 @@ static void rasterize_panel(int *width, int *height, int fps, int phase, const c
     panel_row_state(&state, fps, phase, room, ghost, distance, favourite, hunting, show_room,
                     show_ghost, theme);
     PanelCursor keys = {6, 18, 1};
-    panel_row_hotkeys(&keys, esp, sprint, emf, ghost_room, theme);
+    panel_row_hotkeys(&keys, esp, sprint, emf, ghost_room, sanity, have_sanity, stamina,
+                      have_stamina, ghost_speed, have_speed, theme);
 
     *width = panel_width;
     *height = panel_height;
@@ -910,7 +1077,15 @@ static void rasterize_menu(int *out_x, int *out_y, int *out_w, int *out_h, uint3
         draw_text(18, item_y + 6, kMenuNames[i], ink[0], ink[1], ink[2]);
         draw_text(18, item_y + 18, kMenuHints[i], dim[0], dim[1], dim[2]);
 
-        const int on = *kMenuTargets[i] != 0;
+        const int on = kMenuTargets[i] != NULL ? *kMenuTargets[i] != 0 : 0;
+        if (kMenuKinds[i] == MENU_KIND_ACTION) {
+            draw_text(18, item_y + 6, kMenuNames[i], ink[0], ink[1], ink[2]);
+            draw_text(18, item_y + 18, kMenuHints[i], dim[0], dim[1], dim[2]);
+            const char *go = "RUN";
+            draw_text(MENU_WIDTH - 14 - text_width(go), item_y + 13, go, theme[0], theme[1],
+                      theme[2]);
+            continue;
+        }
         const int sx = MENU_WIDTH - 48;
         const int sy = item_y + 9;
         for (int row = 0; row < 14; ++row) {
@@ -2003,13 +2178,13 @@ static int rasterize_cursed(uint32_t screen_width, uint32_t screen_height, int *
     if (g_state_phase != 4 && g_state_phase != 5) {
         return 0;
     }
-    float entries[7 * 4];
+    float entries[7 * 5];
     const int count = bridge_cursed_snapshot(entries, 7);
     int tiles = 0;
     const float pulse = 0.5f + 0.5f * sinf((float)now_seconds() * 4.0f);
     const int radius = 6 + (int)(2.0f * pulse);
     for (int i = 0; i < count; ++i) {
-        const float *entry = entries + i * 4;
+        const float *entry = entries + i * 5;
         const float pair[6] = {entry[0], entry[1], entry[2], entry[0], entry[1], entry[2]};
         float segment[4] = {0.0f, 0.0f, 0.0f, 0.0f};
         if (bridge_project_bones(pair, 1, segment, 1, (float)screen_width,
@@ -2025,11 +2200,23 @@ static int rasterize_cursed(uint32_t screen_width, uint32_t screen_height, int *
             continue;
         }
         const int index = (int)entry[3];
+        const int flags = (int)entry[4];
         const char *label =
             index >= 0 && index < 7 ? kCursedNames[index] : "CURSED";
-        const uint8_t r = 196;
-        const uint8_t g = (uint8_t)(120 + 40 * pulse);
-        const uint8_t b = 255;
+        uint8_t r = 196;
+        uint8_t g = (uint8_t)(120 + 40 * pulse);
+        uint8_t b = 255;
+        if ((flags & 2) != 0) {
+            // Broken: grey it out.
+            r = 120;
+            g = 120;
+            b = 132;
+        } else if ((flags & 1) != 0) {
+            // In use: red so it stands out.
+            r = 255;
+            g = 90;
+            b = 110;
+        }
         marker_line(xs, ys, sizes, &tiles, MARKER_MAX_TILES, px, py - radius, px + radius, py, r, g,
                     b, screen_width, screen_height);
         marker_line(xs, ys, sizes, &tiles, MARKER_MAX_TILES, px + radius, py, px, py + radius, r, g,
@@ -2038,9 +2225,13 @@ static int rasterize_cursed(uint32_t screen_width, uint32_t screen_height, int *
                     b, screen_width, screen_height);
         marker_line(xs, ys, sizes, &tiles, MARKER_MAX_TILES, px - radius, py, px, py - radius, r, g,
                     b, screen_width, screen_height);
-        const int label_x = px - (int)strlen(label) * GLYPH_PX / 2;
-        marker_text(xs, ys, sizes, &tiles, MARKER_MAX_TILES, label_x, py + radius + 5, label, 220,
-                    180, 255, screen_width, screen_height);
+        char text[24];
+        snprintf(text, sizeof(text), "%s%s", label,
+                 (flags & 2) != 0 ? " X" : ((flags & 1) != 0 ? " *" : ""));
+        const int label_x = px - (int)strlen(text) * GLYPH_PX / 2;
+        marker_text(xs, ys, sizes, &tiles, MARKER_MAX_TILES, label_x, py + radius + 5, text,
+                    (uint8_t)(r / 1), (uint8_t)(g + 60 > 255 ? 255 : g + 60), 255, screen_width,
+                    screen_height);
     }
     *out_count = tiles;
     return tiles;
@@ -2128,7 +2319,9 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
             }
         }
     }
+    settings_tick();
     hotkeys_poll();
+    bridge_set_phase(phase);
     if (!g_panel_visible || phase == 0 || phase == 3) {
         // The boot screen is up: no status panel on top of it.
         panel_width = 0;
@@ -2137,7 +2330,9 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         rasterize_panel(&panel_width, &panel_height, fps > 0 ? fps : 0, phase, room,
                         ghost_name[0] == '-' ? "-" : ghost_name,
                         phase == 4 ? bridge_ghost_distance() : -1.0f, ghost_room, hunting,
-                        g_esp, g_sprint, g_emf_visible, ghost_current);
+                        g_esp, g_sprint, g_emf_visible, ghost_current, g_state_sanity,
+                        g_state_have_sanity, g_state_stamina, g_state_have_stamina,
+                        g_state_ghost_speed, g_state_have_speed);
     }
     int menu_x = 0;
     int menu_y = 0;
