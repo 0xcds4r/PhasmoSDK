@@ -53,6 +53,8 @@ static void *swap_method_pointer_argc(void *klass, const char *name, int argc, v
 static void reset_player_bones(void);
 static void update_camera_cache(void);
 static pthread_mutex_t g_world_mutex;
+static volatile float g_ghost_agent_speed;
+static volatile int g_ghost_agent_speed_valid;
 static void MS_ABI_ATTR emf_update_detour(void *self);
 static void MS_ABI_ATTR dna_spawn_detour(void *self, int32_t arg);
 static int finite3(const float *value);
@@ -947,6 +949,36 @@ void bridge_poll(void) {
     g_have_screen = 1;
     g_world_time = now;
     pthread_mutex_unlock(&g_world_mutex);
+
+    // Current ghost speed: the NavMeshAgent's speed property, read through a
+    // managed getter on this (main) thread. The old GhostAI+0xc8 field is only the
+    // base value and did not follow hunts/salt/incense.
+    if (class_name_contains(target, "Ghost")) {
+        const uint64_t agent = read_pointer((uintptr_t)target + 0x40);
+        if (object_alive(agent)) {
+            void *agent_class = (void *)(uintptr_t)read_pointer((uintptr_t)agent);
+            if (agent_class != NULL) {
+                static void *cached_agent_class = NULL;
+                static void *get_speed = NULL;
+                if (agent_class != cached_agent_class) {
+                    cached_agent_class = agent_class;
+                    get_speed = method_pointer(agent_class, "get_speed", 0);
+                    bridge_log("bridge: agent get_speed %p", get_speed);
+                }
+                if (get_speed != NULL) {
+                    const float speed = win_call1_f(get_speed, agent);
+                    if (isfinite(speed) && speed >= 0.0f && speed < 50.0f) {
+                        g_ghost_agent_speed = speed;
+                        g_ghost_agent_speed_valid = 1;
+                    }
+                }
+            }
+        } else {
+            g_ghost_agent_speed_valid = 0;
+        }
+    } else {
+        g_ghost_agent_speed_valid = 0;
+    }
     // Distance to the local player, computed here because this is the main thread.
     if (g_player != 0 && object_alive(g_player)) {
         const uint64_t player_transform = win_call1(g_methods.get_transform, g_player);
@@ -1514,6 +1546,7 @@ void bridge_set_phase(int phase) {
         g_target_distance = 0.0f;
         g_bone_have = 0;
         g_fuse_have = 0;
+        g_ghost_agent_speed_valid = 0;
         memset((void *)g_cursed_have, 0, sizeof(g_cursed_have));
         g_cursed_count = 0;
         pthread_mutex_unlock(&g_world_mutex);
@@ -2261,6 +2294,8 @@ int bridge_collect_bones(float *out_world, int max_pairs) {
 // thread (they need managed getters), then the presenting thread only reads the
 // matrices out of the camera object - no managed calls off the game thread.
 static pthread_mutex_t g_world_mutex = PTHREAD_MUTEX_INITIALIZER;
+static volatile float g_ghost_agent_speed = 0.0f;
+static volatile int g_ghost_agent_speed_valid = 0;
 static pthread_mutex_t g_camera_mutex = PTHREAD_MUTEX_INITIALIZER;
 static uint64_t g_camera_native = 0;
 static size_t g_camera_view_offset = 0;
@@ -3460,6 +3495,14 @@ int bridge_ghost_screen(int screen_width, int screen_height, float *screen_x,
     }
     *screen_x = pixel_x;
     *screen_y = pixel_y;
+    return 1;
+}
+
+int bridge_ghost_speed(float *out) {
+    if (out == NULL || !g_ghost_agent_speed_valid) {
+        return 0;
+    }
+    *out = g_ghost_agent_speed;
     return 1;
 }
 

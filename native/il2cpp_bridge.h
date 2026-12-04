@@ -75,6 +75,7 @@ int bridge_emf_snapshot(float *out, int max_entries);
 int bridge_ghost_screen(int screen_width, int screen_height, float *screen_x,
                         float *screen_y, float *distance, int *visible);
 float bridge_ghost_distance(void);
+int bridge_ghost_speed(float *out);
 int bridge_project_bones(const float *world, int pairs, float *out, int max_segments,
                          float screen_width, float screen_height);
 int bridge_visible(void);
