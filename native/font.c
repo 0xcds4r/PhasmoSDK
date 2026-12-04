@@ -2,6 +2,7 @@
 #include "font.h"
 
 #include <dlfcn.h>
+#include <stdarg.h>
 #include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -128,6 +129,19 @@ static pthread_mutex_t g_font_mutex = PTHREAD_MUTEX_INITIALIZER;
 static FontGlyph g_cache[FONT_CACHE_SIZE];
 static int g_cache_count = 0;
 
+static void font_log(const char *format, ...) {
+    FILE *file = fopen("/tmp/phasmosdk-vk.log", "a");
+    if (file == NULL) {
+        return;
+    }
+    va_list args;
+    va_start(args, format);
+    vfprintf(file, format, args);
+    va_end(args);
+    fputc('\n', file);
+    fclose(file);
+}
+
 static const char *kFontCandidates[] = {
     "/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc",
     "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
@@ -192,6 +206,7 @@ int font_init(void) {
         library = dlopen("libfreetype.so", RTLD_NOW | RTLD_LOCAL);
     }
     if (library == NULL) {
+        font_log("font: libfreetype not found, nicknames fall back to the bitmap font");
         pthread_mutex_unlock(&g_font_mutex);
         return 0;
     }
@@ -209,16 +224,24 @@ int font_init(void) {
         pthread_mutex_unlock(&g_font_mutex);
         return 0;
     }
+    const char *loaded_path = NULL;
     for (size_t i = 0; i < sizeof(kFontCandidates) / sizeof(kFontCandidates[0]); ++i) {
         FT_Face face = NULL;
         if (ft_new_face(ft, kFontCandidates[i], 0, &face) == 0 && face != NULL) {
             if (ft_set_pixel_sizes(face, 0, FONT_PIXEL_SIZE) == 0) {
                 g_face = face;
+                loaded_path = kFontCandidates[i];
                 break;
             }
         }
     }
     g_ready = g_face != NULL ? 1 : 0;
+    if (g_face != NULL) {
+        font_log("font: %s at %dpx (family %s)", loaded_path, FONT_PIXEL_SIZE,
+                 g_face->family_name != NULL ? g_face->family_name : "?");
+    } else {
+        font_log("font: no usable font found, nicknames fall back to the bitmap font");
+    }
     const int ready = g_ready;
     pthread_mutex_unlock(&g_font_mutex);
     return ready;
