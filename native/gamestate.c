@@ -492,8 +492,15 @@ void gamestate_poll(GameState *state) {
     uintptr_t network = 0;
     if (g_network_static != 0) {
         network = read_u64(g_network_static);
+        // A destroyed Network leaves a stale static; its fields would be garbage.
+        if (network != 0 && (read_u64(network) == 0 || read_u64(network + 0x10) == 0)) {
+            network = 0;
+        }
         if (network != 0) {
             player = read_u64(network + NETWORK_LOCAL_PLAYER);
+            if (player != 0 && (read_u64(player) == 0 || read_u64(player + 0x10) == 0)) {
+                player = 0;
+            }
             state->phase = PHASE_LOBBY;
         }
     }
@@ -602,7 +609,10 @@ void gamestate_poll(GameState *state) {
     if (g_level_static == 0) {
         return;
     }
-    const uintptr_t level = read_u64(g_level_static);
+    uintptr_t level = read_u64(g_level_static);
+    if (level != 0 && (read_u64(level) == 0 || read_u64(level + 0x10) == 0)) {
+        level = 0;
+    }
     if (level == 0) {
         return;
     }

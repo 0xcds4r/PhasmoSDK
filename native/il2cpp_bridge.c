@@ -876,7 +876,14 @@ static pthread_mutex_t g_resolve_mutex = PTHREAD_MUTEX_INITIALIZER;
 // are being installed used to enter it again, swap the pointers twice and call
 // itself forever (the hang).
 static int resolve_il2cpp(void) {
-    pthread_mutex_lock(&g_resolve_mutex);
+    if (g_resolved) {
+        return 1;
+    }
+    // Never block the game's Update thread behind a resolution running on the
+    // presenting thread: a try-lock means this tick is simply skipped.
+    if (pthread_mutex_trylock(&g_resolve_mutex) != 0) {
+        return g_resolved;
+    }
     if (g_resolved) {
         pthread_mutex_unlock(&g_resolve_mutex);
         return 1;
@@ -2501,6 +2508,11 @@ static int install_camera_hook(void) {
     const uint8_t *target = (const uint8_t *)render;
     int length = 0;
     while (length < 12) {
+        // The decoder reads ahead; a function ending on a page boundary would fault.
+        if (!readable((uintptr_t)(target + length), 16)) {
+            bridge_log("hook: prologue not readable at +%d", length);
+            return 0;
+        }
         hde64s decoded;
         const unsigned int step = hde64_disasm(target + length, &decoded);
         if (step == 0 || (decoded.flags & F_ERROR) != 0) {
