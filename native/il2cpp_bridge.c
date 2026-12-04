@@ -1472,6 +1472,12 @@ void bridge_set_cursed_highlight(int enabled) { g_cursed_enabled = enabled; }
 void bridge_set_phase(int phase) {
     const int previous = g_phase_hint;
     g_phase_hint = phase;
+    if (phase != previous) {
+        // Any phase change invalidates the remote player skeletons: the lobby ->
+        // loading -> contract transition destroys the old avatars, and a stale
+        // skeleton must not survive it.
+        reset_player_bones();
+    }
     if (phase != 4 && previous == 4) {
         // Left the contract: forget everything that belonged to it.
         g_have_screen = 0;
@@ -1781,11 +1787,12 @@ static void collect_player_bones(void) {
     }
     for (int p = 0; p < g_player_object_count && pairs < 84; ++p) {
         const uint64_t object = g_player_objects[p];
-        if (object == 0 || !object_alive(object)) {
+        if (object == 0 || !object_alive(object) || !class_name_contains(object, "Player")) {
             continue;
         }
         const uint64_t animations = read_pointer((uintptr_t)object + 0xf8);
-        if (!object_alive(animations)) {
+        if (!object_alive(animations) ||
+            !class_name_contains(animations, "PlayerCharacterAnimations")) {
             continue;
         }
         const uint64_t animator = win_call1(g_methods.get_animator, animations);
