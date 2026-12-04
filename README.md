@@ -171,8 +171,11 @@ the speed value,
 `F11`/`ESC` closes. Settings persist in `$XDG_CONFIG_HOME/phasmosdk/overlay.conf`
 (falling back to `~/.config/phasmosdk/overlay.conf`).
 
-Player ESP (`Player skeleton`) draws remote players in blue; it needs the multiplayer
-session list and is off by default.
+Player ESP (`Player skeleton`) draws remote players in blue with their nickname above
+the head; it needs the multiplayer session list and is off by default. Nicknames are
+rasterised from a system Unicode font through FreeType (loaded at runtime, Noto Sans
+CJK preferred), so Cyrillic, CJK and Hangul all render; install `noto-fonts-cjk` on
+Arch if it is missing.
 
 The status panel also shows sanity, stamina and the ghost's base speed, and the
 cursed markers show `*` (in use) or `X` (broken).

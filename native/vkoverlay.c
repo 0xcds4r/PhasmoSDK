@@ -24,6 +24,7 @@
 #include <time.h>
 
 #include "crash.h"
+#include "font.h"
 #include "gamestate.h"
 #include "il2cpp_bridge.h"
 
@@ -2382,7 +2383,26 @@ static int rasterize_player_skeleton(uint32_t screen_width, uint32_t screen_heig
 }
 
 // Nicknames above remote players' heads.
-#define PLAYER_NAME_TILES 1800
+#define PLAYER_NAME_TILES 6000
+
+typedef struct {
+    int *xs;
+    int *ys;
+    int *sizes;
+    int *count;
+    int max;
+    uint8_t r;
+    uint8_t g;
+    uint8_t b;
+    uint32_t screen_width;
+    uint32_t screen_height;
+} NameTiles;
+
+static void name_emit(void *context, int x, int y) {
+    NameTiles *tiles = (NameTiles *)context;
+    marker_tile(tiles->xs, tiles->ys, tiles->sizes, tiles->count, tiles->max, x, y, 1, tiles->r,
+                tiles->g, tiles->b, tiles->screen_width, tiles->screen_height);
+}
 
 static int rasterize_player_names(uint32_t screen_width, uint32_t screen_height, int *xs, int *ys,
                                   int *sizes, int *out_count) {
@@ -2418,17 +2438,29 @@ static int rasterize_player_names(uint32_t screen_width, uint32_t screen_height,
             continue;
         }
         const int px = (int)segment[0];
-        const int py = (int)segment[1] - 8;
+        const int py = (int)segment[1] - font_height() - 6;
         if (px < 0 || py < 8 || px > (int)screen_width || py > (int)screen_height) {
             continue;
         }
-        const int text_width = (int)strlen(names[index]) * GLYPH_PX;
+        const int text_width = font_width(names[index]);
         const int text_x = px - text_width / 2;
-        // Dark drop shadow first, then the bright text on top.
-        marker_text(xs, ys, sizes, &tiles, PLAYER_NAME_TILES, text_x + 1, py + 1, names[index], 6,
-                    9, 13, screen_width, screen_height);
-        marker_text(xs, ys, sizes, &tiles, PLAYER_NAME_TILES, text_x, py, names[index], 200, 225,
-                    255, screen_width, screen_height);
+        if (text_width > 0) {
+            NameTiles sink = {xs, ys, sizes, &tiles, PLAYER_NAME_TILES, 0, 0, 0, screen_width,
+                              screen_height};
+            // Dark drop shadow first, then the bright text on top.
+            sink.r = 6;
+            sink.g = 9;
+            sink.b = 13;
+            font_emit_text(text_x + 1, py + 1, names[index], name_emit, &sink);
+            sink.r = 200;
+            sink.g = 225;
+            sink.b = 255;
+            font_emit_text(text_x, py, names[index], name_emit, &sink);
+        } else {
+            // No FreeType / no font: fall back to the bitmap font.
+            marker_text(xs, ys, sizes, &tiles, PLAYER_NAME_TILES, text_x, py, names[index], 200,
+                        225, 255, screen_width, screen_height);
+        }
     }
     *out_count = tiles;
     return tiles;
