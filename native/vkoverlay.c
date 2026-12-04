@@ -2244,6 +2244,25 @@ static int rasterize_cursed(uint32_t screen_width, uint32_t screen_height, int *
     return tiles;
 }
 
+typedef struct {
+    int *xs;
+    int *ys;
+    int *sizes;
+    int *count;
+    int max;
+    uint8_t r;
+    uint8_t g;
+    uint8_t b;
+    uint32_t screen_width;
+    uint32_t screen_height;
+} NameTiles;
+
+static void name_emit(void *context, int x, int y) {
+    NameTiles *tiles = (NameTiles *)context;
+    marker_tile(tiles->xs, tiles->ys, tiles->sizes, tiles->count, tiles->max, x, y, 1, tiles->r,
+                tiles->g, tiles->b, tiles->screen_width, tiles->screen_height);
+}
+
 // Bottom-right toggle HUD: the hotkey states, drawn without a panel background.
 #define TOGGLE_TILE_MAX 4000
 
@@ -2261,22 +2280,36 @@ static int rasterize_toggles(uint32_t screen_width, uint32_t screen_height, int 
     uint8_t theme[3];
     panel_theme(g_state_phase, g_state_hunting, theme);
     static const uint8_t off_color[3] = {96, 108, 116};
-    const int line_height = 18;
+
+    char segments[4][40];
+    int widths[4];
+    int total = 0;
+    const int gap = 18;
+    for (int i = 0; i < 4; ++i) {
+        snprintf(segments[i], sizeof(segments[i]), "%s %s %s", keys[i], names[i],
+                 states[i] ? "ON" : "OFF");
+        widths[i] = font_width(segments[i]);
+        if (widths[i] <= 0) {
+            return 0;  // no FreeType font: keep the corner clean
+        }
+        total += widths[i] + (i > 0 ? gap : 0);
+    }
+    const int y = (int)screen_height - 10 - font_height();
+    int cursor = (int)screen_width - 10 - total;
+    if (cursor < 4 || y < 4) {
+        return 0;
+    }
     int tiles = 0;
     for (int i = 0; i < 4; ++i) {
-        char line[40];
-        snprintf(line, sizeof(line), "%s %s %s", keys[i], names[i], states[i] ? "ON" : "OFF");
-        const int width = (int)strlen(line) * GLYPH_PX * 2;
-        const int x = (int)screen_width - 10 - width;
-        const int y = (int)screen_height - 10 - (4 - i) * line_height;
-        if (x < 0 || y < 0 || x + width > (int)screen_width || y + 16 > (int)screen_height) {
-            continue;
-        }
-        marker_text(xs, ys, sizes, &tiles, TOGGLE_TILE_MAX, x + 1, y + 1, line, 6, 9, 13,
-                    screen_width, screen_height);
+        NameTiles sink = {xs, ys, sizes, &tiles, TOGGLE_TILE_MAX, 6, 9, 13, screen_width,
+                          screen_height};
+        font_emit_text(cursor + 1, y + 1, segments[i], name_emit, &sink);
         const uint8_t *color = states[i] ? theme : off_color;
-        marker_text(xs, ys, sizes, &tiles, TOGGLE_TILE_MAX, x, y, line, color[0], color[1],
-                    color[2], screen_width, screen_height);
+        sink.r = color[0];
+        sink.g = color[1];
+        sink.b = color[2];
+        font_emit_text(cursor, y, segments[i], name_emit, &sink);
+        cursor += widths[i] + gap;
     }
     *out_count = tiles;
     return tiles;
@@ -2395,24 +2428,6 @@ static int rasterize_player_skeleton(uint32_t screen_width, uint32_t screen_heig
 // Nicknames above remote players' heads.
 #define PLAYER_NAME_TILES 6000
 
-typedef struct {
-    int *xs;
-    int *ys;
-    int *sizes;
-    int *count;
-    int max;
-    uint8_t r;
-    uint8_t g;
-    uint8_t b;
-    uint32_t screen_width;
-    uint32_t screen_height;
-} NameTiles;
-
-static void name_emit(void *context, int x, int y) {
-    NameTiles *tiles = (NameTiles *)context;
-    marker_tile(tiles->xs, tiles->ys, tiles->sizes, tiles->count, tiles->max, x, y, 1, tiles->r,
-                tiles->g, tiles->b, tiles->screen_width, tiles->screen_height);
-}
 
 static int rasterize_player_names(uint32_t screen_width, uint32_t screen_height, int *xs, int *ys,
                                   int *sizes, int *out_count) {
