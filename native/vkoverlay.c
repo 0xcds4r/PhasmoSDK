@@ -785,8 +785,8 @@ static void panel_hunt_tag(PanelCursor *cursor, const uint8_t red[3]) {
 }
 
 static void panel_row_state(PanelCursor *cursor, int fps, int phase, const char *room,
-                            const char *ghost, float distance, const char *favourite,
-                            int hunting, int show_room, int show_ghost, const uint8_t theme[3]) {
+                            float sanity, int have_sanity, float stamina, int have_stamina,
+                            int show_room, const uint8_t theme[3]) {
     char buffer[64];
     panel_text(cursor, "FPS", PANEL_DIM);
     cursor->x += 4;
@@ -802,14 +802,36 @@ static void panel_row_state(PanelCursor *cursor, int fps, int phase, const char 
     cursor->x += 4 + 4;
     panel_text(cursor, phase_name(phase), theme);
 
+    // Everything about the player stays on this line.
     if (show_room) {
         panel_divider(cursor, 8, 0);
         panel_text(cursor, "Room:", PANEL_DIM);
         cursor->x += 4;
         panel_text(cursor, room, PANEL_INK);
     }
-    if (show_ghost) {
+    if (have_sanity) {
         panel_divider(cursor, 8, 0);
+        panel_text(cursor, "Sanity", PANEL_DIM);
+        cursor->x += 4;
+        snprintf(buffer, sizeof(buffer), "%.0f%%", (double)sanity);
+        panel_text(cursor, buffer, PANEL_INK);
+    }
+    if (have_stamina) {
+        panel_divider(cursor, 8, 0);
+        panel_text(cursor, "Stam", PANEL_DIM);
+        cursor->x += 4;
+        snprintf(buffer, sizeof(buffer), "%.1f", (double)stamina);
+        panel_text(cursor, buffer, PANEL_INK);
+    }
+}
+
+static void panel_row_info(PanelCursor *cursor, const char *ghost, float distance,
+                           const char *favourite, const char *ghost_room, float ghost_speed,
+                           int have_speed, int hunting, int show_ghost, const uint8_t theme[3]) {
+    char buffer[64];
+    // Everything about the ghost lives on the second line.
+    if (show_ghost) {
+        panel_divider(cursor, 12, 0);
         panel_text(cursor, "Ghost:", PANEL_DIM);
         cursor->x += 4;
         panel_text(cursor, ghost, PANEL_INK);
@@ -820,47 +842,27 @@ static void panel_row_state(PanelCursor *cursor, int fps, int phase, const char 
             cursor->x += 6;
             panel_proximity(cursor, distance, theme);
         }
-        panel_divider(cursor, 8, 0);
+        panel_divider(cursor, 12, 0);
         panel_text(cursor, "Fav room:", PANEL_DIM);
         cursor->x += 4;
         panel_text(cursor, favourite, PANEL_INK);
     }
-    if (hunting) {
-        cursor->x += 8;
-        panel_hunt_tag(cursor, theme);
-    }
-}
-
-static void panel_row_info(PanelCursor *cursor, const char *ghost_room, float sanity,
-                           int have_sanity, float stamina, int have_stamina, float ghost_speed,
-                           int have_speed) {
     if (ghost_room != NULL && ghost_room[0] != '-' && ghost_room[0] != 0) {
         panel_divider(cursor, 12, 0);
         panel_text(cursor, "ghost room:", PANEL_DIM);
         cursor->x += 4;
         panel_text(cursor, ghost_room, PANEL_AMBER);
     }
-    char stat[32];
-    if (have_sanity) {
-        panel_divider(cursor, 12, 0);
-        panel_text(cursor, "Sanity", PANEL_DIM);
-        cursor->x += 4;
-        snprintf(stat, sizeof(stat), "%.0f%%", (double)sanity);
-        panel_text(cursor, stat, PANEL_INK);
-    }
-    if (have_stamina) {
-        panel_divider(cursor, 12, 0);
-        panel_text(cursor, "Stam", PANEL_DIM);
-        cursor->x += 4;
-        snprintf(stat, sizeof(stat), "%.1f", (double)stamina);
-        panel_text(cursor, stat, PANEL_INK);
-    }
     if (have_speed) {
         panel_divider(cursor, 12, 0);
         panel_text(cursor, "Spd", PANEL_DIM);
         cursor->x += 4;
-        snprintf(stat, sizeof(stat), "%.1f", (double)ghost_speed);
-        panel_text(cursor, stat, PANEL_AMBER);
+        snprintf(buffer, sizeof(buffer), "%.1f", (double)ghost_speed);
+        panel_text(cursor, buffer, PANEL_AMBER);
+    }
+    if (hunting) {
+        cursor->x += 8;
+        panel_hunt_tag(cursor, theme);
     }
 }
 
@@ -888,12 +890,12 @@ static void rasterize_panel(int *width, int *height, int fps, int phase, const c
     const int show_ghost = phase == 4 || phase == 5;
 
     PanelCursor measure = {0, 0, 0};
-    panel_row_state(&measure, fps, phase, room, ghost, distance, favourite, hunting, show_room,
-                    show_ghost, theme);
+    panel_row_state(&measure, fps, phase, room, sanity, have_sanity, stamina, have_stamina,
+                    show_room, theme);
     const int state_width = measure.x;
     PanelCursor measure_keys = {0, 0, 0};
-    panel_row_info(&measure_keys, ghost_room, sanity, have_sanity, stamina, have_stamina,
-                   ghost_speed, have_speed);
+    panel_row_info(&measure_keys, ghost, distance, favourite, ghost_room, ghost_speed, have_speed,
+                   hunting, show_ghost, theme);
     const int key_width = measure_keys.x;
 
     int content_width = state_width > key_width ? state_width : key_width;
@@ -945,11 +947,11 @@ static void rasterize_panel(int *width, int *height, int fps, int phase, const c
     }
 
     PanelCursor state = {6, 6, 1};
-    panel_row_state(&state, fps, phase, room, ghost, distance, favourite, hunting, show_room,
-                    show_ghost, theme);
+    panel_row_state(&state, fps, phase, room, sanity, have_sanity, stamina, have_stamina,
+                    show_room, theme);
     PanelCursor keys = {6, 18, 1};
-    panel_row_info(&keys, ghost_room, sanity, have_sanity, stamina, have_stamina, ghost_speed,
-                   have_speed);
+    panel_row_info(&keys, ghost, distance, favourite, ghost_room, ghost_speed, have_speed, hunting,
+                   show_ghost, theme);
 
     *width = panel_width;
     *height = panel_height;

@@ -161,9 +161,13 @@ Hotkeys (`/dev/input/event*`, evdev - work regardless of pointer lock):
 The panel is two lines:
 
 ```
-FPS 74 | contract | Room: Outside | Ghost: Phantom (12 m) | Fav room: Kitchen
-[F6] info ON | [F7] skeleton ON | [F8] emf ON | [F9] sprint ON | ghost room: Basement
+FPS 74 | contract | Room: Outside | Sanity 82% | Stam 2.4
+Ghost: Phantom (12 m) | Fav room: Kitchen | ghost room: Basement | Spd 1.7
 ```
+
+The first line is the player, the second the ghost. The hotkey states live in the
+bottom-right corner as a single panel-less line: `[F6] Info: ON  [F7] Skeleton: ON
+[F8] Emf: ON  [F9] Sprint: ON`.
 
 The F11 menu lists every toggle, the player speed multiplier, Bone/Cursed ESP and
 `UP/DOWN` picks a row (the list scrolls), `ENTER` flips it, `LEFT/RIGHT` adjust
