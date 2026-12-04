@@ -540,7 +540,7 @@ static void hotkeys_poll(void) {
             float ghost_speed = 0.0f;
             const float distance = bridge_ghost_distance();
             // Only when the ghost is actually closing in and moving.
-            if (distance > 0.0f && distance < 10.0f && bridge_ghost_speed(&ghost_speed) &&
+            if (distance > 0.0f && distance < 4.5f && bridge_ghost_speed(&ghost_speed) &&
                 ghost_speed > 0.1f) {
                 const float needed = ghost_speed + 0.8f;
                 if (needed > target_speed) {
