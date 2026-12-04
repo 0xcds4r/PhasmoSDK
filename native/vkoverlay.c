@@ -201,6 +201,9 @@ static int text_width(const char *text) {
 
 static void draw_text(int origin_x, int origin_y, const char *text, uint8_t r, uint8_t g,
                       uint8_t b) {
+    if (text == NULL) {
+        return;
+    }
     int x = origin_x;
     for (const char *cursor = text; *cursor != 0; ++cursor) {
         const unsigned char character = (unsigned char)*cursor;
@@ -273,7 +276,7 @@ static const char *kMenuNames[MENU_ITEMS] = {"Status panel", "Ghost skeleton", "
                                              "Infinite sprint", "Off-screen arrow",
                                              "Hunt banner", "Skeleton glow", "Player speed",
                                              "Bone ESP", "Cursed ESP", "Teleport: truck",
-                                             "Teleport: ghost"};
+                                             "Teleport: ghost", "Fuse box ESP"};
 static const char *kMenuHints[MENU_ITEMS] = {"Info overlay (F6)", "Bone ESP (F7)",
                                              "Interaction markers (F8)", "Stamina lock (F9)",
                                              "Direction + metres", "STARTED / ENDED notice",
@@ -287,9 +290,10 @@ static volatile int *kMenuTargets[MENU_ITEMS] = {&g_panel_visible, &g_esp, &g_em
                                                  &g_speed_enabled, &g_bone_highlight,
                                                  &g_cursed_highlight, NULL, NULL,
                                                  &g_fuse_highlight};
-static const int kMenuKinds[MENU_ITEMS] = {MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE,
-                                           MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE,
-                                           MENU_KIND_TOGGLE, MENU_KIND_VALUE};
+static const int kMenuKinds[MENU_ITEMS] = {
+    MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE,
+    MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_VALUE,  MENU_KIND_TOGGLE, MENU_KIND_TOGGLE,
+    MENU_KIND_ACTION, MENU_KIND_ACTION, MENU_KIND_TOGGLE};
 
 static unsigned long long g_player_camera = 0;
 static unsigned long long g_player_object = 0;
@@ -1074,6 +1078,9 @@ static void rasterize_menu(int *out_x, int *out_y, int *out_w, int *out_h, uint3
         const int i = g_menu_scroll + visible;
         if (i >= MENU_ITEMS) {
             break;
+        }
+        if (kMenuNames[i] == NULL || kMenuHints[i] == NULL) {
+            continue;  // a table entry is missing; never feed NULL to draw_text
         }
         const int item_y = MENU_ROW + 72 + visible * 34;
         if (i == g_menu_selected) {
