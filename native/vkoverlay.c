@@ -266,9 +266,10 @@ static int g_menu_selected = 0;
 static int g_menu_scroll = 0;
 static volatile int g_sprint = 0;
 static volatile int g_speed_enabled = 0;
+static volatile int g_escape_boost = 0;
 static float g_speed_value = 1.6f;
 
-#define MENU_ITEMS 12
+#define MENU_ITEMS 13
 #define MENU_VISIBLE 7
 #define MENU_KIND_TOGGLE 0
 #define MENU_KIND_VALUE 1
@@ -278,24 +279,25 @@ static const char *kMenuNames[MENU_ITEMS] = {"Status panel", "Ghost skeleton", "
                                              "Infinite sprint", "Off-screen arrow",
                                              "Hunt banner", "Skeleton glow", "Player speed",
                                              "Bone ESP", "Cursed ESP", "Fuse box ESP",
-                                             "Player skeleton"};
+                                             "Player skeleton", "Escape boost"};
 static const char *kMenuHints[MENU_ITEMS] = {"Info overlay (F6)", "Bone ESP (F7)",
                                              "Interaction markers (F8)", "Stamina lock (F9)",
                                              "Direction + metres", "STARTED / ENDED notice",
                                              "Soft halo pass", "Walk speed, arrows adjust",
                                              "Highlight the DNA bone",
                                              "Cursed possessions", "Highlight the fusebox",
-                                             "Remote players, blue"};
+                                             "Remote players, blue",
+                                             "Faster when the ghost closes in"};
 static volatile int *kMenuTargets[MENU_ITEMS] = {&g_panel_visible, &g_esp, &g_emf_visible,
                                                  &g_sprint, &g_marker_visible,
                                                  &g_banner_visible, &g_skeleton_glow,
                                                  &g_speed_enabled, &g_bone_highlight,
                                                  &g_cursed_highlight, &g_fuse_highlight,
-                                                 &g_players_esp};
+                                                 &g_players_esp, &g_escape_boost};
 static const int kMenuKinds[MENU_ITEMS] = {
     MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE,
     MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_VALUE,  MENU_KIND_TOGGLE, MENU_KIND_TOGGLE,
-    MENU_KIND_TOGGLE, MENU_KIND_TOGGLE};
+    MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE};
 
 static unsigned long long g_player_camera = 0;
 static unsigned long long g_player_object = 0;
@@ -375,6 +377,8 @@ static void settings_load(void) {
             g_cursed_highlight = on;
         } else if (strcmp(key, "speed_on") == 0) {
             g_speed_enabled = on;
+        } else if (strcmp(key, "escape") == 0) {
+            g_escape_boost = on;
         } else if (strcmp(key, "speed") == 0) {
             const float value_speed = (float)atof(value);
             if (value_speed >= 0.5f && value_speed <= 5.0f) {
@@ -413,8 +417,10 @@ static void settings_save(void) {
     fprintf(file, "panel=%d\nskeleton=%d\nemf=%d\nsprint=%d\narrow=%d\nbanner=%d\nglow=%d\n",
             g_panel_visible ? 1 : 0, g_esp ? 1 : 0, g_emf_visible ? 1 : 0, g_sprint ? 1 : 0,
             g_marker_visible ? 1 : 0, g_banner_visible ? 1 : 0, g_skeleton_glow ? 1 : 0);
-    fprintf(file, "bone=%d\ncursed=%d\nspeed_on=%d\nspeed=%.2f\n", g_bone_highlight ? 1 : 0,
-            g_cursed_highlight ? 1 : 0, g_speed_enabled ? 1 : 0, (double)g_speed_value);
+    fprintf(file,
+            "bone=%d\ncursed=%d\nspeed_on=%d\nspeed=%.2f\nescape=%d\n",
+            g_bone_highlight ? 1 : 0, g_cursed_highlight ? 1 : 0, g_speed_enabled ? 1 : 0,
+            (double)g_speed_value, g_escape_boost ? 1 : 0);
     fclose(file);
 }
 
@@ -528,8 +534,24 @@ static void hotkeys_poll(void) {
     if (g_sprint) {
         gamestate_keep_stamina(g_player_object);
     }
-    if (g_speed_enabled) {
-        gamestate_keep_speed(g_speed_value);
+    if (g_speed_enabled || g_escape_boost) {
+        float target_speed = g_speed_enabled ? g_speed_value : 1.6f;
+        if (g_escape_boost && g_state_hunting) {
+            float ghost_speed = 0.0f;
+            const float distance = bridge_ghost_distance();
+            // Only when the ghost is actually closing in and moving.
+            if (distance > 0.0f && distance < 10.0f && bridge_ghost_speed(&ghost_speed) &&
+                ghost_speed > 0.1f) {
+                const float needed = ghost_speed + 0.8f;
+                if (needed > target_speed) {
+                    target_speed = needed;
+                }
+                if (target_speed > 4.0f) {
+                    target_speed = 4.0f;  // walking; sprinting adds another 1.4
+                }
+            }
+        }
+        gamestate_keep_speed(target_speed);
     }
     bridge_set_bone_highlight(g_bone_highlight);
     bridge_set_cursed_highlight(g_cursed_highlight);
