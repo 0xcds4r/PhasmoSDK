@@ -950,35 +950,38 @@ void bridge_poll(void) {
     g_world_time = now;
     pthread_mutex_unlock(&g_world_mutex);
 
-    // Current ghost speed: the NavMeshAgent's speed property, read through a
-    // managed getter on this (main) thread. The old GhostAI+0xc8 field is only the
-    // base value and did not follow hunts/salt/incense.
-    if (class_name_contains(target, "Ghost")) {
-        const uint64_t agent = read_pointer((uintptr_t)target + 0x40);
-        if (object_alive(agent)) {
-            void *agent_class = (void *)(uintptr_t)read_pointer((uintptr_t)agent);
-            if (agent_class != NULL) {
-                static void *cached_agent_class = NULL;
-                static void *get_speed = NULL;
-                if (agent_class != cached_agent_class) {
-                    cached_agent_class = agent_class;
-                    get_speed = method_pointer(agent_class, "get_speed", 0);
-                    bridge_log("bridge: agent get_speed %p", get_speed);
-                }
-                if (get_speed != NULL) {
-                    const float speed = win_call1_f(get_speed, agent);
-                    if (isfinite(speed) && speed >= 0.0f && speed < 50.0f) {
-                        g_ghost_agent_speed = speed;
-                        g_ghost_agent_speed_valid = 1;
-                    }
-                }
-            }
+    // Ghost speed, measured from successive positions: no managed calls (the
+    // NavMeshAgent get_speed icall is not callable through a MethodInfo pointer in
+    // this build and faulted). Teleports are ignored.
+    {
+        static float last_position[3];
+        static int have_last = 0;
+        static double last_time = 0.0;
+        static float smoothed = 0.0f;
+        if (!have_last) {
+            memcpy(last_position, position, sizeof(last_position));
+            last_time = now;
+            have_last = 1;
         } else {
-            g_ghost_agent_speed_valid = 0;
+            const double dt = now - last_time;
+            if (dt > 0.02) {
+                const float dx = position[0] - last_position[0];
+                const float dy = position[1] - last_position[1];
+                const float dz = position[2] - last_position[2];
+                const float distance = sqrtf(dx * dx + dy * dy + dz * dz);
+                const float instant = distance / (float)dt;
+                if (isfinite(instant) && instant >= 0.0f && instant < 20.0f) {
+                    smoothed = g_ghost_agent_speed_valid ? (0.6f * smoothed + 0.4f * instant)
+                                                         : instant;
+                    g_ghost_agent_speed = smoothed;
+                    g_ghost_agent_speed_valid = 1;
+                }
+                memcpy(last_position, position, sizeof(last_position));
+                last_time = now;
+            }
         }
-    } else {
-        g_ghost_agent_speed_valid = 0;
     }
+
     // Distance to the local player, computed here because this is the main thread.
     if (g_player != 0 && object_alive(g_player)) {
         const uint64_t player_transform = win_call1(g_methods.get_transform, g_player);
@@ -3513,7 +3516,13 @@ float bridge_ghost_distance(void) {
     return distance;
 }
 
-void bridge_set_target(unsigned long long object) { g_target = object; }
+void bridge_set_target(unsigned long long object) {
+    if (object != g_target) {
+        g_ghost_agent_speed_valid = 0;
+        g_ghost_agent_speed = 0.0f;
+    }
+    g_target = object;
+}
 
 // Menu input via Unity's API. Returns 1 when F8 was pressed this frame; fills the
 // cursor position (Unity screen pixels, bottom-left origin) and the left click.

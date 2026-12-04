@@ -165,8 +165,8 @@ FPS 74 | contract | Room: Outside | Sanity 82% | Stam 2.4
 Ghost: Phantom (12 m) | Fav room: Kitchen | Room: Basement | Spd 1.70
 ```
 
-The first line is the player, the second the ghost. `Spd` is the ghost's current
-NavMeshAgent speed (follows hunts, salt and incense), not the base value. The hotkey states live in the
+The first line is the player, the second the ghost. `Spd` is the ghost's current speed measured from
+successive positions (no managed calls), so it reflects hunts and multipliers. The hotkey states live in the
 bottom-right corner as a single panel-less line: `[F6] Info: ON  [F7] Skeleton: ON
 [F8] Emf: ON  [F9] Sprint: ON`.
 
