@@ -2591,12 +2591,15 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         panel_height = 0;
     } else {
         crash_set_phase("panel");
+        // Sanity, stamina and the ghost speed only make sense inside a contract.
+        const int in_contract = phase == 4 || phase == 5;
         rasterize_panel(&panel_width, &panel_height, fps > 0 ? fps : 0, phase, room,
                         ghost_name[0] == '-' ? "-" : ghost_name,
                         phase == 4 ? bridge_ghost_distance() : -1.0f, ghost_room, hunting,
                         g_esp, g_sprint, g_emf_visible, ghost_current, g_state_sanity,
-                        g_state_have_sanity, g_state_stamina, g_state_have_stamina,
-                        g_state_ghost_speed, g_state_have_speed);
+                        in_contract ? g_state_have_sanity : 0, g_state_stamina,
+                        in_contract ? g_state_have_stamina : 0, g_state_ghost_speed,
+                        in_contract ? g_state_have_speed : 0);
     }
     int menu_x = 0;
     int menu_y = 0;
