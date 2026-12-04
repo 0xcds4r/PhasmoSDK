@@ -17,7 +17,7 @@ enum {
 typedef struct {
     int phase;
     char player_room[48];
-    char ghost[64];
+    char ghost[128];
     char ghost_room[48];          // favourite room
     char ghost_current_room[48];  // where the ghost is right now
     int hunting;

@@ -45,12 +45,25 @@ static void *reader_thread(void *argument) {
             continue;
         }
         for (int i = 0; i < g_count; ++i) {
+            // A device that went away (unplugged, permissions revoked) keeps
+            // signalling POLLERR/POLLHUP and spun this thread at 100% CPU. Drop it.
+            if ((fds[i].revents & (POLLERR | POLLHUP | POLLNVAL)) != 0) {
+                close(g_fds[i]);
+                g_fds[i] = g_fds[g_count - 1];
+                --g_count;
+                --i;
+                continue;
+            }
             if ((fds[i].revents & POLLIN) == 0) {
                 continue;
             }
             struct input_event events[64];
             const ssize_t bytes = read(g_fds[i], events, sizeof(events));
             if (bytes <= 0) {
+                close(g_fds[i]);
+                g_fds[i] = g_fds[g_count - 1];
+                --g_count;
+                --i;
                 continue;
             }
             const size_t count = (size_t)bytes / sizeof(events[0]);

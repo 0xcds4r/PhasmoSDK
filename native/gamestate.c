@@ -306,7 +306,9 @@ void gamestate_init(void) {
 // pure memory reads, so it is safe inside the running game. The classifier is
 // what finds the Camera object without calling into il2cpp.
 static const char* class_name_of(uintptr_t object) {
-    static char buffer[64];
+    // Thread-local: the state thread and the render thread both validate classes
+    // and a shared buffer could hand one thread another object's name.
+    static __thread char buffer[64];
     if (object == 0) {
         return nullptr;
     }
@@ -722,7 +724,7 @@ void gamestate_poll(GameState *state) {
         const double cursed_now = (double)cursed_ts.tv_sec + cursed_ts.tv_nsec / 1e9;
         if (state->cursed_count == 0 && cursed_now - last_cursed_log > 3.0) {
             last_cursed_log = cursed_now;
-            char dump[256];
+            char dump[512];
             int used = snprintf(dump, sizeof(dump), "cursed: controller %p",
                                 (void *)cursed_controller);
             for (int i = 0; i < CURSED_ITEMS && used > 0 && used < (int)sizeof(dump) - 32; ++i) {

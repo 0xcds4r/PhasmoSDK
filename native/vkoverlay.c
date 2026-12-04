@@ -106,6 +106,7 @@ typedef struct {
     VkDeviceMemory canvas_memory;
     uint8_t *canvas_pixels;
     VkCommandPool pool;
+    int resources_complete;
     VkCommandBuffer commands[OVERLAY_FRAMES];
     VkFence fences[OVERLAY_FRAMES];
     uint32_t frame_index;
@@ -1010,6 +1011,11 @@ static void rasterize_panel(int *width, int *height, int fps, int phase, const c
 #define MENU_WIDTH 560
 #define MENU_HEIGHT 344
 
+// The staging buffer is shared by the panel, the meter chip and the menu; these
+// catch a future layout change at build time instead of corrupting memory.
+_Static_assert(MENU_ROW + MENU_HEIGHT <= PANEL_MAX_HEIGHT, "menu must fit the staging buffer");
+_Static_assert(MENU_WIDTH <= PANEL_MAX_WIDTH, "menu must fit the staging buffer width");
+
 static void menu_text_scaled(int x, int y, const char *text, int scale, uint8_t r, uint8_t g,
                              uint8_t b) {
     int cursor = x;
@@ -1176,20 +1182,31 @@ static void destroy_resources(void) {
     if (g_device.memory != NULL && g_device.FreeMemory != NULL) {
         g_device.FreeMemory(g_device.device, g_device.memory, NULL);
     }
+    if (g_device.canvas != NULL && g_device.DestroyBuffer != NULL) {
+        g_device.DestroyBuffer(g_device.device, g_device.canvas, NULL);
+    }
+    if (g_device.canvas_memory != NULL && g_device.FreeMemory != NULL) {
+        g_device.FreeMemory(g_device.device, g_device.canvas_memory, NULL);
+    }
     g_device.buffer = NULL;
     g_device.memory = NULL;
     g_device.pixels = NULL;
+    g_device.canvas = NULL;
+    g_device.canvas_memory = NULL;
+    g_device.canvas_pixels = NULL;
     g_device.pool = NULL;
     memset(g_device.commands, 0, sizeof(g_device.commands));
     memset(g_device.fences, 0, sizeof(g_device.fences));
     g_device.frame_index = 0;
+    g_device.resources_complete = 0;
 }
 
 static bool create_resources(void) {
-    if (g_device.pixels != NULL && g_device.buffer != NULL) {
+    if (g_device.resources_complete) {
         return true;
     }
-    if (g_device.buffer != NULL || g_device.memory != NULL) {
+    if (g_device.buffer != NULL || g_device.memory != NULL || g_device.pool != NULL ||
+        g_device.canvas != NULL) {
         // A previous attempt failed half way; start over instead of reporting
         // success with missing pieces.
         destroy_resources();
@@ -1312,6 +1329,7 @@ static bool create_resources(void) {
         }
     }
     g_device.frame_index = 0;
+    g_device.resources_complete = 1;
     log_line("overlay: resources ready (%dx%d buffer, family %u, mem type %u)",
              PANEL_MAX_WIDTH, PANEL_MAX_HEIGHT, g_device.queue_family, type_index);
     return true;
@@ -1988,6 +2006,7 @@ static void marker_text(int *xs, int *ys, int *sizes, int *count, int max_tiles,
 // The chip is staged in the panel buffer below the panel itself (the panel is at
 // most 36 rows tall, the buffer is 200).
 #define GHOST_CHIP_ROW 160
+_Static_assert(GHOST_CHIP_ROW + 32 <= PANEL_MAX_HEIGHT, "chip must fit the staging buffer");
 
 // Off-screen indicator: a chevron pointing at the ghost plus a chip with the
 // distance and a proximity bar, mirroring the mock-up. The chevrons fade behind
@@ -2470,6 +2489,20 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
     crash_set_phase("present");
     start_state_thread();
     perf_apply_thread();
+    if (chain != NULL && (chain->extent.width <= 0 || chain->extent.height <= 0)) {
+        return;
+    }
+    // Every copy source is the fixed canvas; a larger swapchain would read past it.
+    if (chain != NULL && (chain->extent.width > CANVAS_WIDTH ||
+                          chain->extent.height > CANVAS_HEIGHT)) {
+        static int logged = 0;
+        if (!logged) {
+            logged = 1;
+            log_line("overlay: swapchain %ux%u exceeds the %dx%d canvas, overlay disabled",
+                     chain->extent.width, chain->extent.height, CANVAS_WIDTH, CANVAS_HEIGHT);
+        }
+        return;
+    }
     if (chain != NULL) {
         update_bridge(chain->extent.width, chain->extent.height);
     }
@@ -2592,6 +2625,9 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
     if (device_lost) {
         return;
     }
+    if (!g_device.resources_complete) {
+        return;
+    }
     uint32_t slot = g_device.frame_index % OVERLAY_FRAMES;
     if (g_device.GetFenceStatus != NULL && g_device.ResetFences != NULL &&
         g_device.GetFenceStatus(g_device.device, g_device.fences[slot]) != VK_SUCCESS) {
@@ -2659,8 +2695,9 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
         // was left in the staging buffer.
         const int panel_x = 8;
         const int panel_y = (int)chain->extent.height - panel_height - 8;
+        const int panel_fits = panel_y >= 0 && panel_y + panel_height <= (int)chain->extent.height;
         int row = 0;
-        while (row < panel_height) {
+        while (panel_fits && row < panel_height) {
             int strip_height = 1;
             int strip_width = panel_width;
             if (row < 7) {
@@ -2693,7 +2730,9 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
     }
 
     crash_set_phase("menu-copy");
-    if (menu_w > 0 && menu_h > 0) {
+    if (menu_w > 0 && menu_h > 0 && menu_x >= 0 && menu_y >= 0 &&
+        menu_x + menu_w <= (int)chain->extent.width &&
+        menu_y + menu_h <= (int)chain->extent.height) {
         int menu_row = 0;
         while (menu_row < menu_h) {
             int strip_height = 1;
@@ -3057,7 +3096,9 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
             g_device.CmdCopyBufferToImage(command, g_device.canvas, image,
                                           VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
         }
-        if (chip_w > 0 && chip_h > 0) {
+        if (chip_w > 0 && chip_h > 0 && chip_x >= 0 && chip_y >= 0 &&
+            chip_x + chip_w <= (int)chain->extent.width &&
+            chip_y + chip_h <= (int)chain->extent.height) {
             if (g_device.FlushMappedMemoryRanges != NULL) {
                 VkMappedMemoryRange chip_range = {
                     .sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,
@@ -3360,13 +3401,13 @@ static VKAPI_ATTR VkResult VKAPI_CALL overlay_QueuePresentKHR(
         return g_next_present != NULL ? g_next_present(queue, present_info) : VK_SUCCESS;
     }
     if (present_info != NULL && present_info->swapchainCount > 0 &&
-        present_info->pImageIndices != NULL) {
+        present_info->pSwapchains != NULL && present_info->pImageIndices != NULL) {
         Chain *chain = find_chain(present_info->pSwapchains[0]);
         if (trace_budget-- > 0) {
             log_line("present: swapchain=%p found=%p chains=%d", (void *)present_info->pSwapchains[0],
                      (void *)chain, g_chain_count);
         }
-        if (chain != NULL) {
+        if (chain != NULL && present_info->pImageIndices[0] < chain->image_count) {
             draw_overlay(queue, chain, present_info->pImageIndices[0], (int)g_fps);
         }
     }

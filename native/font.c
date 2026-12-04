@@ -270,6 +270,11 @@ static FontGlyph *glyph_for(uint32_t codepoint) {
     glyph->codepoint = codepoint;
     glyph->width = (int)slot->bitmap.width;
     glyph->height = (int)slot->bitmap.rows;
+    // A broken font or a hostile glyph must not make us allocate a huge bitmap.
+    if (glyph->width < 0 || glyph->height < 0 || glyph->width > 64 || glyph->height > 64) {
+        glyph->width = 0;
+        glyph->height = 0;
+    }
     glyph->left = slot->bitmap_left;
     glyph->top = slot->bitmap_top;
     glyph->advance = (int)(slot->advance.x >> 6);

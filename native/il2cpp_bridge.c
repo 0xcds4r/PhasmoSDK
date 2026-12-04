@@ -51,6 +51,8 @@ static void *swap_method_pointer_argc(void *klass, const char *name, int argc, v
                                       void **original_out);
 #define PLAYER_MAX_OBJECTS 4
 static void reset_player_bones(void);
+static void update_camera_cache(void);
+static pthread_mutex_t g_world_mutex;
 static void MS_ABI_ATTR emf_update_detour(void *self);
 static void MS_ABI_ATTR dna_spawn_detour(void *self, int32_t arg);
 static int finite3(const float *value);
@@ -905,12 +907,15 @@ void bridge_poll(void) {
         return;
     }
     last = now;
+    update_camera_cache();
 
     const unsigned long long target = g_target;
     if (target == 0 || !object_alive(target)) {
         // Left the contract, or the ghost object is gone: nothing to point at.
+        pthread_mutex_lock(&g_world_mutex);
         g_have_screen = 0;
         g_target_distance = 0.0f;
+        pthread_mutex_unlock(&g_world_mutex);
         return;
     }
 
@@ -928,11 +933,13 @@ void bridge_poll(void) {
     // No camera calls here: Camera.main is garbage without a thread attach and
     // passing it to WorldToScreenPoint crashed the game when the player left
     // the truck. The projection is done by hand from the head transform.
+    pthread_mutex_lock(&g_world_mutex);
     g_world[0] = position[0];
     g_world[1] = position[1];
     g_world[2] = position[2];
     g_have_screen = 1;
     g_world_time = now;
+    pthread_mutex_unlock(&g_world_mutex);
     // Distance to the local player, computed here because this is the main thread.
     if (g_player != 0 && object_alive(g_player)) {
         const uint64_t player_transform = win_call1(g_methods.get_transform, g_player);
@@ -946,7 +953,10 @@ void bridge_poll(void) {
                 const float dy = position[1] - player_position[1];
                 const float dz = position[2] - player_position[2];
                 if (isfinite(dx) && isfinite(dy) && isfinite(dz)) {
-                    g_target_distance = sqrtf(dx * dx + dy * dy + dz * dz);
+                    const float distance = sqrtf(dx * dx + dy * dy + dz * dz);
+                    pthread_mutex_lock(&g_world_mutex);
+                    g_target_distance = distance;
+                    pthread_mutex_unlock(&g_world_mutex);
                 }
             }
         }
@@ -987,10 +997,12 @@ void bridge_poll(void) {
                     win_call2(g_methods.get_position, bone_native,
                               (uint64_t)(uintptr_t)bone_position);
                     if (finite3(bone_position)) {
+                        pthread_mutex_lock(&g_world_mutex);
                         g_bone_world[0] = bone_position[0];
                         g_bone_world[1] = bone_position[1];
                         g_bone_world[2] = bone_position[2];
                         g_bone_have = 1;
+                        pthread_mutex_unlock(&g_world_mutex);
                         if (log_now) {
                             last_bone_log = now_seconds();
                             bridge_log("bone: world %.2f %.2f %.2f", (double)bone_position[0],
@@ -1008,7 +1020,9 @@ void bridge_poll(void) {
         for (int i = 0; i < g_cursed_count; ++i) {
             const uint64_t item = g_cursed_objects[i];
             if (item == 0 || !object_alive(item)) {
+                pthread_mutex_lock(&g_world_mutex);
                 g_cursed_have[i] = 0;
+                pthread_mutex_unlock(&g_world_mutex);
                 continue;
             }
             const uint64_t item_transform = win_call1(g_methods.get_transform, item);
@@ -1027,10 +1041,12 @@ void bridge_poll(void) {
                 g_cursed_have[i] = 0;
                 continue;
             }
+            pthread_mutex_lock(&g_world_mutex);
             g_cursed_world[i][0] = item_position[0];
             g_cursed_world[i][1] = item_position[1];
             g_cursed_world[i][2] = item_position[2];
             g_cursed_have[i] = 1;
+            pthread_mutex_unlock(&g_world_mutex);
         }
     }
 
@@ -1046,13 +1062,17 @@ void bridge_poll(void) {
                     win_call2(g_methods.get_position, fuse_native,
                               (uint64_t)(uintptr_t)fuse_position);
                     if (finite3(fuse_position)) {
+                        pthread_mutex_lock(&g_world_mutex);
                         memcpy(g_fuse_world, fuse_position, sizeof(g_fuse_world));
                         g_fuse_have = 1;
+                        pthread_mutex_unlock(&g_world_mutex);
                     }
                 }
             }
         } else {
+            pthread_mutex_lock(&g_world_mutex);
             g_fuse_have = 0;
+            pthread_mutex_unlock(&g_world_mutex);
         }
     }
 
@@ -1450,7 +1470,9 @@ static void update_emf_positions(void) {
 static void MS_ABI_ATTR emf_update_detour(void *self) {
     crash_set_phase("hook-emf");
     record_emf((uint64_t)self, now_seconds());
-    ((UpdateThunk)g_original_emf_update)(self);
+    if (g_original_emf_update != NULL) {
+        ((UpdateThunk)g_original_emf_update)(self);
+    }
 }
 
 static void MS_ABI_ATTR dna_spawn_detour(void *self, int32_t arg) {
@@ -1480,12 +1502,14 @@ void bridge_set_phase(int phase) {
     }
     if (phase != 4 && previous == 4) {
         // Left the contract: forget everything that belonged to it.
+        pthread_mutex_lock(&g_world_mutex);
         g_have_screen = 0;
         g_target_distance = 0.0f;
         g_bone_have = 0;
         g_fuse_have = 0;
         memset((void *)g_cursed_have, 0, sizeof(g_cursed_have));
         g_cursed_count = 0;
+        pthread_mutex_unlock(&g_world_mutex);
         reset_player_bones();
     }
 }
@@ -1493,23 +1517,28 @@ void bridge_set_phase(int phase) {
 void bridge_set_fuse_enabled(int enabled) { g_fuse_enabled = enabled; }
 
 void bridge_set_fuse_object(unsigned long long object) {
+    pthread_mutex_lock(&g_world_mutex);
     if (object == 0) {
         g_fuse_object = 0;
         g_fuse_have = 0;
-        return;
-    }
-    if ((uint64_t)object != g_fuse_object) {
+    } else if ((uint64_t)object != g_fuse_object) {
         g_fuse_object = (uint64_t)object;
         g_fuse_have = 0;
     }
+    pthread_mutex_unlock(&g_world_mutex);
 }
 
 int bridge_fuse_snapshot(float *out) {
-    if (out == NULL || !g_fuse_enabled || !g_fuse_have) {
+    if (out == NULL || !g_fuse_enabled) {
         return 0;
     }
-    memcpy(out, g_fuse_world, sizeof(g_fuse_world));
-    return 1;
+    pthread_mutex_lock(&g_world_mutex);
+    const int have = g_fuse_have;
+    if (have) {
+        memcpy(out, g_fuse_world, sizeof(g_fuse_world));
+    }
+    pthread_mutex_unlock(&g_world_mutex);
+    return have;
 }
 
 void bridge_set_cursed(const unsigned long long *objects, int count) {
@@ -1519,6 +1548,7 @@ void bridge_set_cursed(const unsigned long long *objects, int count) {
     if (count > CURSED_MAX) {
         count = CURSED_MAX;
     }
+    pthread_mutex_lock(&g_world_mutex);
     int changed = count != g_cursed_count;
     for (int i = 0; i < count; ++i) {
         if (objects[i] == 0) {
@@ -1535,6 +1565,7 @@ void bridge_set_cursed(const unsigned long long *objects, int count) {
         memset((void *)g_cursed_have, 0, sizeof(g_cursed_have));
         g_cursed_count = count;
     }
+    pthread_mutex_unlock(&g_world_mutex);
 }
 
 void bridge_cursed_flags(const unsigned char *flags, int count) {
@@ -1544,7 +1575,9 @@ void bridge_cursed_flags(const unsigned char *flags, int count) {
     if (count > CURSED_MAX) {
         count = CURSED_MAX;
     }
+    pthread_mutex_lock(&g_world_mutex);
     memcpy(g_cursed_flags, flags, (size_t)count);
+    pthread_mutex_unlock(&g_world_mutex);
 }
 
 int bridge_cursed_snapshot(float *out, int max_entries) {
@@ -1552,6 +1585,7 @@ int bridge_cursed_snapshot(float *out, int max_entries) {
         return 0;
     }
     int count = 0;
+    pthread_mutex_lock(&g_world_mutex);
     for (int i = 0; i < g_cursed_count && count < max_entries; ++i) {
         if (!g_cursed_have[i]) {
             continue;
@@ -1564,6 +1598,7 @@ int bridge_cursed_snapshot(float *out, int max_entries) {
         entry[4] = (float)g_cursed_flags[i];
         ++count;
     }
+    pthread_mutex_unlock(&g_world_mutex);
     return count;
 }
 
@@ -1572,25 +1607,28 @@ int bridge_cursed_snapshot(float *out, int max_entries) {
 void bridge_set_bone_object(unsigned long long object) {
     // Zero means "there is no bone right now"; a stale pointer must not keep the
     // marker alive after the pickup.
+    pthread_mutex_lock(&g_world_mutex);
     if (object == 0) {
-        if (g_bone_instance != 0) {
-            g_bone_instance = 0;
-            g_bone_have = 0;
-        }
-        return;
-    }
-    if ((uint64_t)object != g_bone_instance) {
+        g_bone_instance = 0;
+        g_bone_have = 0;
+    } else if ((uint64_t)object != g_bone_instance) {
         g_bone_instance = (uint64_t)object;
         g_bone_have = 0;
     }
+    pthread_mutex_unlock(&g_world_mutex);
 }
 
 int bridge_bone_snapshot(float *out) {
-    if (out == NULL || !g_bone_enabled || !g_bone_have) {
+    if (out == NULL || !g_bone_enabled) {
         return 0;
     }
-    memcpy(out, g_bone_world, sizeof(g_bone_world));
-    return 1;
+    pthread_mutex_lock(&g_world_mutex);
+    const int have = g_bone_have;
+    if (have) {
+        memcpy(out, g_bone_world, sizeof(g_bone_world));
+    }
+    pthread_mutex_unlock(&g_world_mutex);
+    return have;
 }
 
 // Snapshot for the renderer: 7 floats per entry
@@ -1719,7 +1757,7 @@ static void reset_player_bones(void) {
 }
 
 void bridge_set_players(const unsigned long long *objects, int count) {
-    if (count < 0) {
+    if (objects == NULL || count < 0) {
         count = 0;
     }
     if (count > PLAYER_MAX_OBJECTS) {
@@ -1776,16 +1814,19 @@ int bridge_player_snapshot(float *out, int max_entries) {
 // reference.
 static void collect_player_bones(void) {
     float collected[84 * 6];
+    float heads[PLAYER_MAX_OBJECTS][3];
+    float bodies[PLAYER_MAX_OBJECTS][3];
+    int valid[PLAYER_MAX_OBJECTS];
+    memset(heads, 0, sizeof(heads));
+    memset(bodies, 0, sizeof(bodies));
+    memset(valid, 0, sizeof(valid));
     int pairs = 0;
     const size_t pair_count = sizeof(kBonePairs) / sizeof(kBonePairs[0]);
     if (g_methods.get_animator == NULL || g_methods.get_bone_transform == NULL ||
         g_methods.get_position == NULL) {
         return;
     }
-    for (int p = 0; p < PLAYER_MAX_OBJECTS; ++p) {
-        g_player_valid[p] = 0;
-    }
-    for (int p = 0; p < g_player_object_count && pairs < 84; ++p) {
+    for (int p = 0; p < g_player_object_count && p < PLAYER_MAX_OBJECTS && pairs < 84; ++p) {
         const uint64_t object = g_player_objects[p];
         if (object == 0 || !object_alive(object) || !class_name_contains(object, "Player")) {
             continue;
@@ -1826,10 +1867,9 @@ static void collect_player_bones(void) {
                 }
             }
         }
-        // Collected under the lock at the end; the arrays are per player slot.
-        memcpy(g_player_head[p], head_position, sizeof(head_position));
-        memcpy(g_player_body[p], reference, sizeof(reference));
-        g_player_valid[p] = 1;
+        memcpy(heads[p], head_position, sizeof(head_position));
+        memcpy(bodies[p], reference, sizeof(reference));
+        valid[p] = 1;
         for (size_t i = 0; i < pair_count && pairs < 84; ++i) {
             float world[6] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
             int valid = 1;
@@ -1869,6 +1909,9 @@ static void collect_player_bones(void) {
     }
     pthread_mutex_lock(&g_player_bone_mutex);
     memcpy(g_player_bone_cache, collected, sizeof(collected));
+    memcpy(g_player_head, heads, sizeof(heads));
+    memcpy(g_player_body, bodies, sizeof(bodies));
+    memcpy(g_player_valid, valid, sizeof(valid));
     g_player_bone_count = pairs;
     ++g_player_bone_generation;
     pthread_mutex_unlock(&g_player_bone_mutex);
@@ -2000,6 +2043,9 @@ static void run_jobs(void) {
     if (g_job_players) {
         g_job_players = 0;
         crash_set_phase("job-player-bones");
+        // Refreshes the camera cache too: player skeletons also render in the
+        // lobby, where no ghost bone job runs.
+        bridge_poll();
         collect_player_bones();
     }
 
@@ -2015,7 +2061,7 @@ static void run_jobs(void) {
     }
     g_job_skeleton = 0;
     crash_set_phase("job-bones");
-    float world[21 * 6];
+    float world[21 * 6] = {0.0f};
     const int pairs = bridge_collect_bones(world, 21);
     pthread_mutex_lock(&g_bone_mutex);
     memcpy(g_bone_cache, world, sizeof(world));
@@ -2029,7 +2075,9 @@ typedef void(MS_ABI_ATTR *UpdateThunk)(void *self);
 static void MS_ABI_ATTR unity_update_detour(void *self) {
     crash_set_phase("hook-update");
     run_jobs();
-    ((UpdateThunk)g_original_update)(self);
+    if (g_original_update != NULL) {
+        ((UpdateThunk)g_original_update)(self);
+    }
 }
 
 // The hook is installed by swapping the function pointer inside the MethodInfo -
@@ -2202,62 +2250,101 @@ int bridge_collect_bones(float *out_world, int max_pairs) {
 // Projects cached world-space bone pairs. Only memory reads and arithmetic, so
 // it can run every frame while the bones themselves are recollected at 25 Hz -
 // that is what keeps the skeleton glued to the camera instead of lagging behind.
-int bridge_project_bones(const float *world, int pairs, float *out, int max_segments,
-                         float screen_width, float screen_height) {
-    if (!g_resolved || world == NULL || pairs <= 0) {
-        return 0;
-    }
-    // Only memory reads here: the presenting thread must not call into Unity.
-    uint64_t camera_object = g_camera_override;
-    if (camera_object != 0 && !object_alive(camera_object)) {
-        camera_object = 0;
-    }
-    if (camera_object == 0) {
-        return 0;
-    }
-    const uint64_t camera_native = read_pointer((uintptr_t)camera_object + 0x10);
-    if (!native_alive(camera_native)) {
-        return 0;
-    }
+// Camera matrices: the offsets and the pixel size are discovered on the main
+// thread (they need managed getters), then the presenting thread only reads the
+// matrices out of the camera object - no managed calls off the game thread.
+static pthread_mutex_t g_world_mutex = PTHREAD_MUTEX_INITIALIZER;
+static pthread_mutex_t g_camera_mutex = PTHREAD_MUTEX_INITIALIZER;
+static uint64_t g_camera_native = 0;
+static size_t g_camera_view_offset = 0;
+static size_t g_camera_projection_offset = 0;
+static float g_camera_pixel_width = 0.0f;
+static float g_camera_pixel_height = 0.0f;
+static int g_camera_ready = 0;
 
-    static uint64_t matrices_camera = 0;
+// Main thread only. Cheap when the camera did not change.
+static void update_camera_cache(void) {
+    const uint64_t camera_object = g_camera_override;
+    if (camera_object == 0 || !object_alive(camera_object)) {
+        pthread_mutex_lock(&g_camera_mutex);
+        g_camera_ready = 0;
+        pthread_mutex_unlock(&g_camera_mutex);
+        return;
+    }
+    const uint64_t native = read_pointer((uintptr_t)camera_object + 0x10);
+    if (!native_alive(native)) {
+        pthread_mutex_lock(&g_camera_mutex);
+        g_camera_ready = 0;
+        pthread_mutex_unlock(&g_camera_mutex);
+        return;
+    }
+    static uint64_t cached_native = 0;
     static size_t view_offset = 0;
     static size_t projection_offset = 0;
-    static int have_matrices = 0;
-    static float matrix_pixel_width = 0.0f;
-    static float matrix_pixel_height = 0.0f;
-    if (camera_native != matrices_camera) {
-        // One managed call per camera change: the position is only used to
-        // validate the matrix candidate.
-        float camera_position[3] = {0.0f, 0.0f, 0.0f};
-        const uint64_t camera_transform = win_call1(g_methods.get_transform, camera_object);
-        if (camera_transform == 0) {
-            return 0;
+    static float pixel_width = 0.0f;
+    static float pixel_height = 0.0f;
+    static int have_offsets = 0;
+    if ((native != cached_native || !have_offsets || pixel_width < 1.0f) &&
+        g_methods.get_transform != NULL) {
+        have_offsets = 0;
+        cached_native = native;
+        pixel_width = 0.0f;
+        pixel_height = 0.0f;
+        const uint64_t transform = win_call1(g_methods.get_transform, camera_object);
+        if (transform != 0) {
+            const uint64_t transform_native = read_pointer((uintptr_t)transform + 0x10);
+            if (native_alive(transform_native)) {
+                float position[3] = {0.0f, 0.0f, 0.0f};
+                win_call2(g_methods.get_position, transform_native,
+                          (uint64_t)(uintptr_t)position);
+                if (finite3(position) && camera_matrix_offsets(native, &view_offset,
+                                                               &projection_offset, position)) {
+                    have_offsets = 1;
+                }
+            }
         }
-        const uint64_t camera_transform_native =
-            read_pointer((uintptr_t)camera_transform + 0x10);
-        if (!native_alive(camera_transform_native)) {
-            return 0;
+        if (have_offsets && g_methods.get_pixel_width != NULL &&
+            g_methods.get_pixel_height != NULL) {
+            const float width = (float)(int32_t)win_call1(g_methods.get_pixel_width, native);
+            const float height = (float)(int32_t)win_call1(g_methods.get_pixel_height, native);
+            if (width >= 1.0f && height >= 1.0f && width < 16384.0f && height < 16384.0f) {
+                pixel_width = width;
+                pixel_height = height;
+            }
         }
-        win_call2(g_methods.get_position, camera_transform_native,
-                  (uint64_t)(uintptr_t)camera_position);
-        have_matrices = camera_matrix_offsets(camera_native, &view_offset, &projection_offset,
-                                              camera_position);
-        matrices_camera = camera_native;
-        if (have_matrices && g_methods.get_pixel_width != NULL) {
-            matrix_pixel_width =
-                (float)(int32_t)win_call1(g_methods.get_pixel_width, camera_native);
-            matrix_pixel_height =
-                (float)(int32_t)win_call1(g_methods.get_pixel_height, camera_native);
-            bridge_log("camera: matrices at view +0x%zx proj +0x%zx, pixel %.0fx%.0f",
-                       view_offset, projection_offset, matrix_pixel_width,
-                       matrix_pixel_height);
-        }
+        bridge_log("camera: matrices at view +0x%zx proj +0x%zx, pixel %.0fx%.0f",
+                   view_offset, projection_offset, pixel_width, pixel_height);
     }
-    if (!have_matrices || matrix_pixel_width < 1.0f || matrix_pixel_height < 1.0f) {
+    pthread_mutex_lock(&g_camera_mutex);
+    g_camera_native = native;
+    g_camera_view_offset = view_offset;
+    g_camera_projection_offset = projection_offset;
+    g_camera_pixel_width = pixel_width;
+    g_camera_pixel_height = pixel_height;
+    g_camera_ready = have_offsets && pixel_width >= 1.0f && pixel_height >= 1.0f ? 1 : 0;
+    pthread_mutex_unlock(&g_camera_mutex);
+}
+
+int bridge_project_bones(const float *world, int pairs, float *out, int max_segments,
+                         float screen_width, float screen_height) {
+    if (!g_resolved || world == NULL || out == NULL || pairs <= 0 || max_segments <= 0) {
         return 0;
     }
-
+    if (!(screen_width >= 1.0f) || !(screen_height >= 1.0f) || !isfinite(screen_width) ||
+        !isfinite(screen_height)) {
+        return 0;
+    }
+    pthread_mutex_lock(&g_camera_mutex);
+    const uint64_t camera_native = g_camera_native;
+    const size_t view_offset = g_camera_view_offset;
+    const size_t projection_offset = g_camera_projection_offset;
+    const float pixel_width = g_camera_pixel_width;
+    const float pixel_height = g_camera_pixel_height;
+    const int ready = g_camera_ready;
+    pthread_mutex_unlock(&g_camera_mutex);
+    if (!ready || !native_alive(camera_native)) {
+        return 0;
+    }
     float view_matrix[16];
     float projection_matrix[16];
     if (!read_mem((uintptr_t)camera_native + view_offset, view_matrix, sizeof(view_matrix)) ||
@@ -2277,14 +2364,14 @@ int bridge_project_bones(const float *world, int pairs, float *out, int max_segm
         for (int endpoint = 0; endpoint < 2; ++endpoint) {
             float pixel_x = 0.0f;
             float pixel_y = 0.0f;
-            if (!project_with_matrices(view_matrix, projection_matrix, matrix_pixel_width,
-                                       matrix_pixel_height, pair + endpoint * 3, &pixel_x,
+            if (!project_with_matrices(view_matrix, projection_matrix, pixel_width,
+                                       pixel_height, pair + endpoint * 3, &pixel_x,
                                        &pixel_y)) {
                 valid = 0;
                 break;
             }
-            const float projected_x = pixel_x * (screen_width / matrix_pixel_width);
-            const float projected_y = pixel_y * (screen_height / matrix_pixel_height);
+            const float projected_x = pixel_x * (screen_width / pixel_width);
+            const float projected_y = pixel_y * (screen_height / pixel_height);
             if (!isfinite(projected_x) || !isfinite(projected_y) ||
                 projected_x < -10000.0f || projected_x > 10000.0f ||
                 projected_y < -10000.0f || projected_y > 10000.0f) {
@@ -2382,7 +2469,7 @@ static int native_alive(uint64_t native) {
 }
 
 int bridge_skeleton(float *out, int max_segments, float screen_width, float screen_height) {
-    float world[21 * 6];
+    float world[21 * 6] = {0.0f};
     const int pairs = bridge_collect_bones(world, 21);
     return bridge_project_bones(world, pairs, out, max_segments, screen_width, screen_height);
 }
@@ -3221,8 +3308,20 @@ void bridge_brightness_set(int enabled, float unused) {
 // coordinates are in screen pixels either way, and `distance` is in metres.
 int bridge_ghost_screen(int screen_width, int screen_height, float *screen_x,
                         float *screen_y, float *distance, int *visible) {
-    if (!g_resolved || g_target == 0 || screen_x == NULL || screen_y == NULL ||
-        !g_have_screen) {
+    if (!g_resolved || g_target == 0 || screen_x == NULL || screen_y == NULL) {
+        return 0;
+    }
+    float world[3];
+    int have_screen = 0;
+    float world_distance = 0.0f;
+    pthread_mutex_lock(&g_world_mutex);
+    have_screen = g_have_screen;
+    world[0] = g_world[0];
+    world[1] = g_world[1];
+    world[2] = g_world[2];
+    world_distance = g_target_distance;
+    pthread_mutex_unlock(&g_world_mutex);
+    if (!have_screen) {
         return 0;
     }
     // The cached target survives a return to the lobby; without these guards the
@@ -3231,41 +3330,15 @@ int bridge_ghost_screen(int screen_width, int screen_height, float *screen_x,
         !class_name_contains(g_target, "Ghost")) {
         return 0;
     }
-    uint64_t camera_object = g_camera_override;
-    if (camera_object == 0 || !object_alive(camera_object)) {
-        return 0;
-    }
-    const uint64_t camera_native = read_pointer((uintptr_t)camera_object + 0x10);
-    if (!native_alive(camera_native)) {
-        return 0;
-    }
-    static uint64_t cached_camera = 0;
-    static size_t view_offset = 0;
-    static size_t projection_offset = 0;
-    static int have_matrices = 0;
-    static float pixel_width = 0.0f;
-    static float pixel_height = 0.0f;
-    if (camera_native != cached_camera) {
-        float camera_position[3] = {0.0f, 0.0f, 0.0f};
-        const uint64_t camera_transform = win_call1(g_methods.get_transform, camera_object);
-        if (camera_transform == 0) {
-            return 0;
-        }
-        const uint64_t transform_native = read_pointer((uintptr_t)camera_transform + 0x10);
-        if (!native_alive(transform_native)) {
-            return 0;
-        }
-        win_call2(g_methods.get_position, transform_native,
-                  (uint64_t)(uintptr_t)camera_position);
-        have_matrices = camera_matrix_offsets(camera_native, &view_offset, &projection_offset,
-                                              camera_position);
-        cached_camera = camera_native;
-        if (have_matrices && g_methods.get_pixel_width != NULL) {
-            pixel_width = (float)(int32_t)win_call1(g_methods.get_pixel_width, camera_native);
-            pixel_height = (float)(int32_t)win_call1(g_methods.get_pixel_height, camera_native);
-        }
-    }
-    if (!have_matrices || pixel_width < 1.0f || pixel_height < 1.0f) {
+    pthread_mutex_lock(&g_camera_mutex);
+    const uint64_t camera_native = g_camera_native;
+    const size_t view_offset = g_camera_view_offset;
+    const size_t projection_offset = g_camera_projection_offset;
+    const float pixel_width = g_camera_pixel_width;
+    const float pixel_height = g_camera_pixel_height;
+    const int camera_ready = g_camera_ready;
+    pthread_mutex_unlock(&g_camera_mutex);
+    if (!camera_ready || !native_alive(camera_native)) {
         return 0;
     }
     float view[16];
@@ -3275,17 +3348,14 @@ int bridge_ghost_screen(int screen_width, int screen_height, float *screen_x,
                   sizeof(projection))) {
         return 0;
     }
-    const float vx = view[0] * g_world[0] + view[4] * g_world[1] + view[8] * g_world[2] +
-                     view[12];
-    const float vy = view[1] * g_world[0] + view[5] * g_world[1] + view[9] * g_world[2] +
-                     view[13];
-    const float vz = view[2] * g_world[0] + view[6] * g_world[1] + view[10] * g_world[2] +
-                     view[14];
+    const float vx = view[0] * world[0] + view[4] * world[1] + view[8] * world[2] + view[12];
+    const float vy = view[1] * world[0] + view[5] * world[1] + view[9] * world[2] + view[13];
+    const float vz = view[2] * world[0] + view[6] * world[1] + view[10] * world[2] + view[14];
     if (!isfinite(vx) || !isfinite(vy) || !isfinite(vz)) {
         return 0;
     }
     if (distance != NULL) {
-        *distance = g_target_distance;
+        *distance = world_distance;
     }
     const float half_w = screen_width * 0.5f;
     const float half_h = screen_height * 0.5f;
@@ -3381,7 +3451,12 @@ int bridge_ghost_screen(int screen_width, int screen_height, float *screen_x,
     return 1;
 }
 
-float bridge_ghost_distance(void) { return g_target_distance; }
+float bridge_ghost_distance(void) {
+    pthread_mutex_lock(&g_world_mutex);
+    const float distance = g_target_distance;
+    pthread_mutex_unlock(&g_world_mutex);
+    return distance;
+}
 
 void bridge_set_target(unsigned long long object) { g_target = object; }
 
