@@ -29,6 +29,9 @@
 #define LOCAL_PLAYER_FIRST_PERSON 0x120
 #define LEVEL_CURSED_CONTROLLER 0xa0
 #define LEVEL_FUSE_BOX 0x80
+#define LEVEL_ROOM_SWITCHES 0x20
+#define SWITCH_IS_ON 0xd9
+#define SWITCH_IGNORE_FOR_MARE 0xf0
 #define NETWORK_PLAYERS 0x38
 #define PLAYER_SPOT_PLAYER 0x38
 #define PLAYER_SPOT_NAME 0x48
@@ -619,8 +622,35 @@ void gamestate_poll(GameState *state) {
     if (state->phase != PHASE_DEAD) {
         state->phase = PHASE_LOADING;
     }
-    room_name(read_u64(level + LEVEL_CURRENT_GHOST_ROOM), state->ghost_current_room,
-              sizeof(state->ghost_current_room));
+    const uintptr_t ghost_room_object = read_u64(level + LEVEL_CURRENT_GHOST_ROOM);
+    room_name(ghost_room_object, state->ghost_current_room, sizeof(state->ghost_current_room));
+    // Light switches of the ghost's room: the Mare's tell is turning them off.
+    if (ghost_room_object != 0 && read_u64(ghost_room_object) != 0 &&
+        read_u64(ghost_room_object + 0x10) != 0) {
+        const uintptr_t switches = read_u64(ghost_room_object + LEVEL_ROOM_SWITCHES);
+        if (switches != 0 && read_u64(switches) != 0) {
+            const uintptr_t items = read_u64(switches + LIST_ITEMS);
+            const uint32_t size = read_u32(switches + LIST_SIZE);
+            if (items != 0 && size < 64) {
+                for (uint32_t i = 0; i < size; ++i) {
+                    const uintptr_t light = read_u64(items + ARRAY_DATA + (uintptr_t)i * 8);
+                    if (light == 0 || read_u64(light) == 0 || read_u64(light + 0x10) == 0) {
+                        continue;
+                    }
+                    if (read_u8(light + SWITCH_IGNORE_FOR_MARE) != 0) {
+                        continue;
+                    }
+                    ++state->lights_total;
+                    if (read_u8(light + SWITCH_IS_ON) != 0) {
+                        ++state->lights_on;
+                    }
+                }
+                if (state->lights_total > 0) {
+                    state->lights_ready = 1;
+                }
+            }
+        }
+    }
 
     const uintptr_t ghost_ai = read_u64(level + LEVEL_CURRENT_GHOST);
     if (ghost_ai == 0 || read_u64(ghost_ai + 0x10) == 0) {

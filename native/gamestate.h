@@ -42,6 +42,9 @@ typedef struct {
     int have_stamina;
     float ghost_speed;
     int have_ghost_speed;
+    int lights_on;       // switches on in the ghost's current room
+    int lights_total;
+    int lights_ready;
     unsigned long long player_object;
     unsigned long long camera;
 } GameState;

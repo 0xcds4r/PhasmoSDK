@@ -309,6 +309,9 @@ static char g_state_room[64] = "-";
 static char g_state_ghost[128] = "-";
 static char g_state_ghost_room[64] = "-";
 static char g_state_ghost_current[64] = "-";
+static int g_state_lights_on = 0;
+static int g_state_lights_total = 0;
+static int g_state_lights_ready = 0;
 static float g_state_sanity = 0.0f;
 static int g_state_have_sanity = 0;
 static float g_state_stamina = 0.0f;
@@ -630,6 +633,9 @@ static void *state_thread(void *argument) {
         g_state_have_stamina = state.have_stamina;
         g_state_ghost_speed = state.ghost_speed;
         g_state_have_speed = state.have_ghost_speed;
+        g_state_lights_on = state.lights_on;
+        g_state_lights_total = state.lights_total;
+        g_state_lights_ready = state.lights_ready;
         static int previous_hunting = 0;
         if (state.hunting != previous_hunting) {
             previous_hunting = state.hunting;
@@ -2329,7 +2335,12 @@ typedef struct {
     double last_roam_sample;
     int fast_with_fuse_on;
     int fast_with_fuse_off;
+    int slow_with_fuse_on;
     float max_hunt_start_sanity;
+    int prev_lights_on;
+    int prev_lights_total;
+    int mare_events;
+    char prev_room[64];
 } DetectorStats;
 
 static DetectorStats g_detector_stats;
@@ -2405,6 +2416,24 @@ static void detector_sample(void) {
         g_detector_stats.min_sanity = g_state_sanity;
     }
     g_detector_stats.interactions = bridge_interaction_count();
+    // Mare: the lights of the ghost's room go out while no player is there.
+    if (g_state_lights_ready && g_state_lights_total > 0) {
+        char player_room[64];
+        char ghost_room[64];
+        pthread_mutex_lock(&g_hud_mutex);
+        memcpy(player_room, g_state_room, sizeof(player_room));
+        memcpy(ghost_room, g_state_ghost_current, sizeof(ghost_room));
+        pthread_mutex_unlock(&g_hud_mutex);
+        if (strcmp(ghost_room, g_detector_stats.prev_room) == 0 &&
+            g_detector_stats.prev_lights_total == g_state_lights_total &&
+            g_state_lights_on < g_detector_stats.prev_lights_on &&
+            strcmp(player_room, ghost_room) != 0) {
+            ++g_detector_stats.mare_events;
+        }
+        snprintf(g_detector_stats.prev_room, sizeof(g_detector_stats.prev_room), "%s", ghost_room);
+        g_detector_stats.prev_lights_on = g_state_lights_on;
+        g_detector_stats.prev_lights_total = g_state_lights_total;
+    }
     // Roaming speeds, sampled sparsely: The Twins show two separate levels.
     if (!g_state_hunting && speed > 0.8f && speed < 2.6f &&
         now - g_detector_stats.last_roam_sample > 2.0) {
@@ -2451,14 +2480,17 @@ static void detector_sample(void) {
         }
         // Jinn is only fast while the fuse is on; a fast hunt with the fuse off
         // rules it out (and points at Raiju).
-        if (speed >= 2.3f) {
-            int fuse_on = 0;
-            if (bridge_fuse_state(&fuse_on)) {
+        int fuse_on = 0;
+        if (bridge_fuse_state(&fuse_on)) {
+            if (speed >= 2.3f) {
                 if (fuse_on) {
                     g_detector_stats.fast_with_fuse_on = 1;
                 } else {
                     g_detector_stats.fast_with_fuse_off = 1;
                 }
+            } else if (speed <= 1.6f && fuse_on) {
+                // The Hantu is slow in a warmed-up room (fuse on) and fast in the cold.
+                g_detector_stats.slow_with_fuse_on = 1;
             }
         }
     } else {
@@ -2536,6 +2568,12 @@ static void detector_text(char *out, size_t size) {
                    8.0f) {
         name = "Poltergeist";  // throws objects constantly
         confidence = 45;
+    } else if (d->mare_events >= 2) {
+        name = "Mare";  // lights in its room keep going out on their own
+        confidence = 55;
+    } else if (d->slow_with_fuse_on && d->fast_with_fuse_off) {
+        name = "Hantu / Raiju";  // slow while warm, fast while the fuse is off
+        confidence = 40;
     } else if (d->fast_with_fuse_off) {
         name = "Raiju";  // fast without the fuse: Jinn cannot do that
         confidence = 50;
