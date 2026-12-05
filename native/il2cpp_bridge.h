@@ -77,13 +77,6 @@ int bridge_ghost_screen(int screen_width, int screen_height, float *screen_x,
                         float *screen_y, float *distance, int *visible);
 float bridge_ghost_distance(void);
 int bridge_ghost_speed(float *out);
-int bridge_ghost_state_events(unsigned *out, int max_states);
-unsigned bridge_interaction_count(void);
-int bridge_scan_salt(int *used_out, int *total_out);
-int bridge_scan_candles(void);
-int bridge_candle_state(int *lit_out, int *total_out);
-void bridge_set_evidence(unsigned long long object);
-int bridge_fingerprint_state(int *total, int *obake_media, int *type_mask);
 int bridge_project_bones(const float *world, int pairs, float *out, int max_segments,
                          float screen_width, float screen_height);
 int bridge_visible(void);

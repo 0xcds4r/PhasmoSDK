@@ -627,75 +627,12 @@ void gamestate_poll(GameState *state) {
     }
     const uintptr_t ghost_room_object = read_u64(level + LEVEL_CURRENT_GHOST_ROOM);
     room_name(ghost_room_object, state->ghost_current_room, sizeof(state->ghost_current_room));
-    // Doors of the ghost's room: the Yurei slams them shut.
-    if (ghost_room_object != 0 && read_u64(ghost_room_object) != 0) {
-        const uintptr_t doors = read_u64(ghost_room_object + LEVEL_ROOM_DOORS);
-        if (doors != 0 && read_u64(doors) != 0) {
-            const uint32_t count = read_u32(doors + ARRAY_LENGTH);
-            if (count > 0 && count < 128) {
-                for (uint32_t i = 0; i < count; ++i) {
-                    const uintptr_t door = read_u64(doors + ARRAY_DATA + (uintptr_t)i * 8);
-                    if (door == 0 || read_u64(door) == 0 || read_u64(door + 0x10) == 0) {
-                        continue;
-                    }
-                    ++state->doors_total;
-                    if (read_u8(door + DOOR_CLOSED) != 0) {
-                        ++state->doors_closed;
-                    }
-                }
-                if (state->doors_total > 0) {
-                    state->doors_ready = 1;
-                }
-            }
-        }
-    }
-
-    // Light switches of the ghost's room: the Mare's tell is turning them off.
-    if (ghost_room_object != 0 && read_u64(ghost_room_object) != 0 &&
-        read_u64(ghost_room_object + 0x10) != 0) {
-        const uintptr_t switches = read_u64(ghost_room_object + LEVEL_ROOM_SWITCHES);
-        if (switches != 0 && read_u64(switches) != 0) {
-            const uintptr_t items = read_u64(switches + LIST_ITEMS);
-            const uint32_t size = read_u32(switches + LIST_SIZE);
-            if (items != 0 && size < 64) {
-                for (uint32_t i = 0; i < size; ++i) {
-                    const uintptr_t light = read_u64(items + ARRAY_DATA + (uintptr_t)i * 8);
-                    if (light == 0 || read_u64(light) == 0 || read_u64(light + 0x10) == 0) {
-                        continue;
-                    }
-                    if (read_u8(light + SWITCH_IGNORE_FOR_MARE) != 0) {
-                        continue;
-                    }
-                    ++state->lights_total;
-                    if (read_u8(light + SWITCH_IS_ON) != 0) {
-                        ++state->lights_on;
-                    }
-                }
-                if (state->lights_total > 0) {
-                    state->lights_ready = 1;
-                }
-            }
-        }
-    }
-
     const uintptr_t ghost_ai = read_u64(level + LEVEL_CURRENT_GHOST);
     if (ghost_ai == 0 || read_u64(ghost_ai + 0x10) == 0) {
         // Destroyed shell from the previous contract, or not spawned yet.
         return;
     }
     state->hunting = read_u8(ghost_ai + GHOST_AI_HUNTING) != 0;
-    // Two Player* slots on the ghost: the hunt target (Banshee always picks the
-    // same player). Validated like every other object before it is used.
-    {
-        const uintptr_t target_a = read_u64(ghost_ai + 0x110);
-        if (target_a != 0 && read_u64(target_a) != 0 && read_u64(target_a + 0x10) != 0) {
-            state->ghost_target_a = (unsigned long long)target_a;
-        }
-        const uintptr_t target_b = read_u64(ghost_ai + 0x118);
-        if (target_b != 0 && read_u64(target_b) != 0 && read_u64(target_b + 0x10) != 0) {
-            state->ghost_target_b = (unsigned long long)target_b;
-        }
-    }
     {
         float speed = 0.0f;
         if (read_mem(ghost_ai + 0xc8, &speed, sizeof(speed)) && speed > 0.0f && speed < 50.0f) {
@@ -710,40 +647,6 @@ void gamestate_poll(GameState *state) {
     const uintptr_t info = read_u64(ghost_ai + GHOST_AI_INFO);
     if (info == 0) {
         return;
-    }
-    {
-        float multiplier = 0.0f;
-        if (read_mem(info + 0x78, &multiplier, sizeof(multiplier)) &&
-            multiplier >= 0.0f && multiplier < 100.0f) {
-            state->activity_multiplier = multiplier;
-            state->activity_known = 1;
-        }
-    }
-    // Audio / interaction / model tuning values, logged against the ghost type so
-    // any value that separates ghosts can become a rule.
-    {
-        const uintptr_t audio = read_u64(ghost_ai + 0x48);
-        if (audio != 0 && read_u64(audio) != 0) {
-            read_mem(audio + 0x48, &state->audio_loop_visible,
-                     sizeof(state->audio_loop_visible));
-            read_mem(audio + 0x4c, &state->audio_loop_default,
-                     sizeof(state->audio_loop_default));
-        }
-        const uintptr_t interaction = read_u64(ghost_ai + 0x50);
-        if (interaction != 0 && read_u64(interaction) != 0) {
-            read_mem(interaction + 0x50, &state->interaction_f50, sizeof(state->interaction_f50));
-            read_mem(interaction + 0x54, &state->interaction_f54, sizeof(state->interaction_f54));
-            read_mem(interaction + 0x78, &state->whisper_radius,
-                     sizeof(state->whisper_radius));
-            const uintptr_t config = read_u64(interaction + 0x30);
-            state->interaction_config = config != 0 && read_u64(config) != 0;
-        }
-        const uintptr_t model = read_u64(ghost_ai + 0x60);
-        if (model != 0 && read_u64(model) != 0) {
-            const uintptr_t dots = read_u64(model + 0x98);
-            state->ghost_model_dots = dots != 0 && read_u64(dots) != 0;
-        }
-        state->params_known = 1;
     }
     // The panel's "Fav room" is GhostInfo.favouriteRoom, not the room the ghost
     // currently wanders through (LevelController.currentGhostRoom at level+0x38).
@@ -777,22 +680,7 @@ void gamestate_poll(GameState *state) {
     if (g_evidence_static != 0) {
         const uintptr_t evidence = read_u64(g_evidence_static);
         if (evidence != 0 && read_u64(evidence) != 0 && read_u64(evidence + 0x10) != 0) {
-            state->evidence_object = (unsigned long long)evidence;
-            unsigned char freezing = 0;
-            if (read_mem(evidence + 0x58, &freezing, 1)) {
-                state->freezing_evidence = freezing != 0;
-                state->freezing_known = 1;
-            }
-            // Ghost orb evidence: the controller only holds an orb transform when
-            // the ghost actually produces orbs.
-            const uintptr_t orb = read_u64(evidence + 0x40);
-            state->orbs_evidence = orb != 0 && read_u64(orb) != 0;
-            state->orbs_known = 1;
-            float dots = 0.0f;
-            if (read_mem(evidence + 0x5c, &dots, sizeof(dots))) {
-                state->dots_timer = dots;
-                state->dots_known = 1;
-            }
+
         }
         if (evidence != 0 && read_u64(evidence) != 0 && read_u64(evidence + 0x10) != 0) {
             const uintptr_t bone = read_u64(evidence + 0x38);

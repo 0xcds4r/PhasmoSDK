@@ -267,10 +267,9 @@ static int g_menu_scroll = 0;
 static volatile int g_sprint = 0;
 static volatile int g_speed_enabled = 0;
 static volatile int g_escape_boost = 0;
-static volatile int g_detector = 0;
 static float g_speed_value = 1.6f;
 
-#define MENU_ITEMS 14
+#define MENU_ITEMS 13
 #define MENU_VISIBLE 7
 #define MENU_KIND_TOGGLE 0
 #define MENU_KIND_VALUE 1
@@ -280,8 +279,7 @@ static const char *kMenuNames[MENU_ITEMS] = {"Status panel", "Ghost skeleton", "
                                              "Infinite sprint", "Off-screen arrow",
                                              "Hunt banner", "Skeleton glow", "Player speed",
                                              "Bone ESP", "Cursed ESP", "Fuse box ESP",
-                                             "Player skeleton", "Escape boost",
-                                             "Ghost detector"};
+                                             "Player skeleton", "Escape boost"};
 static const char *kMenuHints[MENU_ITEMS] = {"Info overlay (F6)", "Bone ESP (F7)",
                                              "Interaction markers (F8)", "Stamina lock (F9)",
                                              "Direction + metres", "STARTED / ENDED notice",
@@ -289,19 +287,17 @@ static const char *kMenuHints[MENU_ITEMS] = {"Info overlay (F6)", "Bone ESP (F7)
                                              "Highlight the DNA bone",
                                              "Cursed possessions", "Highlight the fusebox",
                                              "Remote players, blue",
-                                             "Faster when the ghost closes in",
-                                             "Behaviour-based ghost guess"};
+                                             "Faster when the ghost closes in"};
 static volatile int *kMenuTargets[MENU_ITEMS] = {&g_panel_visible, &g_esp, &g_emf_visible,
                                                  &g_sprint, &g_marker_visible,
                                                  &g_banner_visible, &g_skeleton_glow,
                                                  &g_speed_enabled, &g_bone_highlight,
                                                  &g_cursed_highlight, &g_fuse_highlight,
-                                                 &g_players_esp, &g_escape_boost,
-                                                 &g_detector};
+                                                 &g_players_esp, &g_escape_boost};
 static const int kMenuKinds[MENU_ITEMS] = {
     MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE,
     MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_VALUE,  MENU_KIND_TOGGLE, MENU_KIND_TOGGLE,
-    MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE};
+    MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE};
 
 static unsigned long long g_player_camera = 0;
 static unsigned long long g_player_object = 0;
@@ -309,36 +305,6 @@ static char g_state_room[64] = "-";
 static char g_state_ghost[128] = "-";
 static char g_state_ghost_room[64] = "-";
 static char g_state_ghost_current[64] = "-";
-static unsigned long long g_state_players[4];
-static int g_state_player_count = 0;
-static unsigned long long g_state_local_player = 0;
-static unsigned long long g_state_ghost_target_a = 0;
-static unsigned long long g_state_ghost_target_b = 0;
-static float g_state_audio_visible = 0.0f;
-static float g_state_audio_default = 0.0f;
-static float g_state_interaction_f50 = 0.0f;
-static float g_state_interaction_f54 = 0.0f;
-static float g_state_whisper = 0.0f;
-static int g_state_interaction_config = 0;
-static int g_state_model_dots = 0;
-static int g_state_params_known = 0;
-static float g_state_activity = 0.0f;
-static int g_state_activity_known = 0;
-static float g_state_dots_timer = 0.0f;
-static int g_state_dots_known = 0;
-static int g_state_orbs = 0;
-static int g_state_orbs_known = 0;
-static int g_state_freezing = 0;
-static int g_state_freezing_known = 0;
-static int g_state_lights_on = 0;
-static int g_state_lights_total = 0;
-static int g_state_lights_ready = 0;
-static int g_state_doors_closed = 0;
-static int g_state_doors_total = 0;
-static int g_state_doors_ready = 0;
-static int g_state_salt_used = 0;
-static int g_state_salt_total = 0;
-static int g_state_salt_ready = 0;
 static float g_state_sanity = 0.0f;
 static int g_state_have_sanity = 0;
 static float g_state_stamina = 0.0f;
@@ -357,8 +323,6 @@ static uint8_t g_notice_r = 255, g_notice_g = 255, g_notice_b = 255;
 // F6 panel, F7 skeleton, F9 infinite sprint.
 static int g_hierarchy_dump = 0;
 static int g_hierarchy_env = -1;
-
-static void detector_sample(void);
 
 // --- persistent settings ---------------------------------------------------
 
@@ -415,8 +379,7 @@ static void settings_load(void) {
             g_speed_enabled = on;
         } else if (strcmp(key, "escape") == 0) {
             g_escape_boost = on;
-        } else if (strcmp(key, "detector") == 0) {
-            g_detector = on;
+
         } else if (strcmp(key, "speed") == 0) {
             const float value_speed = (float)atof(value);
             if (value_speed >= 0.5f && value_speed <= 5.0f) {
@@ -456,9 +419,9 @@ static void settings_save(void) {
             g_panel_visible ? 1 : 0, g_esp ? 1 : 0, g_emf_visible ? 1 : 0, g_sprint ? 1 : 0,
             g_marker_visible ? 1 : 0, g_banner_visible ? 1 : 0, g_skeleton_glow ? 1 : 0);
     fprintf(file,
-            "bone=%d\ncursed=%d\nspeed_on=%d\nspeed=%.2f\nescape=%d\ndetector=%d\n",
+            "bone=%d\ncursed=%d\nspeed_on=%d\nspeed=%.2f\nescape=%d\n",
             g_bone_highlight ? 1 : 0, g_cursed_highlight ? 1 : 0, g_speed_enabled ? 1 : 0,
-            (double)g_speed_value, g_escape_boost ? 1 : 0, g_detector ? 1 : 0);
+            (double)g_speed_value, g_escape_boost ? 1 : 0);
     fclose(file);
 }
 
@@ -591,7 +554,6 @@ static void hotkeys_poll(void) {
         }
         gamestate_keep_speed(target_speed);
     }
-    detector_sample();
     bridge_set_bone_highlight(g_bone_highlight);
     bridge_set_cursed_highlight(g_cursed_highlight);
     bridge_set_fuse_enabled(g_fuse_highlight);
@@ -621,29 +583,6 @@ static void *state_thread(void *argument) {
         bridge_set_cursed(state.cursed, state.cursed_count);
         bridge_cursed_flags(state.cursed_flags, state.cursed_count);
         bridge_set_fuse_object(state.fuse_object);
-        // Salt piles are not registered anywhere; scan for instances every 30 s
-        // while in a contract (the class was resolved on the main thread).
-        if (state.phase == 4) {
-            static double last_salt_scan = 0.0;
-            const double salt_now = now_seconds();
-            if (salt_now - last_salt_scan > 30.0) {
-                last_salt_scan = salt_now;
-                int salt_used = 0;
-                int salt_total = 0;
-                bridge_scan_candles();
-                if (bridge_scan_salt(&salt_used, &salt_total) > 0) {
-                    g_state_salt_used = salt_used;
-                    g_state_salt_total = salt_total;
-                    g_state_salt_ready = 1;
-                    log_line("salt: %d spots, %d used", salt_total, salt_used);
-                }
-            }
-        } else {
-            g_state_salt_used = 0;
-            g_state_salt_total = 0;
-            g_state_salt_ready = 0;
-        }
-        bridge_set_evidence(state.evidence_object);
         bridge_set_players(state.players, state.player_count);
         pthread_mutex_lock(&g_hud_mutex);
         for (int i = 0; i < 4; ++i) {
@@ -683,35 +622,6 @@ static void *state_thread(void *argument) {
         g_state_have_stamina = state.have_stamina;
         g_state_ghost_speed = state.ghost_speed;
         g_state_have_speed = state.have_ghost_speed;
-        for (int i = 0; i < 4; ++i) {
-            g_state_players[i] = i < state.player_count ? state.players[i] : 0;
-        }
-        g_state_player_count = state.player_count;
-        g_state_local_player = state.player_object;
-        g_state_ghost_target_a = state.ghost_target_a;
-        g_state_ghost_target_b = state.ghost_target_b;
-        g_state_audio_visible = state.audio_loop_visible;
-        g_state_audio_default = state.audio_loop_default;
-        g_state_interaction_f50 = state.interaction_f50;
-        g_state_interaction_f54 = state.interaction_f54;
-        g_state_whisper = state.whisper_radius;
-        g_state_interaction_config = state.interaction_config;
-        g_state_model_dots = state.ghost_model_dots;
-        g_state_params_known = state.params_known;
-        g_state_activity = state.activity_multiplier;
-        g_state_activity_known = state.activity_known;
-        g_state_dots_timer = state.dots_timer;
-        g_state_dots_known = state.dots_known;
-        g_state_orbs = state.orbs_evidence;
-        g_state_orbs_known = state.orbs_known;
-        g_state_freezing = state.freezing_evidence;
-        g_state_freezing_known = state.freezing_known;
-        g_state_lights_on = state.lights_on;
-        g_state_lights_total = state.lights_total;
-        g_state_lights_ready = state.lights_ready;
-        g_state_doors_closed = state.doors_closed;
-        g_state_doors_total = state.doors_total;
-        g_state_doors_ready = state.doors_ready;
         static int previous_hunting = 0;
         if (state.hunting != previous_hunting) {
             previous_hunting = state.hunting;
@@ -2378,736 +2288,6 @@ static void name_emit(void *context, int x, int y) {
                 tiles->g, tiles->b, tiles->screen_width, tiles->screen_height);
 }
 
-// --- ghost detector ---------------------------------------------------------
-//
-// Small behaviour model: it samples the ghost's measured speed while it roams and
-// while it hunts, plus how the speed depends on distance and time, and names the
-// ghosts those patterns are typical for. A guess, not a verdict.
-
-typedef struct {
-    int phase;
-    int roam_samples;
-    float roam_max;
-    int hunt_samples;
-    float hunt_max;
-    float near_max;
-    float far_max;
-    float first_hunt;
-    float last_hunt;
-    float min_sanity;
-    // Per-hunt peaks: the newest eight hunts are enough to spot alternation.
-    int hunt_active;
-    float hunt_peak;
-    float hunt_start;
-    float hunt_peaks[8];
-    int hunt_peaks_count;
-    // Behaviour that is not speed: activity rate and hunt cadence.
-    unsigned start_interactions;
-    unsigned interactions;
-    double contract_start;
-    int hunt_events;
-    float roam_levels[24];
-    int roam_levels_count;
-    double last_roam_sample;
-    int fast_with_fuse_on;
-    int fast_with_fuse_off;
-    int slow_with_fuse_on;
-    float max_hunt_start_sanity;
-    int prev_lights_on;
-    int prev_lights_total;
-    int mare_events;
-    int prev_doors_closed;
-    int prev_doors_total;
-    int yurei_events;
-    char prev_room[64];
-    int candles_valid;
-    int prev_candle_lit;
-    int prev_candle_total;
-    double last_extinguish;
-    int onryo_events;
-    int fp_obake_events;
-    int uv_seen;
-    int evidence_orbs;
-    int evidence_freezing;
-    unsigned throwing_events;
-    unsigned light_events;
-    int target_counts[5];  // 0..3 remote players, 4 the local player
-    int target_hunts;
-    int hunt_target_done;
-} DetectorStats;
-
-static DetectorStats g_detector_stats;
-static double g_detector_last_sample = 0.0;
-
-static void detector_reset(int phase) {
-    memset(&g_detector_stats, 0, sizeof(g_detector_stats));
-    g_detector_stats.phase = phase;
-    g_detector_stats.min_sanity = 100.0f;
-    g_detector_stats.contract_start = now_seconds();
-    g_detector_stats.start_interactions = bridge_interaction_count();
-}
-
-static void detector_push_peak(float peak) {
-    if (peak <= 0.0f) {
-        return;
-    }
-    if (g_detector_stats.hunt_peaks_count < 8) {
-        g_detector_stats.hunt_peaks[g_detector_stats.hunt_peaks_count++] = peak;
-        return;
-    }
-    memmove(g_detector_stats.hunt_peaks, g_detector_stats.hunt_peaks + 1,
-            sizeof(g_detector_stats.hunt_peaks) - sizeof(g_detector_stats.hunt_peaks[0]));
-    g_detector_stats.hunt_peaks[7] = peak;
-}
-
-static int detector_has_peak(float low, float high) {
-    const int count = g_detector_stats.hunt_peaks_count < 8 ? g_detector_stats.hunt_peaks_count : 8;
-    for (int i = 0; i < count; ++i) {
-        const float peak = g_detector_stats.hunt_peaks[i];
-        if (peak >= low && peak <= high) {
-            return 1;
-        }
-    }
-    return 0;
-}
-
-static int detector_roam_near(float center) {
-    int count = 0;
-    for (int i = 0; i < g_detector_stats.roam_levels_count; ++i) {
-        const float value = g_detector_stats.roam_levels[i];
-        if (value >= center - 0.25f && value <= center + 0.25f) {
-            ++count;
-        }
-    }
-    return count;
-}
-
-static void detector_sample(void) {
-    if (!g_detector) {
-        return;
-    }
-    if (g_detector_stats.phase != g_state_phase) {
-        detector_reset(g_state_phase);
-    }
-    if (g_state_phase != 4 && g_state_phase != 5) {
-        return;
-    }
-    const double now = now_seconds();
-    if (now - g_detector_last_sample < 0.1) {
-        return;
-    }
-    g_detector_last_sample = now;
-    float speed = 0.0f;
-    if (!bridge_ghost_speed(&speed) || !(speed > 0.0f)) {
-        return;
-    }
-    const float distance = bridge_ghost_distance();
-    if (!(distance > 0.0f) || !isfinite(distance)) {
-        return;
-    }
-    if (g_state_have_sanity && g_state_sanity < g_detector_stats.min_sanity) {
-        g_detector_stats.min_sanity = g_state_sanity;
-    }
-    g_detector_stats.interactions = bridge_interaction_count();
-    if (g_state_orbs_known) {
-        g_detector_stats.evidence_orbs = g_state_orbs;
-    }
-    if (g_state_freezing_known) {
-        g_detector_stats.evidence_freezing = g_state_freezing;
-    }
-    {
-        unsigned states[24];
-        if (bridge_ghost_state_events(states, 24) >= 0) {
-            g_detector_stats.throwing_events = states[6];  // GhostAI state "throwing"
-            g_detector_stats.light_events = states[4];     // "light"
-        }
-    }
-    // Throttled diagnostic so the target offsets can be verified in the log.
-    {
-        static double last_target_log = 0.0;
-        if ((g_state_ghost_target_a != 0 || g_state_ghost_target_b != 0) &&
-            now - last_target_log > 10.0) {
-            last_target_log = now;
-            log_line("detector: target a %p b %p local %p players %d", (void *)g_state_ghost_target_a,
-                     (void *)g_state_ghost_target_b, (void *)g_state_local_player,
-                     g_state_player_count);
-        }
-    }
-    // Onryo: candles go out shortly before a hunt.
-    {
-        int lit = 0;
-        int total = 0;
-        if (bridge_candle_state(&lit, &total) && total > 0) {
-            if (g_detector_stats.candles_valid &&
-                g_detector_stats.prev_candle_total == total &&
-                lit < g_detector_stats.prev_candle_lit) {
-                g_detector_stats.last_extinguish = now;
-            }
-            static int logged_lit = -1;
-            static int logged_total = -1;
-            if (total != logged_total || lit != logged_lit) {
-                logged_lit = lit;
-                logged_total = total;
-                log_line("candles: %d/%d lit", lit, total);
-            }
-            g_detector_stats.candles_valid = 1;
-            g_detector_stats.prev_candle_lit = lit;
-            g_detector_stats.prev_candle_total = total;
-        }
-    }
-
-    // Obake: one of the active fingerprints carries the Obake media values.
-    {
-        int fp_total = 0;
-        int fp_obake = 0;
-        int fp_types = 0;
-        if (bridge_fingerprint_state(&fp_total, &fp_obake, &fp_types) && fp_total > 0) {
-            g_detector_stats.uv_seen = 1;
-            if (fp_obake > 0) {
-                g_detector_stats.fp_obake_events = 1;
-            }
-            static double last_fp_log = 0.0;
-            if (now - last_fp_log > 10.0) {
-                last_fp_log = now;
-                char ghost_type[128];
-                pthread_mutex_lock(&g_hud_mutex);
-                snprintf(ghost_type, sizeof(ghost_type), "%s", g_state_ghost);
-                pthread_mutex_unlock(&g_hud_mutex);
-                log_line("obake probe: %d/%d obake media, ghost %s (types 0x%x)", fp_obake,
-                         fp_total, ghost_type, fp_types);
-            }
-        }
-    }
-
-    // Verification log: evidence flags and the finger-print probe next to the known
-    // ghost type from the panel, so the signals can be checked in a real game.
-    {
-        static double last_evidence_log = 0.0;
-        if (now - last_evidence_log > 15.0) {
-            last_evidence_log = now;
-            int fp_total = 0;
-            int fp_obake = 0;
-            int fp_types = 0;
-            bridge_fingerprint_state(&fp_total, &fp_obake, &fp_types);
-            char ghost_type[128];
-            pthread_mutex_lock(&g_hud_mutex);
-            snprintf(ghost_type, sizeof(ghost_type), "%s", g_state_ghost);
-            pthread_mutex_unlock(&g_hud_mutex);
-            log_line("evidence: orbs %d/%d uv %d freezing %d/%d fp %d/%d obake act %.2f dots %.2f "
-                     "audio %.2f/%.2f gi %.2f/%.2f whisper %.2f cfg %d mdots %d ghost %s",
-                     g_state_orbs, g_state_orbs_known, g_detector_stats.uv_seen,
-                     g_state_freezing, g_state_freezing_known, fp_obake, fp_total,
-                     (double)g_state_activity, (double)g_state_dots_timer,
-                     (double)g_state_audio_visible, (double)g_state_audio_default,
-                     (double)g_state_interaction_f50, (double)g_state_interaction_f54,
-                     (double)g_state_whisper, g_state_interaction_config, g_state_model_dots,
-                     ghost_type);
-        }
-    }
-
-    // Room-based tells: the Mare switches the lights off, the Yurei slams doors.
-    // Both only count when the ghost stays in the same room and no player is there.
-    if (g_state_lights_ready || g_state_doors_ready) {
-        char player_room[64];
-        char ghost_room[64];
-        pthread_mutex_lock(&g_hud_mutex);
-        memcpy(player_room, g_state_room, sizeof(player_room));
-        memcpy(ghost_room, g_state_ghost_current, sizeof(ghost_room));
-        pthread_mutex_unlock(&g_hud_mutex);
-        const int same_room = strcmp(ghost_room, g_detector_stats.prev_room) == 0;
-        const int player_absent = strcmp(player_room, ghost_room) != 0;
-        if (g_state_lights_ready && g_state_lights_total > 0) {
-            if (same_room && g_detector_stats.prev_lights_total == g_state_lights_total &&
-                g_state_lights_on < g_detector_stats.prev_lights_on && player_absent) {
-                ++g_detector_stats.mare_events;
-            }
-            g_detector_stats.prev_lights_on = g_state_lights_on;
-            g_detector_stats.prev_lights_total = g_state_lights_total;
-        }
-        if (g_state_doors_ready && g_state_doors_total > 0) {
-            if (same_room && g_detector_stats.prev_doors_total == g_state_doors_total &&
-                g_state_doors_closed > g_detector_stats.prev_doors_closed && player_absent) {
-                ++g_detector_stats.yurei_events;
-            }
-            g_detector_stats.prev_doors_closed = g_state_doors_closed;
-            g_detector_stats.prev_doors_total = g_state_doors_total;
-        }
-        snprintf(g_detector_stats.prev_room, sizeof(g_detector_stats.prev_room), "%s", ghost_room);
-    }
-    // Roaming speeds, sampled sparsely: The Twins show two separate levels.
-    if (!g_state_hunting && speed > 0.8f && speed < 2.6f &&
-        now - g_detector_stats.last_roam_sample > 2.0) {
-        g_detector_stats.last_roam_sample = now;
-        if (g_detector_stats.roam_levels_count < 24) {
-            g_detector_stats.roam_levels[g_detector_stats.roam_levels_count++] = speed;
-        } else {
-            memmove(g_detector_stats.roam_levels, g_detector_stats.roam_levels + 1,
-                    sizeof(g_detector_stats.roam_levels) - sizeof(float));
-            g_detector_stats.roam_levels[23] = speed;
-        }
-    }
-    if (g_state_hunting) {
-        if (!g_detector_stats.hunt_active) {
-            g_detector_stats.hunt_active = 1;
-            g_detector_stats.hunt_peak = 0.0f;
-            g_detector_stats.hunt_start = -1.0f;
-            g_detector_stats.hunt_target_done = 0;
-            ++g_detector_stats.hunt_events;
-            if (g_detector_stats.last_extinguish > 0.0 &&
-                now - g_detector_stats.last_extinguish < 15.0) {
-                ++g_detector_stats.onryo_events;
-            }
-            // The Demon can hunt at any sanity; other hunts start low.
-            if (g_state_have_sanity &&
-                g_state_sanity > g_detector_stats.max_hunt_start_sanity) {
-                g_detector_stats.max_hunt_start_sanity = g_state_sanity;
-            }
-        }
-        if (g_detector_stats.hunt_start < 0.0f) {
-            g_detector_stats.hunt_start = speed;
-        }
-        if (speed > g_detector_stats.hunt_peak) {
-            g_detector_stats.hunt_peak = speed;
-        }
-        // Banshee: the ghost keeps its target on the same player across hunts.
-        if (!g_detector_stats.hunt_target_done && g_state_player_count + 1 >= 2 &&
-            (g_state_ghost_target_a != 0 || g_state_ghost_target_b != 0)) {
-            for (int i = 0; i < 4 && i < g_state_player_count; ++i) {
-                if (g_state_players[i] == 0) {
-                    continue;
-                }
-                if (g_state_players[i] == g_state_ghost_target_a ||
-                    g_state_players[i] == g_state_ghost_target_b) {
-                    ++g_detector_stats.target_counts[i];
-                    ++g_detector_stats.target_hunts;
-                    g_detector_stats.hunt_target_done = 1;
-                    break;
-                }
-            }
-            if (!g_detector_stats.hunt_target_done && g_state_local_player != 0 &&
-                (g_state_local_player == g_state_ghost_target_a ||
-                 g_state_local_player == g_state_ghost_target_b)) {
-                ++g_detector_stats.target_counts[4];
-                ++g_detector_stats.target_hunts;
-                g_detector_stats.hunt_target_done = 1;
-            }
-        }
-        if (g_detector_stats.hunt_samples == 0) {
-            g_detector_stats.first_hunt = speed;
-        }
-        ++g_detector_stats.hunt_samples;
-        g_detector_stats.last_hunt = speed;
-        if (speed > g_detector_stats.hunt_max) {
-            g_detector_stats.hunt_max = speed;
-        }
-        if (distance < 5.0f && speed > g_detector_stats.near_max) {
-            g_detector_stats.near_max = speed;
-        }
-        if (distance > 10.0f && speed > g_detector_stats.far_max) {
-            g_detector_stats.far_max = speed;
-        }
-        // Jinn is only fast while the fuse is on; a fast hunt with the fuse off
-        // rules it out (and points at Raiju).
-        int fuse_on = 0;
-        if (bridge_fuse_state(&fuse_on)) {
-            if (speed >= 2.3f) {
-                if (fuse_on) {
-                    g_detector_stats.fast_with_fuse_on = 1;
-                } else {
-                    g_detector_stats.fast_with_fuse_off = 1;
-                }
-            } else if (speed <= 1.6f && fuse_on) {
-                // The Hantu is slow in a warmed-up room (fuse on) and fast in the cold.
-                g_detector_stats.slow_with_fuse_on = 1;
-            }
-        }
-    } else {
-        if (g_detector_stats.hunt_active) {
-            g_detector_stats.hunt_active = 0;
-            detector_push_peak(g_detector_stats.hunt_peak);
-        }
-        ++g_detector_stats.roam_samples;
-        if (speed > g_detector_stats.roam_max) {
-            g_detector_stats.roam_max = speed;
-        }
-    }
-}
-
-// Ghost -> readable evidence bits. Only orbs, UV and freezing can be read from
-// memory; EMF5/writing/spirit box/DOTS are not represented as flags, so they are
-// ignored. The Mimic can fake orbs, so it always passes.
-#define EV_ORBS 1u
-#define EV_UV 2u
-#define EV_FREEZING 4u
-
-typedef struct {
-    const char *name;
-    unsigned bits;
-} GhostEvidence;
-
-static const GhostEvidence kGhostEvidence[] = {
-    {"Spirit", 0},
-    {"Wraith", 0},
-    {"Phantom", EV_UV},
-    {"Poltergeist", EV_UV},
-    {"Banshee", EV_UV},
-    {"Jinn", EV_UV},
-    {"Mare", EV_ORBS},
-    {"Revenant", EV_ORBS | EV_FREEZING},
-    {"Shade", EV_FREEZING},
-    {"Demon", EV_UV | EV_FREEZING},
-    {"Yurei", EV_ORBS | EV_FREEZING},
-    {"Oni", EV_FREEZING},
-    {"Yokai", EV_ORBS},
-    {"Hantu", EV_ORBS | EV_UV | EV_FREEZING},
-    {"Goryo", EV_UV},
-    {"Myling", EV_UV},
-    {"Onryo", EV_ORBS | EV_FREEZING},
-    {"The Twins", EV_FREEZING},
-    {"Raiju", EV_ORBS},
-    {"Obake", EV_ORBS},
-    {"Mimic", EV_UV | EV_FREEZING},
-    {"Moroi", EV_FREEZING},
-    {"Deogen", 0},
-    {"Thaye", EV_ORBS},
-    {"Gallu", EV_UV},
-    {"Dayan", EV_ORBS},
-    {"Obambo", EV_UV},
-    {"Kormos", EV_ORBS | EV_UV},
-    {"Aswang", EV_FREEZING},
-    {"Deildegast", 0},
-};
-
-static int evidence_bits_for(const char *name) {
-    if (name == NULL) {
-        return -1;
-    }
-    for (size_t i = 0; i < sizeof(kGhostEvidence) / sizeof(kGhostEvidence[0]); ++i) {
-        if (strcmp(kGhostEvidence[i].name, name) == 0) {
-            return (int)kGhostEvidence[i].bits;
-        }
-    }
-    return -1;  // not a ghost name (e.g. "Standard 1.7")
-}
-
-static int ghost_matches_evidence(const char *name, unsigned observed, unsigned known) {
-    if (strcmp(name, "Mimic") == 0) {
-        return 1;  // the Mimic fakes orbs, keep it as a possibility
-    }
-    const int bits = evidence_bits_for(name);
-    if (bits < 0) {
-        return 1;  // not a table entry: keep it untouched
-    }
-    return ((unsigned)bits & known) == (observed & known);
-}
-
-static void trim_in_place(char *text) {
-    char *start = text;
-    while (*start == ' ') {
-        ++start;
-    }
-    size_t length = strlen(start);
-    while (length > 0 && start[length - 1] == ' ') {
-        start[--length] = 0;
-    }
-    if (start != text) {
-        memmove(text, start, length + 1);
-    }
-}
-
-// Keeps only the alternatives that are compatible with the observed evidence and
-// returns the number of candidates that matched.
-static int filter_by_evidence(const char *name, unsigned observed, unsigned known, char *out,
-                              size_t size) {
-    out[0] = '\0';
-    if (name == NULL) {
-        return 0;
-    }
-    if (known == 0) {
-        snprintf(out, size, "%s", name);
-        return 1;
-    }
-    char buffer[160];
-    snprintf(buffer, sizeof(buffer), "%s", name);
-    int matched = 0;
-    char *save = NULL;
-    for (char *part = strtok_r(buffer, "/", &save); part != NULL; part = strtok_r(NULL, "/", &save)) {
-        trim_in_place(part);
-        if (part[0] == 0 || !ghost_matches_evidence(part, observed, known)) {
-            continue;
-        }
-        if (matched > 0) {
-            strncat(out, " / ", size - strlen(out) - 1);
-        }
-        strncat(out, part, size - strlen(out) - 1);
-        ++matched;
-    }
-    return matched;
-}
-
-// Up to `max_names` ghosts whose readable evidence matches; empty when nothing is
-// known yet.
-static int evidence_candidates(unsigned observed, unsigned known, char *out, size_t size,
-                               int max_names) {
-    out[0] = '\0';
-    if (known == 0) {
-        return 0;
-    }
-    int count = 0;
-    for (size_t i = 0; i < sizeof(kGhostEvidence) / sizeof(kGhostEvidence[0]); ++i) {
-        const GhostEvidence *entry = &kGhostEvidence[i];
-        if ((entry->bits & known) != (observed & known)) {
-            continue;
-        }
-        if (count > 0) {
-            strncat(out, " / ", size - strlen(out) - 1);
-        }
-        strncat(out, entry->name, size - strlen(out) - 1);
-        if (++count >= max_names) {
-            break;
-        }
-    }
-    return count;
-}
-
-// Fills the bottom-centre line: the best guess, its rough confidence and the
-// evidence it was based on.
-static void detector_text(char *out, size_t size) {
-    const DetectorStats *d = &g_detector_stats;
-    if (d->roam_samples + d->hunt_samples < 4) {
-        snprintf(out, size, "GHOST SCAN  collecting...  roam %d  hunt %d", d->roam_samples,
-                 d->hunt_samples);
-        return;
-    }
-    const char *name = NULL;
-    int confidence = 0;
-    if (d->hunt_max >= 2.8f && d->roam_max >= 2.0f) {
-        name = "Deildegast";  // ~3.0 even outside hunts, slows as props move
-        confidence = 85;
-    } else if (d->roam_samples >= 2 && d->roam_max <= 1.3f && d->hunt_max >= 2.5f) {
-        name = "Revenant";
-        confidence = 85;
-    } else if (detector_has_peak(1.30f, 1.55f) && detector_has_peak(1.80f, 2.10f)) {
-        name = "Obambo";  // calm 1.45 <-> aggressive 1.96
-        confidence = 75;
-    } else if (detector_has_peak(2.10f, 2.35f) && detector_has_peak(1.60f, 1.80f)) {
-        name = "Kormos";  // 1.7 vs 2.21 when travelling to a sound
-        confidence = 65;
-    } else if (detector_has_peak(1.28f, 1.45f) || detector_has_peak(1.85f, 2.05f)) {
-        name = "Gallu";  // fixed 1.36 / 1.96 states
-        confidence = 60;
-    } else if (detector_has_peak(1.05f, 1.30f)) {
-        name = "Dayan";  // 1.2 while players stand still
-        confidence = 60;
-    } else if (detector_has_peak(2.15f, 2.35f)) {
-        name = "Dayan / Kormos";
-        confidence = 45;
-    } else if (d->hunt_start > 0.0f && d->hunt_start <= 1.65f &&
-               d->hunt_peak - d->hunt_start >= 0.75f) {
-        name = "Aswang";  // low start, fastest line-of-sight ramp
-        confidence = 55;
-    } else if (d->near_max > 0.0f && d->far_max > 0.0f && d->near_max + 0.4f < d->far_max) {
-        name = "Deogen";
-        confidence = 70;
-    } else if (d->hunt_peaks_count >= 2 &&
-               d->hunt_peaks[0] > d->hunt_peaks[d->hunt_peaks_count - 1] + 0.35f) {
-        name = "Thaye";
-        confidence = 60;
-    } else if (d->min_sanity < 30.0f && d->hunt_max > 2.0f) {
-        name = "Moroi";
-        confidence = 50;
-    } else if (detector_roam_near(1.5f) >= 4 && detector_roam_near(1.9f) >= 4) {
-        name = "The Twins";  // two roaming speeds ~1.5 and ~1.9
-        confidence = 55;
-    } else if (g_state_activity_known && g_state_activity >= 1.5f) {
-        name = "Poltergeist";  // high-activity tuning value
-        confidence = 40;
-    } else if (g_state_activity_known && g_state_activity <= 0.6f &&
-               now_seconds() - d->contract_start > 180.0) {
-        name = "Shade";  // low-activity tuning value
-        confidence = 40;
-    } else if ((d->hunt_events >= 3 && now_seconds() - d->contract_start <= 300.0) ||
-               d->max_hunt_start_sanity > 70.0f) {
-        name = "Demon";  // frequent hunts or a hunt at high sanity
-        confidence = 55;
-    } else if (now_seconds() - d->contract_start >= 480.0 && d->hunt_events == 0 &&
-               d->interactions - d->start_interactions < 8) {
-        name = "Shade";  // quiet and never hunts
-        confidence = 50;
-    } else if (d->throwing_events >= 3 ||
-               (now_seconds() - d->contract_start > 60.0 &&
-                (float)(d->interactions - d->start_interactions) /
-                        ((float)(now_seconds() - d->contract_start) / 60.0f) >=
-                    8.0f)) {
-        name = "Poltergeist";  // throws objects constantly
-        confidence = d->throwing_events >= 3 ? 55 : 45;
-    } else if (g_state_player_count + 1 >= 2 && d->target_hunts >= 2 &&
-               (d->target_counts[0] == d->target_hunts || d->target_counts[1] == d->target_hunts ||
-                d->target_counts[2] == d->target_hunts || d->target_counts[3] == d->target_hunts ||
-                d->target_counts[4] == d->target_hunts)) {
-        name = "Banshee";  // every hunt targeted the same player
-        confidence = 55;
-    } else if (d->fp_obake_events) {
-        name = "Obake";  // a print with the Obake media values
-        confidence = 45;
-    } else if (d->onryo_events >= 1 && d->candles_valid) {
-        name = "Onryo";  // a candle went out right before the hunt
-        confidence = d->onryo_events >= 2 ? 60 : 50;
-    } else if (d->yurei_events >= 2) {
-        name = "Yurei";  // doors slamming shut on their own
-        confidence = 45;
-    } else if (d->mare_events >= 2 || d->light_events >= 5) {
-        name = "Mare";  // lights keep going out on their own / light state spam
-        confidence = d->light_events >= 5 ? 45 : 55;
-    } else if (d->slow_with_fuse_on && d->fast_with_fuse_off &&
-               (!g_state_freezing_known || g_state_freezing)) {
-        // Hantu needs freezing temperatures; without that evidence it is a Raiju.
-        name = g_state_freezing_known ? "Hantu" : "Hantu / Raiju";
-        confidence = g_state_freezing_known ? 60 : 40;
-    } else if (d->fast_with_fuse_off) {
-        name = "Raiju";  // fast without the fuse: Jinn cannot do that
-        confidence = 50;
-    } else if (d->fast_with_fuse_on || d->hunt_max > 2.4f) {
-        name = "Jinn / Raiju";
-        confidence = 40;
-    } else if (d->hunt_events >= 1 && g_state_salt_ready && g_state_salt_total > 0 &&
-               g_state_salt_used == 0 && now_seconds() - d->contract_start > 240.0) {
-        name = "Wraith";  // salt laid out and never disturbed
-        confidence = 50;
-    } else if (d->hunt_samples >= 5) {
-        // Standard speed: narrow by the readable evidence (orbs / UV / freezing).
-        const int orbs = g_state_orbs_known ? d->evidence_orbs : -1;
-        // UV is tri-state: seen, verified absent after six minutes, or unknown.
-        const int uv = d->uv_seen ? 1 : (now_seconds() - d->contract_start > 360.0 ? 0 : -1);
-        const int freezing = g_state_freezing_known ? d->evidence_freezing : -1;
-        if (orbs == 0 && uv == 0 && freezing == 0) {
-            name = "Spirit / Wraith";  // neither orbs, UV nor freezing
-            confidence = 50;
-        } else if (orbs == 1 && uv == 0 && freezing == 0) {
-            name = "Yokai";  // orbs only among the standard-speed ghosts
-            confidence = 45;
-        } else if (uv == 1 && orbs == 0 && freezing == 0) {
-            name = "Phantom / Goryo / Myling";
-            confidence = 40;
-        } else if (freezing == 1 && orbs == 0 && uv == 0) {
-            name = "Oni";  // freezing only
-            confidence = 45;
-        } else if (freezing == 1 && uv == 1) {
-            name = "Mimic / Oni";
-            confidence = 35;
-        } else {
-            name = "Standard 1.7";
-            confidence = 45;
-        }
-    } else {
-        snprintf(out, size, "GHOST SCAN  collecting...  roam %.1f  hunt %.1f", (double)d->roam_max,
-                 (double)d->hunt_max);
-        return;
-    }
-    // Intersect the speed-based guess with the readable evidence table.
-    unsigned known_bits = 0;
-    unsigned observed_bits = 0;
-    if (g_state_orbs_known) {
-        known_bits |= EV_ORBS;
-        if (d->evidence_orbs) {
-            observed_bits |= EV_ORBS;
-        }
-    }
-    if (g_state_freezing_known) {
-        known_bits |= EV_FREEZING;
-        if (d->evidence_freezing) {
-            observed_bits |= EV_FREEZING;
-        }
-    }
-    {
-        const int uv = d->uv_seen ? 1
-                                  : (now_seconds() - d->contract_start > 360.0 ? 0 : -1);
-        if (uv >= 0) {
-            known_bits |= EV_UV;
-            if (uv) {
-                observed_bits |= EV_UV;
-            }
-        }
-    }
-    char final_name[160];
-    snprintf(final_name, sizeof(final_name), "%s", name);
-    if (known_bits != 0) {
-        if (strcmp(name, "Standard 1.7") == 0) {
-            char candidates[160] = "";
-            if (evidence_candidates(observed_bits, known_bits, candidates, sizeof(candidates), 3) > 0) {
-                snprintf(final_name, sizeof(final_name), "%s", candidates);
-                confidence = 45;
-            }
-        } else {
-            char filtered[160] = "";
-            const int matched = filter_by_evidence(name, observed_bits, known_bits, filtered,
-                                                   sizeof(filtered));
-            if (matched > 0) {
-                snprintf(final_name, sizeof(final_name), "%s", filtered);
-            } else {
-                char candidates[160] = "";
-                if (evidence_candidates(observed_bits, known_bits, candidates, sizeof(candidates),
-                                        2) > 0) {
-                    snprintf(final_name, sizeof(final_name), "%s", candidates);
-                }
-                confidence = confidence > 30 ? confidence - 15 : 20;
-            }
-        }
-    }
-    // Show the last few hunt peaks as the evidence trail.
-    char peaks[48];
-    int used = 0;
-    peaks[0] = '\0';
-    const int count = d->hunt_peaks_count < 8 ? d->hunt_peaks_count : 8;
-    const int shown = count < 3 ? count : 3;
-    for (int i = 0; i < shown; ++i) {
-        used += snprintf(peaks + used, sizeof(peaks) - (size_t)used, "%s%.1f",
-                         i == 0 ? "" : " ", (double)d->hunt_peaks[count - shown + i]);
-        if (used >= (int)sizeof(peaks) - 8) {
-            break;
-        }
-    }
-    if (peaks[0] != '\0') {
-        snprintf(out, size, "GHOST SCAN  %.120s?  %d%%   roam %.1f  hunts %s", final_name,
-                 confidence, (double)d->roam_max, peaks);
-    } else {
-        snprintf(out, size, "GHOST SCAN  %.120s?  %d%%   roam %.1f  chase %.1f", final_name,
-                 confidence, (double)d->roam_max, (double)d->hunt_max);
-    }
-}
-
-static int rasterize_detector(uint32_t screen_width, uint32_t screen_height, int *xs, int *ys,
-                              int *sizes, int *out_count) {
-    if (!g_detector || !g_panel_visible) {
-        return 0;
-    }
-    if (g_state_phase != 4 && g_state_phase != 5) {
-        return 0;
-    }
-    char text[256];
-    detector_text(text, sizeof(text));
-    const int width = font_width(text);
-    if (width <= 0) {
-        return 0;
-    }
-    const int x = ((int)screen_width - width) / 2;
-    const int y = (int)screen_height - 52;
-    if (x < 4 || y < 4) {
-        return 0;
-    }
-    uint8_t theme[3];
-    panel_theme(g_state_phase, g_state_hunting, theme);
-    int tiles = 0;
-    NameTiles sink = {xs, ys, sizes, &tiles, 4000, 6, 9, 13, screen_width, screen_height};
-    font_emit_text(x + 1, y + 1, text, name_emit, &sink);
-    sink.r = theme[0];
-    sink.g = theme[1];
-    sink.b = theme[2];
-    font_emit_text(x, y, text, name_emit, &sink);
-    *out_count = tiles;
-    return tiles;
-}
-
 // Bottom-right toggle HUD: the hotkey states, drawn without a panel background.
 #define TOGGLE_TILE_MAX 4000
 
@@ -3666,45 +2846,6 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
                     .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
                     .imageOffset = {x, y, 0},
                     .imageExtent = {(uint32_t)toggle_sizes[i], (uint32_t)toggle_sizes[i], 1},
-                };
-                g_device.CmdCopyBufferToImage(command, g_device.canvas, image,
-                                              VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
-            }
-        }
-    }
-
-    crash_set_phase("detector");
-    {
-        static int det_xs[4000];
-        static int det_ys[4000];
-        static int det_sizes[4000];
-        int det_count = 0;
-        if (rasterize_detector(chain->extent.width, chain->extent.height, det_xs, det_ys,
-                               det_sizes, &det_count)) {
-            if (g_device.FlushMappedMemoryRanges != NULL) {
-                VkMappedMemoryRange canvas_range = {
-                    .sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,
-                    .memory = g_device.canvas_memory,
-                    .offset = 0,
-                    .size = VK_WHOLE_SIZE,
-                };
-                g_device.FlushMappedMemoryRanges(g_device.device, 1, &canvas_range);
-            }
-            for (int i = 0; i < det_count; ++i) {
-                const int half = det_sizes[i] / 2;
-                const int x = det_xs[i] - half;
-                const int y = det_ys[i] - half;
-                if (x < 0 || y < 0 || x + det_sizes[i] > (int)chain->extent.width ||
-                    y + det_sizes[i] > (int)chain->extent.height) {
-                    continue;
-                }
-                VkBufferImageCopy region = {
-                    .bufferOffset = (VkDeviceSize)((y * CANVAS_WIDTH + x) * 4),
-                    .bufferRowLength = CANVAS_WIDTH,
-                    .bufferImageHeight = 0,
-                    .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
-                    .imageOffset = {x, y, 0},
-                    .imageExtent = {(uint32_t)det_sizes[i], (uint32_t)det_sizes[i], 1},
                 };
                 g_device.CmdCopyBufferToImage(command, g_device.canvas, image,
                                               VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);

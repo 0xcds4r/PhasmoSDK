@@ -42,31 +42,6 @@ typedef struct {
     int have_stamina;
     float ghost_speed;
     int have_ghost_speed;
-    unsigned long long evidence_object;
-    float audio_loop_visible;   // GhostAudio.loopVolumePlayerVisible (+0x48)
-    float audio_loop_default;   // GhostAudio.loopVolumeDefault (+0x4c)
-    float interaction_f50;      // GhostInteraction +0x50 / +0x54 tuning
-    float interaction_f54;
-    float whisper_radius;       // GhostInteraction.ghostWhisperSpawnSphereRadius (+0x78)
-    int interaction_config;     // GhostInteraction.paranormalSoundConfiguration (+0x30) present
-    int ghost_model_dots;       // GhostModel.dotsSequence (+0x98) present
-    int params_known;
-    float activity_multiplier;  // GhostInfo.activityMultiplier (+0x78)
-    int activity_known;
-    float dots_timer;           // EvidenceController.dotsCheckTimer (+0x5c)
-    int dots_known;
-    int orbs_evidence;      // EvidenceController.ghostOrb (+0x40) exists
-    int orbs_known;
-    int freezing_evidence;  // EvidenceController.isFreezingTemperatureGhost (+0x58)
-    int freezing_known;
-    unsigned long long ghost_target_a;  // GhostAI+0x110 / +0x118 (hunt target?)
-    unsigned long long ghost_target_b;
-    int lights_on;       // switches on in the ghost's current room
-    int lights_total;
-    int lights_ready;
-    int doors_closed;    // doors of the ghost's current room
-    int doors_total;
-    int doors_ready;
     unsigned long long player_object;
     unsigned long long camera;
 } GameState;
