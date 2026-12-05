@@ -744,6 +744,11 @@ void gamestate_poll(GameState *state) {
         const uintptr_t evidence = read_u64(g_evidence_static);
         if (evidence != 0 && read_u64(evidence) != 0 && read_u64(evidence + 0x10) != 0) {
             state->evidence_object = (unsigned long long)evidence;
+            unsigned char freezing = 0;
+            if (read_mem(evidence + 0x58, &freezing, 1)) {
+                state->freezing_evidence = freezing != 0;
+                state->freezing_known = 1;
+            }
         }
         if (evidence != 0 && read_u64(evidence) != 0 && read_u64(evidence + 0x10) != 0) {
             const uintptr_t bone = read_u64(evidence + 0x38);

@@ -314,6 +314,8 @@ static int g_state_player_count = 0;
 static unsigned long long g_state_local_player = 0;
 static unsigned long long g_state_ghost_target_a = 0;
 static unsigned long long g_state_ghost_target_b = 0;
+static int g_state_freezing = 0;
+static int g_state_freezing_known = 0;
 static int g_state_lights_on = 0;
 static int g_state_lights_total = 0;
 static int g_state_lights_ready = 0;
@@ -674,6 +676,8 @@ static void *state_thread(void *argument) {
         g_state_local_player = state.player_object;
         g_state_ghost_target_a = state.ghost_target_a;
         g_state_ghost_target_b = state.ghost_target_b;
+        g_state_freezing = state.freezing_evidence;
+        g_state_freezing_known = state.freezing_known;
         g_state_lights_on = state.lights_on;
         g_state_lights_total = state.lights_total;
         g_state_lights_ready = state.lights_ready;
@@ -2702,9 +2706,11 @@ static void detector_text(char *out, size_t size) {
     } else if (d->mare_events >= 2 || d->light_events >= 5) {
         name = "Mare";  // lights keep going out on their own / light state spam
         confidence = d->light_events >= 5 ? 45 : 55;
-    } else if (d->slow_with_fuse_on && d->fast_with_fuse_off) {
-        name = "Hantu / Raiju";  // slow while warm, fast while the fuse is off
-        confidence = 40;
+    } else if (d->slow_with_fuse_on && d->fast_with_fuse_off &&
+               (!g_state_freezing_known || g_state_freezing)) {
+        // Hantu needs freezing temperatures; without that evidence it is a Raiju.
+        name = g_state_freezing_known ? "Hantu" : "Hantu / Raiju";
+        confidence = g_state_freezing_known ? 60 : 40;
     } else if (d->fast_with_fuse_off) {
         name = "Raiju";  // fast without the fuse: Jinn cannot do that
         confidence = 50;

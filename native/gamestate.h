@@ -43,6 +43,8 @@ typedef struct {
     float ghost_speed;
     int have_ghost_speed;
     unsigned long long evidence_object;
+    int freezing_evidence;  // EvidenceController.isFreezingTemperatureGhost (+0x58)
+    int freezing_known;
     unsigned long long ghost_target_a;  // GhostAI+0x110 / +0x118 (hunt target?)
     unsigned long long ghost_target_b;
     int lights_on;       // switches on in the ghost's current room

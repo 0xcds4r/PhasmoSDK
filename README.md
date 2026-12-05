@@ -186,7 +186,9 @@ The status panel also shows sanity, stamina and the ghost's base speed, and the
 cursed markers show `*` (in use) or `X` (broken).
 
 
-Ghost detector coverage (behaviour only, no type read). It also counts the
+Ghost detector coverage. It never reads the ghost type; the only evidence field used
+is EvidenceController.isFreezingTemperatureGhost (+0x58), which confirms or rules out
+Hantu (a Hantu without freezing evidence is reported as Raiju). It also counts the
 GhostAI.currentState entries (0 idle, 1 wander, 2 hunting, 3 favouriteRoom, 4 light,
 5 door, 6 throwing, 7 fusebox, 8 appear, 9 doorKnock, 10 windowKnock, 11 carAlarm,
 12 flicker, 13 cctv, 14 randomEvent, 15 GhostAbility, 16 mannequin, 17 teleportObject,
@@ -214,7 +216,7 @@ GhostAI.currentState entries (0 idle, 1 wander, 2 hunting, 3 favouriteRoom, 4 li
 | a candle goes out right before the hunt | Onryo |
 | an active fingerprint carries the Obake media | Obake |
 | the same player is targeted in every hunt | Banshee (multiplayer) |
-| slow while the fuse is on, fast with it off | Hantu / Raiju |
+| slow while warm, fast with the fuse off, freezing evidence | Hantu |
 | quiet contract, no hunts | Shade |
 | many EMF interactions or repeated "throwing" state | Poltergeist |
 | everything else | Standard 1.7 |
