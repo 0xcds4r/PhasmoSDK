@@ -2313,6 +2313,12 @@ typedef struct {
     float first_hunt;
     float last_hunt;
     float min_sanity;
+    // Per-hunt peaks: the newest eight hunts are enough to spot alternation.
+    int hunt_active;
+    float hunt_peak;
+    float hunt_start;
+    float hunt_peaks[8];
+    int hunt_peaks_count;
 } DetectorStats;
 
 static DetectorStats g_detector_stats;
@@ -2322,6 +2328,30 @@ static void detector_reset(int phase) {
     memset(&g_detector_stats, 0, sizeof(g_detector_stats));
     g_detector_stats.phase = phase;
     g_detector_stats.min_sanity = 100.0f;
+}
+
+static void detector_push_peak(float peak) {
+    if (peak <= 0.0f) {
+        return;
+    }
+    if (g_detector_stats.hunt_peaks_count < 8) {
+        g_detector_stats.hunt_peaks[g_detector_stats.hunt_peaks_count++] = peak;
+        return;
+    }
+    memmove(g_detector_stats.hunt_peaks, g_detector_stats.hunt_peaks + 1,
+            sizeof(g_detector_stats.hunt_peaks) - sizeof(g_detector_stats.hunt_peaks[0]));
+    g_detector_stats.hunt_peaks[7] = peak;
+}
+
+static int detector_has_peak(float low, float high) {
+    const int count = g_detector_stats.hunt_peaks_count < 8 ? g_detector_stats.hunt_peaks_count : 8;
+    for (int i = 0; i < count; ++i) {
+        const float peak = g_detector_stats.hunt_peaks[i];
+        if (peak >= low && peak <= high) {
+            return 1;
+        }
+    }
+    return 0;
 }
 
 static void detector_sample(void) {
@@ -2351,6 +2381,17 @@ static void detector_sample(void) {
         g_detector_stats.min_sanity = g_state_sanity;
     }
     if (g_state_hunting) {
+        if (!g_detector_stats.hunt_active) {
+            g_detector_stats.hunt_active = 1;
+            g_detector_stats.hunt_peak = 0.0f;
+            g_detector_stats.hunt_start = -1.0f;
+        }
+        if (g_detector_stats.hunt_start < 0.0f) {
+            g_detector_stats.hunt_start = speed;
+        }
+        if (speed > g_detector_stats.hunt_peak) {
+            g_detector_stats.hunt_peak = speed;
+        }
         if (g_detector_stats.hunt_samples == 0) {
             g_detector_stats.first_hunt = speed;
         }
@@ -2366,6 +2407,10 @@ static void detector_sample(void) {
             g_detector_stats.far_max = speed;
         }
     } else {
+        if (g_detector_stats.hunt_active) {
+            g_detector_stats.hunt_active = 0;
+            detector_push_peak(g_detector_stats.hunt_peak);
+        }
         ++g_detector_stats.roam_samples;
         if (speed > g_detector_stats.roam_max) {
             g_detector_stats.roam_max = speed;
@@ -2384,18 +2429,41 @@ static void detector_text(char *out, size_t size) {
     }
     const char *name = NULL;
     int confidence = 0;
-    if (d->roam_samples >= 2 && d->roam_max <= 1.3f && d->hunt_max >= 2.6f) {
+    if (d->hunt_max >= 2.8f && d->roam_max >= 2.0f) {
+        name = "Deildegast";  // ~3.0 even outside hunts, slows as props move
+        confidence = 85;
+    } else if (d->roam_samples >= 2 && d->roam_max <= 1.3f && d->hunt_max >= 2.5f) {
         name = "Revenant";
-        confidence = 90;
+        confidence = 85;
+    } else if (detector_has_peak(1.30f, 1.55f) && detector_has_peak(1.80f, 2.10f)) {
+        name = "Obambo";  // calm 1.45 <-> aggressive 1.96
+        confidence = 75;
+    } else if (detector_has_peak(2.10f, 2.35f) && detector_has_peak(1.60f, 1.80f)) {
+        name = "Kormos";  // 1.7 vs 2.21 when travelling to a sound
+        confidence = 65;
+    } else if (detector_has_peak(1.28f, 1.45f) || detector_has_peak(1.85f, 2.05f)) {
+        name = "Gallu";  // fixed 1.36 / 1.96 states
+        confidence = 60;
+    } else if (detector_has_peak(1.05f, 1.30f)) {
+        name = "Dayan";  // 1.2 while players stand still
+        confidence = 60;
+    } else if (detector_has_peak(2.15f, 2.35f)) {
+        name = "Dayan / Kormos";
+        confidence = 45;
+    } else if (d->hunt_start > 0.0f && d->hunt_start <= 1.75f &&
+               d->hunt_peak - d->hunt_start >= 0.5f) {
+        name = "Aswang";  // low start, fastest line-of-sight ramp
+        confidence = 55;
     } else if (d->near_max > 0.0f && d->far_max > 0.0f && d->near_max + 0.4f < d->far_max) {
         name = "Deogen";
-        confidence = 75;
-    } else if (d->hunt_samples >= 15 && d->first_hunt > d->last_hunt + 0.35f) {
+        confidence = 70;
+    } else if (d->hunt_peaks_count >= 2 &&
+               d->hunt_peaks[0] > d->hunt_peaks[d->hunt_peaks_count - 1] + 0.35f) {
         name = "Thaye";
-        confidence = 65;
+        confidence = 60;
     } else if (d->min_sanity < 30.0f && d->hunt_max > 2.0f) {
         name = "Moroi";
-        confidence = 55;
+        confidence = 50;
     } else if (d->hunt_max > 2.4f) {
         name = "Jinn / Raiju";
         confidence = 40;
@@ -2407,8 +2475,26 @@ static void detector_text(char *out, size_t size) {
                  (double)d->hunt_max);
         return;
     }
-    snprintf(out, size, "GHOST SCAN  %s?  %d%%   roam %.1f  chase %.1f", name, confidence,
-             (double)d->roam_max, (double)d->hunt_max);
+    // Show the last few hunt peaks as the evidence trail.
+    char peaks[48];
+    int used = 0;
+    peaks[0] = '\0';
+    const int count = d->hunt_peaks_count < 8 ? d->hunt_peaks_count : 8;
+    const int shown = count < 3 ? count : 3;
+    for (int i = 0; i < shown; ++i) {
+        used += snprintf(peaks + used, sizeof(peaks) - (size_t)used, "%s%.1f",
+                         i == 0 ? "" : " ", (double)d->hunt_peaks[count - shown + i]);
+        if (used >= (int)sizeof(peaks) - 8) {
+            break;
+        }
+    }
+    if (peaks[0] != '\0') {
+        snprintf(out, size, "GHOST SCAN  %s?  %d%%   roam %.1f  hunts %s", name, confidence,
+                 (double)d->roam_max, peaks);
+    } else {
+        snprintf(out, size, "GHOST SCAN  %s?  %d%%   roam %.1f  chase %.1f", name, confidence,
+                 (double)d->roam_max, (double)d->hunt_max);
+    }
 }
 
 static int rasterize_detector(uint32_t screen_width, uint32_t screen_height, int *xs, int *ys,
