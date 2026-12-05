@@ -711,6 +711,14 @@ void gamestate_poll(GameState *state) {
     if (info == 0) {
         return;
     }
+    {
+        float multiplier = 0.0f;
+        if (read_mem(info + 0x78, &multiplier, sizeof(multiplier)) &&
+            multiplier >= 0.0f && multiplier < 100.0f) {
+            state->activity_multiplier = multiplier;
+            state->activity_known = 1;
+        }
+    }
     // The panel's "Fav room" is GhostInfo.favouriteRoom, not the room the ghost
     // currently wanders through (LevelController.currentGhostRoom at level+0x38).
     room_name(read_u64(info + GHOST_INFO_FAVOURITE_ROOM), state->ghost_room,
@@ -754,6 +762,11 @@ void gamestate_poll(GameState *state) {
             const uintptr_t orb = read_u64(evidence + 0x40);
             state->orbs_evidence = orb != 0 && read_u64(orb) != 0;
             state->orbs_known = 1;
+            float dots = 0.0f;
+            if (read_mem(evidence + 0x5c, &dots, sizeof(dots))) {
+                state->dots_timer = dots;
+                state->dots_known = 1;
+            }
         }
         if (evidence != 0 && read_u64(evidence) != 0 && read_u64(evidence + 0x10) != 0) {
             const uintptr_t bone = read_u64(evidence + 0x38);

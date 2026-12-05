@@ -314,6 +314,10 @@ static int g_state_player_count = 0;
 static unsigned long long g_state_local_player = 0;
 static unsigned long long g_state_ghost_target_a = 0;
 static unsigned long long g_state_ghost_target_b = 0;
+static float g_state_activity = 0.0f;
+static int g_state_activity_known = 0;
+static float g_state_dots_timer = 0.0f;
+static int g_state_dots_known = 0;
 static int g_state_orbs = 0;
 static int g_state_orbs_known = 0;
 static int g_state_freezing = 0;
@@ -678,6 +682,10 @@ static void *state_thread(void *argument) {
         g_state_local_player = state.player_object;
         g_state_ghost_target_a = state.ghost_target_a;
         g_state_ghost_target_b = state.ghost_target_b;
+        g_state_activity = state.activity_multiplier;
+        g_state_activity_known = state.activity_known;
+        g_state_dots_timer = state.dots_timer;
+        g_state_dots_known = state.dots_known;
         g_state_orbs = state.orbs_evidence;
         g_state_orbs_known = state.orbs_known;
         g_state_freezing = state.freezing_evidence;
@@ -2569,9 +2577,10 @@ static void detector_sample(void) {
             pthread_mutex_lock(&g_hud_mutex);
             snprintf(ghost_type, sizeof(ghost_type), "%s", g_state_ghost);
             pthread_mutex_unlock(&g_hud_mutex);
-            log_line("evidence: orbs %d/%d uv %d freezing %d/%d fp %d/%d obake ghost %s",
+            log_line("evidence: orbs %d/%d uv %d freezing %d/%d fp %d/%d obake act %.2f dots %.2f ghost %s",
                      g_state_orbs, g_state_orbs_known, g_detector_stats.uv_seen,
-                     g_state_freezing, g_state_freezing_known, fp_obake, fp_total, ghost_type);
+                     g_state_freezing, g_state_freezing_known, fp_obake, fp_total,
+                     (double)g_state_activity, (double)g_state_dots_timer, ghost_type);
         }
     }
 
@@ -2889,6 +2898,13 @@ static void detector_text(char *out, size_t size) {
     } else if (detector_roam_near(1.5f) >= 4 && detector_roam_near(1.9f) >= 4) {
         name = "The Twins";  // two roaming speeds ~1.5 and ~1.9
         confidence = 55;
+    } else if (g_state_activity_known && g_state_activity >= 1.5f) {
+        name = "Poltergeist";  // high-activity tuning value
+        confidence = 40;
+    } else if (g_state_activity_known && g_state_activity <= 0.6f &&
+               now_seconds() - d->contract_start > 180.0) {
+        name = "Shade";  // low-activity tuning value
+        confidence = 40;
     } else if ((d->hunt_events >= 3 && now_seconds() - d->contract_start <= 300.0) ||
                d->max_hunt_start_sanity > 70.0f) {
         name = "Demon";  // frequent hunts or a hunt at high sanity

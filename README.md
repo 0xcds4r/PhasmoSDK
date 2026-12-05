@@ -220,8 +220,8 @@ GhostAI.currentState entries (0 idle, 1 wander, 2 hunting, 3 favouriteRoom, 4 li
 | an active fingerprint carries the Obake media | Obake |
 | the same player is targeted in every hunt | Banshee (multiplayer) |
 | slow while warm, fast with the fuse off, freezing evidence | Hantu |
-| quiet contract, no hunts | Shade |
-| many EMF interactions or repeated "throwing" state | Poltergeist |
+| quiet contract, low activityMultiplier | Shade |
+| many EMF interactions, repeated "throwing", high activityMultiplier | Poltergeist |
 | standard speed, no orbs/UV/freezing | Spirit / Wraith |
 | standard speed, orbs only | Yokai |
 | standard speed, UV only | Phantom / Goryo / Myling |

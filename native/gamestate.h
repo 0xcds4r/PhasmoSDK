@@ -43,6 +43,10 @@ typedef struct {
     float ghost_speed;
     int have_ghost_speed;
     unsigned long long evidence_object;
+    float activity_multiplier;  // GhostInfo.activityMultiplier (+0x78)
+    int activity_known;
+    float dots_timer;           // EvidenceController.dotsCheckTimer (+0x5c)
+    int dots_known;
     int orbs_evidence;      // EvidenceController.ghostOrb (+0x40) exists
     int orbs_known;
     int freezing_evidence;  // EvidenceController.isFreezingTemperatureGhost (+0x58)
