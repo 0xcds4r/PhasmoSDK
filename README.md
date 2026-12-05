@@ -205,13 +205,14 @@ Ghost detector coverage (behaviour only, no type read):
 | fast hunt with the fuse on | Jinn / Raiju |
 | >=3 hunts in 5 min or a hunt >70% sanity | Demon |
 | lights in its room go out on their own | Mare |
+| the same player is targeted in every hunt | Banshee (multiplayer) |
 | slow while the fuse is on, fast with it off | Hantu / Raiju |
 | quiet contract, no hunts | Shade |
 | many EMF interactions per minute | Poltergeist |
 | everything else | Standard 1.7 |
 
-Undetectable from memory alone: Spirit, Wraith, Phantom, Banshee, Yurei, Oni,
-Yokai, Goryo, Myling, Onryo, Obake, Mimic - their tells are audio, salt, candles,
+Undetectable from memory alone: Spirit, Wraith, Phantom, Yurei, Oni, Yokai, Goryo,
+Myling, Onryo, Obake, Mimic - their tells are audio, salt, candles,
 door slams or evidence mechanics we do not read.
 
 The phase is derived from memory alone: no `Network.instance` is the menu, no

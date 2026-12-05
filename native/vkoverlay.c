@@ -309,6 +309,11 @@ static char g_state_room[64] = "-";
 static char g_state_ghost[128] = "-";
 static char g_state_ghost_room[64] = "-";
 static char g_state_ghost_current[64] = "-";
+static unsigned long long g_state_players[4];
+static int g_state_player_count = 0;
+static unsigned long long g_state_local_player = 0;
+static unsigned long long g_state_ghost_target_a = 0;
+static unsigned long long g_state_ghost_target_b = 0;
 static int g_state_lights_on = 0;
 static int g_state_lights_total = 0;
 static int g_state_lights_ready = 0;
@@ -633,6 +638,13 @@ static void *state_thread(void *argument) {
         g_state_have_stamina = state.have_stamina;
         g_state_ghost_speed = state.ghost_speed;
         g_state_have_speed = state.have_ghost_speed;
+        for (int i = 0; i < 4; ++i) {
+            g_state_players[i] = i < state.player_count ? state.players[i] : 0;
+        }
+        g_state_player_count = state.player_count;
+        g_state_local_player = state.player_object;
+        g_state_ghost_target_a = state.ghost_target_a;
+        g_state_ghost_target_b = state.ghost_target_b;
         g_state_lights_on = state.lights_on;
         g_state_lights_total = state.lights_total;
         g_state_lights_ready = state.lights_ready;
@@ -2341,6 +2353,9 @@ typedef struct {
     int prev_lights_total;
     int mare_events;
     char prev_room[64];
+    int target_counts[5];  // 0..3 remote players, 4 the local player
+    int target_hunts;
+    int hunt_target_done;
 } DetectorStats;
 
 static DetectorStats g_detector_stats;
@@ -2416,6 +2431,17 @@ static void detector_sample(void) {
         g_detector_stats.min_sanity = g_state_sanity;
     }
     g_detector_stats.interactions = bridge_interaction_count();
+    // Throttled diagnostic so the target offsets can be verified in the log.
+    {
+        static double last_target_log = 0.0;
+        if ((g_state_ghost_target_a != 0 || g_state_ghost_target_b != 0) &&
+            now - last_target_log > 10.0) {
+            last_target_log = now;
+            log_line("detector: target a %p b %p local %p players %d", (void *)g_state_ghost_target_a,
+                     (void *)g_state_ghost_target_b, (void *)g_state_local_player,
+                     g_state_player_count);
+        }
+    }
     // Mare: the lights of the ghost's room go out while no player is there.
     if (g_state_lights_ready && g_state_lights_total > 0) {
         char player_room[64];
@@ -2451,6 +2477,7 @@ static void detector_sample(void) {
             g_detector_stats.hunt_active = 1;
             g_detector_stats.hunt_peak = 0.0f;
             g_detector_stats.hunt_start = -1.0f;
+            g_detector_stats.hunt_target_done = 0;
             ++g_detector_stats.hunt_events;
             // The Demon can hunt at any sanity; other hunts start low.
             if (g_state_have_sanity &&
@@ -2463,6 +2490,29 @@ static void detector_sample(void) {
         }
         if (speed > g_detector_stats.hunt_peak) {
             g_detector_stats.hunt_peak = speed;
+        }
+        // Banshee: the ghost keeps its target on the same player across hunts.
+        if (!g_detector_stats.hunt_target_done && g_state_player_count + 1 >= 2 &&
+            (g_state_ghost_target_a != 0 || g_state_ghost_target_b != 0)) {
+            for (int i = 0; i < 4 && i < g_state_player_count; ++i) {
+                if (g_state_players[i] == 0) {
+                    continue;
+                }
+                if (g_state_players[i] == g_state_ghost_target_a ||
+                    g_state_players[i] == g_state_ghost_target_b) {
+                    ++g_detector_stats.target_counts[i];
+                    ++g_detector_stats.target_hunts;
+                    g_detector_stats.hunt_target_done = 1;
+                    break;
+                }
+            }
+            if (!g_detector_stats.hunt_target_done && g_state_local_player != 0 &&
+                (g_state_local_player == g_state_ghost_target_a ||
+                 g_state_local_player == g_state_ghost_target_b)) {
+                ++g_detector_stats.target_counts[4];
+                ++g_detector_stats.target_hunts;
+                g_detector_stats.hunt_target_done = 1;
+            }
         }
         if (g_detector_stats.hunt_samples == 0) {
             g_detector_stats.first_hunt = speed;
@@ -2568,6 +2618,12 @@ static void detector_text(char *out, size_t size) {
                    8.0f) {
         name = "Poltergeist";  // throws objects constantly
         confidence = 45;
+    } else if (g_state_player_count + 1 >= 2 && d->target_hunts >= 2 &&
+               (d->target_counts[0] == d->target_hunts || d->target_counts[1] == d->target_hunts ||
+                d->target_counts[2] == d->target_hunts || d->target_counts[3] == d->target_hunts ||
+                d->target_counts[4] == d->target_hunts)) {
+        name = "Banshee";  // every hunt targeted the same player
+        confidence = 55;
     } else if (d->mare_events >= 2) {
         name = "Mare";  // lights in its room keep going out on their own
         confidence = 55;

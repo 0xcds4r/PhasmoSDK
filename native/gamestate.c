@@ -658,6 +658,18 @@ void gamestate_poll(GameState *state) {
         return;
     }
     state->hunting = read_u8(ghost_ai + GHOST_AI_HUNTING) != 0;
+    // Two Player* slots on the ghost: the hunt target (Banshee always picks the
+    // same player). Validated like every other object before it is used.
+    {
+        const uintptr_t target_a = read_u64(ghost_ai + 0x110);
+        if (target_a != 0 && read_u64(target_a) != 0 && read_u64(target_a + 0x10) != 0) {
+            state->ghost_target_a = (unsigned long long)target_a;
+        }
+        const uintptr_t target_b = read_u64(ghost_ai + 0x118);
+        if (target_b != 0 && read_u64(target_b) != 0 && read_u64(target_b + 0x10) != 0) {
+            state->ghost_target_b = (unsigned long long)target_b;
+        }
+    }
     {
         float speed = 0.0f;
         if (read_mem(ghost_ai + 0xc8, &speed, sizeof(speed)) && speed > 0.0f && speed < 50.0f) {

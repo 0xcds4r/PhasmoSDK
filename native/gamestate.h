@@ -42,6 +42,8 @@ typedef struct {
     int have_stamina;
     float ghost_speed;
     int have_ghost_speed;
+    unsigned long long ghost_target_a;  // GhostAI+0x110 / +0x118 (hunt target?)
+    unsigned long long ghost_target_b;
     int lights_on;       // switches on in the ghost's current room
     int lights_total;
     int lights_ready;
