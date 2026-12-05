@@ -320,6 +320,9 @@ static int g_state_lights_ready = 0;
 static int g_state_doors_closed = 0;
 static int g_state_doors_total = 0;
 static int g_state_doors_ready = 0;
+static int g_state_salt_used = 0;
+static int g_state_salt_total = 0;
+static int g_state_salt_ready = 0;
 static float g_state_sanity = 0.0f;
 static int g_state_have_sanity = 0;
 static float g_state_stamina = 0.0f;
@@ -602,6 +605,27 @@ static void *state_thread(void *argument) {
         bridge_set_cursed(state.cursed, state.cursed_count);
         bridge_cursed_flags(state.cursed_flags, state.cursed_count);
         bridge_set_fuse_object(state.fuse_object);
+        // Salt piles are not registered anywhere; scan for instances every 30 s
+        // while in a contract (the class was resolved on the main thread).
+        if (state.phase == 4) {
+            static double last_salt_scan = 0.0;
+            const double salt_now = now_seconds();
+            if (salt_now - last_salt_scan > 30.0) {
+                last_salt_scan = salt_now;
+                int salt_used = 0;
+                int salt_total = 0;
+                if (bridge_scan_salt(&salt_used, &salt_total) > 0) {
+                    g_state_salt_used = salt_used;
+                    g_state_salt_total = salt_total;
+                    g_state_salt_ready = 1;
+                    log_line("salt: %d spots, %d used", salt_total, salt_used);
+                }
+            }
+        } else {
+            g_state_salt_used = 0;
+            g_state_salt_total = 0;
+            g_state_salt_ready = 0;
+        }
         bridge_set_players(state.players, state.player_count);
         pthread_mutex_lock(&g_hud_mutex);
         for (int i = 0; i < 4; ++i) {
@@ -2659,6 +2683,10 @@ static void detector_text(char *out, size_t size) {
     } else if (d->fast_with_fuse_on || d->hunt_max > 2.4f) {
         name = "Jinn / Raiju";
         confidence = 40;
+    } else if (d->hunt_events >= 1 && g_state_salt_ready && g_state_salt_total > 0 &&
+               g_state_salt_used == 0 && now_seconds() - d->contract_start > 240.0) {
+        name = "Wraith";  // salt laid out and never disturbed
+        confidence = 50;
     } else if (d->hunt_samples >= 5) {
         name = "Standard 1.7";
         confidence = 50;

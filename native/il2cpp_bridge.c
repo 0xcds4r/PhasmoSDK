@@ -53,6 +53,7 @@ static void *swap_method_pointer_argc(void *klass, const char *name, int argc, v
 static void reset_player_bones(void);
 static void update_camera_cache(void);
 static pthread_mutex_t g_world_mutex;
+static void *g_salt_class = NULL;
 static volatile float g_ghost_agent_speed;
 static volatile int g_ghost_agent_speed_valid;
 static void MS_ABI_ATTR emf_update_detour(void *self);
@@ -866,6 +867,13 @@ static int resolve_il2cpp_locked(void) {
             } else {
                 bridge_log("unityhook: DNAEvidence class not found");
             }
+            // Salt piles have no registry anywhere; the class is resolved here so
+            // the state thread can scan instances without touching il2cpp.
+            g_salt_class = (void *)win_call3(g_exports.class_from_name,
+                                             (uint64_t)(uintptr_t)image,
+                                             (uint64_t)(uintptr_t)"",
+                                             (uint64_t)(uintptr_t)"SaltSpot");
+            bridge_log("bridge: SaltSpot class %p", g_salt_class);
         }
     }
     g_resolved = 1;
@@ -3530,6 +3538,36 @@ int bridge_ghost_screen(int screen_width, int screen_height, float *screen_x,
     *screen_x = pixel_x;
     *screen_y = pixel_y;
     return 1;
+}
+
+// Enumerates SaltSpot instances (no registry exists in the game). Pure memory
+// reads, so it is safe from the state thread; the class pointer was resolved on
+// the main thread during resolve_il2cpp.
+int bridge_scan_salt(int *used_out, int *total_out) {
+    if (used_out == NULL || total_out == NULL) {
+        return 0;
+    }
+    *used_out = 0;
+    *total_out = 0;
+    if (g_salt_class == NULL) {
+        return 0;
+    }
+    uintptr_t found[64];
+    const int count = find_instances_of(g_salt_class, found, 64);
+    for (int i = 0; i < count; ++i) {
+        if (!object_alive(found[i])) {
+            continue;
+        }
+        unsigned char used = 0;
+        if (!read_mem(found[i] + 0x48, &used, 1)) {
+            continue;
+        }
+        ++*total_out;
+        if (used != 0) {
+            ++*used_out;
+        }
+    }
+    return *total_out;
 }
 
 int bridge_ghost_speed(float *out) {
