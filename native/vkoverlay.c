@@ -2703,6 +2703,143 @@ static void detector_sample(void) {
     }
 }
 
+// Ghost -> readable evidence bits. Only orbs, UV and freezing can be read from
+// memory; EMF5/writing/spirit box/DOTS are not represented as flags, so they are
+// ignored. The Mimic can fake orbs, so it always passes.
+#define EV_ORBS 1u
+#define EV_UV 2u
+#define EV_FREEZING 4u
+
+typedef struct {
+    const char *name;
+    unsigned bits;
+} GhostEvidence;
+
+static const GhostEvidence kGhostEvidence[] = {
+    {"Spirit", 0},
+    {"Wraith", 0},
+    {"Phantom", EV_UV},
+    {"Poltergeist", EV_UV},
+    {"Banshee", EV_UV},
+    {"Jinn", EV_UV},
+    {"Mare", EV_ORBS},
+    {"Revenant", EV_ORBS | EV_FREEZING},
+    {"Shade", EV_FREEZING},
+    {"Demon", EV_UV | EV_FREEZING},
+    {"Yurei", EV_ORBS | EV_FREEZING},
+    {"Oni", EV_FREEZING},
+    {"Yokai", EV_ORBS},
+    {"Hantu", EV_ORBS | EV_UV | EV_FREEZING},
+    {"Goryo", EV_UV},
+    {"Myling", EV_UV},
+    {"Onryo", EV_ORBS | EV_FREEZING},
+    {"The Twins", EV_FREEZING},
+    {"Raiju", EV_ORBS},
+    {"Obake", EV_ORBS},
+    {"Mimic", EV_UV | EV_FREEZING},
+    {"Moroi", EV_FREEZING},
+    {"Deogen", 0},
+    {"Thaye", EV_ORBS},
+    {"Gallu", EV_UV},
+    {"Dayan", EV_ORBS},
+    {"Obambo", EV_UV},
+    {"Kormos", EV_ORBS | EV_UV},
+    {"Aswang", EV_FREEZING},
+    {"Deildegast", 0},
+};
+
+static int evidence_bits_for(const char *name) {
+    if (name == NULL) {
+        return -1;
+    }
+    for (size_t i = 0; i < sizeof(kGhostEvidence) / sizeof(kGhostEvidence[0]); ++i) {
+        if (strcmp(kGhostEvidence[i].name, name) == 0) {
+            return (int)kGhostEvidence[i].bits;
+        }
+    }
+    return -1;  // not a ghost name (e.g. "Standard 1.7")
+}
+
+static int ghost_matches_evidence(const char *name, unsigned observed, unsigned known) {
+    if (strcmp(name, "Mimic") == 0) {
+        return 1;  // the Mimic fakes orbs, keep it as a possibility
+    }
+    const int bits = evidence_bits_for(name);
+    if (bits < 0) {
+        return 1;  // not a table entry: keep it untouched
+    }
+    return ((unsigned)bits & known) == (observed & known);
+}
+
+static void trim_in_place(char *text) {
+    char *start = text;
+    while (*start == ' ') {
+        ++start;
+    }
+    size_t length = strlen(start);
+    while (length > 0 && start[length - 1] == ' ') {
+        start[--length] = 0;
+    }
+    if (start != text) {
+        memmove(text, start, length + 1);
+    }
+}
+
+// Keeps only the alternatives that are compatible with the observed evidence and
+// returns the number of candidates that matched.
+static int filter_by_evidence(const char *name, unsigned observed, unsigned known, char *out,
+                              size_t size) {
+    out[0] = '\0';
+    if (name == NULL) {
+        return 0;
+    }
+    if (known == 0) {
+        snprintf(out, size, "%s", name);
+        return 1;
+    }
+    char buffer[160];
+    snprintf(buffer, sizeof(buffer), "%s", name);
+    int matched = 0;
+    char *save = NULL;
+    for (char *part = strtok_r(buffer, "/", &save); part != NULL; part = strtok_r(NULL, "/", &save)) {
+        trim_in_place(part);
+        if (part[0] == 0 || !ghost_matches_evidence(part, observed, known)) {
+            continue;
+        }
+        if (matched > 0) {
+            strncat(out, " / ", size - strlen(out) - 1);
+        }
+        strncat(out, part, size - strlen(out) - 1);
+        ++matched;
+    }
+    return matched;
+}
+
+// Up to `max_names` ghosts whose readable evidence matches; empty when nothing is
+// known yet.
+static int evidence_candidates(unsigned observed, unsigned known, char *out, size_t size,
+                               int max_names) {
+    out[0] = '\0';
+    if (known == 0) {
+        return 0;
+    }
+    int count = 0;
+    for (size_t i = 0; i < sizeof(kGhostEvidence) / sizeof(kGhostEvidence[0]); ++i) {
+        const GhostEvidence *entry = &kGhostEvidence[i];
+        if ((entry->bits & known) != (observed & known)) {
+            continue;
+        }
+        if (count > 0) {
+            strncat(out, " / ", size - strlen(out) - 1);
+        }
+        strncat(out, entry->name, size - strlen(out) - 1);
+        if (++count >= max_names) {
+            break;
+        }
+    }
+    return count;
+}
+
 // Fills the bottom-centre line: the best guess, its rough confidence and the
 // evidence it was based on.
 static void detector_text(char *out, size_t size) {
@@ -2830,6 +2967,56 @@ static void detector_text(char *out, size_t size) {
                  (double)d->hunt_max);
         return;
     }
+    // Intersect the speed-based guess with the readable evidence table.
+    unsigned known_bits = 0;
+    unsigned observed_bits = 0;
+    if (g_state_orbs_known) {
+        known_bits |= EV_ORBS;
+        if (d->evidence_orbs) {
+            observed_bits |= EV_ORBS;
+        }
+    }
+    if (g_state_freezing_known) {
+        known_bits |= EV_FREEZING;
+        if (d->evidence_freezing) {
+            observed_bits |= EV_FREEZING;
+        }
+    }
+    {
+        const int uv = d->uv_seen ? 1
+                                  : (now_seconds() - d->contract_start > 360.0 ? 0 : -1);
+        if (uv >= 0) {
+            known_bits |= EV_UV;
+            if (uv) {
+                observed_bits |= EV_UV;
+            }
+        }
+    }
+    char final_name[160];
+    snprintf(final_name, sizeof(final_name), "%s", name);
+    if (known_bits != 0) {
+        if (strcmp(name, "Standard 1.7") == 0) {
+            char candidates[160] = "";
+            if (evidence_candidates(observed_bits, known_bits, candidates, sizeof(candidates), 3) > 0) {
+                snprintf(final_name, sizeof(final_name), "%s", candidates);
+                confidence = 45;
+            }
+        } else {
+            char filtered[160] = "";
+            const int matched = filter_by_evidence(name, observed_bits, known_bits, filtered,
+                                                   sizeof(filtered));
+            if (matched > 0) {
+                snprintf(final_name, sizeof(final_name), "%s", filtered);
+            } else {
+                char candidates[160] = "";
+                if (evidence_candidates(observed_bits, known_bits, candidates, sizeof(candidates),
+                                        2) > 0) {
+                    snprintf(final_name, sizeof(final_name), "%s", candidates);
+                }
+                confidence = confidence > 30 ? confidence - 15 : 20;
+            }
+        }
+    }
     // Show the last few hunt peaks as the evidence trail.
     char peaks[48];
     int used = 0;
@@ -2844,11 +3031,11 @@ static void detector_text(char *out, size_t size) {
         }
     }
     if (peaks[0] != '\0') {
-        snprintf(out, size, "GHOST SCAN  %s?  %d%%   roam %.1f  hunts %s", name, confidence,
-                 (double)d->roam_max, peaks);
+        snprintf(out, size, "GHOST SCAN  %.120s?  %d%%   roam %.1f  hunts %s", final_name,
+                 confidence, (double)d->roam_max, peaks);
     } else {
-        snprintf(out, size, "GHOST SCAN  %s?  %d%%   roam %.1f  chase %.1f", name, confidence,
-                 (double)d->roam_max, (double)d->hunt_max);
+        snprintf(out, size, "GHOST SCAN  %.120s?  %d%%   roam %.1f  chase %.1f", final_name,
+                 confidence, (double)d->roam_max, (double)d->hunt_max);
     }
 }
 
@@ -2860,7 +3047,7 @@ static int rasterize_detector(uint32_t screen_width, uint32_t screen_height, int
     if (g_state_phase != 4 && g_state_phase != 5) {
         return 0;
     }
-    char text[128];
+    char text[256];
     detector_text(text, sizeof(text));
     const int width = font_width(text);
     if (width <= 0) {

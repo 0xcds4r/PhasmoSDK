@@ -186,7 +186,10 @@ The status panel also shows sanity, stamina and the ghost's base speed, and the
 cursed markers show `*` (in use) or `X` (broken).
 
 
-Ghost detector coverage. It never reads the ghost type; the only evidence field used
+Ghost detector coverage. Every speed-based guess is intersected with a 30-entry
+ghost->evidence table (orbs / UV / freezing - the only evidence the game stores as
+readable flags), so an impossible combination is dropped (e.g. "Jinn / Raiju" with
+orbs but no UV/ freezing becomes Raiju). It never reads the ghost type; the only evidence field used
 is EvidenceController.isFreezingTemperatureGhost (+0x58), which confirms or rules out
 Hantu (a Hantu without freezing evidence is reported as Raiju). It also counts the
 GhostAI.currentState entries (0 idle, 1 wander, 2 hunting, 3 favouriteRoom, 4 light,
