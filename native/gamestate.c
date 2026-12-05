@@ -32,6 +32,9 @@
 #define LEVEL_ROOM_SWITCHES 0x20
 #define SWITCH_IS_ON 0xd9
 #define SWITCH_IGNORE_FOR_MARE 0xf0
+#define LEVEL_ROOM_DOORS 0x28
+#define DOOR_CLOSED 0x21
+#define ARRAY_LENGTH 0x18
 #define NETWORK_PLAYERS 0x38
 #define PLAYER_SPOT_PLAYER 0x38
 #define PLAYER_SPOT_NAME 0x48
@@ -624,6 +627,29 @@ void gamestate_poll(GameState *state) {
     }
     const uintptr_t ghost_room_object = read_u64(level + LEVEL_CURRENT_GHOST_ROOM);
     room_name(ghost_room_object, state->ghost_current_room, sizeof(state->ghost_current_room));
+    // Doors of the ghost's room: the Yurei slams them shut.
+    if (ghost_room_object != 0 && read_u64(ghost_room_object) != 0) {
+        const uintptr_t doors = read_u64(ghost_room_object + LEVEL_ROOM_DOORS);
+        if (doors != 0 && read_u64(doors) != 0) {
+            const uint32_t count = read_u32(doors + ARRAY_LENGTH);
+            if (count > 0 && count < 128) {
+                for (uint32_t i = 0; i < count; ++i) {
+                    const uintptr_t door = read_u64(doors + ARRAY_DATA + (uintptr_t)i * 8);
+                    if (door == 0 || read_u64(door) == 0 || read_u64(door + 0x10) == 0) {
+                        continue;
+                    }
+                    ++state->doors_total;
+                    if (read_u8(door + DOOR_CLOSED) != 0) {
+                        ++state->doors_closed;
+                    }
+                }
+                if (state->doors_total > 0) {
+                    state->doors_ready = 1;
+                }
+            }
+        }
+    }
+
     // Light switches of the ghost's room: the Mare's tell is turning them off.
     if (ghost_room_object != 0 && read_u64(ghost_room_object) != 0 &&
         read_u64(ghost_room_object + 0x10) != 0) {

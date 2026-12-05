@@ -47,6 +47,9 @@ typedef struct {
     int lights_on;       // switches on in the ghost's current room
     int lights_total;
     int lights_ready;
+    int doors_closed;    // doors of the ghost's current room
+    int doors_total;
+    int doors_ready;
     unsigned long long player_object;
     unsigned long long camera;
 } GameState;

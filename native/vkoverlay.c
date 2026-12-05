@@ -317,6 +317,9 @@ static unsigned long long g_state_ghost_target_b = 0;
 static int g_state_lights_on = 0;
 static int g_state_lights_total = 0;
 static int g_state_lights_ready = 0;
+static int g_state_doors_closed = 0;
+static int g_state_doors_total = 0;
+static int g_state_doors_ready = 0;
 static float g_state_sanity = 0.0f;
 static int g_state_have_sanity = 0;
 static float g_state_stamina = 0.0f;
@@ -648,6 +651,9 @@ static void *state_thread(void *argument) {
         g_state_lights_on = state.lights_on;
         g_state_lights_total = state.lights_total;
         g_state_lights_ready = state.lights_ready;
+        g_state_doors_closed = state.doors_closed;
+        g_state_doors_total = state.doors_total;
+        g_state_doors_ready = state.doors_ready;
         static int previous_hunting = 0;
         if (state.hunting != previous_hunting) {
             previous_hunting = state.hunting;
@@ -2352,6 +2358,9 @@ typedef struct {
     int prev_lights_on;
     int prev_lights_total;
     int mare_events;
+    int prev_doors_closed;
+    int prev_doors_total;
+    int yurei_events;
     char prev_room[64];
     int target_counts[5];  // 0..3 remote players, 4 the local player
     int target_hunts;
@@ -2442,23 +2451,34 @@ static void detector_sample(void) {
                      g_state_player_count);
         }
     }
-    // Mare: the lights of the ghost's room go out while no player is there.
-    if (g_state_lights_ready && g_state_lights_total > 0) {
+    // Room-based tells: the Mare switches the lights off, the Yurei slams doors.
+    // Both only count when the ghost stays in the same room and no player is there.
+    if (g_state_lights_ready || g_state_doors_ready) {
         char player_room[64];
         char ghost_room[64];
         pthread_mutex_lock(&g_hud_mutex);
         memcpy(player_room, g_state_room, sizeof(player_room));
         memcpy(ghost_room, g_state_ghost_current, sizeof(ghost_room));
         pthread_mutex_unlock(&g_hud_mutex);
-        if (strcmp(ghost_room, g_detector_stats.prev_room) == 0 &&
-            g_detector_stats.prev_lights_total == g_state_lights_total &&
-            g_state_lights_on < g_detector_stats.prev_lights_on &&
-            strcmp(player_room, ghost_room) != 0) {
-            ++g_detector_stats.mare_events;
+        const int same_room = strcmp(ghost_room, g_detector_stats.prev_room) == 0;
+        const int player_absent = strcmp(player_room, ghost_room) != 0;
+        if (g_state_lights_ready && g_state_lights_total > 0) {
+            if (same_room && g_detector_stats.prev_lights_total == g_state_lights_total &&
+                g_state_lights_on < g_detector_stats.prev_lights_on && player_absent) {
+                ++g_detector_stats.mare_events;
+            }
+            g_detector_stats.prev_lights_on = g_state_lights_on;
+            g_detector_stats.prev_lights_total = g_state_lights_total;
+        }
+        if (g_state_doors_ready && g_state_doors_total > 0) {
+            if (same_room && g_detector_stats.prev_doors_total == g_state_doors_total &&
+                g_state_doors_closed > g_detector_stats.prev_doors_closed && player_absent) {
+                ++g_detector_stats.yurei_events;
+            }
+            g_detector_stats.prev_doors_closed = g_state_doors_closed;
+            g_detector_stats.prev_doors_total = g_state_doors_total;
         }
         snprintf(g_detector_stats.prev_room, sizeof(g_detector_stats.prev_room), "%s", ghost_room);
-        g_detector_stats.prev_lights_on = g_state_lights_on;
-        g_detector_stats.prev_lights_total = g_state_lights_total;
     }
     // Roaming speeds, sampled sparsely: The Twins show two separate levels.
     if (!g_state_hunting && speed > 0.8f && speed < 2.6f &&
@@ -2624,6 +2644,9 @@ static void detector_text(char *out, size_t size) {
                 d->target_counts[4] == d->target_hunts)) {
         name = "Banshee";  // every hunt targeted the same player
         confidence = 55;
+    } else if (d->yurei_events >= 2) {
+        name = "Yurei";  // doors slamming shut on their own
+        confidence = 45;
     } else if (d->mare_events >= 2) {
         name = "Mare";  // lights in its room keep going out on their own
         confidence = 55;
