@@ -267,9 +267,10 @@ static int g_menu_scroll = 0;
 static volatile int g_sprint = 0;
 static volatile int g_speed_enabled = 0;
 static volatile int g_escape_boost = 0;
+static volatile int g_detector = 0;
 static float g_speed_value = 1.6f;
 
-#define MENU_ITEMS 13
+#define MENU_ITEMS 14
 #define MENU_VISIBLE 7
 #define MENU_KIND_TOGGLE 0
 #define MENU_KIND_VALUE 1
@@ -279,7 +280,8 @@ static const char *kMenuNames[MENU_ITEMS] = {"Status panel", "Ghost skeleton", "
                                              "Infinite sprint", "Off-screen arrow",
                                              "Hunt banner", "Skeleton glow", "Player speed",
                                              "Bone ESP", "Cursed ESP", "Fuse box ESP",
-                                             "Player skeleton", "Escape boost"};
+                                             "Player skeleton", "Escape boost",
+                                             "Ghost detector"};
 static const char *kMenuHints[MENU_ITEMS] = {"Info overlay (F6)", "Bone ESP (F7)",
                                              "Interaction markers (F8)", "Stamina lock (F9)",
                                              "Direction + metres", "STARTED / ENDED notice",
@@ -287,17 +289,19 @@ static const char *kMenuHints[MENU_ITEMS] = {"Info overlay (F6)", "Bone ESP (F7)
                                              "Highlight the DNA bone",
                                              "Cursed possessions", "Highlight the fusebox",
                                              "Remote players, blue",
-                                             "Faster when the ghost closes in"};
+                                             "Faster when the ghost closes in",
+                                             "Behaviour-based ghost guess"};
 static volatile int *kMenuTargets[MENU_ITEMS] = {&g_panel_visible, &g_esp, &g_emf_visible,
                                                  &g_sprint, &g_marker_visible,
                                                  &g_banner_visible, &g_skeleton_glow,
                                                  &g_speed_enabled, &g_bone_highlight,
                                                  &g_cursed_highlight, &g_fuse_highlight,
-                                                 &g_players_esp, &g_escape_boost};
+                                                 &g_players_esp, &g_escape_boost,
+                                                 &g_detector};
 static const int kMenuKinds[MENU_ITEMS] = {
     MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE,
     MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_VALUE,  MENU_KIND_TOGGLE, MENU_KIND_TOGGLE,
-    MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE};
+    MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE, MENU_KIND_TOGGLE};
 
 static unsigned long long g_player_camera = 0;
 static unsigned long long g_player_object = 0;
@@ -323,6 +327,8 @@ static uint8_t g_notice_r = 255, g_notice_g = 255, g_notice_b = 255;
 // F6 panel, F7 skeleton, F9 infinite sprint.
 static int g_hierarchy_dump = 0;
 static int g_hierarchy_env = -1;
+
+static void detector_sample(void);
 
 // --- persistent settings ---------------------------------------------------
 
@@ -379,6 +385,8 @@ static void settings_load(void) {
             g_speed_enabled = on;
         } else if (strcmp(key, "escape") == 0) {
             g_escape_boost = on;
+        } else if (strcmp(key, "detector") == 0) {
+            g_detector = on;
         } else if (strcmp(key, "speed") == 0) {
             const float value_speed = (float)atof(value);
             if (value_speed >= 0.5f && value_speed <= 5.0f) {
@@ -418,9 +426,9 @@ static void settings_save(void) {
             g_panel_visible ? 1 : 0, g_esp ? 1 : 0, g_emf_visible ? 1 : 0, g_sprint ? 1 : 0,
             g_marker_visible ? 1 : 0, g_banner_visible ? 1 : 0, g_skeleton_glow ? 1 : 0);
     fprintf(file,
-            "bone=%d\ncursed=%d\nspeed_on=%d\nspeed=%.2f\nescape=%d\n",
+            "bone=%d\ncursed=%d\nspeed_on=%d\nspeed=%.2f\nescape=%d\ndetector=%d\n",
             g_bone_highlight ? 1 : 0, g_cursed_highlight ? 1 : 0, g_speed_enabled ? 1 : 0,
-            (double)g_speed_value, g_escape_boost ? 1 : 0);
+            (double)g_speed_value, g_escape_boost ? 1 : 0, g_detector ? 1 : 0);
     fclose(file);
 }
 
@@ -553,6 +561,7 @@ static void hotkeys_poll(void) {
         }
         gamestate_keep_speed(target_speed);
     }
+    detector_sample();
     bridge_set_bone_highlight(g_bone_highlight);
     bridge_set_cursed_highlight(g_cursed_highlight);
     bridge_set_fuse_enabled(g_fuse_highlight);
@@ -2287,6 +2296,153 @@ static void name_emit(void *context, int x, int y) {
                 tiles->g, tiles->b, tiles->screen_width, tiles->screen_height);
 }
 
+// --- ghost detector ---------------------------------------------------------
+//
+// Small behaviour model: it samples the ghost's measured speed while it roams and
+// while it hunts, plus how the speed depends on distance and time, and names the
+// ghosts those patterns are typical for. A guess, not a verdict.
+
+typedef struct {
+    int phase;
+    int roam_samples;
+    float roam_max;
+    int hunt_samples;
+    float hunt_max;
+    float near_max;
+    float far_max;
+    float first_hunt;
+    float last_hunt;
+    float min_sanity;
+} DetectorStats;
+
+static DetectorStats g_detector_stats;
+static double g_detector_last_sample = 0.0;
+
+static void detector_reset(int phase) {
+    memset(&g_detector_stats, 0, sizeof(g_detector_stats));
+    g_detector_stats.phase = phase;
+    g_detector_stats.min_sanity = 100.0f;
+}
+
+static void detector_sample(void) {
+    if (!g_detector) {
+        return;
+    }
+    if (g_detector_stats.phase != g_state_phase) {
+        detector_reset(g_state_phase);
+    }
+    if (g_state_phase != 4 && g_state_phase != 5) {
+        return;
+    }
+    const double now = now_seconds();
+    if (now - g_detector_last_sample < 0.1) {
+        return;
+    }
+    g_detector_last_sample = now;
+    float speed = 0.0f;
+    if (!bridge_ghost_speed(&speed) || !(speed > 0.0f)) {
+        return;
+    }
+    const float distance = bridge_ghost_distance();
+    if (!(distance > 0.0f) || !isfinite(distance)) {
+        return;
+    }
+    if (g_state_have_sanity && g_state_sanity < g_detector_stats.min_sanity) {
+        g_detector_stats.min_sanity = g_state_sanity;
+    }
+    if (g_state_hunting) {
+        if (g_detector_stats.hunt_samples == 0) {
+            g_detector_stats.first_hunt = speed;
+        }
+        ++g_detector_stats.hunt_samples;
+        g_detector_stats.last_hunt = speed;
+        if (speed > g_detector_stats.hunt_max) {
+            g_detector_stats.hunt_max = speed;
+        }
+        if (distance < 5.0f && speed > g_detector_stats.near_max) {
+            g_detector_stats.near_max = speed;
+        }
+        if (distance > 10.0f && speed > g_detector_stats.far_max) {
+            g_detector_stats.far_max = speed;
+        }
+    } else {
+        ++g_detector_stats.roam_samples;
+        if (speed > g_detector_stats.roam_max) {
+            g_detector_stats.roam_max = speed;
+        }
+    }
+}
+
+// Fills the bottom-centre line: the best guess, its rough confidence and the
+// evidence it was based on.
+static void detector_text(char *out, size_t size) {
+    const DetectorStats *d = &g_detector_stats;
+    if (d->roam_samples + d->hunt_samples < 4) {
+        snprintf(out, size, "GHOST SCAN  collecting...  roam %d  hunt %d", d->roam_samples,
+                 d->hunt_samples);
+        return;
+    }
+    const char *name = NULL;
+    int confidence = 0;
+    if (d->roam_samples >= 2 && d->roam_max <= 1.3f && d->hunt_max >= 2.6f) {
+        name = "Revenant";
+        confidence = 90;
+    } else if (d->near_max > 0.0f && d->far_max > 0.0f && d->near_max + 0.4f < d->far_max) {
+        name = "Deogen";
+        confidence = 75;
+    } else if (d->hunt_samples >= 15 && d->first_hunt > d->last_hunt + 0.35f) {
+        name = "Thaye";
+        confidence = 65;
+    } else if (d->min_sanity < 30.0f && d->hunt_max > 2.0f) {
+        name = "Moroi";
+        confidence = 55;
+    } else if (d->hunt_max > 2.4f) {
+        name = "Jinn / Raiju";
+        confidence = 40;
+    } else if (d->hunt_samples >= 5) {
+        name = "Standard 1.7";
+        confidence = 50;
+    } else {
+        snprintf(out, size, "GHOST SCAN  collecting...  roam %.1f  hunt %.1f", (double)d->roam_max,
+                 (double)d->hunt_max);
+        return;
+    }
+    snprintf(out, size, "GHOST SCAN  %s?  %d%%   roam %.1f  chase %.1f", name, confidence,
+             (double)d->roam_max, (double)d->hunt_max);
+}
+
+static int rasterize_detector(uint32_t screen_width, uint32_t screen_height, int *xs, int *ys,
+                              int *sizes, int *out_count) {
+    if (!g_detector || !g_panel_visible) {
+        return 0;
+    }
+    if (g_state_phase != 4 && g_state_phase != 5) {
+        return 0;
+    }
+    char text[128];
+    detector_text(text, sizeof(text));
+    const int width = font_width(text);
+    if (width <= 0) {
+        return 0;
+    }
+    const int x = ((int)screen_width - width) / 2;
+    const int y = (int)screen_height - 52;
+    if (x < 4 || y < 4) {
+        return 0;
+    }
+    uint8_t theme[3];
+    panel_theme(g_state_phase, g_state_hunting, theme);
+    int tiles = 0;
+    NameTiles sink = {xs, ys, sizes, &tiles, 4000, 6, 9, 13, screen_width, screen_height};
+    font_emit_text(x + 1, y + 1, text, name_emit, &sink);
+    sink.r = theme[0];
+    sink.g = theme[1];
+    sink.b = theme[2];
+    font_emit_text(x, y, text, name_emit, &sink);
+    *out_count = tiles;
+    return tiles;
+}
+
 // Bottom-right toggle HUD: the hotkey states, drawn without a panel background.
 #define TOGGLE_TILE_MAX 4000
 
@@ -2845,6 +3001,45 @@ static void draw_overlay(VkQueue queue, Chain *chain, uint32_t image_index, int 
                     .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
                     .imageOffset = {x, y, 0},
                     .imageExtent = {(uint32_t)toggle_sizes[i], (uint32_t)toggle_sizes[i], 1},
+                };
+                g_device.CmdCopyBufferToImage(command, g_device.canvas, image,
+                                              VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
+            }
+        }
+    }
+
+    crash_set_phase("detector");
+    {
+        static int det_xs[4000];
+        static int det_ys[4000];
+        static int det_sizes[4000];
+        int det_count = 0;
+        if (rasterize_detector(chain->extent.width, chain->extent.height, det_xs, det_ys,
+                               det_sizes, &det_count)) {
+            if (g_device.FlushMappedMemoryRanges != NULL) {
+                VkMappedMemoryRange canvas_range = {
+                    .sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,
+                    .memory = g_device.canvas_memory,
+                    .offset = 0,
+                    .size = VK_WHOLE_SIZE,
+                };
+                g_device.FlushMappedMemoryRanges(g_device.device, 1, &canvas_range);
+            }
+            for (int i = 0; i < det_count; ++i) {
+                const int half = det_sizes[i] / 2;
+                const int x = det_xs[i] - half;
+                const int y = det_ys[i] - half;
+                if (x < 0 || y < 0 || x + det_sizes[i] > (int)chain->extent.width ||
+                    y + det_sizes[i] > (int)chain->extent.height) {
+                    continue;
+                }
+                VkBufferImageCopy region = {
+                    .bufferOffset = (VkDeviceSize)((y * CANVAS_WIDTH + x) * 4),
+                    .bufferRowLength = CANVAS_WIDTH,
+                    .bufferImageHeight = 0,
+                    .imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
+                    .imageOffset = {x, y, 0},
+                    .imageExtent = {(uint32_t)det_sizes[i], (uint32_t)det_sizes[i], 1},
                 };
                 g_device.CmdCopyBufferToImage(command, g_device.canvas, image,
                                               VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
