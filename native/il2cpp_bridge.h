@@ -79,6 +79,8 @@ float bridge_ghost_distance(void);
 int bridge_ghost_speed(float *out);
 unsigned bridge_interaction_count(void);
 int bridge_scan_salt(int *used_out, int *total_out);
+int bridge_scan_candles(void);
+int bridge_candle_state(int *lit_out, int *total_out);
 int bridge_project_bones(const float *world, int pairs, float *out, int max_segments,
                          float screen_width, float screen_height);
 int bridge_visible(void);

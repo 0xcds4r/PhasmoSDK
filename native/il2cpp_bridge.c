@@ -52,8 +52,17 @@ static void *swap_method_pointer_argc(void *klass, const char *name, int argc, v
 #define PLAYER_MAX_OBJECTS 4
 static void reset_player_bones(void);
 static void update_camera_cache(void);
+static void update_candle_state(void);
 static pthread_mutex_t g_world_mutex;
 static void *g_salt_class = NULL;
+static void *g_candle_class = NULL;
+#define CANDLE_MAX 16
+static pthread_mutex_t g_candle_mutex = PTHREAD_MUTEX_INITIALIZER;
+static uint64_t g_candle_objects[CANDLE_MAX];
+static int g_candle_count = 0;
+static int g_candle_lit = 0;
+static int g_candle_total = 0;
+static int g_candle_valid = 0;
 static volatile float g_ghost_agent_speed;
 static volatile int g_ghost_agent_speed_valid;
 static void MS_ABI_ATTR emf_update_detour(void *self);
@@ -468,6 +477,7 @@ typedef struct {
     void *get_child;
     void *get_parent;
     void *get_game_object;
+    void *get_active_self;
     void *get_name;
     void *get_component_fast;
     void *light_get_intensity;
@@ -760,6 +770,7 @@ static int resolve_il2cpp_locked(void) {
     g_methods.get_child = method_pointer(transform, "GetChild", 1);
     g_methods.get_parent = method_pointer(transform, "get_parent", 0);
     g_methods.get_game_object = method_pointer(component, "get_gameObject", 0);
+    g_methods.get_active_self = method_pointer(game_object, "get_activeSelf", 0);
     void *object_class = (void *)win_call3(g_exports.class_from_name,
                                            (uint64_t)(uintptr_t)core_image,
                                            (uint64_t)(uintptr_t)"UnityEngine",
@@ -874,6 +885,12 @@ static int resolve_il2cpp_locked(void) {
                                              (uint64_t)(uintptr_t)"",
                                              (uint64_t)(uintptr_t)"SaltSpot");
             bridge_log("bridge: SaltSpot class %p", g_salt_class);
+            g_candle_class = (void *)win_call3(g_exports.class_from_name,
+                                               (uint64_t)(uintptr_t)image,
+                                               (uint64_t)(uintptr_t)"",
+                                               (uint64_t)(uintptr_t)"Candle");
+            bridge_log("bridge: Candle class %p get_activeSelf %p", g_candle_class,
+                       g_methods.get_active_self);
         }
     }
     g_resolved = 1;
@@ -925,6 +942,9 @@ void bridge_poll(void) {
     }
     last = now;
     update_camera_cache();
+    if (g_phase_hint == 4) {
+        update_candle_state();
+    }
 
     const unsigned long long target = g_target;
     if (target == 0 || !object_alive(target)) {
@@ -3538,6 +3558,81 @@ int bridge_ghost_screen(int screen_width, int screen_height, float *screen_x,
     *screen_x = pixel_x;
     *screen_y = pixel_y;
     return 1;
+}
+
+// Collects Candle instances for the main-thread poll; candles have no registry.
+int bridge_scan_candles(void) {
+    if (g_candle_class == NULL) {
+        return 0;
+    }
+    uintptr_t found[CANDLE_MAX];
+    const int count = find_instances_of(g_candle_class, found, CANDLE_MAX);
+    pthread_mutex_lock(&g_candle_mutex);
+    g_candle_count = 0;
+    for (int i = 0; i < count && g_candle_count < CANDLE_MAX; ++i) {
+        if (object_alive(found[i])) {
+            g_candle_objects[g_candle_count++] = (uint64_t)found[i];
+        }
+    }
+    const int total = g_candle_count;
+    pthread_mutex_unlock(&g_candle_mutex);
+    return total;
+}
+
+// Resolved on the main thread from the collected instances: follow
+// Candle -> candleObjects -> fireSource -> flame and ask the flame GameObject
+// whether it is active. Isolated to the poll so no managed call happens on the
+// presenting thread.
+static void update_candle_state(void) {
+    if (g_candle_class == NULL || g_methods.get_active_self == NULL) {
+        return;
+    }
+    uint64_t objects[CANDLE_MAX];
+    int count = 0;
+    pthread_mutex_lock(&g_candle_mutex);
+    count = g_candle_count;
+    memcpy(objects, g_candle_objects, sizeof(objects));
+    pthread_mutex_unlock(&g_candle_mutex);
+    int lit = 0;
+    int total = 0;
+    for (int i = 0; i < count; ++i) {
+        if (!object_alive(objects[i])) {
+            continue;
+        }
+        const uint64_t candle_object = read_pointer((uintptr_t)objects[i] + 0x3d8);
+        if (!object_alive(candle_object)) {
+            continue;
+        }
+        const uint64_t fire = read_pointer((uintptr_t)candle_object + 0x18);
+        if (!object_alive(fire)) {
+            continue;
+        }
+        const uint64_t flame = read_pointer((uintptr_t)fire + 0x30);
+        if (!object_alive(flame) || !class_name_contains(flame, "GameObject")) {
+            continue;
+        }
+        ++total;
+        if ((win_call1(g_methods.get_active_self, flame) & 0xFF) != 0) {
+            ++lit;
+        }
+    }
+    pthread_mutex_lock(&g_candle_mutex);
+    g_candle_lit = lit;
+    g_candle_total = total;
+    g_candle_valid = 1;
+    pthread_mutex_unlock(&g_candle_mutex);
+}
+
+int bridge_candle_state(int *lit_out, int *total_out) {
+    if (lit_out == NULL || total_out == NULL) {
+        return 0;
+    }
+    pthread_mutex_lock(&g_candle_mutex);
+    const int valid = g_candle_valid;
+    *lit_out = g_candle_lit;
+    *total_out = g_candle_total;
+    pthread_mutex_unlock(&g_candle_mutex);
+    return valid;
 }
 
 // Enumerates SaltSpot instances (no registry exists in the game). Pure memory

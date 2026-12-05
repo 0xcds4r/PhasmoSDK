@@ -614,6 +614,7 @@ static void *state_thread(void *argument) {
                 last_salt_scan = salt_now;
                 int salt_used = 0;
                 int salt_total = 0;
+                bridge_scan_candles();
                 if (bridge_scan_salt(&salt_used, &salt_total) > 0) {
                     g_state_salt_used = salt_used;
                     g_state_salt_total = salt_total;
@@ -2386,6 +2387,11 @@ typedef struct {
     int prev_doors_total;
     int yurei_events;
     char prev_room[64];
+    int candles_valid;
+    int prev_candle_lit;
+    int prev_candle_total;
+    double last_extinguish;
+    int onryo_events;
     int target_counts[5];  // 0..3 remote players, 4 the local player
     int target_hunts;
     int hunt_target_done;
@@ -2523,6 +2529,10 @@ static void detector_sample(void) {
             g_detector_stats.hunt_start = -1.0f;
             g_detector_stats.hunt_target_done = 0;
             ++g_detector_stats.hunt_events;
+            if (g_detector_stats.last_extinguish > 0.0 &&
+                now - g_detector_stats.last_extinguish < 15.0) {
+                ++g_detector_stats.onryo_events;
+            }
             // The Demon can hunt at any sanity; other hunts start low.
             if (g_state_have_sanity &&
                 g_state_sanity > g_detector_stats.max_hunt_start_sanity) {
@@ -2668,6 +2678,9 @@ static void detector_text(char *out, size_t size) {
                 d->target_counts[4] == d->target_hunts)) {
         name = "Banshee";  // every hunt targeted the same player
         confidence = 55;
+    } else if (d->onryo_events >= 1 && d->candles_valid) {
+        name = "Onryo";  // a candle went out right before the hunt
+        confidence = d->onryo_events >= 2 ? 60 : 50;
     } else if (d->yurei_events >= 2) {
         name = "Yurei";  // doors slamming shut on their own
         confidence = 45;
