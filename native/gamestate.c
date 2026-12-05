@@ -743,6 +743,9 @@ void gamestate_poll(GameState *state) {
     if (g_evidence_static != 0) {
         const uintptr_t evidence = read_u64(g_evidence_static);
         if (evidence != 0 && read_u64(evidence) != 0 && read_u64(evidence + 0x10) != 0) {
+            state->evidence_object = (unsigned long long)evidence;
+        }
+        if (evidence != 0 && read_u64(evidence) != 0 && read_u64(evidence + 0x10) != 0) {
             const uintptr_t bone = read_u64(evidence + 0x38);
             // m_CachedPtr at +0x10 becomes 0 once the object is destroyed; the
             // field itself stays as a stale pointer (or a disabled object) after

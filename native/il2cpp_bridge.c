@@ -53,6 +53,7 @@ static void *swap_method_pointer_argc(void *klass, const char *name, int argc, v
 static void reset_player_bones(void);
 static void update_camera_cache(void);
 static void update_candle_state(void);
+static void update_fingerprint_state(void);
 static pthread_mutex_t g_world_mutex;
 static void *g_salt_class = NULL;
 static void *g_candle_class = NULL;
@@ -63,6 +64,12 @@ static int g_candle_count = 0;
 static int g_candle_lit = 0;
 static int g_candle_total = 0;
 static int g_candle_valid = 0;
+// Fingerprints: EvidenceController.activeFingerprints (+0x60).
+static volatile uint64_t g_evidence_object = 0;
+static volatile int g_fp_total = 0;
+static volatile int g_fp_obake_media = 0;
+static volatile int g_fp_type_mask = 0;
+static volatile int g_fp_seen = 0;
 static volatile float g_ghost_agent_speed;
 static volatile int g_ghost_agent_speed_valid;
 static void MS_ABI_ATTR emf_update_detour(void *self);
@@ -944,6 +951,7 @@ void bridge_poll(void) {
     update_camera_cache();
     if (g_phase_hint == 4) {
         update_candle_state();
+        update_fingerprint_state();
     }
 
     const unsigned long long target = g_target;
@@ -3621,6 +3629,71 @@ static void update_candle_state(void) {
     g_candle_total = total;
     g_candle_valid = 1;
     pthread_mutex_unlock(&g_candle_mutex);
+}
+
+void bridge_set_evidence(unsigned long long object) { g_evidence_object = object; }
+
+int bridge_fingerprint_state(int *total, int *obake_media, int *type_mask) {
+    if (total == NULL || obake_media == NULL || type_mask == NULL) {
+        return 0;
+    }
+    const int seen = g_fp_seen;
+    *total = g_fp_total;
+    *obake_media = g_fp_obake_media;
+    *type_mask = g_fp_type_mask;
+    return seen;
+}
+
+// Reads EvidenceController.activeFingerprints and inspects each Fingerprint:
+// the type enum (normal/small/multiSmall) and whether the Obake media values are
+// assigned on the instance.
+static void update_fingerprint_state(void) {
+    const uint64_t evidence = g_evidence_object;
+    if (evidence == 0 || !object_alive(evidence)) {
+        g_fp_seen = 0;
+        g_fp_total = 0;
+        return;
+    }
+    const uint64_t container = read_pointer((uintptr_t)evidence + 0x60);
+    if (!object_alive(container)) {
+        g_fp_seen = 1;
+        g_fp_total = 0;
+        return;
+    }
+    const int is_list = class_name_contains(container, "List");
+    const uint64_t base = is_list ? read_pointer((uintptr_t)container + 0x10) : container;
+    const uint32_t count = read_u32((uintptr_t)container + 0x18);
+    if (base == 0 || count > 64) {
+        return;
+    }
+    int total = 0;
+    int obake_media = 0;
+    int type_mask = 0;
+    for (uint32_t i = 0; i < count; ++i) {
+        const uint64_t fp = read_pointer((uintptr_t)base + 0x20 + (uintptr_t)i * 8);
+        if (fp == 0 || !object_alive(fp)) {
+            continue;
+        }
+        ++total;
+        const int type = (int)read_u32((uintptr_t)fp + 0x78);
+        if (type >= 0 && type < 8) {
+            type_mask |= 1 << type;
+        }
+        if (object_alive(read_pointer((uintptr_t)fp + 0x38))) {
+            ++obake_media;
+        }
+    }
+    g_fp_total = total;
+    g_fp_obake_media = obake_media;
+    g_fp_type_mask = type_mask;
+    g_fp_seen = 1;
+    static double last_log = 0.0;
+    const double now = now_seconds();
+    if (now - last_log > 5.0) {
+        last_log = now;
+        bridge_log("fingerprints: %d total, %d obake media, types 0x%x", total, obake_media,
+                   type_mask);
+    }
 }
 
 int bridge_candle_state(int *lit_out, int *total_out) {

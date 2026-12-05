@@ -627,6 +627,7 @@ static void *state_thread(void *argument) {
             g_state_salt_total = 0;
             g_state_salt_ready = 0;
         }
+        bridge_set_evidence(state.evidence_object);
         bridge_set_players(state.players, state.player_count);
         pthread_mutex_lock(&g_hud_mutex);
         for (int i = 0; i < 4; ++i) {
@@ -2392,6 +2393,7 @@ typedef struct {
     int prev_candle_total;
     double last_extinguish;
     int onryo_events;
+    int fp_obake_events;
     int target_counts[5];  // 0..3 remote players, 4 the local player
     int target_hunts;
     int hunt_target_done;
@@ -2678,6 +2680,9 @@ static void detector_text(char *out, size_t size) {
                 d->target_counts[4] == d->target_hunts)) {
         name = "Banshee";  // every hunt targeted the same player
         confidence = 55;
+    } else if (d->fp_obake_events) {
+        name = "Obake";  // a print with the Obake media values
+        confidence = 45;
     } else if (d->onryo_events >= 1 && d->candles_valid) {
         name = "Onryo";  // a candle went out right before the hunt
         confidence = d->onryo_events >= 2 ? 60 : 50;
