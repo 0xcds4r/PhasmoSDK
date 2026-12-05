@@ -2496,6 +2496,51 @@ static void detector_sample(void) {
                      g_state_player_count);
         }
     }
+    // Onryo: candles go out shortly before a hunt.
+    {
+        int lit = 0;
+        int total = 0;
+        if (bridge_candle_state(&lit, &total) && total > 0) {
+            if (g_detector_stats.candles_valid &&
+                g_detector_stats.prev_candle_total == total &&
+                lit < g_detector_stats.prev_candle_lit) {
+                g_detector_stats.last_extinguish = now;
+            }
+            static int logged_lit = -1;
+            static int logged_total = -1;
+            if (total != logged_total || lit != logged_lit) {
+                logged_lit = lit;
+                logged_total = total;
+                log_line("candles: %d/%d lit", lit, total);
+            }
+            g_detector_stats.candles_valid = 1;
+            g_detector_stats.prev_candle_lit = lit;
+            g_detector_stats.prev_candle_total = total;
+        }
+    }
+
+    // Obake: one of the active fingerprints carries the Obake media values.
+    {
+        int fp_total = 0;
+        int fp_obake = 0;
+        int fp_types = 0;
+        if (bridge_fingerprint_state(&fp_total, &fp_obake, &fp_types) && fp_total > 0) {
+            if (fp_obake > 0) {
+                g_detector_stats.fp_obake_events = 1;
+            }
+            static double last_fp_log = 0.0;
+            if (now - last_fp_log > 10.0) {
+                last_fp_log = now;
+                char ghost_type[128];
+                pthread_mutex_lock(&g_hud_mutex);
+                snprintf(ghost_type, sizeof(ghost_type), "%s", g_state_ghost);
+                pthread_mutex_unlock(&g_hud_mutex);
+                log_line("obake probe: %d/%d obake media, ghost %s (types 0x%x)", fp_obake,
+                         fp_total, ghost_type, fp_types);
+            }
+        }
+    }
+
     // Room-based tells: the Mare switches the lights off, the Yurei slams doors.
     // Both only count when the ghost stays in the same room and no player is there.
     if (g_state_lights_ready || g_state_doors_ready) {

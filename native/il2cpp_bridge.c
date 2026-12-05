@@ -990,6 +990,30 @@ void bridge_poll(void) {
     g_world_time = now;
     pthread_mutex_unlock(&g_world_mutex);
 
+    // Diagnostics only: GhostInfo.activityMultiplier (+0x78) and the two floats on
+    // GhostInteraction (+0x50/+0x54). Per-ghost tuning, not tells.
+    {
+        static double last_params_log = 0.0;
+        const double params_now = now_seconds();
+        if (params_now - last_params_log > 15.0) {
+            last_params_log = params_now;
+            const uint64_t info = read_pointer((uintptr_t)target + 0x38);
+            const uint64_t interaction = read_pointer((uintptr_t)target + 0x50);
+            float activity = 0.0f;
+            float first = 0.0f;
+            float second = 0.0f;
+            if (object_alive(info)) {
+                read_mem((uintptr_t)info + 0x78, &activity, sizeof(activity));
+            }
+            if (object_alive(interaction)) {
+                read_mem((uintptr_t)interaction + 0x50, &first, sizeof(first));
+                read_mem((uintptr_t)interaction + 0x54, &second, sizeof(second));
+            }
+            bridge_log("ghost params: activity %.2f interaction %.2f %.2f", (double)activity,
+                       (double)first, (double)second);
+        }
+    }
+
     // Ghost speed, measured from successive positions: no managed calls (the
     // NavMeshAgent get_speed icall is not callable through a MethodInfo pointer in
     // this build and faulted). Teleports are ignored.
