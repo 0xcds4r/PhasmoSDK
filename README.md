@@ -185,6 +185,34 @@ Arch if it is missing.
 The status panel also shows sanity, stamina and the ghost's base speed, and the
 cursed markers show `*` (in use) or `X` (broken).
 
+
+Ghost detector coverage (behaviour only, no type read):
+
+| signal | ghosts |
+| --- | --- |
+| roam ~1.0 + chase ~3.0 | Revenant |
+| ~3.0 even outside hunts | Deildegast |
+| fast far, slow near | Deogen |
+| chase decays per hunt | Thaye |
+| speed rises with low sanity | Moroi |
+| fixed 1.36 / 1.96 states | Gallu |
+| 1.45 <-> 1.96 between hunts | Obambo |
+| 1.7 <-> 2.21 between hunts | Kormos |
+| hunt at ~1.2 | Dayan |
+| low start, fastest ramp | Aswang |
+| two roam speeds | The Twins |
+| fast hunt with the fuse off | Raiju |
+| fast hunt with the fuse on | Jinn / Raiju |
+| >=3 hunts in 5 min or a hunt >70% sanity | Demon |
+| quiet contract, no hunts | Shade |
+| many EMF interactions per minute | Poltergeist |
+| everything else | Standard 1.7 |
+
+Undetectable from memory alone: Spirit, Wraith, Phantom, Banshee, Mare, Yurei, Oni,
+Yokai, Hantu (needs temperature), Goryo, Myling, Onryo, Obake, Mimic - they share
+the standard speed and their tells are audio, salt, lights, candles or evidence
+mechanics we do not read.
+
 The phase is derived from memory alone: no `Network.instance` is the menu, no
 `LevelController` the lobby, a level without a spawned ghost is loading, a level
 with a ghost is a contract, and `Player.isDead` marks a dead player.

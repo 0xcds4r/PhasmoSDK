@@ -1405,11 +1405,17 @@ typedef struct {
     float position[3];
     int strength;
     float last_d0;
+    float counted_d0;
 } EmfRecord;
 
 static EmfRecord g_emf_records[32];
 static int g_emf_record_count = 0;
 static pthread_mutex_t g_emf_mutex = PTHREAD_MUTEX_INITIALIZER;
+// Every interaction restarts the EMF component's own timer at 5.00; counting
+// those restarts gives the interaction rate without any managed call.
+static volatile unsigned g_interaction_count = 0;
+
+unsigned bridge_interaction_count(void) { return g_interaction_count; }
 
 static void record_emf(uint64_t instance, double now) {
     if (instance == 0) {
@@ -1447,7 +1453,13 @@ static void record_emf(uint64_t instance, double now) {
     }
     // Only bookkeeping here: this runs inside EMF.Update, and calling back into
     // Unity from there deadlocked. The position is resolved later from our own
-    // Update hook.
+    // Update hook. Reading the timer is a plain memory read.
+    float timer_d0 = 0.0f;
+    if (read_mem((uintptr_t)instance + 0xd0, &timer_d0, sizeof(timer_d0)) &&
+        timer_d0 > g_emf_records[slot].counted_d0 + 1.0f) {
+        g_emf_records[slot].counted_d0 = timer_d0;
+        ++g_interaction_count;
+    }
     g_emf_records[slot].timestamp = now;
     pthread_mutex_unlock(&g_emf_mutex);
 }
@@ -1569,6 +1581,25 @@ void bridge_set_fuse_object(unsigned long long object) {
         g_fuse_have = 0;
     }
     pthread_mutex_unlock(&g_world_mutex);
+}
+
+// FuseBox.isOn at +0x90: Jinn only speeds up while the fuse is on.
+int bridge_fuse_state(int *is_on) {
+    if (is_on == NULL) {
+        return 0;
+    }
+    pthread_mutex_lock(&g_world_mutex);
+    const uint64_t fuse = g_fuse_object;
+    pthread_mutex_unlock(&g_world_mutex);
+    if (fuse == 0 || !object_alive(fuse)) {
+        return 0;
+    }
+    unsigned char value = 0;
+    if (!read_mem((uintptr_t)fuse + 0x90, &value, 1)) {
+        return 0;
+    }
+    *is_on = value != 0;
+    return 1;
 }
 
 int bridge_fuse_snapshot(float *out) {

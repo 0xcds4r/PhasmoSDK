@@ -2319,6 +2319,17 @@ typedef struct {
     float hunt_start;
     float hunt_peaks[8];
     int hunt_peaks_count;
+    // Behaviour that is not speed: activity rate and hunt cadence.
+    unsigned start_interactions;
+    unsigned interactions;
+    double contract_start;
+    int hunt_events;
+    float roam_levels[24];
+    int roam_levels_count;
+    double last_roam_sample;
+    int fast_with_fuse_on;
+    int fast_with_fuse_off;
+    float max_hunt_start_sanity;
 } DetectorStats;
 
 static DetectorStats g_detector_stats;
@@ -2328,6 +2339,8 @@ static void detector_reset(int phase) {
     memset(&g_detector_stats, 0, sizeof(g_detector_stats));
     g_detector_stats.phase = phase;
     g_detector_stats.min_sanity = 100.0f;
+    g_detector_stats.contract_start = now_seconds();
+    g_detector_stats.start_interactions = bridge_interaction_count();
 }
 
 static void detector_push_peak(float peak) {
@@ -2352,6 +2365,17 @@ static int detector_has_peak(float low, float high) {
         }
     }
     return 0;
+}
+
+static int detector_roam_near(float center) {
+    int count = 0;
+    for (int i = 0; i < g_detector_stats.roam_levels_count; ++i) {
+        const float value = g_detector_stats.roam_levels[i];
+        if (value >= center - 0.25f && value <= center + 0.25f) {
+            ++count;
+        }
+    }
+    return count;
 }
 
 static void detector_sample(void) {
@@ -2380,11 +2404,30 @@ static void detector_sample(void) {
     if (g_state_have_sanity && g_state_sanity < g_detector_stats.min_sanity) {
         g_detector_stats.min_sanity = g_state_sanity;
     }
+    g_detector_stats.interactions = bridge_interaction_count();
+    // Roaming speeds, sampled sparsely: The Twins show two separate levels.
+    if (!g_state_hunting && speed > 0.8f && speed < 2.6f &&
+        now - g_detector_stats.last_roam_sample > 2.0) {
+        g_detector_stats.last_roam_sample = now;
+        if (g_detector_stats.roam_levels_count < 24) {
+            g_detector_stats.roam_levels[g_detector_stats.roam_levels_count++] = speed;
+        } else {
+            memmove(g_detector_stats.roam_levels, g_detector_stats.roam_levels + 1,
+                    sizeof(g_detector_stats.roam_levels) - sizeof(float));
+            g_detector_stats.roam_levels[23] = speed;
+        }
+    }
     if (g_state_hunting) {
         if (!g_detector_stats.hunt_active) {
             g_detector_stats.hunt_active = 1;
             g_detector_stats.hunt_peak = 0.0f;
             g_detector_stats.hunt_start = -1.0f;
+            ++g_detector_stats.hunt_events;
+            // The Demon can hunt at any sanity; other hunts start low.
+            if (g_state_have_sanity &&
+                g_state_sanity > g_detector_stats.max_hunt_start_sanity) {
+                g_detector_stats.max_hunt_start_sanity = g_state_sanity;
+            }
         }
         if (g_detector_stats.hunt_start < 0.0f) {
             g_detector_stats.hunt_start = speed;
@@ -2405,6 +2448,18 @@ static void detector_sample(void) {
         }
         if (distance > 10.0f && speed > g_detector_stats.far_max) {
             g_detector_stats.far_max = speed;
+        }
+        // Jinn is only fast while the fuse is on; a fast hunt with the fuse off
+        // rules it out (and points at Raiju).
+        if (speed >= 2.3f) {
+            int fuse_on = 0;
+            if (bridge_fuse_state(&fuse_on)) {
+                if (fuse_on) {
+                    g_detector_stats.fast_with_fuse_on = 1;
+                } else {
+                    g_detector_stats.fast_with_fuse_off = 1;
+                }
+            }
         }
     } else {
         if (g_detector_stats.hunt_active) {
@@ -2450,8 +2505,8 @@ static void detector_text(char *out, size_t size) {
     } else if (detector_has_peak(2.15f, 2.35f)) {
         name = "Dayan / Kormos";
         confidence = 45;
-    } else if (d->hunt_start > 0.0f && d->hunt_start <= 1.75f &&
-               d->hunt_peak - d->hunt_start >= 0.5f) {
+    } else if (d->hunt_start > 0.0f && d->hunt_start <= 1.65f &&
+               d->hunt_peak - d->hunt_start >= 0.75f) {
         name = "Aswang";  // low start, fastest line-of-sight ramp
         confidence = 55;
     } else if (d->near_max > 0.0f && d->far_max > 0.0f && d->near_max + 0.4f < d->far_max) {
@@ -2464,7 +2519,27 @@ static void detector_text(char *out, size_t size) {
     } else if (d->min_sanity < 30.0f && d->hunt_max > 2.0f) {
         name = "Moroi";
         confidence = 50;
-    } else if (d->hunt_max > 2.4f) {
+    } else if (detector_roam_near(1.5f) >= 4 && detector_roam_near(1.9f) >= 4) {
+        name = "The Twins";  // two roaming speeds ~1.5 and ~1.9
+        confidence = 55;
+    } else if ((d->hunt_events >= 3 && now_seconds() - d->contract_start <= 300.0) ||
+               d->max_hunt_start_sanity > 70.0f) {
+        name = "Demon";  // frequent hunts or a hunt at high sanity
+        confidence = 55;
+    } else if (now_seconds() - d->contract_start >= 480.0 && d->hunt_events == 0 &&
+               d->interactions - d->start_interactions < 8) {
+        name = "Shade";  // quiet and never hunts
+        confidence = 50;
+    } else if (now_seconds() - d->contract_start > 60.0 &&
+               (float)(d->interactions - d->start_interactions) /
+                       ((float)(now_seconds() - d->contract_start) / 60.0f) >=
+                   8.0f) {
+        name = "Poltergeist";  // throws objects constantly
+        confidence = 45;
+    } else if (d->fast_with_fuse_off) {
+        name = "Raiju";  // fast without the fuse: Jinn cannot do that
+        confidence = 50;
+    } else if (d->fast_with_fuse_on || d->hunt_max > 2.4f) {
         name = "Jinn / Raiju";
         confidence = 40;
     } else if (d->hunt_samples >= 5) {
