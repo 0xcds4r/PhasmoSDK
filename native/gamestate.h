@@ -43,6 +43,8 @@ typedef struct {
     float ghost_speed;
     int have_ghost_speed;
     unsigned long long evidence_object;
+    int orbs_evidence;      // EvidenceController.ghostOrb (+0x40) exists
+    int orbs_known;
     int freezing_evidence;  // EvidenceController.isFreezingTemperatureGhost (+0x58)
     int freezing_known;
     unsigned long long ghost_target_a;  // GhostAI+0x110 / +0x118 (hunt target?)

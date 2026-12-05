@@ -219,6 +219,11 @@ GhostAI.currentState entries (0 idle, 1 wander, 2 hunting, 3 favouriteRoom, 4 li
 | slow while warm, fast with the fuse off, freezing evidence | Hantu |
 | quiet contract, no hunts | Shade |
 | many EMF interactions or repeated "throwing" state | Poltergeist |
+| standard speed, no orbs/UV/freezing | Spirit / Wraith |
+| standard speed, orbs only | Yokai |
+| standard speed, UV only | Phantom / Goryo / Myling |
+| standard speed, freezing only | Oni |
+| standard speed, UV + freezing | Mimic / Oni |
 | everything else | Standard 1.7 |
 
 Undetectable from memory alone: Spirit, Phantom, Oni, Yokai, Goryo, Myling, Mimic - their tells are audio, salt, candles,

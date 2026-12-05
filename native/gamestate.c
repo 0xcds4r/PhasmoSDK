@@ -749,6 +749,11 @@ void gamestate_poll(GameState *state) {
                 state->freezing_evidence = freezing != 0;
                 state->freezing_known = 1;
             }
+            // Ghost orb evidence: the controller only holds an orb transform when
+            // the ghost actually produces orbs.
+            const uintptr_t orb = read_u64(evidence + 0x40);
+            state->orbs_evidence = orb != 0 && read_u64(orb) != 0;
+            state->orbs_known = 1;
         }
         if (evidence != 0 && read_u64(evidence) != 0 && read_u64(evidence + 0x10) != 0) {
             const uintptr_t bone = read_u64(evidence + 0x38);

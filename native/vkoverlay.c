@@ -314,6 +314,8 @@ static int g_state_player_count = 0;
 static unsigned long long g_state_local_player = 0;
 static unsigned long long g_state_ghost_target_a = 0;
 static unsigned long long g_state_ghost_target_b = 0;
+static int g_state_orbs = 0;
+static int g_state_orbs_known = 0;
 static int g_state_freezing = 0;
 static int g_state_freezing_known = 0;
 static int g_state_lights_on = 0;
@@ -676,6 +678,8 @@ static void *state_thread(void *argument) {
         g_state_local_player = state.player_object;
         g_state_ghost_target_a = state.ghost_target_a;
         g_state_ghost_target_b = state.ghost_target_b;
+        g_state_orbs = state.orbs_evidence;
+        g_state_orbs_known = state.orbs_known;
         g_state_freezing = state.freezing_evidence;
         g_state_freezing_known = state.freezing_known;
         g_state_lights_on = state.lights_on;
@@ -2398,6 +2402,9 @@ typedef struct {
     double last_extinguish;
     int onryo_events;
     int fp_obake_events;
+    int uv_seen;
+    int evidence_orbs;
+    int evidence_freezing;
     unsigned throwing_events;
     unsigned light_events;
     int target_counts[5];  // 0..3 remote players, 4 the local player
@@ -2478,6 +2485,12 @@ static void detector_sample(void) {
         g_detector_stats.min_sanity = g_state_sanity;
     }
     g_detector_stats.interactions = bridge_interaction_count();
+    if (g_state_orbs_known) {
+        g_detector_stats.evidence_orbs = g_state_orbs;
+    }
+    if (g_state_freezing_known) {
+        g_detector_stats.evidence_freezing = g_state_freezing;
+    }
     {
         unsigned states[24];
         if (bridge_ghost_state_events(states, 24) >= 0) {
@@ -2525,6 +2538,7 @@ static void detector_sample(void) {
         int fp_obake = 0;
         int fp_types = 0;
         if (bridge_fingerprint_state(&fp_total, &fp_obake, &fp_types) && fp_total > 0) {
+            g_detector_stats.uv_seen = 1;
             if (fp_obake > 0) {
                 g_detector_stats.fp_obake_events = 1;
             }
@@ -2538,6 +2552,26 @@ static void detector_sample(void) {
                 log_line("obake probe: %d/%d obake media, ghost %s (types 0x%x)", fp_obake,
                          fp_total, ghost_type, fp_types);
             }
+        }
+    }
+
+    // Verification log: evidence flags and the finger-print probe next to the known
+    // ghost type from the panel, so the signals can be checked in a real game.
+    {
+        static double last_evidence_log = 0.0;
+        if (now - last_evidence_log > 15.0) {
+            last_evidence_log = now;
+            int fp_total = 0;
+            int fp_obake = 0;
+            int fp_types = 0;
+            bridge_fingerprint_state(&fp_total, &fp_obake, &fp_types);
+            char ghost_type[128];
+            pthread_mutex_lock(&g_hud_mutex);
+            snprintf(ghost_type, sizeof(ghost_type), "%s", g_state_ghost);
+            pthread_mutex_unlock(&g_hud_mutex);
+            log_line("evidence: orbs %d/%d uv %d freezing %d/%d fp %d/%d obake ghost %s",
+                     g_state_orbs, g_state_orbs_known, g_detector_stats.uv_seen,
+                     g_state_freezing, g_state_freezing_known, fp_obake, fp_total, ghost_type);
         }
     }
 
@@ -2767,8 +2801,30 @@ static void detector_text(char *out, size_t size) {
         name = "Wraith";  // salt laid out and never disturbed
         confidence = 50;
     } else if (d->hunt_samples >= 5) {
-        name = "Standard 1.7";
-        confidence = 50;
+        // Standard speed: narrow by the readable evidence (orbs / UV / freezing).
+        const int orbs = g_state_orbs_known ? d->evidence_orbs : -1;
+        // UV is tri-state: seen, verified absent after six minutes, or unknown.
+        const int uv = d->uv_seen ? 1 : (now_seconds() - d->contract_start > 360.0 ? 0 : -1);
+        const int freezing = g_state_freezing_known ? d->evidence_freezing : -1;
+        if (orbs == 0 && uv == 0 && freezing == 0) {
+            name = "Spirit / Wraith";  // neither orbs, UV nor freezing
+            confidence = 50;
+        } else if (orbs == 1 && uv == 0 && freezing == 0) {
+            name = "Yokai";  // orbs only among the standard-speed ghosts
+            confidence = 45;
+        } else if (uv == 1 && orbs == 0 && freezing == 0) {
+            name = "Phantom / Goryo / Myling";
+            confidence = 40;
+        } else if (freezing == 1 && orbs == 0 && uv == 0) {
+            name = "Oni";  // freezing only
+            confidence = 45;
+        } else if (freezing == 1 && uv == 1) {
+            name = "Mimic / Oni";
+            confidence = 35;
+        } else {
+            name = "Standard 1.7";
+            confidence = 45;
+        }
     } else {
         snprintf(out, size, "GHOST SCAN  collecting...  roam %.1f  hunt %.1f", (double)d->roam_max,
                  (double)d->hunt_max);
