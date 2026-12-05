@@ -314,6 +314,14 @@ static int g_state_player_count = 0;
 static unsigned long long g_state_local_player = 0;
 static unsigned long long g_state_ghost_target_a = 0;
 static unsigned long long g_state_ghost_target_b = 0;
+static float g_state_audio_visible = 0.0f;
+static float g_state_audio_default = 0.0f;
+static float g_state_interaction_f50 = 0.0f;
+static float g_state_interaction_f54 = 0.0f;
+static float g_state_whisper = 0.0f;
+static int g_state_interaction_config = 0;
+static int g_state_model_dots = 0;
+static int g_state_params_known = 0;
 static float g_state_activity = 0.0f;
 static int g_state_activity_known = 0;
 static float g_state_dots_timer = 0.0f;
@@ -682,6 +690,14 @@ static void *state_thread(void *argument) {
         g_state_local_player = state.player_object;
         g_state_ghost_target_a = state.ghost_target_a;
         g_state_ghost_target_b = state.ghost_target_b;
+        g_state_audio_visible = state.audio_loop_visible;
+        g_state_audio_default = state.audio_loop_default;
+        g_state_interaction_f50 = state.interaction_f50;
+        g_state_interaction_f54 = state.interaction_f54;
+        g_state_whisper = state.whisper_radius;
+        g_state_interaction_config = state.interaction_config;
+        g_state_model_dots = state.ghost_model_dots;
+        g_state_params_known = state.params_known;
         g_state_activity = state.activity_multiplier;
         g_state_activity_known = state.activity_known;
         g_state_dots_timer = state.dots_timer;
@@ -2577,10 +2593,15 @@ static void detector_sample(void) {
             pthread_mutex_lock(&g_hud_mutex);
             snprintf(ghost_type, sizeof(ghost_type), "%s", g_state_ghost);
             pthread_mutex_unlock(&g_hud_mutex);
-            log_line("evidence: orbs %d/%d uv %d freezing %d/%d fp %d/%d obake act %.2f dots %.2f ghost %s",
+            log_line("evidence: orbs %d/%d uv %d freezing %d/%d fp %d/%d obake act %.2f dots %.2f "
+                     "audio %.2f/%.2f gi %.2f/%.2f whisper %.2f cfg %d mdots %d ghost %s",
                      g_state_orbs, g_state_orbs_known, g_detector_stats.uv_seen,
                      g_state_freezing, g_state_freezing_known, fp_obake, fp_total,
-                     (double)g_state_activity, (double)g_state_dots_timer, ghost_type);
+                     (double)g_state_activity, (double)g_state_dots_timer,
+                     (double)g_state_audio_visible, (double)g_state_audio_default,
+                     (double)g_state_interaction_f50, (double)g_state_interaction_f54,
+                     (double)g_state_whisper, g_state_interaction_config, g_state_model_dots,
+                     ghost_type);
         }
     }
 

@@ -719,6 +719,32 @@ void gamestate_poll(GameState *state) {
             state->activity_known = 1;
         }
     }
+    // Audio / interaction / model tuning values, logged against the ghost type so
+    // any value that separates ghosts can become a rule.
+    {
+        const uintptr_t audio = read_u64(ghost_ai + 0x48);
+        if (audio != 0 && read_u64(audio) != 0) {
+            read_mem(audio + 0x48, &state->audio_loop_visible,
+                     sizeof(state->audio_loop_visible));
+            read_mem(audio + 0x4c, &state->audio_loop_default,
+                     sizeof(state->audio_loop_default));
+        }
+        const uintptr_t interaction = read_u64(ghost_ai + 0x50);
+        if (interaction != 0 && read_u64(interaction) != 0) {
+            read_mem(interaction + 0x50, &state->interaction_f50, sizeof(state->interaction_f50));
+            read_mem(interaction + 0x54, &state->interaction_f54, sizeof(state->interaction_f54));
+            read_mem(interaction + 0x78, &state->whisper_radius,
+                     sizeof(state->whisper_radius));
+            const uintptr_t config = read_u64(interaction + 0x30);
+            state->interaction_config = config != 0 && read_u64(config) != 0;
+        }
+        const uintptr_t model = read_u64(ghost_ai + 0x60);
+        if (model != 0 && read_u64(model) != 0) {
+            const uintptr_t dots = read_u64(model + 0x98);
+            state->ghost_model_dots = dots != 0 && read_u64(dots) != 0;
+        }
+        state->params_known = 1;
+    }
     // The panel's "Fav room" is GhostInfo.favouriteRoom, not the room the ghost
     // currently wanders through (LevelController.currentGhostRoom at level+0x38).
     room_name(read_u64(info + GHOST_INFO_FAVOURITE_ROOM), state->ghost_room,

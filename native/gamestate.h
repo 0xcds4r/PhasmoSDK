@@ -43,6 +43,14 @@ typedef struct {
     float ghost_speed;
     int have_ghost_speed;
     unsigned long long evidence_object;
+    float audio_loop_visible;   // GhostAudio.loopVolumePlayerVisible (+0x48)
+    float audio_loop_default;   // GhostAudio.loopVolumeDefault (+0x4c)
+    float interaction_f50;      // GhostInteraction +0x50 / +0x54 tuning
+    float interaction_f54;
+    float whisper_radius;       // GhostInteraction.ghostWhisperSpawnSphereRadius (+0x78)
+    int interaction_config;     // GhostInteraction.paranormalSoundConfiguration (+0x30) present
+    int ghost_model_dots;       // GhostModel.dotsSequence (+0x98) present
+    int params_known;
     float activity_multiplier;  // GhostInfo.activityMultiplier (+0x78)
     int activity_known;
     float dots_timer;           // EvidenceController.dotsCheckTimer (+0x5c)
