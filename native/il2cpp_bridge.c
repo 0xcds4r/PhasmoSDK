@@ -70,6 +70,10 @@ static volatile int g_fp_total = 0;
 static volatile int g_fp_obake_media = 0;
 static volatile int g_fp_type_mask = 0;
 static volatile int g_fp_seen = 0;
+// GhostAI.currentState (+0x30): the game's own action state machine.
+static volatile int g_ghost_state = -1;
+static volatile unsigned g_ghost_state_events[24];
+static int g_last_ghost_state = -1;
 static volatile float g_ghost_agent_speed;
 static volatile int g_ghost_agent_speed_valid;
 static void MS_ABI_ATTR emf_update_detour(void *self);
@@ -3736,6 +3740,17 @@ int bridge_scan_salt(int *used_out, int *total_out) {
         }
     }
     return *total_out;
+}
+
+int bridge_ghost_state_events(unsigned *out, int max_states) {
+    if (out == NULL || max_states <= 0) {
+        return -1;
+    }
+    const int limit = max_states < 24 ? max_states : 24;
+    for (int i = 0; i < limit; ++i) {
+        out[i] = g_ghost_state_events[i];
+    }
+    return g_ghost_state;
 }
 
 int bridge_ghost_speed(float *out) {

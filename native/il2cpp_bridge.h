@@ -77,6 +77,7 @@ int bridge_ghost_screen(int screen_width, int screen_height, float *screen_x,
                         float *screen_y, float *distance, int *visible);
 float bridge_ghost_distance(void);
 int bridge_ghost_speed(float *out);
+int bridge_ghost_state_events(unsigned *out, int max_states);
 unsigned bridge_interaction_count(void);
 int bridge_scan_salt(int *used_out, int *total_out);
 int bridge_scan_candles(void);

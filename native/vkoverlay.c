@@ -2394,6 +2394,8 @@ typedef struct {
     double last_extinguish;
     int onryo_events;
     int fp_obake_events;
+    unsigned throwing_events;
+    unsigned light_events;
     int target_counts[5];  // 0..3 remote players, 4 the local player
     int target_hunts;
     int hunt_target_done;
@@ -2472,6 +2474,13 @@ static void detector_sample(void) {
         g_detector_stats.min_sanity = g_state_sanity;
     }
     g_detector_stats.interactions = bridge_interaction_count();
+    {
+        unsigned states[24];
+        if (bridge_ghost_state_events(states, 24) >= 0) {
+            g_detector_stats.throwing_events = states[6];  // GhostAI state "throwing"
+            g_detector_stats.light_events = states[4];     // "light"
+        }
+    }
     // Throttled diagnostic so the target offsets can be verified in the log.
     {
         static double last_target_log = 0.0;
@@ -2668,12 +2677,13 @@ static void detector_text(char *out, size_t size) {
                d->interactions - d->start_interactions < 8) {
         name = "Shade";  // quiet and never hunts
         confidence = 50;
-    } else if (now_seconds() - d->contract_start > 60.0 &&
-               (float)(d->interactions - d->start_interactions) /
-                       ((float)(now_seconds() - d->contract_start) / 60.0f) >=
-                   8.0f) {
+    } else if (d->throwing_events >= 3 ||
+               (now_seconds() - d->contract_start > 60.0 &&
+                (float)(d->interactions - d->start_interactions) /
+                        ((float)(now_seconds() - d->contract_start) / 60.0f) >=
+                    8.0f)) {
         name = "Poltergeist";  // throws objects constantly
-        confidence = 45;
+        confidence = d->throwing_events >= 3 ? 55 : 45;
     } else if (g_state_player_count + 1 >= 2 && d->target_hunts >= 2 &&
                (d->target_counts[0] == d->target_hunts || d->target_counts[1] == d->target_hunts ||
                 d->target_counts[2] == d->target_hunts || d->target_counts[3] == d->target_hunts ||
@@ -2689,9 +2699,9 @@ static void detector_text(char *out, size_t size) {
     } else if (d->yurei_events >= 2) {
         name = "Yurei";  // doors slamming shut on their own
         confidence = 45;
-    } else if (d->mare_events >= 2) {
-        name = "Mare";  // lights in its room keep going out on their own
-        confidence = 55;
+    } else if (d->mare_events >= 2 || d->light_events >= 5) {
+        name = "Mare";  // lights keep going out on their own / light state spam
+        confidence = d->light_events >= 5 ? 45 : 55;
     } else if (d->slow_with_fuse_on && d->fast_with_fuse_off) {
         name = "Hantu / Raiju";  // slow while warm, fast while the fuse is off
         confidence = 40;
